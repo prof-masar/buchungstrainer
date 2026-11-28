@@ -128,6 +128,9 @@ html.bf-kontrast :focus-visible{outline:4px solid #000!important;outline-offset:
 html.bf-kontrast .bf-knopf{color:#000;border-color:#000}
 html.bf-kontrast .bf-chrome{color:#fff;border-color:#fff;background:#1f2a3a}
 html.bf-kontrast .vidmodal{background:#000}
+html.bf-kontrast .msg.teil{background:#dcefef;color:#0b4f53}
+html.bf-kontrast .msg p.hinweis-vorrat,html.bf-kontrast .hinweis-vorrat,html.bf-kontrast .rowhint.teil,html.bf-kontrast .brow.teil .mark{color:#0b4f53}
+html.bf-kontrast .brow.teil{box-shadow:inset 0 0 0 2px #0b4f53}
 
 /* weniger Bewegung */
 html.bf-ruhig *,html.bf-ruhig *::before,html.bf-ruhig *::after{animation-duration:.001ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}

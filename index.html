@@ -99,6 +99,11 @@ footer.foot a{color:inherit;text-decoration:underline}
 .rowhint.bad{color:var(--bad)} .rowhint.ok{color:var(--ok)}
 .msg{border-radius:12px;padding:12px 14px;font-weight:600;margin-top:14px}
 .msg.ok{background:var(--ok-soft);color:var(--ok)} .msg.bad{background:var(--bad-soft);color:var(--bad)} .msg.info{background:#fff6dc;color:#7a5a00}
+.msg.teil{background:#e6f1f1;color:#1a4d50}
+.msg p.hinweis-vorrat,.hinweis-vorrat{margin:8px 0 0;font-weight:500;line-height:1.45;color:#1a4d50}
+.rowhint.teil{color:#1a4d50}
+.brow.teil{box-shadow:inset 0 0 0 2px #2f6f73}
+.brow.teil .mark{color:#1a4d50}
 .loesung{margin-top:12px}@media (max-width:480px){.loesung{font-size:14px}.loesung .lz{column-gap:6px;padding:8px}}
 .lz{display:flex;gap:8px;padding:8px 10px;border-radius:10px;align-items:baseline;font-variant-numeric:tabular-nums}
 .lz + .lz{margin-top:4px}
@@ -643,7 +648,7 @@ body.qs-start-sicht > .sticky{position:relative;z-index:20;flex:0 0 auto;backgro
 @media (max-width:480px){.qs-grid{grid-template-columns:1fr}.qs-stufe-titel{font-size:1.2rem}}
 .qs-stufe-titel{font-size:1.2rem}}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026112823">
+<link rel="stylesheet" href="bf.css?v=2026112824">
 </head>
 <body>
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -654,11 +659,11 @@ body.qs-start-sicht > .sticky{position:relative;z-index:20;flex:0 0 auto;backgro
 <div class="sheet-bg" id="sheetbg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026112823"></script>
-<script src="bf.js?v=2026112823"></script>
-<script src="bema-gen.js?v=2026112823"></script>
-<script src="startlektion.js?v=2026112823"></script>
-<script src="lizenz-test.js?v=2026112823"></script>
+<script src="konfig.js?v=2026112824"></script>
+<script src="bf.js?v=2026112824"></script>
+<script src="bema-gen.js?v=2026112824"></script>
+<script src="startlektion.js?v=2026112824"></script>
+<script src="lizenz-test.js?v=2026112824"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -1967,13 +1972,14 @@ function seiteHtml(seite) {
   const c = S.cur, cls = seite === "Soll" ? "soll" : "haben";
   const rows = c.rows[seite].map((r, i) => {
     const res = c.res ? c.res[seite][i] : null;
-    const markCls = res ? (res.ok ? "ok" : "bad") : "";
+    const teil = res && res.art === "vorrat";
+    const markCls = res ? (res.ok ? "ok" : (teil ? "teil" : "bad")) : "";
     return `<div class="brow ${markCls}" data-seite="${seite}" data-i="${i}">
-      ${res ? `<span class="mark">${res.ok ? "✓" : "✗"}</span>` : ""}${seite === "Haben" ? `<span class="an">an</span>` : ""}
-      <button class="slot konto ${r.konto ? "filled" : ""}" data-pick="konto" ${c.geprueft ? "disabled" : ""}>${r.konto ? `<span class="nr">${esc(r.konto)}</span><span class="nm">${esc(KONTO[r.konto])}</span>` : `<span class="ph">Konto wählen</span>`}</button>
+      ${res ? `<span class="mark">${res.ok ? "✓" : (teil ? "i" : "✗")}</span>` : ""}${seite === "Haben" ? `<span class="an">an</span>` : ""}
+      <button class="slot konto ${r.konto ? "filled" : ""}" data-pick="konto" ${c.geprueft ? "disabled" : ""}>${r.konto ? `<span class="nr">${esc(r.konto)}</span><span class="nm">${esc(KONTO[r.konto] || "")}</span>` : `<span class="ph">Konto wählen</span>`}</button>
       <button class="slot betrag ${r.betrag != null ? "filled" : ""}" data-pick="betrag" ${c.geprueft ? "disabled" : ""}>${r.betrag != null ? `<span class="nr">${eur(r.betrag)}</span>` : `<span class="ph">Betrag</span>`}</button>
       ${!c.geprueft && c.rows[seite].length > 1 ? `<button class="rm" data-rm aria-label="Zeile entfernen">×</button>` : ""}
-    </div>${res && res.hint ? `<div class="rowhint ${res.ok ? "ok" : "bad"}" data-art="${esc(res.art)}">${esc(res.hint)}</div>` : ""}`;
+    </div>${res && res.hint ? `<div class="rowhint ${res.ok ? "ok" : (teil ? "teil" : "bad")}" data-art="${esc(res.art)}">${esc(res.hint)}</div>` : ""}`;
   }).join("");
   return `<div class="side ${cls}" data-side="${seite}"><div class="side-h"><span class="lbl"><span class="dot"></span>${seite.toUpperCase()}</span></div>${rows}
     ${c.geprueft ? (c.res && c.res.fehlt[seite] ? `<div class="rowhint bad">Im ${seite} fehlt noch ${c.res.fehlt[seite] === 1 ? "eine Zeile" : c.res.fehlt[seite] + " Zeilen"}.</div>` : "") : `<button class="add" data-add="${seite}">+ Zeile im ${seite}</button>`}</div>`;
@@ -2181,6 +2187,34 @@ function openSheet(seite, i, art) {
 }
 function closeSheet() { $("#sheet").classList.remove("open"); $("#sheetbg").classList.remove("open"); }
 
+/* ---------- Vorratskonto 13xx statt Aufwand (kein 16xx/Handelsware) ---------- */
+function istVorratskonto(nr) { return /^13\d{2}$/.test(String(nr || "")); }
+function istHandelsware(nr) { return /^(16\d{2}|50(00|10))$/.test(String(nr || "")); }
+function istAufwandskonto(nr) { nr = String(nr || ""); return /^(5|7)\d{3}$/.test(nr) && !istHandelsware(nr); }
+function aufwandVonBezeichnung(konto) {
+  const fest = { "7600": "Büromaterial", "5450": "Reinigungsmaterial", "5340": "Verpackungsmaterial", "7240": "Heizöl", "7280": "festen Brennstoffen" };
+  if (fest[konto]) return fest[konto];
+  const name = String((typeof KONTO === "object" && KONTO[konto]) || "").replace(/\s*\([^)]*\)\s*/g, " ").trim();
+  if (/feste(?:n)?\s+Brennstoffe(?:n)?/i.test(name)) return "festen Brennstoffen";
+  const s = name.replace(/verbrauch$/i, "").trim();
+  if (/feste(?:n)?\s+Brennstoffe(?:n)?/i.test(s)) return "festen Brennstoffen";
+  return s || name || String(konto);
+}
+function hinweisVorratText(aufwandKonto) {
+  return "Im Unterricht buchen wir den Einkauf von " + aufwandVonBezeichnung(aufwandKonto) + " direkt als Aufwand (" + aufwandKonto + "). Manche Unternehmen buchen Zukäufe zuerst auf ein Vorratskonto und erfassen den Verbrauch erst am Jahresende nach der Inventur.";
+}
+function vorratPaare(a, eintr, offen) {
+  if (!a || (a.loesung || []).some(l => istVorratskonto(l.konto))) return [];
+  const paare = [];
+  const genommen = new Set();
+  (eintr.Soll || []).filter(e => !e.ok && istVorratskonto(e.r && e.r.konto)).forEach(e => {
+    const kand = (offen.Soll || []).filter(l => !l.used && !genommen.has(l) && istAufwandskonto(l.konto));
+    const treffer = kand.find(l => typeof cents === "function" && cents(l.betrag) === cents(e.r.betrag)) || (kand.length === 1 ? kand[0] : null);
+    if (treffer) { genommen.add(treffer); paare.push({ eintrag: e, loesung: treffer, aufwand: treffer.konto, vorrat: e.r.konto }); }
+  });
+  return paare;
+}
+
 /* ---------- Prüfen ---------- */
 function pruefen() {
   const c = S.cur, a = c.a;
@@ -2244,7 +2278,20 @@ function pruefen() {
     else if (kontenOk) { res.art = "betraege"; res.gesamt = "Die Konten stimmen, aber die Beträge nicht."; }
     else { res.art = "falsch"; res.gesamt = "Noch nicht ganz richtig."; }
   }
-  c.res = res; c.geprueft = true; c.ok = alles;
+  const paare = vorratPaare(a, eintr, offen);
+  let teilerfolg = false;
+  if (paare.length) {
+    paare.forEach(p => {
+      p.eintrag.art = "vorrat";
+      p.eintrag.hint = "Du hast ein Vorratskonto gewählt. Im Unterricht gehört der Einkauf aufs Aufwandskonto.";
+    });
+    res.hinweisVorrat = [...new Set(paare.map(p => hinweisVorratText(p.aufwand)))];
+    const fehler = SEITEN.flatMap(s => eintr[s].filter(e => !e.ok));
+    const betragOk = paare.every(p => cents(p.eintrag.r.betrag) === cents(p.loesung.betrag));
+    teilerfolg = !alles && betragOk && fehler.length === paare.length && !res.fehlt.Soll && !res.fehlt.Haben;
+    if (teilerfolg) { res.art = "vorrat"; res.gesamt = "Guter Ansatz – ½ Punkt."; }
+  }
+  c.res = res; c.geprueft = true; c.ok = alles; c.teilVorrat = teilerfolg;
   const tp = c.tipps + (c.rz && c.rz.hilfe ? 1 : 0); c.tippsWertung = tp;   // v10: aufgedeckte Rechenzeile zählt wie ein Tipp
   // Motivation: Serie zählt nur ohne Tipp hoch; richtig mit Tipp hält die Serie, falsch setzt sie auf 0
   c.meilenstein = 0;
@@ -2253,12 +2300,12 @@ function pruefen() {
     if (!tp) { S.serie++; if ([3, 5, 10].includes(S.serie) || (S.serie > 10 && S.serie % 5 === 0)) c.meilenstein = S.serie; }
   } else S.serie = 0;
   S.besteSerie = Math.max(S.besteSerie, S.serie);
-  const punkte = alles ? (tp > 0 ? 0.5 : 1) : 0;
-  S.ergebnisse.push({ id: a.id, einheit: a.einheit, ok: alles, tipp: tp > 0, tipps: tp, punkte });
+  const punkte = alles ? (tp > 0 ? 0.5 : 1) : (teilerfolg ? 0.5 : 0);
+  S.ergebnisse.push({ id: a.id, einheit: a.einheit, ok: alles, tipp: tp > 0, tipps: tp, punkte, teil: teilerfolg });
   if (typeof LZ === "object") LZ.gebucht(a.id);   // Lizenz: ein gebuchter Beleg (Demo-Zähler)
   merke(a.id, alles);
-  c.zielNeu = MOT.buchung(a.id, alles, tp, S.serie);   // Sterne, Tagesziel, beste Serie (lokal)
-  if (typeof KL === "object" && KL.imLzk && KL.imLzk() && !alles) c.lzkFehl = (c.lzkFehl || 0) + 1;
+  c.zielNeu = MOT.buchung(a.id, alles, tp, S.serie, teilerfolg);   // Sterne, Tagesziel, beste Serie (lokal)
+  if (typeof KL === "object" && KL.imLzk && KL.imLzk() && !alles) c.lzkFehl = (c.lzkFehl || 0) + (teilerfolg ? 0.5 : 1);
   if (typeof KL === "object") {
     const fd = (!alles && KL.fehlerDetail) ? KL.fehlerDetail(res, a) : { art: alles ? "" : (KL.fehlerart ? KL.fehlerart(res) : "sonst"), d: "" };
     KL.versuch(a.id, "buchung", alles, fd.art, fd.d);
@@ -2319,6 +2366,7 @@ function konkreterHinweis(c, mitLoesung) {
   const teile = [];
   if (okN && falsch.length) teile.push(okN === 1 ? "Eine Zeile stimmt schon." : okN === 2 ? "Zwei Zeilen stimmen schon." : okN + " Zeilen stimmen schon.");
   falsch.forEach(e => {
+    if (e.art === "vorrat") return;
     let t = e.hint || "";
     const konto = e.r && e.r.konto;
     if (e.art === "konto") {
@@ -2350,21 +2398,31 @@ function feedbackHtml() {
     ${c.a.erklaerung ? `<div class="erkl"><b>Erklärung:</b> ${esc(c.a.erklaerung)}</div>` : ""}`;
   }
   const hinweise = konkreterHinweis(c, !ohneLoesung);
+  const vorrat = (c.res && c.res.hinweisVorrat) || [];
+  const vorratHtml = vorrat.map(tx => `<p class="hinweis-vorrat">${esc(tx)}</p>`).join("");
   const andere = andereSatz(c.andere);
+  const loesungTeil = ohneLoesung ? "" : `<div class="loesung"><div style="font-weight:700;margin-bottom:6px">Lösung</div>${loesungHtml(c.a, c.res && c.res.order)}</div>${c.a.erklaerung ? `<div class="erkl"><b>Erklärung:</b> ${esc(c.a.erklaerung)}</div>` : ""}`;
+  if (c.teilVorrat) {
+    const mut = ohneLoesung
+      ? "Das Aufwandskonto kannst du beim nächsten Versuch gleich richtig setzen. Die Lösung zeigt die Lehrkraft."
+      : "Schau dir in der Lösung das Aufwandskonto an. Beim nächsten Einkauf buchst du es direkt.";
+    return `<div class="msg teil" id="ergebnis" data-ok="false" data-art="vorrat" data-teil="vorrat"><b>Guter Ansatz – ½ Punkt.</b>${vorratHtml}${hinweise.map(tx => `<p class="hinweis">${esc(tx)}</p>`).join("")}${andere ? `<p class="andere" id="lkandere">${esc(andere)}</p>` : `<p class="andere" id="lkandere" hidden></p>`}<p class="mut">${esc(mut)}</p></div>
+    ${loesungTeil}`;
+  }
   const mut = ohneLoesung
     ? "Schau noch einmal auf den Beleg und versuche es erneut. Die Lösung zeigt die Lehrkraft."
     : "Kein Problem. Schau dir die Lösung an und versuche es beim nächsten Beleg gleich so.";
-  return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(c.res && c.res.art || "")}"><b>Noch nicht ganz richtig.</b>${hinweise.map(t => `<p class="hinweis">${esc(t)}</p>`).join("")}${andere ? `<p class="andere" id="lkandere">${esc(andere)}</p>` : `<p class="andere" id="lkandere" hidden></p>`}<p class="mut">${esc(mut)}</p></div>
-    ${ohneLoesung ? "" : `<div class="loesung"><div style="font-weight:700;margin-bottom:6px">Lösung</div>${loesungHtml(c.a, c.res && c.res.order)}</div>${c.a.erklaerung ? `<div class="erkl"><b>Erklärung:</b> ${esc(c.a.erklaerung)}</div>` : ""}`}`;
+  return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(c.res && c.res.art || "")}"><b>Noch nicht ganz richtig.</b>${hinweise.map(tx => `<p class="hinweis">${esc(tx)}</p>`).join("")}${vorratHtml}${andere ? `<p class="andere" id="lkandere">${esc(andere)}</p>` : `<p class="andere" id="lkandere" hidden></p>`}<p class="mut">${esc(mut)}</p></div>
+    ${loesungTeil}`;
 }
 
 /* ---------- Auswertung ---------- */
 function renderAuswertung() {
   window.scrollTo(0, 0);
-  const E = S.ergebnisse, ok = E.filter(r => r.ok).length, pk = E.reduce((s, r) => s + r.punkte, 0), mitT = E.filter(r => r.ok && r.tipp).length;
+  const E = S.ergebnisse, ok = E.filter(r => r.ok).length, pk = E.reduce((s, r) => s + r.punkte, 0), mitT = E.filter(r => r.ok && r.tipp).length, mitTeil = E.filter(r => r.teil && !r.ok).length;
   const falsche = E.filter(r => !r.ok).map(r => r.id);
   let h = `<div class="card" id="auswertung" style="text-align:center"><div class="muted">Deine Auswertung</div>
-    <div class="big">${punkteTxt(pk)} von ${E.length} Punkten</div><div class="small muted" style="margin:2px 0 6px">${ok} richtig${mitT ? `, davon ${mitT} mit Tipp (je ½ Punkt)` : ""}</div>${S.besteSerie >= 2 ? `<div class="beste" id="beste" data-beste="${S.besteSerie}">${FLAMME}<span>Beste Serie: ${S.besteSerie} richtig in Folge</span></div>` : `<div id="beste" data-beste="${S.besteSerie}" hidden></div>`}<div class="muted">${E.length ? (pk === E.length ? "Alles richtig, ganz ohne Tipp. Ausgezeichnet!" : ok === E.length ? "Alles richtig! Nächstes Mal vielleicht ohne Tipp?" : ok / E.length >= .7 ? "Sehr gut, fast alles richtig!" : "Weiter üben. Du schaffst das!") : "Noch keine Aufgabe bearbeitet."}</div></div>`;
+    <div class="big">${punkteTxt(pk)} von ${E.length} Punkten</div><div class="small muted" style="margin:2px 0 6px">${ok} richtig${mitT ? `, davon ${mitT} mit Tipp (je ½ Punkt)` : ""}${mitTeil ? (ok || mitT ? ", " : "") + mitTeil + " mit ½ Punkt (Vorratskonto statt Aufwand)" : ""}</div>${S.besteSerie >= 2 ? `<div class="beste" id="beste" data-beste="${S.besteSerie}">${FLAMME}<span>Beste Serie: ${S.besteSerie} richtig in Folge</span></div>` : `<div id="beste" data-beste="${S.besteSerie}" hidden></div>`}<div class="muted">${E.length ? (pk === E.length ? "Alles richtig, ganz ohne Tipp. Ausgezeichnet!" : ok === E.length ? "Alles richtig! Nächstes Mal vielleicht ohne Tipp?" : ok / E.length >= .7 ? "Sehr gut, fast alles richtig!" : "Weiter üben. Du schaffst das!") : "Noch keine Aufgabe bearbeitet."}</div></div>`;
   h += MOT.neuHtml(S.vorher);
   if (E.length) {
     h += `<div class="card"><div style="font-weight:700">Nach Einheiten</div>`;
@@ -2807,6 +2865,10 @@ const KL = (() => {
       const p = lzkPunkteFall(c);
       return `<div class="msg ok" id="ergebnis" data-ok="true"><span class="lobzeile">${typeof HAKEN === "string" ? HAKEN : ""}<span><b>Richtig!</b> ${p} von 3 Punkten.</span></span></div>`;
     }
+    if (c.teilVorrat) {
+      const texte = (c.res && c.res.hinweisVorrat) || [];
+      return `<div class="msg teil" id="ergebnis" data-ok="false" data-art="vorrat" data-teil="vorrat"><b>Guter Ansatz – ½ Punkt Abzug.</b>${texte.map(tx => `<p class="hinweis-vorrat">${esc(tx)}</p>`).join("")}<div class="mut">Das kostet ½ Punkt. Du kannst es noch einmal versuchen. Die Musterlösung bleibt verborgen.</div></div>`;
+    }
     return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(c.res && c.res.art || "")}">${esc((c.res && c.res.gesamt) || "Leider nicht richtig.")}<div class="mut">Das kostet 1 Punkt. Du kannst es noch einmal versuchen. Die Musterlösung bleibt verborgen.</div></div>`;
   }
   function endeHtml(c) {
@@ -2830,7 +2892,7 @@ const MOT = (() => {
   const heute = () => tagVon(Date.now());
   const tageZwischen = (a, b) => { const u = s => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); }; return Math.round((u(b) - u(a)) / 864e5); };
   const datumAT = s => { const [y, m, d] = s.split("-"); return `${d}.${m}.${y}`; };
-  const leer = () => ({ v: 1, punkte: {}, einheiten: {}, besteSerie: 0, tag: { datum: "", richtig: 0 }, ziel: { letzter: "", folge: 0, beste: 0 } });
+  const leer = () => ({ v: 1, punkte: {}, einheiten: {}, teil: {}, besteSerie: 0, tag: { datum: "", richtig: 0 }, ziel: { letzter: "", folge: 0, beste: 0 } });
   function laden() {
     let m = null;
     try { m = CONFIG.fortschrittSpeichern ? JSON.parse(localStorage.getItem(KEY)) : null; } catch (e) { m = null; }
@@ -2845,11 +2907,14 @@ const MOT = (() => {
   }
   // Gespeichert wird nur der Lernstand (Punkte je Aufgabe, Sterne je Einheit). Beste Serie, Tagesziel und Ziel-Folge gelten nur bis zum Schließen
   // (§ 165 Abs 3 TKG 2021: im Gerät nur, was für die gewünschte App unbedingt nötig ist).
-  function speichern() { if (!CONFIG.fortschrittSpeichern) return; try { localStorage.setItem(KEY, JSON.stringify({ v: M.v, punkte: M.punkte, einheiten: M.einheiten })); } catch (e) { } }
+  function speichern() { if (!CONFIG.fortschrittSpeichern) return; try { localStorage.setItem(KEY, JSON.stringify({ v: M.v, punkte: M.punkte, einheiten: M.einheiten, teil: M.teil || {} })); } catch (e) { } }
   let M = null; M = laden();
 
   /* Sterne nach Anteil der verschiedenen Aufgaben, die mindestens einmal richtig waren (auch mit Tipp).
-     1 Stern ab der ersten richtigen Aufgabe, 2 ab zwei Drittel, 3 wenn alle richtig. So passen Sterne und „x von n richtig“ zusammen. */
+     1 Stern ab der ersten richtigen Aufgabe, 2 ab zwei Drittel, 3 wenn alle richtig. So passen Sterne und „x von n richtig“ zusammen.
+     ½ Punkt nur wegen Vorratskonto 13xx statt Aufwand zählt nicht als richtig (M.teil). */
+  function istTeil(id) { return !!(M.teil && M.teil[id]); }
+  function istRichtig(id) { return (M.punkte[id] || 0) > 0 && !istTeil(id); }
   function sterneVonRichtig(richtig, n) {
     if (!n || richtig <= 0) return 0;
     if (richtig >= n) return 3;
@@ -2859,7 +2924,7 @@ const MOT = (() => {
   function einheit(nr) {
     const auf = DATA.aufgaben.filter(a => a.einheit === nr);
     const p = auf.reduce((s, a) => s + (M.punkte[a.id] || 0), 0), n = auf.length;
-    const richtig = auf.filter(a => (M.punkte[a.id] || 0) > 0).length;
+    const richtig = auf.filter(a => istRichtig(a.id)).length;
     const st = sterneVonRichtig(richtig, n);
     const best = M.einheiten[nr] || { sterne: 0, punkte: 0 };
     const punkte = Math.max(p, best.punkte || 0);
@@ -2868,7 +2933,7 @@ const MOT = (() => {
   /* Fortschritt je Thema (Kachel): dieselbe Sterne-Regel wie bei den Einheiten, passend zu „x von n richtig“. */
   function thema(k) {
     const ids = (k && k.faelle || []).filter(id => AUFG[id]), n = ids.length;
-    const p = ids.reduce((s, id) => s + (M.punkte[id] || 0), 0), richtig = ids.filter(id => (M.punkte[id] || 0) > 0).length;
+    const p = ids.reduce((s, id) => s + (M.punkte[id] || 0), 0), richtig = ids.filter(id => istRichtig(id)).length;
     return { n, richtig, punkte: p, sterne: sterneVonRichtig(richtig, n) };
   }
   const punkteTxtM = p => Number.isInteger(p) ? String(p) : String(p).replace(".", ",");
@@ -2882,7 +2947,7 @@ const MOT = (() => {
   const SKONTO = EINHEITEN.filter(e => /skonto/i.test(e.titel)).map(e => e.nr);
   function stand() {
     const E = EINHEITEN.map(e => einheit(e.nr));
-    return { richtig: Object.values(M.punkte).filter(p => p > 0).length, e1: E.filter(x => x.sterne >= 1).length, e2: E.filter(x => x.sterne >= 2).length, e3: E.filter(x => x.sterne >= 3).length, alle: E.length,
+    return { richtig: Object.keys(M.punkte).filter(istRichtig).length, e1: E.filter(x => x.sterne >= 1).length, e2: E.filter(x => x.sterne >= 2).length, e3: E.filter(x => x.sterne >= 3).length, alle: E.length,
              voll: E.filter(x => x.voll).length, skonto: SKONTO.length > 0 && SKONTO.every(nr => einheit(nr).voll), serie: M.besteSerie };
   }
   const mehr = (n, eins, viele) => n === 1 ? eins : viele;
@@ -2904,11 +2969,13 @@ const MOT = (() => {
   function folge() { const h = heute(); return M.ziel.letzter && (M.ziel.letzter === h || tageZwischen(M.ziel.letzter, h) === 1) ? M.ziel.folge : 0; }
 
   /* nach jeder geprüften Buchung */
-  function buchung(id, ok, tipps, serie) {
+  function buchung(id, ok, tipps, serie, teil) {
     let zielNeu = false;
-    const pk = ok ? (tipps ? 0.5 : 1) : 0;
-    if (pk > (M.punkte[id] || 0)) M.punkte[id] = pk;
+    const schonRichtig = istRichtig(id);
     if (ok) {
+      const pk = tipps ? 0.5 : 1;
+      if (pk > (M.punkte[id] || 0)) M.punkte[id] = pk;
+      if (M.teil) delete M.teil[id];
       const h = heute();
       if (M.tag.datum !== h) M.tag = { datum: h, richtig: 0 };
       M.tag.richtig++;
@@ -2916,6 +2983,10 @@ const MOT = (() => {
         const f = M.ziel.letzter && tageZwischen(M.ziel.letzter, h) === 1 ? M.ziel.folge + 1 : 1;
         M.ziel = { letzter: h, folge: f, beste: Math.max(M.ziel.beste || 0, f) }; zielNeu = true;
       }
+    } else if (teil && !schonRichtig) {
+      if (0.5 > (M.punkte[id] || 0)) M.punkte[id] = 0.5;
+      M.teil = M.teil || {};
+      M.teil[id] = true;
     }
     M.besteSerie = Math.max(M.besteSerie || 0, serie || 0);
     aktualisiereEinheiten(); speichern();
@@ -3014,7 +3085,7 @@ const MOT = (() => {
   }
   function bind() { document.querySelectorAll("#teilen").forEach(b => b.onclick = karte); }
   function loeschen() { try { localStorage.removeItem(KEY); } catch (e) { } M = leer(); }
-  return { ZIEL, RAENGE, ABZ, SKONTO, heute, einheit, stand, rangIndex, abzeichen, tagHeute, folge, buchung, schnappschuss, sterneHtml, themaHtml, thema, sterneVonRichtig, gesamtPunkte, startHtml, neuHtml, zielFeiern, zielZu, ergebnis, teilbar, karte, bind, loeschen, get M() { return M; } };
+  return { ZIEL, RAENGE, ABZ, SKONTO, heute, einheit, stand, rangIndex, abzeichen, tagHeute, folge, buchung, schnappschuss, sterneHtml, themaHtml, thema, sterneVonRichtig, istRichtig, istTeil, gesamtPunkte, startHtml, neuHtml, zielFeiern, zielZu, ergebnis, teilbar, karte, bind, loeschen, get M() { return M; } };
 })();
 
 
