@@ -543,15 +543,16 @@ details.lzzu[open] > summary{margin-bottom:8px}
 
 /* Quick-Start-Themen v2: gestufte Kacheln, Kern zuerst */
 
-html:has(body.qs-start-sicht),body.qs-start-sicht{height:100%;}
-body.qs-start-sicht{display:flex;flex-direction:column;overflow:hidden;margin:0}
-body.qs-start-sicht .qs-scroll{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
-body.qs-start-sicht header.top{position:static;flex:none}
+/* Startseite: das Dokument scrollt normal (kein innerer Scrollbereich, keine feste Höhe aus 100vh/100%),
+   die Starten-Leiste klebt unten am Bildschirm (sticky, mit Safe-Area). Kurze Inhalte: Leiste trotzdem unten. */
+body.qs-start-sicht{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;margin:0}
+body.qs-start-sicht .qs-scroll{flex:1 0 auto;min-width:0}
+body.qs-start-sicht header.top{position:static}
 body.qs-start-sicht header.top .wrap{padding:8px 14px}
 body.qs-start-sicht h1{font-size:1.35rem;line-height:1.2}
 body.qs-start-sicht header.top .sub{font-size:0.85rem}
 body.qs-start-sicht #app.qs-start{overflow:visible;contain:none;max-width:1080px;width:100%;padding:6px 14px 20px;box-sizing:border-box}
-body.qs-start-sicht > .sticky{position:relative;z-index:20;flex:0 0 auto;background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;padding:10px 14px calc(10px + env(safe-area-inset-bottom, 0px))}
+body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;left:auto;right:auto;z-index:20;flex:0 0 auto;background:#fff;border-top:1px solid var(--line);backdrop-filter:none;-webkit-backdrop-filter:none;padding:10px 14px calc(10px + env(safe-area-inset-bottom, 0px))}
 #app.qs-start{max-width:1080px}
 #app.qs-start .card{padding:8px 12px;margin:6px 0}
 #app.qs-start .kl .klkopf{font-size:0.95rem}
@@ -1721,7 +1722,7 @@ function renderStart(opt) {
   // Scrollposition bleibt, wenn die Startseite nur neu gezeichnet wird (Thema wählen, Fallzahl, Code-Antwort).
   // Nach oben nur, wenn man von einer anderen Seite kommt oder zwischen Themen- und Einheitenansicht wechselt.
   const warStart = !!(app() && app().classList.contains("qs-start") && document.getElementById("start")) && !(opt && opt.oben);
-  if (!warStart) { window.scrollTo(0, 0); const sc = document.querySelector(".qs-scroll"); if (sc) sc.scrollTop = 0; }
+  if (!warStart) { window.scrollTo(0, 0); }
   if (typeof qsStartLeisteWeg === "function") qsStartLeisteWeg();
   speichereAuswahl();
   if (typeof KL === "object" && KL.imTempo && KL.imTempo()) {
