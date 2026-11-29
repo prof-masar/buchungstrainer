@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
-<!-- cache-buster ?v=2026112824 -->
+<!-- cache-buster ?v=2026112901 -->
 <title>Buchungstrainer · Präsentationsansicht</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f73'/%3E%3Cpath d='M18 22h28M18 32h20M18 42h24' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -24,7 +24,7 @@ button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:tra
 .wrap{max-width:760px;margin:0 auto;padding:16px 14px 110px}
 header.top{background:var(--card);border-bottom:1px solid var(--line)}
 header.top .wrap{padding:16px 14px 14px}
-h1{font-size:1.45rem;line-height:1.25;margin:0;letter-spacing:-.01em}
+h1{font-size:1.45rem;line-height:1.25;margin:0;letter-spacing:-.01em;font-synthesis:none}
 .sub{color:var(--muted);font-size:.95rem;margin-top:2px}
 h2{font-size:1.1rem;margin:22px 0 10px}
 .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin:12px 0}
@@ -1271,13 +1271,13 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 #lehrerstart .ls-kopf{flex:0 0 auto;margin-bottom:10px}
 #lehrerstart .ls-fortsetzen{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;box-sizing:border-box;margin:12px 0 4px;padding:16px 20px;border:3px solid var(--accent);border-radius:16px;background:#e8f6ee;color:#16325c;cursor:pointer;text-align:left;box-shadow:0 4px 16px rgba(31,46,64,.1);font:inherit;}
 #lehrerstart .ls-fortsetzen:hover,#lehrerstart .ls-fortsetzen:focus-visible{background:#d8efe6;outline:3px solid var(--accent);outline-offset:2px;}
-#lehrerstart .ls-fort-titel{font-size:24px;font-weight:800;line-height:1.2;}
+#lehrerstart .ls-fort-titel{font-size:24px;font-weight:700;font-synthesis:none;letter-spacing:0;line-height:1.2;}
 #lehrerstart .ls-fort-meta{font-size:18px;font-weight:600;color:#2f6f73;}
 #bmfrage .btn.gefahr{background:#b42318;border-color:#b42318;color:#fff;}
 #bmfrage .btn.gefahr:hover,#bmfrage .btn.gefahr:focus-visible{background:#912018;border-color:#912018;}
 
 #lehrerstart .ls-kicker{display:inline-block;font-size:15px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#5d6778;margin-bottom:2px}
-#lehrerstart h1{margin:0;font-size:34px;line-height:1.15;font-weight:800}
+#lehrerstart h1{margin:0;font-size:34px;line-height:1.15;font-weight:700;font-synthesis:none;letter-spacing:0;-webkit-text-stroke:0}
 
 #lehrerstart .ls-lead{margin:4px 0 0;font-size:20px;color:var(--muted);font-weight:500}
 #lehrerstart .ls-modi-start{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 16px}
@@ -1425,7 +1425,7 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 #startkarte .ls-hist{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:1px 8px 1px 4px;border-radius:999px;background:#e8f6ee;font-size:16px;font-weight:700;color:#1f7a45;white-space:nowrap;vertical-align:middle}
 #startkarte .ls-hist .ls-hist-ico{width:18px;height:18px;flex:0 0 auto}
 #startkarte .bm-zaehl.ls-behandelt{background:#f3fbf6;box-shadow:0 0 0 1px #cfe8d8}
-#bmstage #lehrerstart h1{font-size:34px !important;line-height:1.15;font-weight:800}
+#bmstage #lehrerstart h1{font-size:34px !important;line-height:1.15;font-weight:700;font-synthesis:none;letter-spacing:0;-webkit-text-stroke:0}
 #bmstage #lehrerstart .ls-lead{font-size:20px !important;color:var(--muted);font-weight:500}
 #bmstage #lehrerstart .ls-hinweis,#bmstage #lehrerstart .ls-kicker{font-size:16px !important}
 #bmstage #lehrerstart .ls-karte h2{font-size:28px !important;line-height:1.15;font-weight:800}
@@ -1604,7 +1604,7 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 #lehrerstart .ls-kw-form input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #lehrerstart .ls-klasse-name{font-size:30px;font-weight:800;margin:2px 0 6px;text-align:center;overflow-wrap:anywhere}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026112824">
+<link rel="stylesheet" href="bf.css?v=2026112901">
 </head>
 <body class="beamer ls-hub bm-am-start">
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -1633,11 +1633,11 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 <div class="sheet-bg" id="sheetbg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026112824"></script>
-<script src="bf.js?v=2026112824"></script>
-<script src="startlektion.js?v=2026112824"></script>
-<script src="lizenz-test.js?v=2026112824"></script>
-<script src="klassenwahl.js?v=2026112824"></script>
+<script src="konfig.js?v=2026112901"></script>
+<script src="bf.js?v=2026112901"></script>
+<script src="startlektion.js?v=2026112901"></script>
+<script src="lizenz-test.js?v=2026112901"></script>
+<script src="klassenwahl.js?v=2026112901"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
