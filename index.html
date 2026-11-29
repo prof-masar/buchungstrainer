@@ -649,7 +649,7 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 @media (max-width:480px){.qs-grid{grid-template-columns:1fr}.qs-stufe-titel{font-size:1.2rem}}
 .qs-stufe-titel{font-size:1.2rem}}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026112901">
+<link rel="stylesheet" href="bf.css?v=2026112902">
 </head>
 <body>
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -660,11 +660,11 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 <div class="sheet-bg" id="sheetbg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026112901"></script>
-<script src="bf.js?v=2026112901"></script>
-<script src="bema-gen.js?v=2026112901"></script>
-<script src="startlektion.js?v=2026112901"></script>
-<script src="lizenz-test.js?v=2026112901"></script>
+<script src="konfig.js?v=2026112902"></script>
+<script src="bf.js?v=2026112902"></script>
+<script src="bema-gen.js?v=2026112902"></script>
+<script src="startlektion.js?v=2026112902"></script>
+<script src="lizenz-test.js?v=2026112902"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -2202,7 +2202,7 @@ function aufwandVonBezeichnung(konto) {
   return s || name || String(konto);
 }
 function hinweisVorratText(aufwandKonto) {
-  return "Im Unterricht buchen wir den Einkauf von " + aufwandVonBezeichnung(aufwandKonto) + " direkt als Aufwand (" + aufwandKonto + "). Manche Unternehmen buchen Zukäufe zuerst auf ein Vorratskonto und erfassen den Verbrauch erst am Jahresende nach der Inventur.";
+  return "Im Unterricht buchen wir den Einkauf von " + aufwandVonBezeichnung(aufwandKonto) + " direkt als Aufwand (" + aufwandKonto + "). Manche Unternehmen buchen zuerst auf ein Vorratskonto und den Verbrauch erst nach der Inventur.";
 }
 function vorratPaare(a, eintr, offen) {
   if (!a || (a.loesung || []).some(l => istVorratskonto(l.konto))) return [];
@@ -2868,7 +2868,7 @@ const KL = (() => {
     }
     if (c.teilVorrat) {
       const texte = (c.res && c.res.hinweisVorrat) || [];
-      return `<div class="msg teil" id="ergebnis" data-ok="false" data-art="vorrat" data-teil="vorrat"><b>Guter Ansatz – ½ Punkt Abzug.</b>${texte.map(tx => `<p class="hinweis-vorrat">${esc(tx)}</p>`).join("")}<div class="mut">Das kostet ½ Punkt. Du kannst es noch einmal versuchen. Die Musterlösung bleibt verborgen.</div></div>`;
+      return `<div class="msg teil" id="ergebnis" data-ok="false" data-art="vorrat" data-teil="vorrat"><b>Guter Ansatz. Abzug: nur ½ Punkt statt 1.</b>${texte.map(tx => `<p class="hinweis-vorrat">${esc(tx)}</p>`).join("")}<div class="mut">Das kostet ½ Punkt. Du kannst es noch einmal versuchen. Die Musterlösung bleibt verborgen.</div></div>`;
     }
     return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(c.res && c.res.art || "")}">${esc((c.res && c.res.gesamt) || "Leider nicht richtig.")}<div class="mut">Das kostet 1 Punkt. Du kannst es noch einmal versuchen. Die Musterlösung bleibt verborgen.</div></div>`;
   }
