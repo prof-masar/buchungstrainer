@@ -3513,7 +3513,7 @@ drawAufgabe = function () {
     ? weiterAktionen()
     : `<button class="btn tippbtn" data-tipp ${c.tipps >= 3 ? "disabled" : ""} aria-label="Tipp anzeigen">${BULB}<span>${c.tipps === 0 ? "Tipp" : c.tipps < 3 ? "Tipp " + (c.tipps + 1) : "Tipps"}</span></button><button class="btn primary" id="pruefen" ${bereit() ? "" : "disabled"}>Prüfen</button>`;
   const bmK = bmThemaVon(a), bmV = bmK && typeof qsVideo === "function" ? qsVideo(bmK) : null;   // Erklärvideo des Themas (wie in der Schülerversion)
-  const videoBtns = bmV ? `<button type="button" class="btn btn-video" data-qs-video="${esc(bmK.id)}" aria-label="Erklärvideo: ${esc(bmV.titel || bmK.titel)}${bmV.dauer ? " (" + esc(bmV.dauer) + ")" : ""}" title="${esc(bmV.titel || bmK.titel)}">Erklärvideo</button>` : "";
+  const videoBtns = bmV ? `<button type="button" class="btn btn-video" data-qs-video="${esc(bmK.id)}" aria-label="Video: Erklärvideo ${esc(bmV.titel || bmK.titel)}${bmV.dauer ? " (" + esc(bmV.dauer) + ")" : ""}" title="Erklärvideo: ${esc(bmV.titel || bmK.titel)}">Video</button>` : "";
 
   app().innerHTML = `<div class="bm" id="aufgabe" data-id="${esc(a.id)}">
     <div class="bm-bar">
@@ -7291,7 +7291,7 @@ drawAufgabe = function () {
     ? weiterAktionen()
     : `<button class="btn tippbtn" data-tipp ${c.tipps >= 3 ? "disabled" : ""} aria-label="Tipp anzeigen">${BULB}<span>${c.tipps === 0 ? "Tipp" : c.tipps < 3 ? "Tipp " + (c.tipps + 1) : "Tipps"}</span></button><button class="btn primary" id="pruefen" ${bereit() ? "" : "disabled"}>Prüfen</button>`;
   const bmK = bmThemaVon(a), bmV = bmK && typeof qsVideo === "function" ? qsVideo(bmK) : null;   // Erklärvideo des Themas (wie in der Schülerversion)
-  const videoBtns = bmV ? `<button type="button" class="btn btn-video" data-qs-video="${esc(bmK.id)}" aria-label="Erklärvideo: ${esc(bmV.titel || bmK.titel)}${bmV.dauer ? " (" + esc(bmV.dauer) + ")" : ""}" title="${esc(bmV.titel || bmK.titel)}">Erklärvideo</button>` : "";
+  const videoBtns = bmV ? `<button type="button" class="btn btn-video" data-qs-video="${esc(bmK.id)}" aria-label="Video: Erklärvideo ${esc(bmV.titel || bmK.titel)}${bmV.dauer ? " (" + esc(bmV.dauer) + ")" : ""}" title="Erklärvideo: ${esc(bmV.titel || bmK.titel)}">Video</button>` : "";
 
   const neben = !!(mit && satzLage() === "rechts");
   if (typeof bmChromeMitteSetzen === "function") bmChromeMitteSetzen(`
