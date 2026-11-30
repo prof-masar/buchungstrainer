@@ -4713,7 +4713,7 @@ function lsThemaKlick(id) {
   S.lehrerThemen = a;
 }
 function lsThemenKats() {
-  return (typeof bmKategorien === "function" ? bmKategorien() : []).filter(k => k.gruppe === "thema");
+  return (typeof bmKategorien === "function" ? bmKategorien() : []).filter(k => k.gruppe === "thema" && k.typ !== "auswahl" && k.id !== "qs-00");   // Startlektion nicht als Kachel (wie Schülerseite)
 }
 
 
@@ -6081,7 +6081,7 @@ function lsFreigabeSchliessen() {
 function lsFreigabeDialog(k) {
   if (!k) return;
   lsFreigabeSchliessen();
-  const lekt = QS_KACHELN.slice();
+  const lekt = QS_KACHELN.filter(x => x.typ !== "auswahl");   // ohne Startlektion (in der Schülerversion keine eigene Kachel mehr)
   const opts = lekt.map(x => `<label class="lsfg-opt"><input type="checkbox" name="lsfg" value="${esc(x.id)}"${k.themen === null || k.themen.indexOf(x.id) >= 0 ? " checked" : ""}>
       <span><b>${esc(x.titel)}</b><span>${esc(LS_STUFE[x.stufe] || "")}</span></span></label>`).join("");
   const d = document.createElement("div");
