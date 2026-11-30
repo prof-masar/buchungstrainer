@@ -515,6 +515,10 @@ body.vidoffen{overflow:hidden}
 details.lzzu{padding:10px 14px}
 details.lzzu > summary{cursor:pointer;font-weight:600;color:var(--muted);min-height:32px;display:flex;align-items:center}
 details.lzzu[open] > summary{margin-bottom:8px}
+#lz.lz-fuss{margin:4px 16px 28px;padding:0;background:transparent;border:0;box-shadow:none;text-align:center}
+#lz.lz-fuss > summary{display:inline;font-size:13px;font-weight:500;color:#8a929c;min-height:0;text-decoration:underline;text-underline-offset:2px}
+#lz.lz-fuss[open]{text-align:left;max-width:28rem;margin-left:auto;margin-right:auto;padding:10px 14px;background:#fff;border:1px solid #d8dee6;border-radius:12px;box-shadow:0 4px 16px rgba(31,46,64,.08)}
+#lz.lz-fuss[open] > summary{display:flex;font-weight:600;color:var(--muted);min-height:32px;text-decoration:none;margin-bottom:8px}
 .lzlehrer{border-color:#cfe3d6;background:#f3faf5}
 .lklsg{margin-top:10px;border:1px solid #e3d9b8;background:#fffaf0;border-radius:10px;padding:8px 12px}
 .lklsg > summary{cursor:pointer;font-weight:700;min-height:32px;display:flex;align-items:center}
@@ -706,7 +710,7 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 .lw-knopf[aria-pressed="true"]{border-color:#2f6f73;background:#e8f6ee;box-shadow:0 0 0 1px #2f6f73}
 .lw-knopf[aria-pressed="true"] b::before{content:"✓ ";color:#2f6f73}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026113008">
+<link rel="stylesheet" href="bf.css?v=2026113009">
 </head>
 <body>
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -717,11 +721,11 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 <div class="sheet-bg" id="sheetbg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026113008"></script>
-<script src="bf.js?v=2026113008"></script>
-<script src="bema-gen.js?v=2026113008"></script>
-<script src="startlektion.js?v=2026113008"></script>
-<script src="lizenz-test.js?v=2026113008"></script>
+<script src="konfig.js?v=2026113009"></script>
+<script src="bf.js?v=2026113009"></script>
+<script src="bema-gen.js?v=2026113009"></script>
+<script src="startlektion.js?v=2026113009"></script>
+<script src="lizenz-test.js?v=2026113009"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -1083,16 +1087,15 @@ const LZ = (() => {
       bewerten();
       if (zustand.gesperrt) return `<div class="card lz" id="lz"><p class="lzmsg err" id="lzstatus">${escH(statusText())}</p>
         <div class="lzlinks"><button type="button" class="linkbtn" id="lzcheck">Jetzt prüfen</button></div></div>`;
-      if (zustand.kl) { }   // Schülergerät einer Klasse: Status steht in der Klassen-Box oben; hier nur das eingeklappte Feld für Lehrkräfte
-      else if (zustand.rol === "lehrer") return `<div class="card lz lzlehrer" id="lz">${meldung && meldung.art === "ok" ? "" : m}<p class="lzmsg ok" id="lzstatus">${escH(TEXT.lehrkraft(datumAT(zustand.bis)))}</p>
+      const inKlasse = !!(zustand.kl) || (typeof FG === "object" && FG.stand);
+      if (inKlasse) return "";   // in der Klasse: kein Lehrkraft-Link (Schüler sollen in der Klasse bleiben)
+      if (zustand.rol === "lehrer") return `<div class="card lz lzlehrer" id="lz">${meldung && meldung.art === "ok" ? "" : m}<p class="lzmsg ok" id="lzstatus">${escH(TEXT.lehrkraft(datumAT(zustand.bis)))}</p>
         <div class="lzlinks"><a class="linkbtn" id="lzseite" href="lehrkraft.html">Lizenzseite: Klassen und Plätze</a><button type="button" class="linkbtn" id="lzneu">Anderen Schlüssel eingeben</button><button type="button" class="linkbtn" id="lzab">Abmelden</button></div></div>`;
-      else {
-        const okMeldung = meldung && meldung.art === "ok";
-        return `<div class="card lz" id="lz">${okMeldung ? m : ""}<p class="lzmsg ok" id="lzstatus">${okMeldung ? "" : escH(statusText())}</p>
+      const okMeldung = meldung && meldung.art === "ok";
+      return `<div class="card lz" id="lz">${okMeldung ? m : ""}<p class="lzmsg ok" id="lzstatus">${okMeldung ? "" : escH(statusText())}</p>
         <div class="lzlinks"><button type="button" class="linkbtn" id="lzneu">Anderen Schlüssel eingeben</button>${istDemo() ? "" : `<button type="button" class="linkbtn" id="lzab">Abmelden</button>`}</div></div>`;
-      }
     }
-    return `<details class="card lz lzzu" id="lz"${meldung || offenLK ? " open" : ""}><summary>Für Lehrkräfte: Lizenzschlüssel eingeben</summary><form id="lzform" novalidate>
+    return `<details class="lz lzzu lz-fuss" id="lz"${meldung || offenLK ? " open" : ""}><summary>Für Lehrkräfte: Lizenzschlüssel eingeben</summary><form id="lzform" novalidate>
       <label for="lzcode">Schlüssel eingeben</label>
       <div class="lzrow"><input id="lzcode" name="schluessel" placeholder="BT-XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30">
       <button class="btn primary" id="lzok" type="submit">Freischalten</button></div>
@@ -1725,8 +1728,9 @@ function renderStart(opt) {
     qsStartLeisteWeg();
     app().innerHTML = testHinweis() + FG.htmlOben() + (typeof KL === "object" ? KL.htmlOben() : "")
       + `<footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""}<br>Keine Anmeldung, keine Namen, kein Tracking.</footer>`
-      + FG.htmlUnten();
+      + LZ.html() + FG.htmlUnten();
     FG.bind();
+    if (typeof LZ === "object") LZ.bind();
     if (typeof KL === "object") KL.bind();
     testHinweisBinden();
     return;
@@ -1739,8 +1743,7 @@ function renderStart(opt) {
       <p class="qs-regel" id="qs-regel">Tippe auf ein Thema. Du bekommst ${LAUF_BELEGE} Belege. Für jeden Beleg, den du richtig buchst, gibt es einen Stern.</p>
     </div>
       ${qsStufenHtml()}`;
-  if (typeof LZ === "object") h += LZ.html();
-  h += fuss + (typeof FG === "object" && FG.htmlUnten ? FG.htmlUnten() : "");
+  h += fuss + (typeof LZ === "object" ? LZ.html() : "") + (typeof FG === "object" && FG.htmlUnten ? FG.htmlUnten() : "");
   qsStartLeisteWeg();
   app().innerHTML = h;
   app().querySelectorAll("[data-qs]").forEach(b => { b.onclick = () => starteThema(b.dataset.qs); });
