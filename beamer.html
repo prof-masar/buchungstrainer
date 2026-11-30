@@ -2339,74 +2339,9 @@ function speichereAuswahl() { if (!CONFIG.fortschrittSpeichern) return; try { lo
 const S = { auswahl: ladeAuswahl(), queue: [], idx: 0, ergebnisse: [], cur: null, serie: 0, besteSerie: 0 };
 const app = () => $("#app");
 
-/* ---------- Startseite ---------- */
-function startKnopfZustand() {
-  const n = DATA.aufgaben.filter(a => S.auswahl.has(a.einheit)).length;
-  const text = n ? (S.auswahl.size > 1 ? `Starten (${n} Aufgaben gemischt)` : `Starten (${n} Aufgaben)`) : "Bitte Einheit wählen";
-  return { n, text };
-}
-function aktualisiereStartAuswahl() {
-  speichereAuswahl();
-  document.querySelectorAll(".unit[data-unit]").forEach(card => {
-    const an = S.auswahl.has(+card.dataset.unit);
-    card.classList.toggle("sel", an);
-    const btn = card.querySelector("[data-toggle]");
-    if (btn) btn.setAttribute("aria-pressed", an ? "true" : "false");
-  });
-  const start = $("#start");
-  if (start) {
-    const { n, text } = startKnopfZustand();
-    start.disabled = !n;
-    start.textContent = text;
-  }
-}
-function renderStart() {
-  window.scrollTo(0, 0);
-  speichereAuswahl();
-  let h = MOT.startHtml() + `<h2>Was möchtest du üben?</h2>
-    <div class="row-btns" style="margin:-2px 0 4px"><button type="button" class="linkbtn js-alle">Alle auswählen</button><button type="button" class="linkbtn js-keine">Keine</button></div>`;
-  EINHEITEN.forEach(e => {
-    const auf = DATA.aufgaben.filter(a => a.einheit === e.nr);
-    const bel = auf.filter(a => a.beleg).length;
-    const gemacht = auf.filter(a => progress[a.id]);
-    const ok = gemacht.filter(a => progress[a.id].ok).length;
-    h += `<div class="card unit ${S.auswahl.has(e.nr) ? "sel" : ""}" data-unit="${e.nr}">
-      <button class="unit-head" data-toggle="${e.nr}" aria-pressed="${S.auswahl.has(e.nr)}"><span class="check"></span>
-        <span class="unit-title">Einheit ${e.nr}: ${esc(e.titel)}</span></button>
-      <div class="unit-meta-hit"><div class="unit-meta">${auf.length} Aufgaben · davon ${bel} mit Beleg</div></div>
-      <div class="unit-foot">
-      <div class="unit-foot-left">
-        <div class="unit-meta-hit unit-stars-hit">${MOT.sterneHtml(e.nr)}
-        ${gemacht.length ? `<span class="stat">zuletzt richtig: ${ok} von ${auf.length}</span>` : ""}</div>
-      <details class="theorie"><summary>Theorie</summary><ul>${e.kernsaetze.map(k => `<li>${esc(k)}</li>`).join("")}</ul></details>
-      </div>
-      ${videoThumbsHtml(e.nr)}</div>
-    </div>`;
-  });
-  h += `<div class="row-btns" style="margin-top:6px"><button type="button" class="linkbtn js-alle" id="alle">Alle auswählen</button><button type="button" class="linkbtn js-keine" id="keine">Keine</button>
-        ${Object.keys(progress).length ? `<button class="linkbtn" id="reset" style="margin-left:auto;color:var(--muted)">Fortschritt löschen</button>` : ""}</div>
-    <div class="card small muted">So geht's: Lies den Geschäftsfall oder Beleg. Tippe dann im <b style="color:var(--soll)">Soll</b> und im <b style="color:var(--haben)">Haben</b> auf die Felder und wähle Konto und Betrag. Mit <b>+ Zeile</b> fügst du weitere Zeilen hinzu.</div>
-    ${typeof LZ === "object" ? LZ.html() : ""}<footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""}<br><a href="${esc(CONFIG.kontenplanPdf)}" target="_blank" rel="noopener">Kontenplan Buchungstrainer (PDF)</a> · Keine Anmeldung, keine Namen, kein Tracking${CONFIG.fortschrittSpeichern ? " – Fortschritt bleibt nur auf diesem Gerät" : ""}.${typeof FB === "object" ? FB.footerHtml() : ""}</footer>`;
-  const { n, text } = startKnopfZustand();
-  h += `<div class="sticky"><div class="inner"><button class="btn primary" id="start" ${n ? "" : "disabled"}>${text}</button></div></div>`;
-  app().innerHTML = h;
-  const tog = nr => { S.auswahl.has(nr) ? S.auswahl.delete(nr) : S.auswahl.add(nr); aktualisiereStartAuswahl(); };
-  app().querySelectorAll("[data-toggle]").forEach(b => b.onclick = () => tog(+b.dataset.toggle));
-  app().querySelectorAll(".unit-meta-hit").forEach(b => b.onclick = ev => { ev.preventDefault(); tog(+b.closest("[data-unit]").dataset.unit); });
-  const alleWahl = () => { EINHEITEN.forEach(e => S.auswahl.add(e.nr)); aktualisiereStartAuswahl(); };
-  const keineWahl = () => { S.auswahl.clear(); aktualisiereStartAuswahl(); };
-  app().querySelectorAll(".js-alle").forEach(b => b.onclick = alleWahl);
-  app().querySelectorAll(".js-keine").forEach(b => b.onclick = keineWahl);
-  const rs = $("#reset"); if (rs) rs.onclick = () => { if (confirm("Gespeicherten Fortschritt auf diesem Gerät löschen?")) { store.clear(); MOT.loeschen(); try { localStorage.removeItem(SKEY + ":erklaert"); } catch (e) { } progress = {}; renderStart(); } };
-  if (typeof FB === "object") FB.bindFooter();
-  MOT.bind();
-  if (typeof LZ === "object") LZ.bind();
-  app().querySelectorAll(".vidthumb").forEach(vk => vk.onclick = ev => { ev.preventDefault(); ev.stopPropagation(); oeffneVideo(vk); });
-  $("#start").onclick = () => {
-    const ids = DATA.aufgaben.filter(a => S.auswahl.has(a.einheit)).map(a => a.id);
-    starte(ids);
-  };
-}
+/* ---------- Startseite ----------
+   Der Beamer startet im Lehrer-Start (renderStart weiter unten) mit Themen. Die frühere Startseite mit 17 Einheiten ist entfernt. */
+function renderStart() { }
 let lastY = 0;
 function restoreScroll() { window.scrollTo(0, lastY); }
 window.addEventListener("scroll", () => { if ($("#start")) lastY = window.scrollY; }, { passive: true });
@@ -2582,18 +2517,6 @@ const videoDa = () => videoListe().length > 0;
 const videosVor = nr => videoListe().filter(v => v.vorEinheit === nr);
 const videoVor = nr => videosVor(nr)[0];
 const videoEinheitenVon = V => (V.einheiten || []).filter(nr => EINHEITEN.some(e => e.nr === nr));
-function videoThumbId(V, i) { return i ? `vidkarte-${V.vorEinheit}-${i + 1}` : `vidkarte-${V.vorEinheit}`; }
-function videoThumbHtml(V, i) {
-  return `<button type="button" class="vidthumb" id="${videoThumbId(V, i)}" data-vor="${V.vorEinheit}" data-datei="${esc(V.datei)}" aria-label="${esc(V.titel)} abspielen">
-    <span class="vkbild">${V.vorschaubild ? `<img src="${esc(V.vorschaubild)}" alt="" width="640" height="360" loading="lazy" decoding="async">` : ""}<span class="vkplay" aria-hidden="true">${PLAY}</span></span>
-  </button>`;
-}
-function videoThumbsHtml(nr) {
-  const vs = videosVor(nr);
-  if (!vs.length) return "";
-  const inner = vs.map((V, i) => videoThumbHtml(V, i)).join("");
-  return vs.length > 1 ? `<div class="vidthumbs">${inner}</div>` : inner;
-}
 let videoVon = null;
 function uebeEinheit(nr) {
   schliesseVideo(); S.auswahl = new Set([nr]); speichereAuswahl();
@@ -2862,11 +2785,12 @@ function renderAuswertung() {
     <div class="big">${punkteTxt(pk)} von ${E.length} Punkten</div><div class="small muted" style="margin:2px 0 6px">${ok} richtig${mitT ? `, davon ${mitT} mit Tipp (je ½ Punkt)` : ""}</div>${S.besteSerie >= 2 ? `<div class="beste" id="beste" data-beste="${S.besteSerie}">${FLAMME}<span>Beste Serie: ${S.besteSerie} richtig in Folge</span></div>` : `<div id="beste" data-beste="${S.besteSerie}" hidden></div>`}<div class="muted">${E.length ? (pk === E.length ? "Alles richtig, ganz ohne Tipp. Ausgezeichnet!" : ok === E.length ? "Alles richtig! Nächstes Mal vielleicht ohne Tipp?" : ok / E.length >= .7 ? "Sehr gut, fast alles richtig!" : "Weiter üben. Du schaffst das!") : "Noch keine Aufgabe bearbeitet."}</div></div>`;
   h += MOT.neuHtml(S.vorher);
   if (E.length) {
-    h += `<div class="card"><div style="font-weight:700">Nach Einheiten</div>`;
-    EINHEITEN.forEach(e => {
-      const x = E.filter(r => r.einheit === e.nr); if (!x.length) return;
+    h += `<div class="card"><div style="font-weight:700">Nach Themen</div>`;
+    const themaVon = r => { const k = bmThemaVon(AUFG[r.id] || { id: r.id }); return k ? k.id : ""; };
+    [...new Set(E.map(themaVon))].map(id => QS_KACHELN.find(k => k.id === id) || { id: "", titel: "Weitere Fälle" }).forEach(e => {
+      const x = E.filter(r => themaVon(r) === e.id); if (!x.length) return;
       const o = x.filter(r => r.ok).length, t = x.filter(r => r.ok && r.tipp).length, p = x.reduce((s, r) => s + r.punkte, 0);
-      h += `<div class="ubar" data-einheit="${e.nr}"><div class="t">Einheit ${e.nr}: ${esc(e.titel)}<div class="meter"><i style="width:${p / x.length * 100}%"></i></div>
+      h += `<div class="ubar" data-thema="${esc(e.id)}"><div class="t">${esc(e.titel)}<div class="meter"><i style="width:${p / x.length * 100}%"></i></div>
         <div class="small muted">${o} von ${x.length} richtig${t ? ` · davon <b class="mittipp">${t}</b> mit Tipp` : " · ohne Tipp"}</div></div><div class="v">${punkteTxt(p)}/${x.length}</div></div>`;
     });
     h += `</div>`;
@@ -2892,13 +2816,14 @@ function init() {
   if (typeof qsVideosLaden === "function") qsVideosLaden();
 }
 /* ---------- Motivation: Sterne, Rang, Abzeichen, Tagesziel, Ergebnis-Karte (nur lokal auf diesem Gerät, kein Tracking) ---------- */
+/* MOT 1:1 aus index.html (Themen-Sterne, Ränge und Abzeichen nach Themen). Der Beamer führt keinen Themen-Durchlauf: er liest dieselben Sterne, vergibt aber selbst keine. */
 const MOT = (() => {
   const KEY = SKEY + ":motivation", TZ = "Europe/Vienna", ZIEL = 10;
   const tagVon = t => new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(t);   // "2026-11-09"
   const heute = () => tagVon(Date.now());
   const tageZwischen = (a, b) => { const u = s => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); }; return Math.round((u(b) - u(a)) / 864e5); };
   const datumAT = s => { const [y, m, d] = s.split("-"); return `${d}.${m}.${y}`; };
-  const leer = () => ({ v: 1, punkte: {}, einheiten: {}, besteSerie: 0, tag: { datum: "", richtig: 0 }, ziel: { letzter: "", folge: 0, beste: 0 } });
+  const leer = () => ({ v: 1, punkte: {}, einheiten: {}, teil: {}, besteSerie: 0, tag: { datum: "", richtig: 0 }, ziel: { letzter: "", folge: 0, beste: 0 } });
   function laden() {
     let m = null;
     try { m = CONFIG.fortschrittSpeichern ? JSON.parse(localStorage.getItem(KEY)) : null; } catch (e) { m = null; }
@@ -2906,47 +2831,61 @@ const MOT = (() => {
       m = leer();
       // Übernahme aus dem bisherigen Fortschritt: richtig gelöst zählt als ½ Punkt (ob mit Tipp, wurde früher nicht gespeichert)
       Object.keys(progress).forEach(id => { if (AUFG[id] && progress[id] && progress[id].ok) m.punkte[id] = 0.5; });
-      M = m; aktualisiereEinheiten(); speichern();
+      M = m; speichern();
     }
     const d = leer(); Object.keys(d).forEach(k => { if (m[k] == null || typeof m[k] !== typeof d[k]) m[k] = d[k]; });
     return m;
   }
-  // Gespeichert wird nur der Lernstand (Punkte je Aufgabe, Sterne je Einheit). Beste Serie, Tagesziel und Ziel-Folge gelten nur bis zum Schließen
+  // Gespeichert wird nur der Lernstand (Punkte je Aufgabe; Sterne je Thema unter eigenem Schlüssel, siehe unten). Beste Serie, Tagesziel und Ziel-Folge gelten nur bis zum Schließen
   // (§ 165 Abs 3 TKG 2021: im Gerät nur, was für die gewünschte App unbedingt nötig ist).
-  function speichern() { if (!CONFIG.fortschrittSpeichern) return; try { localStorage.setItem(KEY, JSON.stringify({ v: M.v, punkte: M.punkte, einheiten: M.einheiten })); } catch (e) { } }
+  function speichern() { if (!CONFIG.fortschrittSpeichern) return; try { localStorage.setItem(KEY, JSON.stringify({ v: M.v, punkte: M.punkte, einheiten: M.einheiten, teil: M.teil || {} })); } catch (e) { } }
   let M = null; M = laden();
 
-  /* Sterne: 60 / 80 / 100 % der Punkte einer Einheit (richtig = 1, mit Tipp = ½), je Aufgabe zählt das beste Ergebnis */
-  function einheit(nr) {
-    const auf = DATA.aufgaben.filter(a => a.einheit === nr);
-    const p = auf.reduce((s, a) => s + (M.punkte[a.id] || 0), 0), n = auf.length;
-    const st = !n ? 0 : p * 100 >= 100 * n ? 3 : p * 100 >= 80 * n ? 2 : p * 100 >= 60 * n ? 1 : 0;
-    const best = M.einheiten[nr] || { sterne: 0, punkte: 0 };
-    return { n, punkte: Math.max(p, best.punkte || 0), prozent: n ? Math.floor(Math.max(p, best.punkte || 0) / n * 100) : 0, sterne: Math.max(st, best.sterne || 0) };
-  }
-  function aktualisiereEinheiten() {
-    EINHEITEN.forEach(e => { const x = einheit(e.nr), b = M.einheiten[e.nr] || {};
-      if (x.sterne > (b.sterne || 0) || x.punkte > (b.punkte || 0)) M.einheiten[e.nr] = { sterne: Math.max(x.sterne, b.sterne || 0), punkte: Math.max(x.punkte, b.punkte || 0) }; });
-  }
+  /* ½ Punkt nur wegen Vorratskonto 13xx statt Aufwand zählt nicht als richtig (M.teil). */
+  function istTeil(id) { return !!(M.teil && M.teil[id]); }
+  function istRichtig(id) { return (M.punkte[id] || 0) > 0 && !istTeil(id); }
 
+  /* Sterne je Thema (Themen-Durchlauf mit 3 Belegen): Sterne = richtige Belege im besten Durchlauf (0 bis 3).
+     Gespeichert nur auf diesem Gerät: je Thema die beste Sternezahl und ob es 3 Sterne ganz ohne Tipp gab. Nichts wird gesendet. */
+  const KEY_T = SKEY + ":themen";
+  function themenLaden() {
+    let t = null;
+    try { t = CONFIG.fortschrittSpeichern ? JSON.parse(localStorage.getItem(KEY_T)) : null; } catch (e) { t = null; }
+    const r = {};
+    if (t && typeof t === "object") Object.keys(t).forEach(id => { const x = t[id]; if (qsKachel(id) && x && Number.isInteger(x.s) && x.s >= 0 && x.s <= 3) r[id] = { s: x.s, o: x.o === true }; });
+    return r;
+  }
+  function themenSpeichern() { if (!CONFIG.fortschrittSpeichern) return; try { localStorage.setItem(KEY_T, JSON.stringify(T)); } catch (e) { } }
+  let T = themenLaden();
+  const UEBUNG = QS_KACHELN.filter(k => k.typ !== "auswahl");
+  function thema(k) { const x = (k && T[k.id]) || null; return { sterne: x ? x.s : 0, geuebt: !!x, ohneTipp: !!(x && x.o) }; }
+  function themaFertig(id, sterne, ohneTipp) {
+    const b = T[id] || { s: 0, o: false };
+    T[id] = { s: Math.max(b.s, sterne), o: b.o || !!ohneTipp };
+    themenSpeichern();
+    return { beste: T[id].s };
+  }
+  function hatFortschritt() { return Object.keys(T).length > 0 || Object.keys(M.punkte).length > 0; }
+  const punkteTxtM = p => Number.isInteger(p) ? String(p) : String(p).replace(".", ",");
+  function gesamtPunkte() { return Object.values(M.punkte).reduce((s, p) => s + (+p || 0), 0); }
   /* Rang (der Reihe nach) und Abzeichen */
-  const SKONTO = EINHEITEN.filter(e => /skonto/i.test(e.titel)).map(e => e.nr);
+  const SKONTO = UEBUNG.filter(k => /skonto/i.test(k.titel)).map(k => k.id);
   function stand() {
-    const E = EINHEITEN.map(e => einheit(e.nr));
-    return { richtig: Object.values(M.punkte).filter(p => p > 0).length, e1: E.filter(x => x.sterne >= 1).length, e2: E.filter(x => x.sterne >= 2).length, e3: E.filter(x => x.sterne >= 3).length, alle: E.length,
-             skonto: SKONTO.length > 0 && SKONTO.every(nr => einheit(nr).sterne >= 3), serie: M.besteSerie };
+    const E = UEBUNG.map(k => thema(k));
+    return { richtig: Object.keys(M.punkte).filter(istRichtig).length, e1: E.filter(x => x.sterne >= 1).length, e2: E.filter(x => x.sterne >= 2).length, e3: E.filter(x => x.sterne >= 3).length, alle: E.length,
+             voll: E.filter(x => x.ohneTipp).length, skonto: SKONTO.length > 0 && SKONTO.every(id => thema(qsKachel(id)).sterne >= 3), serie: M.besteSerie };
   }
   const mehr = (n, eins, viele) => n === 1 ? eins : viele;
   const RAENGE = [
     { id: "einsteiger", name: "Einsteiger", bed: "1 richtige Buchung", ok: s => s.richtig >= 1, fehlt: s => "Buche eine Aufgabe richtig." },
-    { id: "buchungsprofi", name: "Buchungsprofi", bed: "1 Einheit mit mindestens 1 Stern", ok: s => s.e1 >= 1, fehlt: s => "Hol dir in einer Einheit mindestens 1 Stern." },
-    { id: "belegprofi", name: "Belegprofi", bed: "3 Einheiten mit mindestens 1 Stern", ok: s => s.e1 >= 3, fehlt: s => `Noch ${3 - s.e1} ${mehr(3 - s.e1, "Einheit", "Einheiten")} mit mindestens 1 Stern.` },
-    { id: "kontenmeister", name: "Kontenmeister", bed: "7 Einheiten mit mindestens 2 Sternen", ok: s => s.e2 >= 7, fehlt: s => `Noch ${7 - s.e2} ${mehr(7 - s.e2, "Einheit", "Einheiten")} mit mindestens 2 Sternen.` },
-    { id: "buchungsmeister", name: "Buchungsmeister", bed: "alle Einheiten mit mindestens 1 Stern", ok: s => s.e1 >= s.alle, fehlt: s => `Noch ${s.alle - s.e1} ${mehr(s.alle - s.e1, "Einheit", "Einheiten")} mit mindestens 1 Stern.` }
+    { id: "buchungsprofi", name: "Buchungsprofi", bed: "1 Thema mit mindestens 1 Stern", ok: s => s.e1 >= 1, fehlt: s => "Hol dir in einem Thema mindestens 1 Stern." },
+    { id: "belegprofi", name: "Belegprofi", bed: "5 Themen mit mindestens 1 Stern", ok: s => s.e1 >= 5, fehlt: s => `Noch ${5 - s.e1} ${mehr(5 - s.e1, "Thema", "Themen")} mit mindestens 1 Stern.` },
+    { id: "kontenmeister", name: "Kontenmeister", bed: "12 Themen mit mindestens 2 Sternen", ok: s => s.e2 >= 12, fehlt: s => `Noch ${12 - s.e2} ${mehr(12 - s.e2, "Thema", "Themen")} mit mindestens 2 Sternen.` },
+    { id: "buchungsmeister", name: "Buchungsmeister", bed: "alle Themen mit mindestens 1 Stern", ok: s => s.e1 >= s.alle, fehlt: s => `Noch ${s.alle - s.e1} ${mehr(s.alle - s.e1, "Thema", "Themen")} mit mindestens 1 Stern.` }
   ];
   const ABZ = [
-    { id: "ohnetipp", name: "Ohne Tipp", bed: "eine Einheit zu 100 % (alles richtig, ohne Tipp)", kurz: "1 Einheit zu 100 %", ok: s => s.e3 >= 1 },
-    { id: "skonto", name: "Skonto-König", bed: `Einheit ${SKONTO.join(" und ")} (Skonto) mit 3 Sternen`, kurz: `E${SKONTO.join(" + E")} mit 3 Sternen`, ok: s => s.skonto },
+    { id: "ohnetipp", name: "Ohne Tipp", bed: "ein Thema mit 3 Sternen, ganz ohne Tipp", kurz: "3 Sterne ohne Tipp", ok: s => s.voll >= 1 },
+    { id: "skonto", name: "Skonto-König", bed: "Lieferantenskonto und Kundenskonto mit 3 Sternen", kurz: "beide Skonto-Themen mit 3 Sternen", ok: s => s.skonto },
     { id: "serienheld", name: "Serienheld", bed: "10 richtig in Folge ohne Tipp", kurz: "10 in Folge ohne Tipp", ok: s => s.serie >= 10 }
   ];
   function rangIndex(s) { let i = 0; while (i < RAENGE.length && RAENGE[i].ok(s)) i++; return i - 1; }   // -1 = noch kein Rang
@@ -2955,11 +2894,13 @@ const MOT = (() => {
   function folge() { const h = heute(); return M.ziel.letzter && (M.ziel.letzter === h || tageZwischen(M.ziel.letzter, h) === 1) ? M.ziel.folge : 0; }
 
   /* nach jeder geprüften Buchung */
-  function buchung(id, ok, tipps, serie) {
+  function buchung(id, ok, tipps, serie, teil) {
     let zielNeu = false;
-    const pk = ok ? (tipps ? 0.5 : 1) : 0;
-    if (pk > (M.punkte[id] || 0)) M.punkte[id] = pk;
+    const schonRichtig = istRichtig(id);
     if (ok) {
+      const pk = tipps ? 0.5 : 1;
+      if (pk > (M.punkte[id] || 0)) M.punkte[id] = pk;
+      if (M.teil) delete M.teil[id];
       const h = heute();
       if (M.tag.datum !== h) M.tag = { datum: h, richtig: 0 };
       M.tag.richtig++;
@@ -2967,16 +2908,28 @@ const MOT = (() => {
         const f = M.ziel.letzter && tageZwischen(M.ziel.letzter, h) === 1 ? M.ziel.folge + 1 : 1;
         M.ziel = { letzter: h, folge: f, beste: Math.max(M.ziel.beste || 0, f) }; zielNeu = true;
       }
+    } else if (teil && !schonRichtig) {
+      if (0.5 > (M.punkte[id] || 0)) M.punkte[id] = 0.5;
+      M.teil = M.teil || {};
+      M.teil[id] = true;
     }
     M.besteSerie = Math.max(M.besteSerie || 0, serie || 0);
-    aktualisiereEinheiten(); speichern();
+    speichern();
     return zielNeu;
   }
-  function schnappschuss() { const s = stand(); return { sterne: EINHEITEN.map(e => einheit(e.nr).sterne), rang: rangIndex(s), abz: abzeichen(s), ziel: tagHeute() >= ZIEL }; }
+  function schnappschuss() { const s = stand(); return { sterne: UEBUNG.map(k => thema(k).sterne), rang: rangIndex(s), abz: abzeichen(s), ziel: tagHeute() >= ZIEL }; }
 
   /* ---------- Anzeige ---------- */
   const STERN = on => `<svg class="stern ${on ? "an" : ""}" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
-  function sterneHtml(nr) { const x = einheit(nr); return `<span class="sterne" data-sterne="${x.sterne}" role="img" aria-label="${x.sterne} von 3 Sternen" title="${x.sterne} von 3 Sternen · 1 Stern ab 60 %, 2 ab 80 %, 3 bei 100 %">${[1, 2, 3].map(i => STERN(i <= x.sterne)).join("")}</span>`; }
+  const STERNE = (n, max, gr) => [...Array(max).keys()].map(i => STERN(i < n).replace('width="18" height="18"', `width="${gr}" height="${gr}"`)).join("");
+  function themaText(k) { const x = thema(k); return x.geuebt ? `${x.sterne} von 3 Sternen` : "noch nicht geübt"; }
+  function themaHtml(k) {
+    if (!k || k.typ === "auswahl") return "";
+    const x = thema(k);
+    return `<p class="qs-fort${x.geuebt ? "" : " leer"}" data-fort="${esc(k.id)}" data-sterne="${x.sterne}"><span class="sterne" aria-hidden="true">${STERNE(x.sterne, 3, 16)}</span><span>${x.geuebt ? `${x.sterne} von 3 Sternen` : "Noch nicht geübt"}</span></p>`;
+  }
+  const sterneKlein = (n, max) => `<span class="sterne" aria-hidden="true">${STERNE(n, max || 3, 14)}</span><span class="nur-sr">${n} von ${max || 3} Sternen</span>`;
+  const sterneGross = n => `<span class="sterne gross" role="img" aria-label="${n} von 3 Sternen">${STERNE(n, 3, 40)}</span>`;
   const ICON = {
     ohnetipp: `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></svg>`,
     skonto: `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 18L18 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="7.5" cy="7.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="16.5" cy="16.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>`,
@@ -2989,29 +2942,11 @@ const MOT = (() => {
       <span class="rzahl">${n >= ZIEL ? "✓" : `${n}<small>/${ZIEL}</small>`}</span></div>`;
   }
   function teilbar() { const s = stand(); return s.e3 >= 1 || tagHeute() >= ZIEL; }
-  function startHtml() {
-    const s = stand(), ri = rangIndex(s), bz = abzeichen(s), n = tagHeute(), f = folge();
-    const nx = RAENGE[ri + 1];
-    const pfad = RAENGE.map((r, i) => `<li class="stufe ${i < ri ? "erreicht" : i === ri ? "erreicht aktuell" : "offen"}" data-rang="${r.id}" title="${esc(r.name)}: ${esc(r.bed)}"${i === ri ? ' aria-current="step"' : ""}>
-        <span class="pkt">${i <= ri ? "✓" : i + 1}</span><span class="pn">${esc(r.name).replace("meister", "&shy;meister").replace("profi", "&shy;profi")}</span></li>`).join("");
-    const fuell = ri < 0 ? 0 : ri / (RAENGE.length - 1) * 100;
-    return `<div class="card motiv" id="motiv">
-      <div class="mtop">${ringHtml(n)}
-        <div class="mtxt"><div class="mh">Tagesziel</div><div class="small">${n >= ZIEL ? `Geschafft: ${n} richtige Buchungen heute!` : `${n} von ${ZIEL} richtigen Buchungen heute`}</div>
-        <div class="folge ${f ? "" : "null"}" id="folge" data-folge="${f}">${f ? `${FLAMME}<span>${f} ${f === 1 ? "Tag" : "Tage"} in Folge</span>` : `<span>Noch keine Tages-Serie</span>`}</div></div></div>
-      <div class="rang" id="rang" data-rang="${ri >= 0 ? RAENGE[ri].id : ""}">
-        <div class="mh">Dein Rang: <b>${ri >= 0 ? esc(RAENGE[ri].name) : "noch keiner"}</b></div>
-        <ol class="pfad" style="--fuell:${fuell}%" aria-label="Rang-Pfad">${pfad}</ol>
-        <div class="small muted" id="naechst">${nx ? `Nächster Rang: <b>${esc(nx.name)}</b> – ${esc(nx.fehlt(s))}` : "Höchster Rang erreicht. Gratuliere!"}</div>
-      </div>
-      <div class="abz" id="abz" aria-label="Abzeichen">${ABZ.map(b => `<span class="badge ${bz.includes(b.id) ? "an" : "aus"}" data-abz="${b.id}" title="${esc(b.bed)}">${ICON[b.id]}<span><b>${esc(b.name)}</b><small>${bz.includes(b.id) ? "erreicht" : esc(b.kurz)}</small></span></span>`).join("")}</div>
-      ${teilbar() ? `<button class="btn teilbtn" id="teilen" type="button">Ergebnis-Karte zeigen</button>` : ""}
-    </div>`;
-  }
+  function startHtml() { return ""; }   // Karte auf der Startseite entfernt: Tagesziel steht nach dem Neuladen wieder bei 0.
   function neuHtml(vorher) {
     if (!vorher) return "";
     const nach = schnappschuss(), z = [];
-    EINHEITEN.forEach((e, i) => { if (nach.sterne[i] > vorher.sterne[i]) z.push(`<li data-neu="sterne" data-einheit="${e.nr}">${sterneHtml(e.nr)} Einheit ${e.nr}: jetzt ${nach.sterne[i]} ${nach.sterne[i] === 1 ? "Stern" : "Sterne"}</li>`); });
+    UEBUNG.forEach((k, i) => { if (nach.sterne[i] > vorher.sterne[i]) z.push(`<li data-neu="sterne" data-thema="${esc(k.id)}"><span class="sterne">${STERNE(nach.sterne[i], 3, 18)}</span> ${esc(k.titel)}: jetzt ${nach.sterne[i]} ${nach.sterne[i] === 1 ? "Stern" : "Sterne"}</li>`); });
     if (nach.rang > vorher.rang) z.push(`<li data-neu="rang"><b>Neuer Rang: ${esc(RAENGE[nach.rang].name)}</b></li>`);
     nach.abz.filter(b => !vorher.abz.includes(b)).forEach(b => z.push(`<li data-neu="abz" data-abz="${b}">${ICON[b]} Neues Abzeichen: <b>${esc(ABZ.find(x => x.id === b).name)}</b></li>`));
     if (nach.ziel && !vorher.ziel) z.push(`<li data-neu="ziel">Tagesziel geschafft: ${ZIEL} richtige Buchungen heute</li>`);
@@ -3020,9 +2955,9 @@ const MOT = (() => {
 
   /* ---------- Ergebnis-Karte (kein Name, keine Geräte-ID, nichts wird gesendet) ---------- */
   function ergebnis() {
-    const h = heute(), voll = EINHEITEN.filter(e => einheit(e.nr).sterne >= 3), ziel = tagHeute() >= ZIEL;
-    const code = "BT-" + h.slice(8, 10) + h.slice(5, 7) + (voll.length ? "-" + voll.map(e => "E" + e.nr).join("-") + "-100" : "") + (ziel ? "-T" + ZIEL : "");
-    const zeilen = voll.map(e => `Einheit ${e.nr} (${e.titel}): 100 % ohne Tipp`).concat(ziel ? [`Tagesziel: ${ZIEL} Buchungen`] : []);
+    const h = heute(), voll = UEBUNG.filter(k => thema(k).ohneTipp), drei = UEBUNG.filter(k => thema(k).sterne >= 3 && !thema(k).ohneTipp), ziel = tagHeute() >= ZIEL;
+    const code = "BT-" + h.slice(8, 10) + h.slice(5, 7) + (voll.length ? "-" + voll.map(k => "T" + k.nr).join("-") + "-OT" : "") + (drei.length ? "-" + drei.map(k => "T" + k.nr).join("-") + "-3S" : "") + (ziel ? "-Z" + ZIEL : "");
+    const zeilen = voll.map(k => `${k.titel}: 3 Sterne ohne Tipp`).concat(drei.map(k => `${k.titel}: 3 Sterne`), ziel ? [`Tagesziel: ${ZIEL} Buchungen`] : []);
     return { datum: datumAT(h), code, zeilen, text: `Buchungstrainer – ${datumAT(h)}\n${zeilen.join("\n")}\nCode: ${code}` };
   }
   async function kopieren(text) {
@@ -3056,9 +2991,29 @@ const MOT = (() => {
       b.textContent = ok ? "Kopiert ✓" : "Bitte Text oben markieren und kopieren"; b.dataset.kopiert = String(ok); if (!ok) { const t = $("#tktext"); t.focus(); t.select(); } };
     setTimeout(() => { const b = $("#tkkopie"); if (b) b.focus(); }, 30);
   }
+  let zielTimer = null, zielEsc = null;
+  function zielZu() {
+    const el = document.getElementById("zieltoast"); if (el) el.remove();
+    if (zielTimer) { clearTimeout(zielTimer); zielTimer = null; }
+    if (zielEsc) { document.removeEventListener("keydown", zielEsc); zielEsc = null; }
+  }
+  function zielFeiern() {
+    zielZu();
+    const el = document.createElement("div"); el.id = "zieltoast"; el.className = "zieltoast";
+    el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite");
+    el.innerHTML = `<div class="zieltoast-box">
+      <p class="zieltoast-txt" id="zieltoast-txt">Tagesziel geschafft – super!</p>
+      <button type="button" class="zieltoast-zu" id="zieltoast-zu" aria-label="Meldung schließen">×</button>
+    </div>`;
+    document.body.appendChild(el);
+    const zu = document.getElementById("zieltoast-zu"); if (zu) zu.onclick = zielZu;
+    zielEsc = ev => { if (ev.key === "Escape") { ev.preventDefault(); zielZu(); } };
+    document.addEventListener("keydown", zielEsc);
+    zielTimer = setTimeout(zielZu, 5000);
+  }
   function bind() { document.querySelectorAll("#teilen").forEach(b => b.onclick = karte); }
-  function loeschen() { try { localStorage.removeItem(KEY); } catch (e) { } M = leer(); }
-  return { ZIEL, RAENGE, ABZ, SKONTO, heute, einheit, stand, rangIndex, abzeichen, tagHeute, folge, buchung, schnappschuss, sterneHtml, startHtml, neuHtml, ergebnis, teilbar, karte, bind, loeschen, get M() { return M; } };
+  function loeschen() { try { localStorage.removeItem(KEY); localStorage.removeItem(KEY_T); } catch (e) { } M = leer(); T = {}; }
+  return { ZIEL, RAENGE, ABZ, SKONTO, heute, stand, rangIndex, abzeichen, tagHeute, folge, buchung, schnappschuss, themaHtml, themaText, thema, themaFertig, hatFortschritt, sterneKlein, sterneGross, istRichtig, istTeil, gesamtPunkte, startHtml, neuHtml, zielFeiern, zielZu, ergebnis, teilbar, karte, bind, loeschen, get M() { return M; }, get T() { return T; } };
 })();
 
 
@@ -3479,69 +3434,23 @@ function starteVideo(V) {
 
 /* ---------- Auswahl ---------- */
 function gewaehlteAufgaben() {
-  const nrs = [...S.auswahl].sort((a, b) => a - b);
-  let ids = DATA.aufgaben.filter(a => S.auswahl.has(a.einheit)).map(a => a.id);
-  if (S.aufgabenWahl instanceof Set && S.aufgabenWahl.size) {
-    const nur = ids.filter(id => S.aufgabenWahl.has(id));
-    if (nur.length) ids = nur;
-  }
+  const ids = [];
+  (S.lehrerThemen || []).forEach(t => { const k = QS_KACHELN.find(x => x.id === t); ((k && k.faelle) || []).forEach(id => { if (AUFG[id] && ids.indexOf(id) < 0) ids.push(id); }); });
   return ids;
 }
-function toggleEinheit(nr) {
-  if (S.auswahl.has(nr)) S.auswahl.delete(nr); else S.auswahl.add(nr);
-  if (S.auswahl.size !== 1) S.aufgabenWahl = null;
-  else S.aufgabenWahl = new Set(DATA.aufgaben.filter(a => a.einheit === nr).map(a => a.id));
-  renderStart();
+/* Thema eines Geschäftsfalls am Beamer: zuerst unter den gewählten Themen, sonst in allen Themen; generierte Fälle gehören zum gewählten Thema */
+function bmThemaVon(a) {
+  if (!a || typeof QS_KACHELN === "undefined") return null;
+  const drin = k => (k.faelle || []).indexOf(a.id) >= 0;
+  const gew = (S.lehrerThemen || []).map(id => QS_KACHELN.find(k => k.id === id)).filter(Boolean);
+  return gew.find(drin) || QS_KACHELN.find(k => k.typ !== "auswahl" && drin(k)) || (gew.length === 1 ? gew[0] : null);
 }
-
-renderStart = function () {
-  if (!S.auswahl || !(S.auswahl instanceof Set)) S.auswahl = new Set();
-  const ids = gewaehlteAufgaben();
-  const eine = S.auswahl.size === 1 ? [...S.auswahl][0] : null;
-  const aufgaben = eine ? DATA.aufgaben.filter(a => a.einheit === eine) : [];
-  const karten = EINHEITEN.map(e => {
-    const n = DATA.aufgaben.filter(a => a.einheit === e.nr).length;
-    const vids = videosDerEinheit(e.nr);
-    return `<button type="button" class="bm-ecard ${S.auswahl.has(e.nr) ? "sel" : ""}" data-unit="${e.nr}" aria-pressed="${S.auswahl.has(e.nr)}">
-      <span class="nr">E${e.nr}</span><span class="ti">${esc(e.titel)}</span>
-      <span class="meta">${n} Aufgaben</span>
-      ${vids.map((V, i) => `<span class="btn vid" data-video="${esc(V.datei)}" data-vor="${V.vorEinheit}" data-unit="${e.nr}">${vids.length > 1 ? "Video " + (i + 1) : "Video"}</span>`).join("")}
-    </button>`;
-  }).join("");
-  const chips = aufgaben.map(a => `<button type="button" class="bm-achip ${(S.aufgabenWahl && S.aufgabenWahl.has(a.id)) ? "sel" : ""}" data-aid="${esc(a.id)}">${esc(a.id)}</button>`).join("");
-  app().innerHTML = `<div class="bm-wahl" id="startkarte">
-    <div class="bm-wahl-kopf">
-      <div>
-        <h2>Buchungstrainer für Tafel und Beamer</h2>
-        <p class="lead">Einheiten und Aufgaben wählen. Erklärvideos sind optional. Die Schüleransicht bleibt unverändert – diese Seite erreichst du nur über beamer.html.</p></div>
-      <div class="bm-wahl-aktionen">
-        <button type="button" class="linkbtn" id="alle">Alle Einheiten</button>
-        <button type="button" class="linkbtn" id="keine">Keine</button>
-        <button type="button" class="btn primary" id="start" ${ids.length ? "" : "disabled"}>${ids.length ? "Übung starten (" + ids.length + ")" : "Bitte Einheit wählen"}</button>
-      </div>
-    </div>
-    <div class="bm-einheiten">${karten}</div>
-    ${eine ? `<div class="bm-aufgabenbox"><h3>Aufgaben in Einheit ${eine}${S.aufgabenWahl ? " · " + S.aufgabenWahl.size + " gewählt" : ""}</h3><div class="bm-achips">${chips}</div></div>` : ""}
-  </div>`;
-  app().querySelectorAll(".bm-ecard").forEach(b => b.onclick = ev => {
-    if (ev.target.closest("[data-video]")) return;
-    toggleEinheit(+b.dataset.unit);
-  });
-  app().querySelectorAll("[data-video]").forEach(b => b.onclick = ev => {
-    ev.preventDefault(); ev.stopPropagation();
-    const V = videoListe().find(v => v.datei === b.dataset.video && String(v.vorEinheit) === b.dataset.vor) || videosDerEinheit(+b.dataset.unit)[0];
-    if (V) starteVideo(V);
-  });
-  app().querySelectorAll(".bm-achip").forEach(b => b.onclick = () => {
-    if (!(S.aufgabenWahl instanceof Set)) S.aufgabenWahl = new Set();
-    if (S.aufgabenWahl.has(b.dataset.aid)) S.aufgabenWahl.delete(b.dataset.aid);
-    else S.aufgabenWahl.add(b.dataset.aid);
-    renderStart();
-  });
-  $("#alle").onclick = () => { S.auswahl = new Set(EINHEITEN.map(e => e.nr)); S.aufgabenWahl = null; renderStart(); };
-  $("#keine").onclick = () => { S.auswahl = new Set(); S.aufgabenWahl = null; renderStart(); };
-  $("#start").onclick = () => { if (ids.length) starte(ids); };
-};
+function bmThemaTitel(a) {
+  const k = bmThemaVon(a);
+  if (k) return k.titel;
+  return (typeof lsThemenTitel === "function" && lsThemenTitel()) || "Geschäftsfall";
+}
+/* Frühere Beamer-Startseite mit Einheitenkarten entfernt (Lehrer-Start mit Themen ersetzt sie). */
 
 starte = function (ids) {
   S.queue = ids.slice();
@@ -3603,13 +3512,13 @@ drawAufgabe = function () {
     : c.geprueft
     ? weiterAktionen()
     : `<button class="btn tippbtn" data-tipp ${c.tipps >= 3 ? "disabled" : ""} aria-label="Tipp anzeigen">${BULB}<span>${c.tipps === 0 ? "Tipp" : c.tipps < 3 ? "Tipp " + (c.tipps + 1) : "Tipps"}</span></button><button class="btn primary" id="pruefen" ${bereit() ? "" : "disabled"}>Prüfen</button>`;
-  const vids = videosDerEinheit(a.einheit);
-  const videoBtns = vids.map((V, i) => `<button type="button" class="btn btn-video" data-video="${esc(V.datei)}" data-vor="${V.vorEinheit}" aria-label="${vids.length > 1 ? "Video " + (i + 1) : "Video"}: ${esc(V.titel || "Erklärvideo")}${V.dauer ? " (" + esc(V.dauer) + ")" : ""}" title="${esc(V.titel || "Erklärvideo")}">${vids.length > 1 ? "Video " + (i + 1) : "Video"}</button>`).join("");
+  const bmK = bmThemaVon(a), bmV = bmK && typeof qsVideo === "function" ? qsVideo(bmK) : null;   // Erklärvideo des Themas (wie in der Schülerversion)
+  const videoBtns = bmV ? `<button type="button" class="btn btn-video" data-qs-video="${esc(bmK.id)}" aria-label="Erklärvideo: ${esc(bmV.titel || bmK.titel)}${bmV.dauer ? " (" + esc(bmV.dauer) + ")" : ""}" title="${esc(bmV.titel || bmK.titel)}">Erklärvideo</button>` : "";
 
   app().innerHTML = `<div class="bm" id="aufgabe" data-id="${esc(a.id)}">
     <div class="bm-bar">
       <span class="bm-entwurf">Beamer</span>
-      <span class="bm-titel">Einheit ${a.einheit} · ${esc(e ? e.titel : "")}</span>
+      <span class="bm-titel">${esc(bmThemaTitel(a))}</span>
       <span class="pill">Aufgabe ${S.idx + 1} von ${S.queue.length} · ${esc(a.id)}</span>
       <span class="pill" id="punkte">${punkteTxt(punkte)} P.</span>
       <span class="serie ${S.serie ? "" : "leer"}" id="serie" data-serie="${S.serie}">${S.serie ? `${FLAMME}<span>${S.serie} richtig in Folge</span>` : ""}</span>
@@ -4070,10 +3979,8 @@ function bmStundeKurz() {
   const klasse = (typeof LS_KLASSEN === "object" && LS_KLASSEN.aktive) ? LS_KLASSEN.aktive() : null;
   const ausKlasse = klasse || (S.stundeKlasseId && LS_KLASSEN && LS_KLASSEN.finde && LS_KLASSEN.finde(S.stundeKlasseId));
   const a = (S.cur && S.cur.a) || (S.queue && S.queue[S.idx] != null && typeof AUFG === "object" && AUFG[S.queue[S.idx]]) || null;
-  const eNr = a && a.einheit;
-  const e = (typeof EINHEITEN !== "undefined" && eNr) ? EINHEITEN.find(function (x) { return x.nr === eNr; }) : null;
   const klasseTxt = ausKlasse ? ("Klasse " + ausKlasse.name) : "Ohne Klasse";
-  const einheitTxt = e ? ("E" + e.nr + " · " + e.titel) : (eNr ? ("E" + eNr) : "");
+  const einheitTxt = a ? bmThemaTitel(a) : "";   // Thema des aktuellen Falls
   return { klasseTxt, einheitTxt, meta: [klasseTxt, einheitTxt].filter(Boolean).join(" · ") };
 }
 function bmStundeLeeren() {
@@ -7383,12 +7290,12 @@ drawAufgabe = function () {
     : c.geprueft
     ? weiterAktionen()
     : `<button class="btn tippbtn" data-tipp ${c.tipps >= 3 ? "disabled" : ""} aria-label="Tipp anzeigen">${BULB}<span>${c.tipps === 0 ? "Tipp" : c.tipps < 3 ? "Tipp " + (c.tipps + 1) : "Tipps"}</span></button><button class="btn primary" id="pruefen" ${bereit() ? "" : "disabled"}>Prüfen</button>`;
-  const vids = videosDerEinheit(a.einheit);
-  const videoBtns = vids.map((V, i) => `<button type="button" class="btn btn-video" data-video="${esc(V.datei)}" data-vor="${V.vorEinheit}" aria-label="${vids.length > 1 ? "Video " + (i + 1) : "Video"}: ${esc(V.titel || "Erklärvideo")}${V.dauer ? " (" + esc(V.dauer) + ")" : ""}" title="${esc(V.titel || "Erklärvideo")}">${vids.length > 1 ? "Video " + (i + 1) : "Video"}</button>`).join("");
+  const bmK = bmThemaVon(a), bmV = bmK && typeof qsVideo === "function" ? qsVideo(bmK) : null;   // Erklärvideo des Themas (wie in der Schülerversion)
+  const videoBtns = bmV ? `<button type="button" class="btn btn-video" data-qs-video="${esc(bmK.id)}" aria-label="Erklärvideo: ${esc(bmV.titel || bmK.titel)}${bmV.dauer ? " (" + esc(bmV.dauer) + ")" : ""}" title="${esc(bmV.titel || bmK.titel)}">Erklärvideo</button>` : "";
 
   const neben = !!(mit && satzLage() === "rechts");
   if (typeof bmChromeMitteSetzen === "function") bmChromeMitteSetzen(`
-      <span class="bm-titel">Einheit ${a.einheit} · ${esc(e ? e.titel : "")}</span>
+      <span class="bm-titel">${esc(bmThemaTitel(a))}</span>
       <span class="pill"><span class="lang">Aufgabe ${S.idx + 1} von ${S.queue.length} · ${esc(a.id)}</span><span class="kurz">${S.idx + 1}/${S.queue.length} · ${esc(a.id)}</span></span>
       <span class="pill" id="punkte">${punkteTxt(punkte)} P.</span>
       <span class="serie ${S.serie ? "" : "leer"}" id="serie" data-serie="${S.serie}">${S.serie ? `${FLAMME}<span>${S.serie} richtig in Folge</span>` : ""}</span>
@@ -7451,11 +7358,7 @@ drawAufgabe = function () {
   });
   $("#zurueck") && ($("#zurueck").onclick = () => geheZu(S.idx - 1));
   $("#vor") && ($("#vor").onclick = () => geheZu(S.idx + 1));
-  chromeM.querySelectorAll("[data-video]").forEach(b => b.onclick = ev => {
-    ev.preventDefault(); ev.stopPropagation();
-    const V = videoListe().find(v => v.datei === b.dataset.video && String(v.vorEinheit) === b.dataset.vor);
-    if (V) starteVideo(V);
-  });
+  if (typeof qsVideoKnoepfeBinden === "function") qsVideoKnoepfeBinden(chromeM);
   if (c.geprueft && c.pick && c.pick.art === "konto") { c.pick = null; }
   else if (c.pick && c.pick.art === "konto" && !c.geprueft) oeffneKontoListe();
   fitBelege();
