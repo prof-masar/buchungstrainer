@@ -699,7 +699,7 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 .lw-knopf[aria-pressed="true"]{border-color:#2f6f73;background:#e8f6ee;box-shadow:0 0 0 1px #2f6f73}
 .lw-knopf[aria-pressed="true"] b::before{content:"✓ ";color:#2f6f73}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026113004">
+<link rel="stylesheet" href="bf.css?v=2026113005">
 </head>
 <body>
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -710,11 +710,11 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 <div class="sheet-bg" id="sheetbg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026113004"></script>
-<script src="bf.js?v=2026113004"></script>
-<script src="bema-gen.js?v=2026113004"></script>
-<script src="startlektion.js?v=2026113004"></script>
-<script src="lizenz-test.js?v=2026113004"></script>
+<script src="konfig.js?v=2026113005"></script>
+<script src="bf.js?v=2026113005"></script>
+<script src="bema-gen.js?v=2026113005"></script>
+<script src="startlektion.js?v=2026113005"></script>
+<script src="lizenz-test.js?v=2026113005"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -731,7 +731,7 @@ const CONFIG = {
   // Server-Adressen und Lizenz-Schlüssel stehen NUR in konfig.js (window.BT_KONFIG). testmodus:true = Testumgebung im Browser (lizenz-test.js), kein Server.
   lizenz: (() => { const K = window.BT_KONFIG || {}, T = K.testmodus ? window.BT_TESTSERVER : null; return { aktiv: !!(T || (K.lizenzServer && K.lizenzSchluessel)), pflicht: false, test: !!T, server: T ? "" : (K.lizenzServer || ""), schluessel: T ? T.schluessel : (K.lizenzSchluessel || "") }; })(),
   klassencode: { aktiv: true, pflicht: false },   // Klassencode der Lehrkraft (8 Zeichen) auf der Startseite: Platz in der Klasse + Themenfreigabe, über den Lizenzserver
-  klassenLive: { aktiv: !!(window.BT_KONFIG && window.BT_KONFIG.liveServer), server: (window.BT_KONFIG && window.BT_KONFIG.liveServer) || "" }, // KLASSE-LIVE: Live-Stunde mit 6-stelligem Code. Ohne eingegebenen Code: kein einziger Request.
+  klassenLive: { aktiv: !!(window.BT_KONFIG && window.BT_KONFIG.liveServer), server: (window.BT_KONFIG && window.BT_KONFIG.liveServer) || "" }, // KLASSE-LIVE: Live-Stunde der eigenen Klasse (kommt über den Klassencode). Ohne Klasse: kein einziger Request.
   // v10: selbst gehostete Erklärvideos (Datei im Repo, kein externer Dienst). Kleines Vorschaubild in der Einheitenkarte (vorEinheit), ohne Beschreibungszeile. Neue Aufnahmen mit fiktiven Firmen.
   erklaervideos: [
     { datei: "videos/erklaervideo_wareneinkauf_fiktiv_v2.mp4", vorschaubild: "videos/erklaervideo_wareneinkauf_fiktiv_v2.jpg", titel: "Wareneinkauf", dauer: "3:09", vorEinheit: 1, einheiten: [1] },
@@ -2519,18 +2519,18 @@ function init() {
    Schülerinnen und Schüler geben ihn einmal ein: Das Gerät belegt einen Platz der Lehrkraft-Lizenz (Standard 30) und ist bis zum
    Lizenzende (31.08.) freigeschaltet. Gesendet werden nur der Code und die zufällige Gerätekennung (siehe Lizenz-Modul), keine Namen.
    Gespeichert wird hier NUR Name und Themen der Klasse (nicht der Code). Gibt die Lehrkraft Themen frei, zeigt die Startseite nur diese.
-   Ein 6-stelliger Code ist der Code einer Live-Stunde (Klasse-Live). Ohne Code: kein einziger Request. */
+   Live-Stunden laufen nur über die Klasse: Der Lizenzserver liefert die laufende Stunde beim Check-in (siehe KL). Ohne Code: kein einziger Request. */
 const FG = (() => {
   const C = (CONFIG.klassencode && CONFIG.klassencode.aktiv && typeof LZ === "object" && LZ.aktiv) ? CONFIG.klassencode : null;
   const KEY = "buchungstrainer:klassencode", NACHFRAGEN_MS = 60000;
   const ZEICHEN = /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]+$/;
   const norm = c => String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
-  const istKlasse = c => c.length === 8 && ZEICHEN.test(c), istLive = c => c.length === 6 && ZEICHEN.test(c);
+  const istKlasse = c => c.length === 8 && ZEICHEN.test(c);
   const zeit = ts => { try { return new Date(ts * 1000).toLocaleString("de-AT", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).replace(",", ""); } catch (e) { return ""; } };
   let st = null;            // { cid, name, themen: null (= alle) | [ids], stand }
   let status = "";          // "" | laden | ok | offline
   let msg = "", msgBad = false, offen = false, busy = false, eingabe = "", holt = false;
-  const urlCode = (() => { try { const c = norm(new URLSearchParams(location.search).get("klasse")); return istKlasse(c) || istLive(c) ? c : ""; } catch (e) { return ""; } })();
+  const urlCode = (() => { try { const c = norm(new URLSearchParams(location.search).get("klasse")); return istKlasse(c) ? c : ""; } catch (e) { return ""; } })();
   if (C) {
     try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) { st = null; }
     if (!st || typeof st !== "object" || !Number.isInteger(st.cid) || typeof st.name !== "string" || !(st.themen === null || Array.isArray(st.themen))) st = null;
@@ -2572,7 +2572,7 @@ const FG = (() => {
     hausuebung: k && k.hausuebung && typeof k.hausuebung === "object" ? { id: String(k.hausuebung.id || ""), n: k.hausuebung.n, themen: Array.isArray(k.hausuebung.themen) ? k.hausuebung.themen : [], titel: String(k.hausuebung.titel || "") } : null });
   /* Live-Stunde der eigenen Klasse (Update 7): Die Lehrkraft bindet die Stunde in beamer.html an genau eine Klasse. Der Server liefert den Code
      nur an Geräte dieser Klasse (Check-in/Beitritt). Die App bietet ihn als „Eine Live-Stunde läuft“ an, Schüler tippen keinen Code. */
-  const liveMelden = k => { if (typeof KL === "object") KL.setzeAngebot(k && typeof k.live === "string" ? k.live : "", "klasse"); };
+  const liveMelden = k => { if (typeof KL === "object") KL.setzeAngebot(k && typeof k.live === "string" ? k.live : ""); };
   function fehlerText(r) {
     const bis = r.gueltig_bis ? ` (${LZ.datumAT(r.gueltig_bis)})` : "";
     return ({
@@ -2588,10 +2588,7 @@ const FG = (() => {
   async function beitreten(code) {
     if (holt) return; holt = true; busy = true; msg = "Einen Moment …"; msgBad = false; neuZeichnen();
     try {
-      if (istLive(code)) {   // Code einer Live-Stunde (6 Zeichen, von der Lehrkraft an der Tafel)
-        if (typeof KL === "object" && await KL.pruefeLive(code)) { msg = ""; offen = false; eingabe = ""; KL.setzeAngebot(code, "direkt"); }
-        else { msg = "Diesen Code gibt es nicht. Der Klassencode hat 8 Zeichen, z. B. ABCD-EFGH."; msgBad = true; offen = true; }
-      } else {
+      {
         const r = await LZ.klasseBeitreten(code);
         if (r.ok && LZ.status() && !LZ.status().kl) {   // Gerät der Lehrkraft (eigener Schlüssel): bleibt Lehrkraft, belegt keinen Platz
           st = null; speichern(); status = ""; msg = "Dieses Gerät ist mit deinem Lehrkraft-Schlüssel angemeldet und belegt keinen Platz in der Klasse."; msgBad = false; offen = false; eingabe = "";
@@ -2702,7 +2699,7 @@ const FG = (() => {
       form.onsubmit = ev => {
         ev.preventDefault();
         const c = norm(feld.value); eingabe = feld.value;
-        if (!istKlasse(c) && !istLive(c)) { msg = "Der Klassencode hat 8 Zeichen, z. B. ABCD-EFGH. Bitte prüfe ihn noch einmal."; msgBad = true; const m = document.getElementById("fgmsg"); if (m) { m.textContent = msg; m.className = "thfmsg bad"; } return; }
+        if (!istKlasse(c)) { msg = "Der Klassencode hat 8 Zeichen, z. B. ABCD-EFGH. Bitte prüfe ihn noch einmal."; msgBad = true; const m = document.getElementById("fgmsg"); if (m) { m.textContent = msg; m.className = "thfmsg bad"; } return; }
         beitreten(c);
       };
     }
@@ -2713,13 +2710,13 @@ const FG = (() => {
 /* ---------- KLASSE-LIVE v2: Live-Klasse mit Klassencode und Nickname ----------
    Die Box „Eine Live-Stunde läuft“ steht oben auf der Startseite, sobald die Klasse (über den Klassencode, siehe FG) eine Live-Stunde hat. Schüler tippen nur ihren Nickname. Erst mit „Mitmachen“ spricht die App mit dem Live-Server. Die Lehrkraft gibt den Fall vor:
    die App fragt alle 3 s fall.php (ETag/304) und öffnet den Fall automatisch. Gesendet wird pro Prüfen nur: Code, Nickname,
-   Teilnahme-Schlüssel, Aufgaben-ID, Schritt, Fehlerart, geschafft. Live-Code/Nickname/Schlüssel liegen im localStorage (bis „Verlassen“ oder Stundenende). */
+   Teilnahme-Schlüssel, Aufgaben-ID, Schritt, Fehlerart, geschafft. Code der Stunde (intern)/Nickname/Schlüssel liegen im localStorage (bis „Verlassen“ oder Stundenende). */
 const KL = (() => {
   const C = (CONFIG.klassenLive && CONFIG.klassenLive.aktiv && CONFIG.klassenLive.server) ? CONFIG.klassenLive : null;
   const KEY = "buchungstrainer:klasse", POLL_MS = 3000;
   const ALPH = /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/;
   let st = null, msg = "", msgBad = false, busy = false, timer = null, eingabe = { name: "" };
-  let angebot = "", angebotQuelle = "";   // Code der laufenden Live-Stunde, den die App anbietet (kommt vom Klassencode; Schüler tippen ihn nie ein)
+  let angebot = "";   // interner Code der laufenden Live-Stunde der eigenen Klasse (kommt beim Check-in vom Lizenzserver; wird nie gezeigt oder eingetippt)
   try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) { st = null; }
   if (!st || !ALPH.test(st.code || "") || !st.name || !st.t) st = null;
   const speichern = () => { try { st ? localStorage.setItem(KEY, JSON.stringify(st)) : localStorage.removeItem(KEY); } catch (e) { } };
@@ -2744,7 +2741,7 @@ const KL = (() => {
   function htmlOben() {
     if (!C) return "";
     if (st) {
-      const t = st.status === "beendet" ? "Die Lehrkraft hat die Stunde beendet. Es wird nichts mehr gesendet." : st.status === "unbekannt" ? "Dieser Klassencode gilt nicht mehr. Es wird nichts gesendet."
+      const t = st.status === "beendet" ? "Die Lehrkraft hat die Stunde beendet. Es wird nichts mehr gesendet." : st.status === "unbekannt" ? "Diese Live-Stunde gibt es nicht mehr. Es wird nichts gesendet."
         : (st.modus === "lzk" || st.modus === "tempo") && !st.fall && !st.fertig ? "Bitte kurz warten. Die Lehrkraft legt gerade die Aufgaben fest."
         : st.modus === "lzk" && st.fertig ? "Du hast die Lernzielkontrolle beendet."
         : st.modus === "lzk" ? (`Lernzielkontrolle` + (st.von ? `: Fall ${st.pos || 1} von ${st.von}` : "") + ". Je Fall 3 Punkte; Tipp und falscher Versuch kosten 1 Punkt. Keine Musterlösung.")
@@ -2764,21 +2761,12 @@ const KL = (() => {
         <button class="btn primary" id="klok" type="submit" ${busy ? "disabled" : ""}>Mitmachen</button></form>
       <div class="klmsg ${msgBad ? "bad" : ""}" id="klmsg" role="status">${esc(msg)}</div></div>`;
   }
-  /* Angebot der Live-Stunde: kommt vom Klassencode (Quelle „klasse“) oder – wie früher – von einem direkt eingegebenen Live-Code (Quelle „direkt“). */
-  function setzeAngebot(code, quelle) {
+  /* Angebot der Live-Stunde: kommt nur über die Klasse (Check-in beim Lizenzserver). Einen Live-Code zum Eintippen gibt es nicht. */
+  function setzeAngebot(code) {
     if (!C) return;
-    if (quelle === "klasse" && angebotQuelle === "direkt" && !code) return;
-    angebot = ALPH.test(code || "") ? code : ""; angebotQuelle = angebot ? quelle : "";
+    angebot = ALPH.test(code || "") ? code : "";
     if (angebot && st && st.code !== angebot) { if (st.name && !eingabe.name) eingabe = { name: st.name }; st = null; clearTimeout(timer); speichern(); }   // neue Stunde: neu mitmachen (Nickname wird vorgeschlagen)
     if (!angebot) msg = "";
-  }
-  async function pruefeLive(code) {
-    if (!C || !ALPH.test(code)) return false;
-    try {
-      const r = await fetch(srv("sitzung.php?code=" + encodeURIComponent(code)), { ...OPT, method: "GET", cache: "no-store" });
-      const j = await r.json().catch(() => ({}));
-      return !!(r.ok && j.ok && j.offen);
-    } catch (e) { return false; }
   }
   function htmlUnten() { return ""; }
   async function beitreten(code, name) {
@@ -2788,7 +2776,7 @@ const KL = (() => {
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.ok) {
         st = { code, name: j.name, t: j.t, fall: j.fall || "", phase: j.phase || "", stand: -1, status: "", modus: j.modus || "live", pos: j.pos || 0, von: j.von || 0, erledigt: j.erledigt || 0, fertig: !!j.fertig };
-        angebot = ""; angebotQuelle = ""; msg = ""; speichern(); busy = false;
+        angebot = ""; msg = ""; speichern(); busy = false;
         if ((st.modus === "tempo" || st.modus === "lzk") && st.fall && hatFall(st.fall)) { renderStart(); starte([st.fall]); poll(); return; }
         renderStart(); poll(); return;
       }
@@ -3083,7 +3071,7 @@ const KL = (() => {
     return `<div class="klhinweis" id="kl-lzk-hinweis">Lernzielkontrolle: je Fall 3 Punkte. Jeder Tipp und jeder falsche Versuch kostet 1 Punkt (mindestens 0). Keine Musterlösung.</div>`;
   }
   function pillText() { return imLzk() && st.von ? (`Fall ${st.pos || 1} von ${st.von}`) : (imTempo() && st.von ? (`Beleg ${st.pos || 1} von ${st.von}`) : ""); }
-  return { htmlOben, htmlUnten, ruheHtml, lzkErgebnis, bind, versuch, fehlerart, fehlerDetail, tippZahl, zahlHtml, sticky, bindAufgabe, versteckeLoesung, feedbackHtmlLzk, lzkPunkteFall, lzkBanner, endeHtml, imFall, imTempo, imLzk, imTempoArt, pillText, aktiv, emoji, angebot: () => angebot, setzeAngebot, pruefeLive, get stand() { return st; } };
+  return { htmlOben, htmlUnten, ruheHtml, lzkErgebnis, bind, versuch, fehlerart, fehlerDetail, tippZahl, zahlHtml, sticky, bindAufgabe, versteckeLoesung, feedbackHtmlLzk, lzkPunkteFall, lzkBanner, endeHtml, imFall, imTempo, imLzk, imTempoArt, pillText, aktiv, emoji, angebot: () => angebot, setzeAngebot, get stand() { return st; } };
 })();
 
 /* ---------- Motivation: Sterne, Rang, Abzeichen, Tagesziel, Ergebnis-Karte (nur lokal auf diesem Gerät, kein Tracking) ---------- */

@@ -1,8 +1,8 @@
 /* Klassenwahl für beamer.html (Schullizenz / Klassenlizenz, Update 7)
    Bei „Gemeinsam üben“, „Im eigenen Tempo üben“ und „Lernzielkontrolle“ wählt die Lehrkraft eine IHRER Klassen von der Lizenzseite
    (lehrkraft.html, gleiche Anmeldung auf diesem Gerät). Die Live-Stunde wird dann am Lizenzserver an genau diese Klasse gebunden
-   (lehrer.php, aktion „live“): Nur Schülergeräte dieser Klasse bekommen die Stunde angeboten, ein Code für die Tafel ist nicht nötig.
-   Kann der Lizenzserver das noch nicht (Update 6), bleibt alles wie bisher: Code und QR-Code an der Tafel.
+   (lehrer.php, aktion „live“): Nur Schülergeräte dieser Klasse bekommen die Stunde angeboten. Einen eigenen Code für die Live-Stunde gibt es nicht:
+   Neue Geräte steigen mit dem Klassencode (8 Zeichen) in die Klasse ein und sehen dann die laufende Stunde.
    Gelesen werden nur Token und Gerätekennung der Lizenzseite (localStorage, gleiche Website). Keine Namen, kein Tracking. */
 window.LS_KW = (function () {
   "use strict";
@@ -59,6 +59,17 @@ window.LS_KW = (function () {
     if (T && k.hinweis) { const f = (T.KLASSEN || []).find(f => f.name === k.name && f.code.slice(-4) === k.hinweis); if (f) return f.code.slice(0, 4) + "-" + f.code.slice(4); }
     return "";
   }
+  /* Neuer Klassencode für eine Klasse (lehrer.php, aktion „code_neu“, wie „Code neu erzeugen“ auf der Lizenzseite). Der alte Code gilt dann nicht mehr,
+     Geräte in der Klasse bleiben drin. Der neue Code wird nur auf diesem Gerät gemerkt (der Server kennt ihn nur als Hash). */
+  async function codeNeu(id) {
+    const j = await lehrer("code_neu", { id });
+    if (j.ok && j.neu && j.neu.code) {
+      lizenzHinweis = (j.lizenz && j.lizenz.hinweis) || lizenzHinweis;
+      try { const c = JSON.parse(ls.get(K_CODES) || "{}") || {}; c[lizenzHinweis] = c[lizenzHinweis] || {}; c[lizenzHinweis][j.neu.id || id] = j.neu.code; ls.set(K_CODES, JSON.stringify(c)); } catch (e) { }
+      return { ok: true, code: j.neu.code, klassen: (j.klassen || []).map(klasseAus), lizenz: j.lizenz || {} };
+    }
+    return { ok: false, fehler: j.fehler || "nicht_verfuegbar" };
+  }
   /* Live-Stunde an die Klasse binden (code) oder lösen (null). Ergebnis: gebunden | geloest | nicht_unterstuetzt | fehler */
   async function binden(id, code) {
     const j = await lehrer("live", { id, code: code || null });
@@ -78,5 +89,5 @@ window.LS_KW = (function () {
   const hueAntwort = j => j.ok ? Object.assign({ ok: true }, j) : { ok: false, fehler: j.fehler === "aktion" ? "nicht_unterstuetzt" : (j.fehler || "nicht_verfuegbar") };
   const hausuebungSetzen = async (id, h) => hueAntwort(await lehrer("hausuebung", { id, hausuebung: h }));
   const hausuebungErgebnisse = async id => hueAntwort(await lehrer("hausuebung_ergebnisse", { id }));
-  return { angemeldet, klassen, anlegen, klassencode, binden, freigeben, hausuebungSetzen, hausuebungErgebnisse };
+  return { angemeldet, klassen, anlegen, klassencode, codeNeu, binden, freigeben, hausuebungSetzen, hausuebungErgebnisse };
 })();

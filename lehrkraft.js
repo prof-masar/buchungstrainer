@@ -154,8 +154,8 @@
     const t = ({ live: "Gemeinsam üben", tempo: "Im eigenen Tempo üben", lzk: "Lernzielkontrolle" })[ZURUECK];
     const n = (daten.klassen || []).length;
     return `<section class="card" aria-labelledby="zur"><h2 id="zur">Zurück zum Unterricht</h2>
-      <p>${n ? `Du hast ${n === 1 ? "eine Klasse" : n + " Klassen"}. Weiter mit „${esc(t)}“ und Klasse wählen:` : "Lege unten zuerst eine Klasse an. Danach geht es hier weiter."}</p>
-      <p><a class="btn primary" id="zurueck-beamer" href="beamer.html?lsmodus=${ZURUECK}">Weiter zu „${esc(t)}“</a></p></section>`;
+      <p>${n ? `Du hast ${n === 1 ? "eine Klasse" : n + " Klassen"}. Im Beamer tippst du oben auf die Klasse und wählst dort „${esc(t)}“.` : "Lege unten zuerst eine Klasse an. Danach geht es hier weiter."}</p>
+      <p><a class="btn primary" id="zurueck-beamer" href="beamer.html?lsmodus=${ZURUECK}">Zum Beamer</a></p></section>`;
   }
   function zeichnen(eingabe) {
     const banner = T ? T.bannerHtml(false) : "";

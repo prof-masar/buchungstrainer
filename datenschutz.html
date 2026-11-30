@@ -48,7 +48,7 @@ footer a{color:inherit;font-weight:600}
 .small{font-size:.92rem;color:var(--muted)}
 @media (min-width:700px){article.doc{padding:32px 36px 36px}}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026113004">
+<link rel="stylesheet" href="bf.css?v=2026113005">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -123,7 +123,7 @@ footer a{color:inherit;font-weight:600}
       <p>Jede Lehrkraft legt mit dem Schulschlüssel einen eigenen <strong>Zugang</strong> an. Am Server speichere ich dazu: eine laufende Nummer, den Hash des persönlichen Codes (plus die letzten vier Zeichen), den Status (aktiv oder gesperrt) und das Erstelldatum (ohne Uhrzeit). <strong>Kein Name, keine E-Mail-Adresse.</strong> Den persönlichen Code zeige ich der Lehrkraft nur einmal (oder erneut, wenn sie ihn erneuert); am Server liegt nur der Hash. Je Zugang sind höchstens <strong>drei Geräte</strong> zugleich aktiv (gezählt wird ein Gerät, das sich in den letzten 28 Tagen online gemeldet hat). Jede Lehrkraft sieht nur ihre eigenen Klassen. Die Plätze der Schule sind ein <strong>gemeinsamer Topf</strong>. Die Schule kann selbst festhalten, welche Lehrkraft welche Zugangsnummer hat; ich speichere diese Zuordnung nicht.</p>
       <p>Die <strong>Schul-Übersicht</strong> (öffnet man mit dem Admin-Code) zeigt je Zugang die laufende Nummer, die letzten vier Zeichen des persönlichen Codes, den Status, die Zahl der Klassen, die belegten Schülerplätze und die Zahl der Lehrkraft-Geräte. Sie zeigt <strong>keine Namen, keine Klassennamen und keine Klassencodes</strong>. Die Administration kann einen Zugang sperren oder freigeben, die Schülerplätze eines Zugangs sofort freigeben (die Geräte-Hashes der Schülergeräte in diesen Klassen werden sofort gelöscht) und die Geräte der Lehrkraft abmelden (die Geräte-Hashes der Lehrkraft-Geräte werden sofort gelöscht).</p>
       <p><strong>Schuljahreswechsel:</strong> Gibt die Schule innerhalb von <strong>30 Tagen nach dem Ende der vorigen Lizenz</strong> den Admin-Code der vorigen Lizenz ein, kopiere ich auf ihren Wunsch die Zugänge (denselben Hash des persönlichen Codes, Nummer und Status) und die Klassen (Name und freigegebene Themen) in die neue Lizenz. Nicht übernommen werden Schülergeräte und Klassencodes; einen neuen Klassencode legt die Lehrkraft in der neuen Lizenz an. Rechtsgrundlage dafür ist Art. 6 Abs. 1 lit. b DSGVO (Lizenzvertrag, auf Wunsch der Schule). Es entsteht keine neue Datenkategorie.</p>
-      <p><strong>Live-Stunde im Beamer:</strong> Wählt die Lehrkraft eine ihrer Klassen, speichere ich den 6-stelligen Live-Code der Stunde <strong>im Klartext</strong> an dieser Klasse, zusammen mit einem Ablaufzeitpunkt von höchstens <strong>6 Stunden</strong>. Nur die Geräte dieser Klasse erhalten den Code bei der nächsten Online-Prüfung. Derselbe Code wird nicht zugleich an eine zweite Klasse derselben Lizenz gebunden. Der Live-Server erfährt nichts von der Klassenbindung (siehe 2.6). Beendet die Lehrkraft die Stunde, lösche ich Code und Ablaufzeitpunkt sofort. Läuft die Frist von 6 Stunden ab, ohne dass die Stunde beendet wird, gebe ich den Code nicht mehr an Schülergeräte weiter und lösche ihn bei der nächsten Löschroutine des Lizenzservers (stündlich bzw. bei der nächsten Anfrage danach).</p>
+      <p><strong>Live-Stunde im Beamer:</strong> Live-Stunden laufen nur über eine Klasse der Lehrkraft. Startet die Lehrkraft eine Live-Stunde in einer ihrer Klassen, speichere ich den internen 6-stelligen Code der Stunde (er wird weder angezeigt noch eingetippt) <strong>im Klartext</strong> an dieser Klasse, zusammen mit einem Ablaufzeitpunkt von höchstens <strong>6 Stunden</strong>. Nur die Geräte dieser Klasse erhalten den Code bei der nächsten Online-Prüfung. Derselbe Code wird nicht zugleich an eine zweite Klasse derselben Lizenz gebunden. Der Live-Server erfährt nichts von der Klassenbindung (siehe 2.6). Beendet die Lehrkraft die Stunde, lösche ich Code und Ablaufzeitpunkt sofort. Läuft die Frist von 6 Stunden ab, ohne dass die Stunde beendet wird, gebe ich den Code nicht mehr an Schülergeräte weiter und lösche ihn bei der nächsten Löschroutine des Lizenzservers (stündlich bzw. bei der nächsten Anfrage danach).</p>
     </li>
     <li><strong>Zweck:</strong> prüfen, ob eine Lizenz gültig ist und ob freie Plätze da sind; Missbrauch verhindern; bei einer Schullizenz die Zugänge der Lehrkräfte und die Schul-Übersicht führen sowie auf Wunsch der Schule den Wechsel ins neue Schuljahr vorbereiten. Die Lizenz funktioniert dadurch auch offline.</li>
     <li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. b DSGVO (Lizenzvertrag), ergänzend lit. f (Schutz vor Missbrauch).</li>
@@ -151,7 +151,7 @@ footer a{color:inherit;font-weight:600}
   <ul>
     <li><strong>Daten Schülerinnen/Schüler:</strong> Klassencode, frei gewählter <strong>Spitzname</strong> (1–20 Zeichen, bitte kein Echtname), zufälliger Teilnahme-Schlüssel (am Server nur als Hash), Aufgaben-ID, Lösungsschritt, Fehlerart und kurzer Hinweis zum Fehler (z. B. „5000 statt 5010“), geschafft ja/nein, Zeitpunkt. <strong>Keine</strong> E-Mail-Adresse, kein Konto, keine IP-Speicherung, keine Geräte-ID, kein Browser-Kennzeichen. Im Browser der Schülerin oder des Schülers liegen für die laufende Live-Klasse der 6-stellige Sitzungscode, der Spitzname und der Teilnahme-Schlüssel (Abschnitt 2.9).</li>
     <li><strong>Daten Lehrkraft:</strong> Klassencode und Lehrkraft-Schlüssel (am Server nur als Hash).</li>
-    <li><strong>Zweck:</strong> Die Lehrkraft gibt Aufgaben vor und sieht, wer sie geschafft hat und wo Fehler passieren, um sie im Unterricht zu besprechen. Wählt die Lehrkraft im Beamer eine ihrer Klassen, gibt der Lizenzserver den Live-Code nur an die Geräte dieser Klasse weiter. Der Live-Server erfährt nichts von der Klasse (siehe 2.4).</li>
+    <li><strong>Zweck:</strong> Die Lehrkraft gibt Aufgaben vor und sieht, wer sie geschafft hat und wo Fehler passieren, um sie im Unterricht zu besprechen. Live-Stunden laufen nur über eine Klasse der Lehrkraft: Der Lizenzserver gibt den internen Code der Stunde nur an die Geräte dieser Klasse weiter. Der Live-Server erfährt nichts von der Klasse (siehe 2.4).</li>
     <li><strong>Verantwortlich:</strong> die Schule bzw. das BMB; ich bin Auftragsverarbeiter (Abschnitt 1). Rechtsgrundlage und Information der Betroffenen liegen bei der Schule; ich verarbeite die Daten nur nach Weisung.</li>
     <li><strong>Dauer:</strong> Die Sitzung wird <strong>30 Tage nach dem Anlegen</strong> automatisch gelöscht, die Lehrkraft kann sie früher beenden oder sofort löschen.</li>
   </ul>
@@ -246,7 +246,7 @@ footer a{color:inherit;font-weight:600}
     <span>Kein Tracking, keine Werbung.</span>
   </div>
 </footer>
-<script src="konfig.js?v=2026113004"></script>
-<script src="bf.js?v=2026113004"></script>
+<script src="konfig.js?v=2026113005"></script>
+<script src="bf.js?v=2026113005"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
-<!-- cache-buster ?v=2026113004 -->
+<!-- cache-buster ?v=2026113005 -->
 <title>Buchungstrainer · Präsentationsansicht</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f73'/%3E%3Cpath d='M18 22h28M18 32h20M18 42h24' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -1135,6 +1135,9 @@ body.lk-tabelle-offen #bmchrome-mitte .bm-navbox{display:none !important}
 /* Lobby */
 #lkov .lk-lobby{display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;padding:20px 24px;align-items:start}
 #lkov .lk-code{font-size:58px;font-weight:800;letter-spacing:.14em;text-align:center;margin:4px 0;font-family:ui-monospace,Menlo,Consolas,monospace;color:#1F4E79}
+#lkov .lk-code.lk-klassenname{font-size:30px;letter-spacing:0;font-family:inherit;line-height:1.15;overflow-wrap:anywhere}
+#lkov .lk-code#lkklassecode{font-size:40px;letter-spacing:.04em;white-space:nowrap}
+#lkov #lkklassenkarte .lk-qr{display:block;width:200px;height:200px;max-width:100%;margin:6px auto;image-rendering:pixelated}
 #lkov .lk-qr{display:block;width:100%;max-width:260px;margin:0 auto;image-rendering:pixelated}
 #lkov .lk-url{font-size:12px;color:#5d6778;word-break:break-all;text-align:center}
 #lkov .lk-dabei{font-size:26px;font-weight:800;margin:0 0 10px}
@@ -1324,6 +1327,9 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 
 #lehrerstart .ls-code-karte{background:#fff;border:1px solid #d8dee6;border-radius:16px;padding:16px 14px;text-align:center}
 #lehrerstart .ls-code-karte .lk-code,#lehrerstart #ls-live-code .lk-code{font-size:36px;letter-spacing:.12em;font-weight:800;color:#1F4E79}
+#lehrerstart #ls-live-code .lk-code#ls-klasse-code{font-size:28px;letter-spacing:.08em;font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+#lehrerstart .ls-klasse-qr{display:block;width:96px;height:96px;margin:4px auto;image-rendering:pixelated}
+#lehrerstart #ls-live-code .ls-mini-hinweis{margin:4px 0}
 #lehrerstart .ls-nachbereitung{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 12px}
 #lehrerstart .ls-grat{display:flex;align-items:center;justify-content:center}
 #lehrerstart .ls-grat-box{background:#fff;border-radius:18px;padding:36px 40px;text-align:center;box-shadow:0 8px 28px rgba(31,46,64,.12);max-width:560px}
@@ -1447,6 +1453,48 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 #lsfg .lsfg-fuss{padding:10px 20px 16px;border-top:1px solid #e3e6eb;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 #lsfg .lsfg-msg{flex:1 1 100%;margin:0;font-size:15px;font-weight:600;color:#a4262c}
 #lsfg .lsfg-msg:empty{display:none}
+/* Klassenansicht (Entwurf 30.11.2026): Klassencode groß und am Beamer gut lesbar, Modi der Klasse darunter */
+#lehrerstart .ls-hub-inhalt{flex:0 0 auto}
+#lehrerstart .ls-ka-code{display:flex;align-items:center;gap:16px 28px;background:#fff;border:2px solid #1F4E79;border-radius:18px;padding:12px 22px;margin:10px 0 4px;box-shadow:0 4px 16px rgba(31,46,64,.08)}
+#lehrerstart .ls-ka-text{flex:1 1 auto;min-width:0}
+#lehrerstart .ls-ka-text p{margin:0}
+#lehrerstart .ls-ka-label{font-size:20px;color:#3d4757;font-weight:600}
+#lehrerstart .ls-ka-label b{color:#1d2430;font-weight:800}
+#lehrerstart .ls-ka-text .ls-ka-wert{margin:2px 0 6px;font-size:76px;line-height:1.05;font-weight:800;letter-spacing:.08em;color:#1F4E79;font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+#lehrerstart .ls-ka-text .ls-ka-wert.ls-ka-teil{font-size:40px;color:#5d6778}
+#lehrerstart .ls-ka-hilfe{font-size:18px;color:#3d4757;max-width:62ch;line-height:1.35}
+#lehrerstart .ls-ka-text .ls-ka-meta{margin-top:6px;font-size:16px;color:#5d6778}
+#lehrerstart .ls-ka-text .btn{margin-top:8px;min-height:44px}
+#lehrerstart .ls-ka-qr{flex:0 0 auto;width:190px;height:190px;image-rendering:pixelated;border-radius:8px}
+#lehrerstart .ls-ka-modi{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:6px}
+#lehrerstart .ls-ka-modi .ls-karte.ls-modus{min-height:0}
+#lehrerstart .ls-ka-einheit{grid-column:span 2;cursor:default}
+#lehrerstart .ls-ka-einh-liste{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+#lehrerstart .ls-ka-einh-liste .btn{min-height:44px}
+#lehrerstart .ls-ka-hue{background:#f3f0fa}
+#lehrerstart .ls-ka-frei{background:#fff8ec}
+#lehrerstart .ls-ka-solo{background:#fff}
+#lehrerstart .ls-ka-leer{background:#fff;border:2px dashed #1F4E79;border-radius:18px;padding:18px 24px;margin:12px 0}
+#lehrerstart .ls-ka-leer h2{margin:0 0 6px;font-size:28px}
+#lehrerstart .ls-ka-leer p{margin:0 0 12px;font-size:18px;color:#3d4757}
+#lehrerstart .ls-ka-leer .btn{min-height:48px;font-size:18px}
+body.ls-hub #lehrerstart:has(#ls-ka){overflow:auto}
+#lehrerstart:has(#ls-ka) .ls-verlauf{flex:0 0 auto}
+#lehrerstart:has(#ls-ka) .ls-verlauf-box{flex:0 0 auto;height:220px}
+#lehrerstart.ls-kh{overflow:auto}
+#lehrerstart .ls-kh-themen{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:4px 16px}
+#lehrerstart .ls-kh-stufe h3{margin:8px 0 4px;font-size:16px}
+#lehrerstart .ls-kh-stufe label{display:flex;align-items:center;gap:8px;min-height:36px;font-size:16px}
+@media (max-width:1100px){
+  #lehrerstart .ls-ka-modi{grid-template-columns:1fr 1fr}
+}
+@media (max-width:500px){
+  #lehrerstart .ls-ka-code{flex-direction:column;align-items:flex-start;padding:12px 14px}
+  #lehrerstart .ls-ka-text .ls-ka-wert{font-size:42px;letter-spacing:.05em}
+  #lehrerstart .ls-ka-qr{width:150px;height:150px}
+  #lehrerstart .ls-ka-modi{grid-template-columns:1fr}
+  #lehrerstart .ls-ka-einheit{grid-column:auto}
+}
 @media (max-width:500px){
   #lehrerstart .ls-kl-frei p{flex-basis:100%}
   #lsfg{padding:8px}
@@ -1691,7 +1739,7 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 #lehrerstart .ls-kw-form input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #lehrerstart .ls-klasse-name{font-size:30px;font-weight:800;margin:2px 0 6px;text-align:center;overflow-wrap:anywhere}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026113004">
+<link rel="stylesheet" href="bf.css?v=2026113005">
 </head>
 <body class="beamer ls-hub bm-am-start">
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -1720,11 +1768,11 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 <div class="sheet-bg" id="sheetbg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026113004"></script>
-<script src="bf.js?v=2026113004"></script>
-<script src="startlektion.js?v=2026113004"></script>
-<script src="lizenz-test.js?v=2026113004"></script>
-<script src="klassenwahl.js?v=2026113004"></script>
+<script src="konfig.js?v=2026113005"></script>
+<script src="bf.js?v=2026113005"></script>
+<script src="startlektion.js?v=2026113005"></script>
+<script src="lizenz-test.js?v=2026113005"></script>
+<script src="klassenwahl.js?v=2026113005"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -5076,7 +5124,7 @@ function lsVerlaufScrollbalken() {
   };
   liste.addEventListener("scroll", sync, { passive: true });
   if (typeof ResizeObserver === "function") {
-    try { new ResizeObserver(sync).observe(liste); } catch (e) {}
+    try { new ResizeObserver(() => requestAnimationFrame(sync)).observe(liste); } catch (e) {}
   }
   sync();
 }
@@ -5163,14 +5211,7 @@ function renderThemenwahl() {
   const solo = S.lehrerModus === "solo";
   const sitz = (window.LIVE && LIVE.sitzung) ? LIVE.sitzung : null;
   const kl = solo ? null : lsKlasseDerStunde(sitz);
-  const codeHtml = solo ? "" : kl && kl.status !== "nicht_unterstuetzt" && kl.status !== "fehler" ? lsKlassenKarteHtml(kl) : `<aside class="ls-code-karte" id="ls-live-code">${kl ? `<div class="lk-klein">Klasse</div><p class="ls-klasse-name" id="ls-klasse-name">${esc(kl.name)}</p>
-         <p class="ls-mini-hinweis" id="ls-klasse-alt">Dein Lizenzserver kann die Stunde noch nicht an die Klasse binden. Gib den Code unten an der Tafel bekannt.</p>
-         <button type="button" class="linkbtn" id="ls-klasse-wechseln">Klasse wechseln</button>` : ""}${
-    sitz && sitz.code
-      ? `<div class="lk-klein">Klassencode</div><div class="lk-code">${esc(sitz.code)}</div>
-         <p class="ls-mini-hinweis">Die Klasse kann sich schon einklinken. Themen sind noch wählbar.</p>`
-      : `<div class="lk-klein">Klassencode</div><p class="ls-mini-hinweis">Code wird erzeugt …</p>`
-  }</aside>`;
+  const codeHtml = solo || !kl ? "" : lsKlassenKarteHtml(kl);
   const stufenHtml = (typeof QS_STUFEN !== "undefined" ? QS_STUFEN.slice().sort((a, b) => a.reihenfolge - b.reihenfolge) : [{ id: "alle", titel: "Themen", leitidee: "" }]).map(s => {
     const liste = s.id === "alle" ? kats : kats.filter(k => k.stufe === s.id);
     if (!liste.length) return "";
@@ -5251,10 +5292,8 @@ function renderThemenwahl() {
   if (plus) plus.onclick = () => lsSetzeZahl(lsGewuenschteZahl() + 1);
   const losB = document.getElementById("ls-los");
   if (losB) losB.onclick = () => lsStarteMitThemen();
-  const persB = document.getElementById("ls-person");
-  if (persB) persB.onclick = () => { if (window.LIVE && typeof LIVE.personZeigen === "function") LIVE.personZeigen(); };
-  const kwB = document.getElementById("ls-klasse-wechseln");
-  if (kwB) kwB.onclick = () => lsKlassenwahlStart(S.lehrerModus, true);
+  const nbB = document.getElementById("ls-klasse-nochmal");
+  if (nbB) nbB.onclick = () => { if (window.LIVE && typeof LIVE.klasseNeuBinden === "function") LIVE.klasseNeuBinden(); renderThemenwahl(); };
   if (!solo && window.LIVE && typeof LIVE.lobbyStarten === "function" && !(sitz && sitz.code)) {
     LIVE.lobbyStarten({ modus: S.lehrerModus === "live" ? "live" : S.lehrerModus, titel: lsThemenTitel() || lsModusTitel() })
       .then(function () { if (S.lehrerScreen === "themen") renderThemenwahl(); });
@@ -6011,38 +6050,172 @@ function lsHubHtml() {
   const chips = h.klassen.map(k => `<button type="button" class="ls-kl-chip" data-hub-klasse="${k.id}" aria-pressed="${k.id === h.wahl ? "true" : "false"}">${esc(k.name)}</button>`).join("");
   const plus = voll ? "" : `<button type="button" class="ls-kl-chip ls-kl-plus" id="ls-kl-plus" aria-label="Neue Klasse anlegen" aria-expanded="${h.form ? "true" : "false"}" title="Neue Klasse anlegen">+</button>`;
   const vollTxt = voll ? `<span class="ls-kl-info" id="ls-kl-voll">Höchstzahl erreicht: ${voll} Klassen laut Lizenz</span>` : "";
-  const leer = h.klassen.length ? "" : `<span class="ls-kl-info" id="ls-kl-leer">Noch keine Klasse. Mit „+“ legst du eine an.</span>`;
+  const leer = h.klassen.length ? "" : `<span class="ls-kl-info" id="ls-kl-leer">Noch keine Klasse</span>`;
   const form = h.form && !voll ? `<form class="ls-kl-form" id="ls-kl-form" novalidate autocomplete="off">
       <label class="ls-visually-hidden" for="ls-kl-name">Name der neuen Klasse</label>
       <input id="ls-kl-name" maxlength="40" spellcheck="false" placeholder="z. B. 2AK" value="${esc(h.name || "")}" aria-describedby="ls-kl-msg">
       <button type="submit" class="btn primary" id="ls-kl-anlegen">Klasse anlegen</button>
       <button type="button" class="btn" id="ls-kl-abbrechen">Abbrechen</button>
       <span class="ls-kl-info">Bitte keine Namen von Schülerinnen und Schülern.</span></form>` : "";
-  const k = lsHubKlasse();
-  const frei = k ? `<div class="ls-kl-frei" id="ls-kl-frei"><p>Klasse ${esc(k.name)}<small id="ls-kl-frei-text">${esc(lsFreigabeText(k))}</small></p>
-      <button type="button" class="btn" id="ls-kl-freigeben">Themen freigeben</button></div>${lsEinheitenHubHtml(k)}` : "";
   return `<section class="ls-klassen" id="ls-klassen" aria-label="Deine Klassen">
     <div class="ls-kl-leiste" role="group" aria-label="Klasse wählen"><span class="ls-kl-titel">Klasse:</span>${chips}${plus}${leer}${vollTxt}</div>
-    ${form}${frei}${msg}</section>`;
+    ${form}${msg}</section>`;
 }
 function lsHubNeu(fokusSel) {
   if (S.lehrerScreen !== "hub" || !document.getElementById("lehrerstart")) return;
-  const alt = document.getElementById("ls-klassen");
+  const alt = document.getElementById("ls-hub-inhalt");
   if (!alt) return;
   const aktivId = document.activeElement && alt.contains(document.activeElement) ? (document.activeElement.id || "") : "";
-  const tmp = document.createElement("div"); tmp.innerHTML = lsHubHtml();
-  alt.replaceWith(tmp.firstElementChild);
-  const lead = document.getElementById("ls-hub-lead");
-  if (lead) lead.textContent = lsHubLeadText();
+  alt.innerHTML = lsHubInhaltHtml();
   lsHubBinden();
   const f = (fokusSel && document.querySelector(fokusSel)) || (aktivId && document.getElementById(aktivId));
   if (f) { try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); } }
 }
-function lsHubLeadText() { const k = lsHubKlasse(); return k ? `Klasse ${k.name}: Welchen Modus möchtest du starten?` : "Welchen Modus möchtest du starten?"; }
+/* ===== Klassenansicht (Entwurf 30.11.2026, Stefans Wunsch): Klasse oben antippen oder mit „+“ anlegen öffnet die Klasse.
+   Dort stehen groß der Klassencode (8 Zeichen) und der QR-Code zum Einsteigen und alle Modi der Lehrkraft für diese Klasse:
+   Einheit (Lehrvideo, gemeinsamer Beleg, eigenes Tempo), Gemeinsam üben, Im eigenen Tempo, Lernzielkontrolle, Hausübung mit Rückmeldung,
+   Themen freigeben und Lehrgerät solo. Live-Stunden laufen nur über die Klasse: Wer in der Klasse ist, sieht die laufende Stunde auf der
+   Startseite und macht mit einem Tipp mit. Einen eigenen Code für die Live-Stunde gibt es nicht mehr. Ohne Klasse: „Erst eine Klasse anlegen“. */
+function lsKlassenCode(k) {
+  if (!k || !window.LS_KW) return "";
+  const voll = (LS_HUB.klassen || []).find(x => x.id === k.id) || k;
+  return LS_KW.klassencode(voll) || "";
+}
+function lsEinstiegUrl(code) {
+  const u = new URL("index.html", location.href); u.search = ""; u.hash = "";
+  u.searchParams.set("klasse", String(code || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase());
+  return u.href;
+}
+const LS_QR_CACHE = {};
+function lsEinstiegQr(code) {
+  if (!code) return "";
+  const url = lsEinstiegUrl(code);
+  if (!(url in LS_QR_CACHE)) LS_QR_CACHE[url] = lsQrBild(url);
+  return LS_QR_CACHE[url];
+}
+function lsKaCodeHtml(k) {
+  const code = lsKlassenCode(k);
+  const n = +k.belegt || 0;
+  const meta = `<p class="ls-ka-meta" id="ls-ka-meta">${n === 1 ? "1 Gerät" : n + " Geräte"} in der Klasse · ${esc(lsFreigabeText(k))}</p>`;
+  if (!code) {
+    const txt = k.hinweis
+      ? `<p class="ls-ka-wert ls-ka-teil" id="ls-ka-wert">…-${esc(k.hinweis)}</p><p class="ls-ka-hilfe">Der Klassencode ist nur auf dem Gerät zu sehen, auf dem er erzeugt wurde. Ein neuer Code gilt sofort; Geräte, die schon in der Klasse sind, bleiben drin.</p>`
+      : `<p class="ls-ka-hilfe">Diese Klasse hat noch keinen Klassencode.</p>`;
+    return `<section class="ls-ka-code" id="ls-ka-code" aria-label="Klassencode der Klasse ${esc(k.name)}"><div class="ls-ka-text">
+      <p class="ls-ka-label">Klasse <b id="ls-ka-name">${esc(k.name)}</b> · Klassencode</p>${txt}
+      <p><button type="button" class="btn primary" id="ls-ka-code-neu">${k.hinweis ? "Neuen Klassencode erzeugen" : "Klassencode erzeugen"}</button></p>${meta}</div></section>`;
+  }
+  const qr = lsEinstiegQr(code);
+  return `<section class="ls-ka-code" id="ls-ka-code" aria-label="Klassencode der Klasse ${esc(k.name)}"><div class="ls-ka-text">
+      <p class="ls-ka-label">Klasse <b id="ls-ka-name">${esc(k.name)}</b> · Klassencode</p>
+      <p class="ls-ka-wert" id="ls-ka-wert">${esc(code)}</p>
+      <p class="ls-ka-hilfe">Einsteigen: Buchungstrainer öffnen und den Klassencode eingeben oder den QR-Code scannen. Wer in der Klasse ist, kommt ohne weiteren Code in jede Live-Stunde.</p>
+      ${meta}</div>
+      ${qr ? `<img class="ls-ka-qr" id="ls-ka-qr" alt="QR-Code zum Einsteigen in die Klasse ${esc(k.name)}" src="${qr}">` : ""}</section>`;
+}
+function lsKaModiHtml(k) {
+  const l = LS_EINH.liste(k.id);
+  const einh = l.map(e => `<button type="button" class="ls-kl-chip ls-einh-chip" data-hub-einheit="${esc(e.id)}" title="${esc(e.themen.map(lebTitel).join(", "))}">${esc(e.name || "Einheit")}<small>${e.themen.length} ${e.themen.length === 1 ? "Thema" : "Themen"}</small></button>`).join("");
+  return `<div class="ls-modi-start ls-ka-modi" id="ls-modi" role="group" aria-label="Modi für die Klasse ${esc(k.name)}">
+      <div class="ls-karte ls-modus ls-ka-einheit" id="ls-kl-einh" role="group" aria-labelledby="ls-ka-einh-h">
+        <h2 id="ls-ka-einh-h">Einheit</h2>
+        <p class="ls-erkl">Drei Stufen je Thema: Lehrvideo, gemeinsamer Beleg, eigenes Tempo.</p>
+        <div class="ls-ka-einh-liste">${einh}<button type="button" class="btn${l.length ? "" : " primary"}" id="ls-einh-neu">+ Einheit bauen</button></div>
+      </div>
+      <button type="button" class="ls-karte ls-modus ls-gemein" id="ls-gemein">
+        <span id="ls-modus-gemein" hidden></span>
+        <h2>Gemeinsam üben</h2>
+        <p class="ls-erkl">Ein Beleg für alle, am Beamer und auf den Schülergeräten.</p>
+      </button>
+      <button type="button" class="ls-karte ls-modus ls-tempo" id="ls-tempo">
+        <span id="ls-modus-tempo" hidden></span>
+        <h2>Im eigenen Tempo üben</h2>
+        <p class="ls-erkl">Du gibst Themen vor, jede(r) arbeitet im eigenen Tempo.</p>
+      </button>
+      <button type="button" class="ls-karte ls-modus ls-lzk" id="ls-lzk">
+        <span id="ls-modus-lzk" hidden></span>
+        <h2>Lernzielkontrolle</h2>
+        <p class="ls-erkl">Belege mit Sternen, ohne Musterlösung.</p>
+      </button>
+      <button type="button" class="ls-karte ls-modus ls-ka-hue" id="ls-ka-hue">
+        <h2>Hausübung</h2>
+        <p class="ls-erkl">Der Klasse geben und die Rückmeldung ansehen: Sterne je Platz, ohne Namen.</p>
+      </button>
+      <button type="button" class="ls-karte ls-modus ls-ka-frei" id="ls-kl-freigeben">
+        <h2>Themen freigeben</h2>
+        <p class="ls-erkl" id="ls-kl-frei-text">${esc(lsFreigabeText(k))}</p>
+      </button>
+      <button type="button" class="ls-karte ls-modus ls-ka-solo" id="ls-quick">
+        <span id="ls-modus-solo" hidden></span>
+        <h2>Lehrgerät solo</h2>
+        <p class="ls-erkl">Nur am Beamer, ohne Schülergeräte.</p>
+      </button>
+    </div>`;
+}
+function lsKlassenansichtHtml() {
+  const h = LS_HUB;
+  if (h.status === "ok") {
+    if (!h.klassen.length) return `<section class="ls-ka-leer" id="ls-ka-leer"><h2>Erst eine Klasse anlegen</h2>
+        <p>Tippe auf „+“ und gib der Klasse einen Namen. Danach siehst du hier den Klassencode zum Einsteigen und alle Übungsmodi.</p>
+        ${h.form ? "" : `<button type="button" class="btn primary" id="ls-ka-plus">+ Klasse anlegen</button>`}</section>`;
+    const k = lsHubKlasse();
+    if (!k) return `<p class="ls-lead" id="ls-hub-lead">Tippe oben auf eine Klasse. Dann siehst du den Klassencode zum Einsteigen und alle Übungsmodi.</p>`;
+    return `<div class="ls-ka" id="ls-ka" data-klasse="${esc(k.id)}">${lsKaCodeHtml(k)}
+      <p class="ls-lead" id="ls-hub-lead">Was möchtest du mit der Klasse ${esc(k.name)} machen?</p>${lsKaModiHtml(k)}</div>`;
+  }
+  if (h.status === "laden" || h.status === "") return "";
+  // Ohne Anmeldung oder ohne Verbindung gibt es keine Klassen: nur das Lehrgerät allein (keine Schülergeräte)
+  return `<p class="ls-lead" id="ls-hub-lead">Ohne Klasse geht nur das Lehrgerät allein.</p>
+    <div class="ls-modi-start" id="ls-modi"><button type="button" class="ls-karte ls-modus" id="ls-quick">
+      <span id="ls-modus-solo" hidden></span>${lsSvgPlay()}
+      <h2>Lehrgerät solo</h2>
+      <p class="ls-erkl">Nur am Beamer, ohne Schülergeräte.</p></button></div>`;
+}
+function lsHubInhaltHtml() { return lsHubHtml() + lsKlassenansichtHtml(); }
+/* Modi der Klassenansicht starten (gleicher Weg wie bisher, Klasse ist die oben gewählte) */
+function lsModiBinden() {
+  const geheThemen = modus => {
+    const run = () => {
+      S.lehrerModus = modus;
+      S.lehrerScreen = "themen";
+      S.lsKlasse = modus === "solo" ? undefined : lsKlasseVorwahl();
+      S.lehrerKlasseId = null;
+      S.lehrerZahl = null;
+      S.lsZeigeGratulation = false;
+      S.lehrerThemen = [];
+      S.lsLosHinweis = "";
+      renderStart();
+    };
+    if (typeof bmWennNeueStunde === "function") bmWennNeueStunde(run);
+    else run();
+  };
+  const $m = id => document.getElementById(id);
+  if ($m("ls-quick")) $m("ls-quick").onclick = () => geheThemen("solo");
+  if ($m("ls-gemein")) $m("ls-gemein").onclick = () => geheThemen("live");
+  if ($m("ls-tempo")) $m("ls-tempo").onclick = () => geheThemen("tempo");
+  if ($m("ls-lzk")) $m("ls-lzk").onclick = () => geheThemen("lzk");
+  if ($m("ls-ka-hue")) $m("ls-ka-hue").onclick = () => { const k = lsHubKlasse(); if (k) lsKlasseHueOeffnen({ id: k.id, name: k.name, hinweis: k.hinweis || "" }); };
+  if ($m("ls-ka-plus")) $m("ls-ka-plus").onclick = () => { LS_HUB.form = true; LS_HUB.msg = ""; LS_HUB.bad = false; lsHubNeu("#ls-kl-name"); };
+  const cn = $m("ls-ka-code-neu");
+  if (cn) cn.onclick = async () => {
+    const k = lsHubKlasse(); if (!k) return;
+    if (k.hinweis && !confirm(`Neuen Klassencode für „${k.name}“ erzeugen? Der alte Code gilt dann nicht mehr. Geräte, die schon in der Klasse sind, bleiben drin.`)) return;
+    LS_HUB.msg = "Einen Moment …"; LS_HUB.bad = false; lsHubNeu();
+    const r = window.LS_KW ? await LS_KW.codeNeu(k.id) : { ok: false, fehler: "nicht_verfuegbar" };
+    if (r.ok) {
+      if (r.klassen && r.klassen.length) LS_HUB.klassen = r.klassen;
+      LS_HUB.t = Date.now(); LS_HUB.msg = `Neuer Klassencode für ${k.name}. Der alte gilt nicht mehr.`; LS_HUB.bad = false;
+    } else {
+      LS_HUB.bad = true;
+      LS_HUB.msg = r.fehler === "nicht_verfuegbar" ? "Keine Verbindung zum Lizenzserver. Bitte versuch es gleich noch einmal." : "Das hat nicht geklappt. Bitte melde dich auf der Lizenzseite neu an.";
+    }
+    lsHubNeu("#ls-ka-code");
+  };
+}
 function lsHubBinden() {
   const h = LS_HUB, $h = id => document.getElementById(id);
   document.querySelectorAll("[data-hub-klasse]").forEach(b => {
-    b.onclick = () => { const id = +b.dataset.hubKlasse; lsHubWahlSetzen(h.wahl === id ? null : id); h.msg = ""; h.bad = false; lsHubNeu(`[data-hub-klasse="${id}"]`); };
+    b.onclick = () => { const id = +b.dataset.hubKlasse; lsHubWahlSetzen(id); h.form = false; h.msg = ""; h.bad = false; lsHubNeu(`[data-hub-klasse="${id}"]`); };
   });
   if ($h("ls-kl-nochmal")) $h("ls-kl-nochmal").onclick = () => { LS_HUB.status = "laden"; lsHubNeu(); lsHubLaden(true); };
   if ($h("ls-kl-plus")) $h("ls-kl-plus").onclick = () => { h.form = !h.form; h.msg = ""; h.bad = false; lsHubNeu(h.form ? "#ls-kl-name" : "#ls-kl-plus"); };
@@ -6063,7 +6236,7 @@ function lsHubBinden() {
       h.t = Date.now();
       lsHubWahlSetzen(r.klasse.id);
       h.form = false; h.name = "";
-      h.msg = r.code ? `Klasse ${r.klasse.name} ist angelegt. Klassencode für die Schülergeräte: ${r.code}` : `Klasse ${r.klasse.name} ist angelegt.`; h.bad = false;
+      h.msg = `Klasse ${r.klasse.name} ist angelegt.`; h.bad = false;
       return lsHubNeu(`[data-hub-klasse="${r.klasse.id}"]`);
     }
     h.bad = true;
@@ -6076,6 +6249,7 @@ function lsHubBinden() {
   };
   if ($h("ls-kl-freigeben")) $h("ls-kl-freigeben").onclick = () => lsFreigabeDialog(lsHubKlasse());
   lsEinheitenHubBinden();
+  lsModiBinden();
 }
 function lsFreigabeSchliessen() {
   const d = document.getElementById("lsfg");
@@ -6146,32 +6320,6 @@ function renderLehrerHub() {
   if (typeof bmChromeMitteSetzen === "function") bmChromeMitteSetzen("");
   const klassen = LS_KLASSEN.klassen();
   const edit = S.lehrerUmbenennenId || "";
-  const modi = `<div class="ls-modi-start" id="ls-modi">
-      <button type="button" class="ls-karte ls-modus" id="ls-quick">
-        <span id="ls-modus-solo" hidden></span>
-        ${lsSvgPlay()}
-        <h2>Lehrgerät solo</h2>
-        <p class="ls-erkl">Ohne Schülergeräte – nur dieses Gerät, Tafel oder Beamer.</p>
-      </button>
-      <button type="button" class="ls-karte ls-modus ls-gemein" id="ls-gemein">
-        <span id="ls-modus-gemein" hidden></span>
-        ${lsSvgGemein()}
-        <h2>Gemeinsam üben</h2>
-        <p class="ls-erkl">Ein Geschäftsfall für alle, am Beamer und auf den Schülergeräten.</p>
-      </button>
-      <button type="button" class="ls-karte ls-modus ls-tempo" id="ls-tempo">
-        <span id="ls-modus-tempo" hidden></span>
-        ${lsSvgTempo()}
-        <h2>Im eigenen Tempo üben</h2>
-        <p class="ls-erkl">Du gibst Themen vor, jede(r) arbeitet in eigenem Tempo.</p>
-      </button>
-      <button type="button" class="ls-karte ls-modus ls-lzk" id="ls-lzk">
-        <span id="ls-modus-lzk" hidden></span>
-        ${lsSvgLzk()}
-        <h2>Lernzielkontrolle</h2>
-        <p class="ls-erkl">Drei Geschäftsfälle mit Beleg, Punkte je Fall, ohne Musterlösung.</p>
-      </button>
-    </div>`;
   const fort = (typeof bmStundeOffen === "function" && bmStundeOffen())
     ? (() => { const k = typeof bmStundeKurz === "function" ? bmStundeKurz() : { meta: "" }; return `<button type="button" class="ls-fortsetzen" id="ls-fortsetzen"><span class="ls-fort-titel">Stunde fortsetzen</span><span class="ls-fort-meta">${esc(k.meta || "")}</span></button>`; })()
     : "";
@@ -6220,13 +6368,11 @@ function renderLehrerHub() {
   app().innerHTML = `<div id="lehrerstart">
     <div class="ls-kopf">
       <h1>Buchungstrainer</h1>
-      ${lsHubHtml()}
-      <p class="ls-lead" id="ls-hub-lead">${esc(lsHubLeadText())}</p>
       ${fort}
     </div>
     ${grat}
     ${typeof window !== "undefined" && window.LS_KONTO && LS_KONTO.html ? LS_KONTO.html() : ""}
-    ${modi}
+    <div class="ls-hub-inhalt" id="ls-hub-inhalt">${lsHubInhaltHtml()}</div>
     <section class="ls-verlauf" id="ls-verlauf">
       <h2>Verlauf</h2>
       ${datalist}
@@ -6241,25 +6387,6 @@ function renderLehrerHub() {
   lsHubLaden(false);
   if (zeigeGrat) lsKonfetti(document.getElementById("ls-gratulation"));
   if (typeof lsVerlaufScrollbalken === "function") lsVerlaufScrollbalken();
-  const geheThemen = modus => {
-    const run = () => {
-      S.lehrerModus = modus;
-      S.lehrerScreen = "themen";
-      S.lsKlasse = modus === "solo" ? undefined : lsKlasseVorwahl();   // neue Stunde: oben gewählte Klasse, sonst im nächsten Schritt wählen (nicht bei „Lehrgerät solo“)
-      S.lehrerKlasseId = null;
-      S.lehrerZahl = null;
-      S.lsZeigeGratulation = false;
-      S.lehrerThemen = [];
-      S.lsLosHinweis = "";
-      renderStart();
-    };
-    if (typeof bmWennNeueStunde === "function") bmWennNeueStunde(run);
-    else run();
-  };
-  const s = document.getElementById("ls-quick"); if (s) s.onclick = () => geheThemen("solo");
-  const g = document.getElementById("ls-gemein"); if (g) g.onclick = () => geheThemen("live");
-  const tp = document.getElementById("ls-tempo"); if (tp) tp.onclick = () => geheThemen("tempo");
-  const lz = document.getElementById("ls-lzk"); if (lz) lz.onclick = () => geheThemen("lzk");
   const fs = document.getElementById("ls-fortsetzen");
   if (fs && typeof bmStundeFortsetzen === "function") fs.onclick = () => bmStundeFortsetzen();
   if (window.LS_KONTO && typeof LS_KONTO.bind === "function") LS_KONTO.bind();
@@ -6724,14 +6851,14 @@ function renderEinheit() {
 /* Hausübung der Klasse (Lehrer-Modus, Update 8): Stand und Rückmeldung je Geräteplatz, ohne Namen */
 function lebHueFehler(f) {
   const m = document.getElementById("leb-hue-msg"); if (!m) return;
-  if (f === "nicht_unterstuetzt") { S.lsEinheit && (S.lsEinheit.hueKlasse = "nicht_unterstuetzt"); renderEinheit(); const m2 = document.getElementById("leb-hue-msg"); if (m2) { m2.hidden = false; m2.textContent = "Der Lizenzserver kann Hausübungen über den Klassencode noch nicht. Nutze Link oder QR-Code."; } return; }
+  if (f === "nicht_unterstuetzt") { const kh = S.lehrerScreen === "klassen-hue" && S.lsKH; if (kh) { kh.hueKlasse = "nicht_unterstuetzt"; renderKlasseHue(); } else { S.lsEinheit && (S.lsEinheit.hueKlasse = "nicht_unterstuetzt"); renderEinheit(); } const m2 = document.getElementById("leb-hue-msg"); if (m2) { m2.hidden = false; m2.textContent = "Der Lizenzserver kann Hausübungen über den Klassencode noch nicht. Nutze Link oder QR-Code."; } return; }
   m.hidden = false;
   m.textContent = f === "nicht_verfuegbar" ? "Keine Verbindung zum Lizenzserver. Bitte versuch es gleich noch einmal." : f === "klasse_unbekannt" ? "Diese Klasse gibt es auf dem Lizenzserver nicht mehr." : "Das hat nicht geklappt. Bitte melde dich auf der Lizenzseite neu an.";
 }
 async function lebHueRueck(se, info) {
   const z = document.getElementById("leb-hue-rueck"); if (!z) return;
   const r = await LS_KW.hausuebungErgebnisse(+se.klasse.id);
-  if (S.lsEinheit !== se || !document.getElementById("leb-hue-rueck")) return;
+  if ((S.lsEinheit !== se && S.lsKH !== se) || !document.getElementById("leb-hue-rueck")) return;
   if (!r.ok) { z.innerHTML = ""; return lebHueFehler(r.fehler); }
   const h = r.hausuebung, erg = Array.isArray(r.ergebnisse) ? r.ergebnisse : [];
   const datum = d => { const t = String(d || "").split("-"); return t.length === 3 ? `${+t[2]}.${+t[1]}.` : ""; };
@@ -6755,6 +6882,82 @@ async function lebHueRueck(se, info) {
   };
 }
 
+/* ---------- Hausübung der Klasse (Klassenansicht): beliebige Themen, Rückmeldung je Platz ohne Namen (Update 8), sonst Link und QR-Code ---------- */
+function lsKlasseHueOeffnen(klasse) {
+  S.lsKH = { klasse, hue: null, name: "Hausübung", themen: [], n: 3 };
+  S.lehrerScreen = "klassen-hue";
+  renderKlasseHue();
+}
+function renderKlasseHue() {
+  const se = S.lsKH; if (!se) { S.lehrerScreen = "hub"; return renderLehrerHub(); }
+  lsSetHubClass(true);
+  if (typeof bmChromeMitteSetzen === "function") bmChromeMitteSetzen("");
+  const klHue = !!(window.LS_KW && LS_KW.angemeldet() && Number.isInteger(+se.klasse.id) && se.hueKlasse !== "nicht_unterstuetzt");
+  const h = se.hue || { n: se.n, themen: se.themen, link: "" };
+  const stufen = (typeof QS_STUFEN !== "undefined" ? QS_STUFEN.slice().sort((a, b) => a.reihenfolge - b.reihenfolge) : [{ id: "", titel: "Themen" }]).map(st => {
+    const l = LEB_THEMEN().filter(k => !st.id || k.stufe === st.id);
+    if (!l.length) return "";
+    return `<div class="ls-kh-stufe"><h3>${esc(st.titel)}</h3>${l.map(t => `<label><input type="checkbox" name="leb-hue-thema" value="${esc(t.id)}"${h.themen.indexOf(t.id) >= 0 ? " checked" : ""}> ${esc(t.titel)}</label>`).join("")}</div>`;
+  }).join("");
+  app().innerHTML = `<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh">
+    <div class="ls-kopf"><h1>Hausübung</h1><p class="ls-lead">Klasse ${esc(se.klasse.name)}</p>
+      <div class="leb-aktionen"><button type="button" class="btn" id="ls-kh-zurueck">Zurück zur Klasse</button></div></div>
+    <section class="leb-karte leb-hue" id="leb-hue">
+      ${klHue ? `<div class="leb-hue-rueck" id="leb-hue-rueck" aria-live="polite"><p class="ls-mini-hinweis">Hausübung der Klasse wird geladen …</p></div>` : ""}
+      <h2>Neue Hausübung</h2>
+      <p class="ls-mini-hinweis">Die Hausübung erscheint im Buchungstrainer als eigener Auftrag, getrennt vom freien Üben. Sterne wie beim Üben.
+        ${klHue ? `Gibst du sie der Klasse ${esc(se.klasse.name)}, bekommen sie alle Geräte der Klasse. Du siehst je Platz-Nummer Sterne und richtige Belege, keine Namen. Eine neue Hausübung ersetzt die alte samt Ergebnissen. Ergebnisse werden nach 30 Tagen gelöscht.` : ""}
+        Über Link oder QR-Code wird nichts an dich zurückgemeldet.</p>
+      <div class="leb-hue-form">
+        <label for="leb-hue-name">Name</label><input id="leb-hue-name" maxlength="40" value="${esc(se.name)}" autocomplete="off" spellcheck="false">
+        <label for="leb-hue-n">Wie viele Belege?</label><input type="number" id="leb-hue-n" min="1" max="10" step="1" value="${h.n}" inputmode="numeric">
+        <fieldset class="leb-hue-themen ls-kh-themen"><legend>Erlaubte Themen</legend>${stufen}</fieldset>
+        ${klHue ? `<button type="button" class="btn primary" id="leb-hue-klasse">Der Klasse ${esc(se.klasse.name)} geben</button>` : ""}
+        <button type="button" class="btn${klHue ? "" : " primary"}" id="leb-hue-link">${klHue ? "Nur Link und QR-Code" : "Hausübung erstellen"}</button></div>
+      <p class="ls-fehler" id="leb-hue-msg" role="alert" hidden></p>
+      ${h.link ? `<div class="leb-hue-ergebnis" id="leb-hue-ergebnis">${lsQrBild(h.link) ? `<img class="leb-hue-qr" id="leb-hue-qr" alt="QR-Code zur Hausübung" src="${lsQrBild(h.link)}">` : ""}
+        <div><p><b>${h.n} ${h.n === 1 ? "Beleg" : "Belege"}</b> aus ${esc(h.themen.map(lebTitel).join(", "))}</p>
+        <input class="leb-hue-url" id="leb-hue-url" readonly value="${esc(h.link)}" aria-label="Link zur Hausübung">
+        <button type="button" class="btn" id="leb-hue-kopieren">Link kopieren</button><span class="ls-mini-hinweis" id="leb-hue-kopiert" role="status"></span></div></div>` : ""}
+    </section>
+  </div>`;
+  const $i = id => document.getElementById(id);
+  $i("ls-kh-zurueck").onclick = () => { S.lsKH = null; S.lehrerScreen = "hub"; renderLehrerHub(); };
+  const wahl = () => {
+    se.name = String($i("leb-hue-name").value || "").replace(/\s+/g, " ").trim().slice(0, 40) || "Hausübung";
+    se.n = Math.max(1, Math.min(10, parseInt($i("leb-hue-n").value, 10) || 0));
+    se.themen = [...app().querySelectorAll('input[name="leb-hue-thema"]:checked')].map(x => x.value);
+    const m = $i("leb-hue-msg");
+    if (!se.themen.length) { m.hidden = false; m.textContent = "Wähle mindestens ein Thema für die Hausübung."; return null; }
+    m.hidden = true; return { n: se.n, themen: se.themen.slice(), titel: se.name };
+  };
+  $i("leb-hue-link").onclick = () => {
+    const w = wahl(); if (!w) return;
+    se.hue = { n: w.n, themen: w.themen, link: lsHueLink(w.n, w.themen, w.titel) };
+    renderKlasseHue();
+    const z = $i("leb-hue-ergebnis"); if (z) z.scrollIntoView({ block: "center" });
+  };
+  if ($i("leb-hue-klasse")) $i("leb-hue-klasse").onclick = async () => {
+    const w = wahl(); if (!w) return;
+    const b = $i("leb-hue-klasse"); b.textContent = "Wird gesendet …";
+    const r = await LS_KW.hausuebungSetzen(+se.klasse.id, w);
+    if (S.lsKH !== se) return;
+    b.textContent = `Der Klasse ${se.klasse.name} geben`;
+    if (!r.ok) return lebHueFehler(r.fehler);
+    lebHueRueck(se, "Die Hausübung ist bei der Klasse. Die Geräte bekommen sie beim nächsten Öffnen des Buchungstrainers (spätestens nach einer Minute).");
+    const z = $i("leb-hue-rueck"); if (z) z.scrollIntoView({ block: "start" });
+  };
+  if ($i("leb-hue-rueck")) lebHueRueck(se, "");
+  const ko = $i("leb-hue-kopieren");
+  if (ko) ko.onclick = () => {
+    const f = $i("leb-hue-url"), t = $i("leb-hue-kopiert");
+    const ok = () => { t.textContent = "Link kopiert."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(f.value).then(ok, () => { f.select(); t.textContent = "Link markiert. Mit Strg+C kopieren."; });
+    else { f.select(); t.textContent = "Link markiert. Mit Strg+C kopieren."; }
+  };
+  if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
+}
+
 /* ===== Klassenwahl vor „Gemeinsam üben“, „Im eigenen Tempo üben“ und „Lernzielkontrolle“ (klassenwahl.js) =====
    Die Lehrkraft wählt eine IHRER Klassen von der Lizenzseite (strikt getrennt: der Lizenzserver liefert nur die Klassen des eigenen Zugangs).
    Genau eine Klasse: vorausgewählt, wechselbar. Keine Klasse: eigener Bildschirm mit „Klasse anlegen“ oder „Solo starten“ (gleichwertig).
@@ -6764,13 +6967,14 @@ function lsKlasseDerStunde(sitz) {
   return S.lsKlasse ? { id: S.lsKlasse.id, name: S.lsKlasse.name, status: "binde" } : null;
 }
 function lsKlassenKarteHtml(kl) {
-  const code = window.LS_KW ? LS_KW.klassencode(S.lsKlasse && S.lsKlasse.id === kl.id ? S.lsKlasse : kl) : "";
+  const code = lsKlassenCode(S.lsKlasse && S.lsKlasse.id === kl.id ? S.lsKlasse : kl);
+  const qr = code ? lsEinstiegQr(code) : "";
+  const kaputt = kl.status === "nicht_unterstuetzt" || kl.status === "fehler";
   return `<aside class="ls-code-karte" id="ls-live-code"><div class="lk-klein">Klasse</div><p class="ls-klasse-name" id="ls-klasse-name">${esc(kl.name)}</p>
-    <p class="ls-mini-hinweis" id="ls-klasse-hinweis">Nur Geräte dieser Klasse machen mit. Sie sehen die Stunde auf ihrer Startseite, ohne Code.</p>
-    ${code ? `<p class="ls-mini-hinweis" id="ls-klasse-code">Neues Gerät in der Klasse? Klassencode <b>${esc(code)}</b> einmal eingeben.</p>` : ""}
-    <p class="ls-mini-hinweis" role="status" id="ls-klasse-status">${kl.status === "gebunden" ? "Die Klasse ist verbunden." : "Die Klasse wird verbunden …"}</p>
-    ${window.LIVE && LIVE.sitzung && LIVE.sitzung.code ? `<button type="button" class="ls-person-knopf" id="ls-person">Person der Klasse hinzufügen</button>` : ""}
-    <button type="button" class="linkbtn" id="ls-klasse-wechseln">Klasse wechseln</button></aside>`;
+    ${code ? `<div class="lk-klein">Klassencode</div><div class="lk-code" id="ls-klasse-code">${esc(code)}</div>${qr ? `<img class="ls-klasse-qr" id="ls-klasse-qr" alt="QR-Code zum Einsteigen in die Klasse ${esc(kl.name)}" src="${qr}">` : ""}` : ""}
+    <p class="ls-mini-hinweis" id="ls-klasse-hinweis">Wer in der Klasse ist, sieht die Stunde auf der Startseite und tippt auf „Mitmachen“.${code ? " Neue Geräte geben den Klassencode ein oder scannen den QR-Code." : ""}</p>
+    <p class="ls-mini-hinweis" role="status" id="ls-klasse-status">${kl.status === "gebunden" ? "Die Live-Stunde ist für die Klasse offen." : kaputt ? "Die Live-Stunde konnte nicht für die Klasse geöffnet werden." : "Die Live-Stunde wird für die Klasse geöffnet …"}</p>
+    ${kaputt ? `<button type="button" class="ls-person-knopf" id="ls-klasse-nochmal">Nochmal versuchen</button>` : ""}</aside>`;
 }
 function lsKlassenwahlStart(modus, wechseln, danach) {
   S.lehrerModus = modus;
@@ -6998,12 +7202,12 @@ function renderKlassenScreen() {
 }
 
 
-/* Rückweg von der Lizenzseite (beamer.html?lsmodus=live|tempo|lzk): direkt zur Klassenwahl des Modus */
+/* Rückweg von der Lizenzseite (beamer.html?lsmodus=live|tempo|lzk): Startseite mit der Klassenansicht (Modi gibt es nur in der Klasse) */
 window.addEventListener("load", () => {
   let m = "";
   try { const u = new URL(location.href); m = u.searchParams.get("lsmodus") || ""; if (m) { u.searchParams.delete("lsmodus"); history.replaceState({}, "", u.pathname + u.search + u.hash); } } catch (e) { m = ""; }
   if (!["live", "tempo", "lzk"].includes(m)) return;
-  setTimeout(() => { if (document.body.classList.contains("ls-hub") && (!S.lehrerScreen || S.lehrerScreen === "hub")) { S.lsKlasse = undefined; lsKlassenwahlStart(m); } }, 0);
+  setTimeout(() => { if (document.body.classList.contains("ls-hub") && (!S.lehrerScreen || S.lehrerScreen === "hub")) { LS_HUB.t = 0; lsHubLaden(true); } }, 0);
 });
 renderStart = function () {
   const sc = S.lehrerScreen || "hub";
@@ -7014,6 +7218,7 @@ renderStart = function () {
   if (sc === "klassenwahl") return renderKlassenwahl();
   if (sc === "einheit") return renderEinheit();
   if (sc === "einheit-bauen") return renderEinheitBauen();
+  if (sc === "klassen-hue") return renderKlasseHue();
   if (sc === "liste") return renderKlassenListe();
   if (sc === "anlegen") return renderKlasseAnlegen();
   return renderLehrerHub();
@@ -12004,9 +12209,9 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
 
 <script>
 /* ===== LIVE-LEHRERANSICHT v2 (Variante B, Stufe C) =====
-   Lehrkraft erzeugt Klassencode (sitzung.php), Schüler treten mit frei gewähltem Namen bei. Die Lehrkraft gibt den Fall vor,
-   der Beamer zeigt ihn groß, die Schüler-Apps holen ihn per Polling. klasse.php alle 2,5 s mit ETag/304; Schlüssel nur im Header X-Lk-Token.
-   Netzwerk erst nach Klick auf „Klassencode erzeugen“. */
+   Die Lehrkraft startet die Live-Stunde in ihrer Klasse (sitzung.php legt sie an, der Lizenzserver bindet sie an die Klasse). Geräte der Klasse
+   sehen sie auf der Startseite und machen mit einem Nickname mit. Die Lehrkraft gibt den Fall vor, der Beamer zeigt ihn groß, die Schüler-Apps
+   holen ihn per Polling. klasse.php alle 2,5 s mit ETag/304; Schlüssel nur im Header X-Lk-Token. Netzwerk erst, wenn die Lehrkraft einen Modus startet. */
 (function (global) {
   const C = (typeof CONFIG === "object" && CONFIG.klassenLive && CONFIG.klassenLive.aktiv && CONFIG.klassenLive.server) ? CONFIG.klassenLive : null;
   if (!C) { if (typeof lsTabWaechter === "function") try { lsTabWaechter(); } catch (e) {} return; }
@@ -12023,7 +12228,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
   const merkenRoh = () => { try { sitz ? sessionStorage.setItem(KEY, JSON.stringify(sitz)) : sessionStorage.removeItem(KEY); } catch (x) { } };
   const merken = () => { merkenRoh(); klasseBinden(); };
   /* Live-Stunde an die gewählte Klasse binden (klassenwahl.js, Lizenzserver Update 7). Nur Schülergeräte dieser Klasse bekommen die Stunde
-     beim Check-in angeboten; Code und QR-Code werden dann nicht gezeigt. Server ohne Update 7: Code und QR-Code wie bisher. */
+     beim Check-in angeboten. Gezeigt werden nur Klasse, Klassencode (8 Zeichen) und QR-Code der Klasse, nie der interne Code der Live-Stunde. */
   let gebunden = (sitz && sitz.klasse && sitz.klasse.status === "gebunden") ? { id: sitz.klasse.id, code: sitz.code } : null, bindet = false;
   const klasseOk = () => !!(sitz && sitz.klasse && sitz.klasse.status !== "nicht_unterstuetzt" && sitz.klasse.status !== "fehler");
   function klasseBinden() {
@@ -12043,6 +12248,11 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
       if (!ov().hidden) render();
     });
   }
+  /* Einstieg immer über die Klasse: 8-stelliger Klassencode und Link mit ?klasse=… (der interne Code der Live-Stunde wird nie gezeigt) */
+  function kcode() { return sitz && sitz.klasse && typeof lsKlassenCode === "function" ? lsKlassenCode(sitz.klasse) : ""; }
+  function kqr() { const c = kcode(); return c && typeof lsEinstiegQr === "function" ? lsEinstiegQr(c) : ""; }
+  function kurl() { const c = kcode(); return c && typeof lsEinstiegUrl === "function" ? lsEinstiegUrl(c) : ""; }
+  function klasseNeuBinden() { if (sitz && sitz.klasse) { sitz.klasse.status = "binde"; merken(); } }
   function klasseSetzen(k) {
     if (!sitz || !sitz.code || !k) return;
     if (sitz.klasse && sitz.klasse.id === k.id) return;
@@ -12052,7 +12262,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
 
   function ov() {
     let o = document.getElementById("lkov");
-    if (!o) { o = document.createElement("div"); o.id = "lkov"; o.hidden = true; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Klassencode"); document.body.appendChild(o); }
+    if (!o) { o = document.createElement("div"); o.id = "lkov"; o.hidden = true; o.setAttribute("role", "dialog"); o.setAttribute("aria-label", "Live-Stunde"); document.body.appendChild(o); }
     return o;
   }
   function bar() {
@@ -12257,8 +12467,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     const endeKnopf = daten && daten.offen === false ? "" : `<button type="button" class="lk-b" id="lkende">${e(endeText)}</button>`;
     const stand = daten && daten.offen === false ? `<span class="lk-kopf-stand" id="lkstand">${e(standText)}</span>` : "";
     const codeImKopf = !!(opt.code && !opt.keinKopfCode);
-    const codeHtml = !codeImKopf ? "" : klasseOk() ? `<div class="lk-kopf-code"><span class="lk-code-label">Klasse</span><strong class="lk-kopf-codewert">${e(sitz.klasse.name)}</strong></div>`
-      : `<div class="lk-kopf-code"><span class="lk-code-label">Klassencode</span><strong class="lk-kopf-codewert">${e(opt.code)}</strong></div>`;
+    const codeHtml = !codeImKopf || !(sitz && sitz.klasse) ? "" : `<div class="lk-kopf-code"><span class="lk-code-label">Klasse</span><strong class="lk-kopf-codewert">${e(sitz.klasse.name)}</strong></div>`;
     const hinweis = opt.hinweis ? `<span class="lk-hint">${e(opt.hinweis)}</span>` : "";
     const zusatzRoh = String(opt.titelZusatz || "").trim(), titelRoh = String(titel || "").trim();
     const modusNamen = ["gemeinsam üben", "lernzielkontrolle", "im eigenen tempo", "im eigenen tempo üben", "lehrgerät solo", "übung"];
@@ -12271,7 +12480,8 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
   function binden(o) {
     const k = (id, f) => { const b = o.querySelector(id); if (b) b.onclick = f; };
     k("#lkzu", schliessen);
-    o.querySelectorAll("[data-lkperson]").forEach(x => { x.onclick = zeigePerson; });
+    o.querySelectorAll("[data-lkperson]").forEach(x => { x.onclick = () => zeigeQrGross(); });
+    k("#lkklnochmal", () => { klasseNeuBinden(); render(); });
     k("#lktabknopf", () => { ansicht = "tabelle"; render(); });
     k("#lkstunde", () => { ansicht = "stundenstatistik"; render(); });
     k("#lkzurloes", () => { ansicht = "statistik"; render(); });
@@ -12291,15 +12501,13 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
   function render() {
     const o = ov();
     if (!sitz) {
-      wahlFaelle = aktuelleAuswahl().slice(0, 40);
-      o.innerHTML = `<div class="lk-kopf"><h2>Klassencode</h2><span class="sp"></span><button type="button" class="lk-b" id="lkzu">Schließen</button></div>
-        <div class="lk-setup lk-karte" id="lksetup"><h3 style="margin-top:0">Klassencode erzeugen</h3>
-          <p class="lk-klein">Die Schülerinnen und Schüler öffnen den Buchungstrainer (QR-Code), geben den Code ein und denken sich einen Namen aus. Du gibst die Fälle der Reihe nach vor. Daten werden spätestens nach 30 Tagen automatisch gelöscht.</p>
-          <p>${wahlFaelle.length ? `Geplante Fälle (aktuelle Auswahl, ${wahlFaelle.length}):<br><span class="lk-klein">${e(wahlFaelle.join(", "))}</span>` : `<span class="lk-msg">Zuerst auf der Startseite Aufgaben wählen, dann hier den Code erzeugen.</span>`}</p>
-          <button type="button" class="lk-b prim" id="lkneu" ${wahlFaelle.length ? "" : "disabled"}>Klassencode erzeugen</button>
+      o.innerHTML = `<div class="lk-kopf"><h2>Live-Stunde</h2><span class="sp"></span><button type="button" class="lk-b" id="lkzu">Schließen</button></div>
+        <div class="lk-setup lk-karte" id="lksetup"><h3 style="margin-top:0">Live-Stunden starten in der Klasse</h3>
+          <p class="lk-klein">Tippe auf der Startseite oben auf deine Klasse und wähle dort „Gemeinsam üben“, „Im eigenen Tempo üben“ oder „Lernzielkontrolle“.</p>
+          <button type="button" class="lk-b prim" id="lkzurstart">Zur Startseite</button>
           <div class="lk-msg" id="lkmsg">${e(fehlerMsg)}</div></div>`;
       o.querySelector("#lkzu").onclick = schliessen;
-      o.querySelector("#lkneu").onclick = anlegen;
+      o.querySelector("#lkzurstart").onclick = () => { schliessen(); if (typeof S === "object") { S.lehrerScreen = "hub"; try { S.cur = null; } catch (x) { } } if (typeof renderStart === "function") renderStart(); };
       return;
     }
     const tn = (daten && daten.teilnehmer) || [];
@@ -12308,10 +12516,8 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     if (ansicht === "tabelle") return renderTabelle(o, tn);
     if (ansicht === "statistik" && daten) return renderStatistik(o);
     if (ansicht === "stundenstatistik" && daten) return renderStundenStatistik(o);
-    const url = schuelerUrl(sitz.code);
     o.innerHTML = kopf("Gemeinsam üben", daten ? `${(daten.faelle || []).length} von ${plan().length} Fällen` : "verbinde …", { titelZusatz: sitz.titel, keinKopfCode: true }) + `
-      <div class="lk-lobby" id="lklobby">${klasseOk() ? klassenKarte() : `<div class="lk-karte" id="lkcodekarte"><div class="lk-klein" style="text-align:center">Klassencode</div><div class="lk-code" id="lkcode">${e(sitz.code)}</div>
-          ${sitz.qr ? `<img class="lk-qr" id="lkqr" alt="QR-Code zum Buchungstrainer mit Klassencode ${e(sitz.code)}" src="${sitz.qr}">` : ""}<div class="lk-url">${e(url)}</div></div>`}
+      <div class="lk-lobby" id="lklobby">${klassenKarte()}
         <div><div class="lk-dabei" id="lkdabei">${tn.length ? `${tn.length} ${tn.length === 1 ? "ist" : "sind"} dabei` : "Warte auf die Klasse …"}</div>
           <div class="lk-chips" id="lkchips">${tn.map(n => `<span class="lk-chip ${bekannt && !bekannt.has(n) ? "neu" : ""}"><span class="emo" aria-hidden="true">${emoji(n)}</span>${e(n)}</span>`).join("")}</div>
           <div class="lk-weiter">${weiterKnopf(true)}</div><div class="lk-msg" id="lkmsg">${e(fehlerMsg)}</div></div></div>`;
@@ -12372,7 +12578,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
   }
   function renderTabelle(o, tn) {
     const z = zellen(daten || {}), faelle = (daten && daten.faelle) || [];
-    let t = `<div class="lk-leer" id="lkleer"><p class="lk-leer-titel">Noch niemand dabei.</p><p class="lk-leer-text">Die Schüler öffnen den Buchungstrainer und geben den Klassencode ein.</p></div>`;
+    let t = `<div class="lk-leer" id="lkleer"><p class="lk-leer-titel">Noch niemand dabei.</p><p class="lk-leer-text">Die Geräte der Klasse sehen die Stunde auf ihrer Startseite und tippen auf „Mitmachen“.</p></div>`;
     if (tn.length) {
       t = `<div class="lk-tabwrap"><table class="lk-tab" id="lktab"><thead><tr><th>Name</th>${faelle.map((f, i) => `<th class="${f === daten.aktuell ? "akt" : ""}" title="${e(f)}">${i + 1}. ${e(f)}</th>`).join("")}<th>geschafft</th></tr></thead><tbody>`
         + tn.map(n => { let sum = 0; const cells = faelle.map(f => { const c = z[n + "|" + f]; if (!c) return `<td></td>`;
@@ -12386,41 +12592,31 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     binden(o);
   }
   function klassenKarte() {
-    const kc = window.LS_KW ? LS_KW.klassencode(typeof S === "object" && S.lsKlasse && S.lsKlasse.id === sitz.klasse.id ? S.lsKlasse : sitz.klasse) : "";
-    return `<div class="lk-karte" id="lkklassenkarte"><div class="lk-klein" style="text-align:center">Klasse</div><div class="lk-code" id="lkklasse">${e(sitz.klasse.name)}</div>
-      <p class="lk-klein" style="text-align:center" id="lkklassehinweis">Nur Geräte dieser Klasse machen mit. Sie sehen die Stunde auf ihrer Startseite. Es ist kein Code nötig.</p>
-      ${kc ? `<p class="lk-klein" style="text-align:center" id="lkklassecode">Neues Gerät? Einmal den Klassencode <b>${e(kc)}</b> eingeben.</p>` : ""}
-      <p style="text-align:center;margin:10px 0 0"><button type="button" class="lk-b" id="lkperson" data-lkperson="1">Person der Klasse hinzufügen</button></p></div>`;
+    const k = sitz && sitz.klasse;
+    if (!k) return `<div class="lk-karte" id="lkklassenkarte"><p class="lk-klein" style="text-align:center">Diese Stunde gehört zu keiner Klasse. Beende sie und starte sie in deiner Klasse.</p></div>`;
+    const kc = kcode(), qr = kqr();
+    const kaputt = !klasseOk();
+    return `<div class="lk-karte" id="lkklassenkarte"><div class="lk-klein" style="text-align:center">Klasse</div><div class="lk-code lk-klassenname" id="lkklasse">${e(k.name)}</div>
+      ${kc ? `<div class="lk-klein" style="text-align:center">Klassencode</div><div class="lk-code" id="lkklassecode">${e(kc)}</div>${qr ? `<img class="lk-qr" id="lkqr" alt="QR-Code zum Einsteigen in die Klasse ${e(k.name)}" src="${qr}">` : ""}<div class="lk-url">${e(kurl())}</div>` : ""}
+      <p class="lk-klein" style="text-align:center" id="lkklassehinweis">${kaputt ? "Die Live-Stunde konnte nicht für die Klasse geöffnet werden." : "Wer in der Klasse ist, sieht die Stunde auf der Startseite und tippt auf „Mitmachen“."}${kc && !kaputt ? " Neue Geräte geben den Klassencode ein oder scannen den QR-Code." : ""}</p>
+      ${kaputt ? `<p style="text-align:center;margin:10px 0 0"><button type="button" class="lk-b prim" id="lkklnochmal">Nochmal versuchen</button></p>` : ""}</div>`;
   }
   function codeLeisteHtml() {
-    if (!sitz || !sitz.code) return "";
-    if (klasseOk()) return `<span class="lk-code-leiste"><span class="lk-code-oben"><span class="lk-code-label">Klasse</span><strong class="lk-code-wert" id="lkbarcode">${e(sitz.klasse.name)}</strong></span><button type="button" class="lk-b" id="lkpersonbar" data-lkperson="1">Person der Klasse hinzufügen</button></span>`;
-    if (!sitz.qr) {
-      try { sitz.qr = qrBild(schuelerUrl(sitz.code)); } catch (x) { sitz.qr = ""; }
-    }
-    const qr = sitz.qr
-      ? `<button type="button" class="lk-qr-klein" id="lkqrklein" aria-label="QR-Code zum Einstieg vergrößern"><img alt="" width="40" height="40" src="${sitz.qr}"></button>`
-      : "";
-    return `<span class="lk-code-leiste">
-      ${qr}
-      <span class="lk-code-oben"><span class="lk-code-label">Klassencode</span><strong class="lk-code-wert" id="lkbarcode">${e(sitz.code)}</strong></span>
-    </span>`;
+    if (!sitz || !sitz.klasse) return "";
+    const kc = kcode(), qr = kqr();
+    const qrKnopf = qr ? `<button type="button" class="lk-qr-klein" id="lkqrklein" aria-label="Klassencode und QR-Code groß zeigen"><img alt="" width="40" height="40" src="${qr}"></button>` : "";
+    return `<span class="lk-code-leiste">${qrKnopf}<span class="lk-code-oben"><span class="lk-code-label">Klasse ${e(sitz.klasse.name)}</span><strong class="lk-code-wert" id="lkbarcode">${e(kc || sitz.klasse.name)}</strong></span></span>`;
   }
   function bindQrKlein(root) {
     const b = (root || document).querySelector("#lkqrklein");
-    if (b) b.onclick = zeigeQrGross;
-    (root || document).querySelectorAll("[data-lkperson]").forEach(x => { x.onclick = zeigePerson; });
+    if (b) b.onclick = () => zeigeQrGross();
+    (root || document).querySelectorAll("[data-lkperson]").forEach(x => { x.onclick = () => zeigeQrGross(); });
   }
-  /* „Person der Klasse hinzufügen“ (nur Lehrkraft, beamer.html): In einer an eine Klasse gebundenen Stunde sind Live-Code und QR-Code
-     standardmäßig verborgen. Erst dieser Knopf zeigt sie, damit sich auch eine Person ohne Klassencode (neu, zu Gast) einklinken kann. */
-  const PERSON = { person: true };
-  function zeigePerson() { zeigeQrGross(PERSON); }
-  function zeigeQrGross(modus) {
-    const person = modus === PERSON;
-    if (!sitz || !sitz.code || (klasseOk() && !person)) return;
-    if (!sitz.qr) {
-      try { sitz.qr = qrBild(schuelerUrl(sitz.code)); } catch (x) { sitz.qr = ""; }
-    }
+  /* Klassencode und QR-Code der Klasse groß (nur Lehrkraft, beamer.html): für Geräte, die noch nicht in der Klasse sind */
+  function zeigeQrGross() {
+    const kc = kcode();
+    if (!sitz || !sitz.klasse || !kc) return;
+    const qr = kqr(), url = kurl();
     let o = document.getElementById("lkqrov");
     if (!o) {
       o = document.createElement("div");
@@ -12428,14 +12624,12 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
       o.setAttribute("role", "dialog");
       document.body.appendChild(o);
     }
-    o.setAttribute("aria-label", person ? "Person der Klasse hinzufügen: Live-Code und QR-Code" : "Klassencode und QR-Code zum Einstieg");
-    const url = schuelerUrl(sitz.code);
+    o.setAttribute("aria-label", "Klassencode und QR-Code zum Einsteigen");
     o.hidden = false;
     o.innerHTML = `<div class="lkqr-box">
-      ${person ? `<h2 class="lkqr-titel" style="margin:0 0 6px;font-size:20px">Person der Klasse hinzufügen</h2><p class="lkqr-url" style="margin:0 0 8px">Für Personen ohne Klassencode (neu in der Klasse, zu Gast): Code eingeben oder QR-Code scannen.</p>` : ""}
-      <p class="lk-code-label">${person ? "Live-Code" : "Klassencode"}</p>
-      <div class="lk-code-wert">${e(sitz.code)}</div>
-      ${sitz.qr ? `<img alt="QR-Code zum Buchungstrainer mit Klassencode ${e(sitz.code)}" src="${sitz.qr}">` : ""}
+      <p class="lk-code-label">Klasse ${e(sitz.klasse.name)} · Klassencode</p>
+      <div class="lk-code-wert">${e(kc)}</div>
+      ${qr ? `<img alt="QR-Code zum Einsteigen in die Klasse ${e(sitz.klasse.name)}" src="${qr}">` : ""}
       <p class="lkqr-url">${e(url)}</p>
       <button type="button" class="lk-b" id="lkqrzu">Schließen</button>
     </div>`;
@@ -12488,7 +12682,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
       const { r, j } = await post({ aktion: "neu" }, false);
       if (!r.ok || !j.ok) throw new Error(j.grund || r.status);
       sitz = { code: j.code, token: j.token, plan: wahlFaelle.slice(), qr: "" };
-      sitz.qr = qrBild(schuelerUrl(j.code));
+      sitz.qr = "";
       if (typeof lsStundeMerken === "function" && typeof LS_KLASSEN === "object" && LS_KLASSEN.aktive()) lsStundeMerken(sitz.plan, "live");
       merken(); daten = null; ansicht = "lobby"; bekannt = null; render(); poll();
     } catch (x) { fehlerMsg = "Server nicht erreichbar oder Fehler (" + (x.message || x) + ")."; render(); }
@@ -12601,7 +12795,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
       const sum = tn.reduce((s, n) => s + lzkPunkte(n, faelle, z), 0);
       schnittTxt = (Math.round(sum / tn.length * 10) / 10).toFixed(1).replace(".", ",") + " / " + maxP;
     }
-    let tabelle = `<p class="lk-klein" id="lkleer">Noch niemand dabei. ${klasseOk() ? `Die Geräte der Klasse ${e(sitz.klasse.name)} sehen die Stunde auf ihrer Startseite und geben einen Nickname ein.` : "Die Schüler öffnen den Buchungstrainer (QR-Code oder Klassencode) und geben einen Nickname ein."} Je Fall 3 Punkte, Tipp und falscher Versuch kosten 1 Punkt. Keine Musterlösung.</p>`;
+    let tabelle = `<p class="lk-klein" id="lkleer">Noch niemand dabei. ${klasseOk() ? `Die Geräte der Klasse ${e(sitz.klasse.name)} sehen die Stunde auf ihrer Startseite und geben einen Nickname ein.` : "Die Live-Stunde ist noch nicht für die Klasse offen."} Je Fall 3 Punkte, Tipp und falscher Versuch kosten 1 Punkt. Keine Musterlösung.</p>`;
     if (tn.length) {
       tabelle = `<table class="lk-schueler" id="lklzk-tab"><thead><tr><th>Nickname</th><th>Punkte</th>`
         + faelle.map((f, i) => `<th title="${e(f)}">Fall ${i + 1}<div class="lk-klein">${e(f)}</div></th>`).join("")
@@ -12620,8 +12814,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     }
     o.innerHTML = kopf("Lernzielkontrolle", daten ? `${tn.length} dabei` : "verbinde …", { titelZusatz: sitz.titel, keinKopfCode: true, ohneNav: true, endeText: "Auswertung beenden", standText: "Auswertung beendet" }) + `
       <div class="lk-tempo lk-lzk" id="lklzk">
-        <div><div class="lk-karte" id="lkcodekarte"><div class="lk-klein" style="text-align:center">Klassencode</div><div class="lk-code" id="lkcode">${e(sitz.code)}</div>
-          ${sitz.qr ? `<img class="lk-qr" id="lkqr" alt="QR-Code zum Buchungstrainer mit Klassencode ${e(sitz.code)}" src="${sitz.qr}">` : ""}<div class="lk-url">${e(url)}</div></div>
+        <div>${klassenKarte()}
           <div class="lk-dl">
             ${tn.length ? `<button type="button" class="lk-b prim" id="lkcsv">Excel (CSV)</button>
             <button type="button" class="lk-b" id="lkxlsx">Excel (XLSX)</button>` : ""}
@@ -12748,7 +12941,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     const offen = !(daten && daten.offen === false);
     const detail = sitz.detailName ? (by[sitz.detailName] || { name: sitz.detailName }) : null;
     const z = zellen(daten || {});
-    let tabelle = `<p class="lk-klein" id="lkleer">Noch niemand dabei. ${klasseOk() ? `Die Geräte der Klasse ${e(sitz.klasse.name)} sehen die Stunde auf ihrer Startseite und geben einen Nickname ein.` : "Die Schüler öffnen den Buchungstrainer (QR-Code oder Klassencode) und geben einen Nickname ein."} Alle beginnen mit demselben ersten Beleg, danach zufällige Reihenfolge.</p>`;
+    let tabelle = `<p class="lk-klein" id="lkleer">Noch niemand dabei. ${klasseOk() ? `Die Geräte der Klasse ${e(sitz.klasse.name)} sehen die Stunde auf ihrer Startseite und geben einen Nickname ein.` : "Die Live-Stunde ist noch nicht für die Klasse offen."} Alle beginnen mit demselben ersten Beleg, danach zufällige Reihenfolge.</p>`;
     if (tn.length) {
       tabelle = `<table class="lk-schueler" id="lktempo-tab"><thead><tr><th>Nickname</th><th>Erledigt</th><th>Fehlerquote</th><th>Aktueller Beleg</th></tr></thead><tbody>`
         + tn.map(n => {
@@ -12771,13 +12964,12 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     }
     o.innerHTML = kopf("Im eigenen Tempo", daten ? `${tn.length} dabei` : "verbinde …", { titelZusatz: sitz.titel, keinKopfCode: true, ohneNav: true, endeText: "Einheit beenden", standText: "Einheit beendet" }) + `
       <div class="lk-tempo" id="lktempo">
-        <div><div class="lk-karte" id="lkcodekarte"><div class="lk-klein" style="text-align:center">Klassencode</div><div class="lk-code" id="lkcode">${e(sitz.code)}</div>
-          ${sitz.qr ? `<img class="lk-qr" id="lkqr" alt="QR-Code zum Buchungstrainer mit Klassencode ${e(sitz.code)}" src="${sitz.qr}">` : ""}<div class="lk-url">${e(url)}</div></div>
+        <div>${klassenKarte()}
           <div class="lk-dl">
             ${tn.length ? `<button type="button" class="lk-b prim" id="lkcsv">Excel (CSV)</button>
             <button type="button" class="lk-b" id="lkxlsx">Excel (XLSX)</button>` : ""}
           </div>
-          <p class="lk-klein">Ergebnisse nur bis zum Ende der Einheit. Bitte vor dem Löschen herunterladen. Keine dauerhaften Schülerdaten, nur Nickname und Klassencode.</p>
+          <p class="lk-klein">Ergebnisse nur bis zum Ende der Einheit. Bitte vor dem Löschen herunterladen. Keine dauerhaften Schülerdaten, nur Nicknames.</p>
           <div class="lk-msg" id="lkmsg">${e(fehlerMsg)}</div>
         </div>
         <div><div class="lk-karte" id="lkfortschritt">${tabelle}
@@ -12810,7 +13002,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
       }
       if (!r.ok || !j.ok) throw new Error(j.grund || r.status);
       sitz = { code: j.code, token: j.token, plan: liste.slice(), qr: "", modus: istLzk ? "lzk" : (opts.modus === "tempo" ? "tempo" : "live"), titel: opts.titel || "", detailName: "", lzk: istLzk };
-      sitz.qr = qrBild(schuelerUrl(j.code));
+      sitz.qr = "";
       merken(); daten = null; bekannt = null;
       ansicht = istLzk ? "lzk" : (sitz.modus === "tempo" ? "tempo" : "lobby");
       ov().hidden = false; render(); poll();
@@ -12826,29 +13018,17 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
   }
   function schliessen() { ov().hidden = true; if (sitz && daten && daten.phase === "fall") ansicht = "fall"; renderBar(); }
   function knopfInhalt() {
-    if (!sitz || !sitz.code) {
-      return "<span class=\"lang\">Klassencode</span><span class=\"kurz\">Klassencode</span>";
-    }
-    if (klasseOk()) return "<span class=\"lk-code-oben\"><span class=\"lk-code-label\">Klasse</span><strong class=\"lk-code-wert\" id=\"bmlive-code\">" + e(sitz.klasse.name) + "</strong></span>";
-    if (!sitz.qr) {
-      try { sitz.qr = qrBild(schuelerUrl(sitz.code)); } catch (x) { sitz.qr = ""; }
-    }
-    const qr = sitz.qr
-      ? "<span class=\"lk-qr-klein\" id=\"bmlive-qr\" role=\"button\" tabindex=\"0\" aria-label=\"QR-Code zum Einstieg vergrößern\"><img alt=\"\" width=\"40\" height=\"40\" src=\"" + sitz.qr + "\"></span>"
-      : "";
-    return qr + "<span class=\"lk-code-oben\"><span class=\"lk-code-label\">Klassencode</span><strong class=\"lk-code-wert\" id=\"bmlive-code\">" + e(sitz.code) + "</strong></span>";
+    const kc = kcode();
+    return "<span class=\"lk-code-oben\"><span class=\"lk-code-label\">Klasse " + e(sitz.klasse.name) + "</span><strong class=\"lk-code-wert\" id=\"bmlive-code\">" + e(kc || sitz.klasse.name) + "</strong></span>";
   }
   function knopf() {
     const aufHub = (S.lehrerScreen === "themen" || S.lehrerScreen === "hub" || S.lehrerScreen === "gratulation" || S.lehrerScreen === "klasse" || document.getElementById("ls-themen"));
     const box = document.querySelector("#bmchrome-mitte .bm-wahl-aktionen, #startkarte .bm-wahl-aktionen");
     let b = document.getElementById("bmlive");
-    if (aufHub || !box) { if (b) b.remove(); return; }
+    if (aufHub || !box || !sitz || !sitz.code || !sitz.klasse) { if (b) b.remove(); return; }   // Live-Stunden nur über die Klasse
     if (!b) {
       b = document.createElement("button"); b.type = "button"; b.className = "btn bm-live-knopf"; b.id = "bmlive";
-      b.onclick = ev => {
-        if (ev.target.closest("#bmlive-qr")) { ev.preventDefault(); ev.stopPropagation(); zeigeQrGross(); return; }
-        oeffnen();
-      };
+      b.onclick = () => oeffnen();
       box.insertBefore(b, box.querySelector("#start"));
     }
     b.innerHTML = knopfInhalt();
@@ -12873,7 +13053,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
       const { r, j } = await post(body, false);
       if (!r.ok || !j.ok) throw new Error(j.grund || r.status);
       sitz = { code: j.code, token: j.token, plan: [], qr: "", modus: modus, titel: opts.titel || "", detailName: "", lzk: modus === "lzk", begonnen: false };
-      sitz.qr = qrBild(schuelerUrl(j.code));
+      sitz.qr = "";
       merken(); daten = null; bekannt = null;
       ansicht = modus === "lzk" ? "lzk" : (modus === "tempo" ? "tempo" : "lobby");
       ov().hidden = true;
@@ -12902,13 +13082,13 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
   function uebernehmen(neu) {
     if (!neu || !neu.code) return;
     sitz = neu;
-    if (sitz.qr == null) sitz.qr = qrBild(schuelerUrl(sitz.code));
+    if (sitz.qr == null) sitz.qr = "";
     merken();
     ansicht = sitz.modus === "lzk" ? "lzk" : (sitz.modus === "tempo" ? "tempo" : (ansicht || "lobby"));
     poll();
   }
 
-  global.LIVE = { personZeigen: zeigePerson, klasseSetzen, oeffnen, schliessen, starten, lobbyStarten, neuStarten, planSetzen, stoppen, uebernehmen, fallStat, fallWert, stundeWert, topFehler, fehlerSaetze, fehlerSatz, svgStapel, konfetti, hinweis: toast, get sitzung() { return sitz; }, get daten() { return daten; }, get ansicht() { return ansicht; } };
+  global.LIVE = { klassencodeZeigen: zeigeQrGross, klasseNeuBinden, klasseSetzen, oeffnen, schliessen, starten, lobbyStarten, neuStarten, planSetzen, stoppen, uebernehmen, fallStat, fallWert, stundeWert, topFehler, fehlerSaetze, fehlerSatz, svgStapel, konfetti, hinweis: toast, get sitzung() { return sitz; }, get daten() { return daten; }, get ansicht() { return ansicht; } };
   if (typeof lsTabWaechter === "function") try { lsTabWaechter(); } catch (e) {}
 })(window);
 </script>
