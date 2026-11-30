@@ -2708,9 +2708,10 @@ const FG = (() => {
 })();
 
 /* ---------- KLASSE-LIVE v2: Live-Klasse mit Klassencode und Nickname ----------
-   Die Box „Eine Live-Stunde läuft“ steht oben auf der Startseite, sobald die Klasse eine Live-Stunde hat. Wer schon einen Nickname hat, steigt automatisch ein; sonst einmal den Nickname eingeben. Die Lehrkraft gibt den Fall vor:
+   Den Nickname fragt die App gleich beim Einstieg über Klassencode oder QR-Code (ein kurzer Satz, gespeichert nur auf dem Gerät).
+   Läuft bereits eine Live-Stunde, steigt, wer den Nickname hat, automatisch ein; sonst erscheint dasselbe Formular. Die Lehrkraft gibt den Fall vor:
    die App fragt alle 3 s fall.php (ETag/304) und öffnet den Fall automatisch. Gesendet wird pro Prüfen nur: Code, Nickname,
-   Teilnahme-Schlüssel, Aufgaben-ID, Schritt, Fehlerart, geschafft. Code der Stunde (intern)/Nickname/Schlüssel liegen im localStorage (bis „Verlassen“ oder Stundenende). */
+   Teilnahme-Schlüssel, Aufgaben-ID, Schritt, Fehlerart, geschafft. Der Nickname liegt im localStorage ab dem Klasseneinstieg; Code der Stunde (intern) und Teilnahme-Schlüssel erst mit der Live-Stunde (bis „Verlassen“ oder Stundenende). */
 const KL = (() => {
   const C = (CONFIG.klassenLive && CONFIG.klassenLive.aktiv && CONFIG.klassenLive.server) ? CONFIG.klassenLive : null;
   const KEY = "buchungstrainer:klasse", NAME_KEY = "buchungstrainer:klasse-name", POLL_MS = 3000;
@@ -2755,12 +2756,14 @@ const KL = (() => {
         <div class="klhinweis" id="klstatus">${t}</div>${aktiv() && st.modus === "lzk" && st.fertig ? lzkSterneHtml() : ""}${aktiv() && st.phase === "abschluss" ? statHtml(st.stat) : ""}
         ${aktiv() && st.phase === "fall" && hatFall(st.fall) ? `<div class="row-btns" style="margin-top:8px"><button type="button" class="btn primary" id="klzumfall">Zum aktuellen Fall</button></div>` : ""}</div>`;
     }
-    if (!angebot) return "";
-    return `<div class="card kl an" id="kl"><div class="klkopf">Eine Live-Stunde läuft</div>
-      <div class="klhinweis">Denk dir einen Nickname aus und mach mit.</div>
+    const name = nameNorm(eingabe.name);
+    const inKlasse = !!(typeof FG === "object" && FG.stand);
+    if (name || !(angebot || inKlasse)) return "";
+    return `<div class="card kl an" id="kl"><div class="klkopf">Wie sollen wir dich nennen?</div>
+      <div class="klhinweis">Denk dir einen Nickname aus. Den sieht deine Lehrkraft, wenn ihr gemeinsam übt.</div>
       <form class="klzeile" id="klform" autocomplete="off">
         <label>Dein Nickname<input id="klname" maxlength="20" value="${esc(eingabe.name)}" spellcheck="false" placeholder="z. B. Turbo-Tom"></label>
-        <button class="btn primary" id="klok" type="submit" ${busy ? "disabled" : ""}>Mitmachen</button></form>
+        <button class="btn primary" id="klok" type="submit" ${busy ? "disabled" : ""}>Weiter</button></form>
       <div class="klmsg ${msgBad ? "bad" : ""}" id="klmsg" role="status">${esc(msg)}</div></div>`;
   }
   /* Angebot der Live-Stunde: kommt nur über die Klasse (Check-in beim Lizenzserver). Einen Live-Code zum Eintippen gibt es nicht. */
@@ -2842,12 +2845,15 @@ const KL = (() => {
     if (!C) return;
     const f = $("#klform");
     if (f) {
+      const nfeld = $("#klname"); if (nfeld && !nameNorm(nfeld.value)) try { nfeld.focus(); } catch (e) { }
       f.onsubmit = ev => {
         ev.preventDefault();
         const name = nameNorm($("#klname").value);
         const fehler = t => { msg = t; msgBad = true; $("#klmsg").textContent = t; $("#klmsg").className = "klmsg bad"; };
         if (!name || [...name].length > 20) return fehler("Bitte einen Nickname mit 1 bis 20 Zeichen eingeben.");
-        beitreten(angebot, name);
+        merkeName(name); eingabe = { name }; msg = ""; msgBad = false;
+        if (angebot) beitreten(angebot, name);
+        else renderStart();
       };
     }
     const w = $("#klweg"); if (w) w.onclick = () => { st = null; clearTimeout(timer); speichern(); renderStart(); };
