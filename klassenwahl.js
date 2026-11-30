@@ -73,5 +73,10 @@ window.LS_KW = (function () {
     if (j.ok) return { ok: true, klassen: (j.klassen || []).map(klasseAus), lizenz: j.lizenz || {} };
     return { ok: false, fehler: j.fehler || "nicht_verfuegbar" };
   }
-  return { angemeldet, klassen, anlegen, klassencode, binden, freigeben };
+  /* Lehrer-Modus (Update 8): Hausübung über den Klassencode. h = { n, themen, titel } setzt eine neue (alte Ergebnisse werden gelöscht), null zieht sie zurück.
+     Rückmeldung je Geräteplatz (Platz 1, 2, …), ohne Namen. fehler „nicht_unterstuetzt“: Lizenzserver ohne Update 8, dann bleibt der Link. */
+  const hueAntwort = j => j.ok ? Object.assign({ ok: true }, j) : { ok: false, fehler: j.fehler === "aktion" ? "nicht_unterstuetzt" : (j.fehler || "nicht_verfuegbar") };
+  const hausuebungSetzen = async (id, h) => hueAntwort(await lehrer("hausuebung", { id, hausuebung: h }));
+  const hausuebungErgebnisse = async id => hueAntwort(await lehrer("hausuebung_ergebnisse", { id }));
+  return { angemeldet, klassen, anlegen, klassencode, binden, freigeben, hausuebungSetzen, hausuebungErgebnisse };
 })();

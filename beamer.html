@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
-<!-- cache-buster ?v=2026113003 -->
+<!-- cache-buster ?v=2026113004 -->
 <title>Buchungstrainer · Präsentationsansicht</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f73'/%3E%3Cpath d='M18 22h28M18 32h20M18 42h24' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -1400,6 +1400,11 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 .leb-hue-themen label{font-weight:500}
 .leb-hue-ergebnis{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:12px}
 .leb-hue-qr{width:180px;height:180px;image-rendering:pixelated;border:1px solid #dfe5ec;border-radius:8px}
+.leb-hue-rueck{margin-top:12px;border-top:1px solid #dfe5ec;padding-top:8px}
+.leb-hue-rueck h3{margin:6px 0}
+.leb-hue-info{color:#1d6b3a;font-weight:600}
+.leb-hue-liste{list-style:none;padding:0;margin:6px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:4px 16px}
+.leb-hue-sterne{color:#b7791f;letter-spacing:1px}
 .leb-hue-url{width:100%;min-width:16rem;box-sizing:border-box;font:inherit;font-size:14px;padding:6px 8px;border:1px solid #c9d1db;border-radius:8px;margin:4px 0 8px}
 /* ===== Klassenleiste oben im Lehrer-Start: kleine Knöpfe je Klasse, „+“ für eine neue Klasse, Themen freigeben ===== */
 #lehrerstart .ls-klassen{flex:0 0 auto;margin:0 0 8px;display:flex;flex-direction:column;gap:6px}
@@ -1686,7 +1691,7 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 #lehrerstart .ls-kw-form input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #lehrerstart .ls-klasse-name{font-size:30px;font-weight:800;margin:2px 0 6px;text-align:center;overflow-wrap:anywhere}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026113003">
+<link rel="stylesheet" href="bf.css?v=2026113004">
 </head>
 <body class="beamer ls-hub bm-am-start">
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -1715,11 +1720,11 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 <div class="sheet-bg" id="sheetbg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026113003"></script>
-<script src="bf.js?v=2026113003"></script>
-<script src="startlektion.js?v=2026113003"></script>
-<script src="lizenz-test.js?v=2026113003"></script>
-<script src="klassenwahl.js?v=2026113003"></script>
+<script src="konfig.js?v=2026113004"></script>
+<script src="bf.js?v=2026113004"></script>
+<script src="startlektion.js?v=2026113004"></script>
+<script src="lizenz-test.js?v=2026113004"></script>
+<script src="klassenwahl.js?v=2026113004"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -6645,16 +6650,21 @@ function renderEinheit() {
   }).join("");
   const alleThemen = [...new Set(LS_EINH.liste(se.klasse.id).flatMap(x => x.themen))];
   const h = se.hue || { n: 3, themen: e.themen.slice(), link: "" };
+  const klHue = !!(window.LS_KW && LS_KW.angemeldet() && se.klasse && Number.isInteger(+se.klasse.id) && se.hueKlasse !== "nicht_unterstuetzt");
   const hue = `<section class="leb-karte leb-hue" id="leb-hue"><h2>Hausübung</h2>
-      <p class="ls-mini-hinweis">Die Schülerinnen und Schüler öffnen den Link oder QR-Code. Die Hausübung erscheint dann im Buchungstrainer als eigener Auftrag, getrennt vom freien Üben. Sterne wie beim Üben. Es wird nichts an dich zurückgemeldet.</p>
+      <p class="ls-mini-hinweis">Die Hausübung erscheint im Buchungstrainer als eigener Auftrag, getrennt vom freien Üben. Sterne wie beim Üben.
+        ${klHue ? `Gibst du sie der Klasse ${esc(se.klasse.name)}, bekommen sie alle Geräte mit dem Klassencode. Du siehst je Platz-Nummer Sterne und richtige Belege, keine Namen. Ergebnisse werden nach 30 Tagen gelöscht.` : ""}
+        Über Link oder QR-Code wird nichts an dich zurückgemeldet.</p>
       <div class="leb-hue-form"><label for="leb-hue-n">Wie viele Belege?</label><input type="number" id="leb-hue-n" min="1" max="10" step="1" value="${h.n}" inputmode="numeric">
         <fieldset class="leb-hue-themen"><legend>Erlaubte Themen</legend>${alleThemen.map(t => `<label><input type="checkbox" name="leb-hue-thema" value="${esc(t)}"${h.themen.indexOf(t) >= 0 ? " checked" : ""}> ${esc(lebTitel(t))}</label>`).join("")}</fieldset>
-        <button type="button" class="btn primary" id="leb-hue-link">Hausübung erstellen</button></div>
+        ${klHue ? `<button type="button" class="btn primary" id="leb-hue-klasse">Der Klasse ${esc(se.klasse.name)} geben</button>` : ""}
+        <button type="button" class="btn${klHue ? "" : " primary"}" id="leb-hue-link">${klHue ? "Nur Link und QR-Code" : "Hausübung erstellen"}</button></div>
       <p class="ls-fehler" id="leb-hue-msg" role="alert" hidden></p>
       ${h.link ? `<div class="leb-hue-ergebnis" id="leb-hue-ergebnis">${lsQrBild(h.link) ? `<img class="leb-hue-qr" id="leb-hue-qr" alt="QR-Code zur Hausübung" src="${lsQrBild(h.link)}">` : ""}
         <div><p><b>${h.n} ${h.n === 1 ? "Beleg" : "Belege"}</b> aus ${esc(h.themen.map(lebTitel).join(", "))}</p>
         <input class="leb-hue-url" id="leb-hue-url" readonly value="${esc(h.link)}" aria-label="Link zur Hausübung">
         <button type="button" class="btn" id="leb-hue-kopieren">Link kopieren</button><span class="ls-mini-hinweis" id="leb-hue-kopiert" role="status"></span></div></div>` : ""}
+      ${klHue ? `<div class="leb-hue-rueck" id="leb-hue-rueck" aria-live="polite"><p class="ls-mini-hinweis">Hausübung der Klasse wird geladen …</p></div>` : ""}
     </section>`;
   app().innerHTML = `<div id="lehrerstart" class="leb-schirm leb-lauf">
     <div class="ls-kopf"><h1>${esc(e.name)}</h1><p class="ls-lead">Klasse ${esc(se.klasse.name)} · ${e.themen.length} ${e.themen.length === 1 ? "Thema" : "Themen"} · je Thema: Lehrvideo, gemeinsamer Beleg, eigenes Tempo</p>
@@ -6684,6 +6694,23 @@ function renderEinheit() {
     renderEinheit();
     const z = $i("leb-hue"); if (z) z.scrollIntoView({ block: "start" });
   };
+  const hueWahl = () => {
+    const n = Math.max(1, Math.min(10, parseInt(nFeld.value, 10) || 0));
+    const themen = [...app().querySelectorAll('input[name="leb-hue-thema"]:checked')].map(x => x.value);
+    const m = $i("leb-hue-msg");
+    if (!themen.length) { m.hidden = false; m.textContent = "Wähle mindestens ein Thema für die Hausübung."; return null; }
+    m.hidden = true; return { n, themen };
+  };
+  if ($i("leb-hue-klasse")) $i("leb-hue-klasse").onclick = async () => {
+    const w = hueWahl(); if (!w) return;
+    const b = $i("leb-hue-klasse"); b.disabled = true;
+    const r = await LS_KW.hausuebungSetzen(+se.klasse.id, { n: w.n, themen: w.themen, titel: "Hausübung " + e.name });
+    b.disabled = false;
+    if (!r.ok) return lebHueFehler(r.fehler);
+    se.hue = { n: w.n, themen: w.themen, link: "" };
+    lebHueRueck(se, "Die Hausübung ist bei der Klasse. Die Geräte bekommen sie beim nächsten Öffnen des Buchungstrainers (spätestens nach einer Minute).");
+  };
+  if ($i("leb-hue-rueck")) lebHueRueck(se, "");
   const ko = $i("leb-hue-kopieren");
   if (ko) ko.onclick = () => {
     const f = $i("leb-hue-url"), t = $i("leb-hue-kopiert");
@@ -6692,6 +6719,40 @@ function renderEinheit() {
     else { f.select(); t.textContent = "Link markiert. Mit Strg+C kopieren."; }
   };
   if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
+}
+
+/* Hausübung der Klasse (Lehrer-Modus, Update 8): Stand und Rückmeldung je Geräteplatz, ohne Namen */
+function lebHueFehler(f) {
+  const m = document.getElementById("leb-hue-msg"); if (!m) return;
+  if (f === "nicht_unterstuetzt") { S.lsEinheit && (S.lsEinheit.hueKlasse = "nicht_unterstuetzt"); renderEinheit(); const m2 = document.getElementById("leb-hue-msg"); if (m2) { m2.hidden = false; m2.textContent = "Der Lizenzserver kann Hausübungen über den Klassencode noch nicht. Nutze Link oder QR-Code."; } return; }
+  m.hidden = false;
+  m.textContent = f === "nicht_verfuegbar" ? "Keine Verbindung zum Lizenzserver. Bitte versuch es gleich noch einmal." : f === "klasse_unbekannt" ? "Diese Klasse gibt es auf dem Lizenzserver nicht mehr." : "Das hat nicht geklappt. Bitte melde dich auf der Lizenzseite neu an.";
+}
+async function lebHueRueck(se, info) {
+  const z = document.getElementById("leb-hue-rueck"); if (!z) return;
+  const r = await LS_KW.hausuebungErgebnisse(+se.klasse.id);
+  if (S.lsEinheit !== se || !document.getElementById("leb-hue-rueck")) return;
+  if (!r.ok) { z.innerHTML = ""; return lebHueFehler(r.fehler); }
+  const h = r.hausuebung, erg = Array.isArray(r.ergebnisse) ? r.ergebnisse : [];
+  const datum = d => { const t = String(d || "").split("-"); return t.length === 3 ? `${+t[2]}.${+t[1]}.` : ""; };
+  const sterne = n => `<span class="leb-hue-sterne" aria-hidden="true">${"★".repeat(n)}${"☆".repeat(3 - n)}</span>`;
+  z.innerHTML = !h
+    ? `<p class="ls-mini-hinweis" id="leb-hue-keine">Die Klasse ${esc(se.klasse.name)} hat gerade keine Hausübung.</p>`
+    : `<h3>Hausübung der Klasse ${esc(se.klasse.name)}</h3>
+      ${info ? `<p class="leb-hue-info" role="status">${esc(info)}</p>` : ""}
+      <p><b>${h.n} ${h.n === 1 ? "Beleg" : "Belege"}</b> aus ${esc((h.themen || []).map(lebTitel).join(", "))}</p>
+      <p id="leb-hue-zahl">${erg.length} von ${r.geraete || 0} ${r.geraete === 1 ? "Gerät" : "Geräten"} erledigt</p>
+      ${erg.length ? `<ul class="leb-hue-liste" id="leb-hue-liste">${erg.map(x => `<li data-platz="${+x.platz}" data-sterne="${+x.sterne}"><b>Platz ${+x.platz}:</b> ${sterne(+x.sterne)} <span class="ls-visually-hidden">${+x.sterne} von 3 Sternen,</span> ${+x.richtig} von ${+x.n} richtig <span class="ls-mini-hinweis">${datum(x.am)}</span></li>`).join("")}</ul>` : ""}
+      <p class="ls-mini-hinweis">Platz-Nummer = Reihenfolge, in der die Geräte der Klasse beigetreten sind. Keine Namen. Gezählt wird das beste Ergebnis je Gerät.</p>
+      <div class="leb-aktionen"><button type="button" class="btn" id="leb-hue-neu">Aktualisieren</button><button type="button" class="linkbtn" id="leb-hue-weg">Hausübung zurückziehen</button></div>`;
+  const nu = document.getElementById("leb-hue-neu"); if (nu) nu.onclick = () => lebHueRueck(se, "");
+  const weg = document.getElementById("leb-hue-weg");
+  if (weg) weg.onclick = async () => {
+    if (!confirm("Hausübung zurückziehen? Sie verschwindet von den Geräten, die Ergebnisse werden gelöscht.")) return;
+    const x = await LS_KW.hausuebungSetzen(+se.klasse.id, null);
+    if (!x.ok) return lebHueFehler(x.fehler);
+    lebHueRueck(se, "");
+  };
 }
 
 /* ===== Klassenwahl vor „Gemeinsam üben“, „Im eigenen Tempo üben“ und „Lernzielkontrolle“ (klassenwahl.js) =====

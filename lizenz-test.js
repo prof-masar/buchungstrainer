@@ -143,7 +143,16 @@
   const belegt = sid => Z.geraete.filter(g => g.sid === sid && g.klasse != null).length;
   const aktivSeit = () => tagPlus(-28);
   const liveVon = c => (c.live && c.liveBis > Date.now()) ? c.live : "";
-  const klasseFuerApp = c => Object.assign({ name: c.name, themen: c.themen, stand: c.stand }, liveVon(c) ? { live: liveVon(c) } : {});
+  const klasseFuerApp = c => Object.assign({ name: c.name, themen: c.themen, stand: c.stand }, liveVon(c) ? { live: liveVon(c) } : {}, c.hue ? { hausuebung: c.hue } : {});
+  /* Lehrer-Modus: Hausübung je Klasse, Rückmeldung je Geräteplatz (wie src/lehrermodus.php) */
+  const hueSterne = (n, r) => !(n > 0) || !(r > 0) ? 0 : r >= n ? 3 : Math.max(1, Math.min(2, Math.floor(3 * r / n)));
+  const hueNorm = h => {
+    if (h === null) return null;
+    if (!h || typeof h !== "object") return false;
+    const t = h.themen, ti = String(h.titel == null ? "" : h.titel).replace(/[\x00-\x1F\x7F]/g, "").replace(/\s+/g, " ").trim();
+    if (!Number.isInteger(h.n) || h.n < 1 || h.n > 10 || !Array.isArray(t) || !t.length || t.length > 30 || t.some(x => typeof x !== "string" || !/^qs-\d{2}$/.test(x)) || ti.length > 60) return false;
+    return { n: h.n, themen: [...new Set(t)], titel: ti || "Hausübung" };
+  };
   /* Schullizenz */
   const zufall = n => { let s = ""; for (const b of crypto.getRandomValues(new Uint8Array(n))) s += ZEICHEN[b % ZEICHEN.length]; return s; };
   const zugangCodeNeu = () => { for (;;) { const c = "BT-TEST-" + zufall(12).match(/.{4}/g).join("-"); if (!Z.zugaenge.some(z => z.code === c) && !Z.schluessel.some(k => k.code === c)) return c; } };
@@ -308,7 +317,7 @@
       const eigene = () => Z.klassen.filter(c => c.sid === k.id && (c.za || 0) === zid);
       const uebersicht = () => {
         const kl = eigene().sort((a, b) => a.name.localeCompare(b.name, "de") || a.id - b.id)
-          .map(c => ({ id: c.id, name: c.name, hinweis: c.hinweis, themen: c.themen, stand: c.stand, live: !!liveVon(c), belegt: Z.geraete.filter(x => x.klasse === c.id).length }));
+          .map(c => ({ id: c.id, name: c.name, hinweis: c.hinweis, themen: c.themen, stand: c.stand, live: !!liveVon(c), belegt: Z.geraete.filter(x => x.klasse === c.id).length, hausuebung: c.hue || null }));
         const l = { hinweis: k.hinweis, typ: k.typ, schule: k.schule, gueltig_bis: k.bis, test: true, plaetze: plaetzeVon(k), belegt: belegt(k.id), max_klassen: maxKlassen(k) };
         if (z) { l.eigene = kl.reduce((n, c) => n + c.belegt, 0); l.klassen_schule = Z.klassen.filter(c => c.sid === k.id).length; l.zugang = { nr: z.nr, hinweis: z.code.slice(-4) }; }
         return { ok: true, lizenz: l, klassen: kl };
@@ -327,7 +336,26 @@
         return antwort(200, Object.assign(uebersicht(), { neu: { id, code: anz(s) } }));
       }
       const c = laden(j.id);
-      if (["code_neu", "themen", "plaetze_frei", "klasse_loeschen", "testgeraet", "live"].includes(a) && !c) return fehler(404, "klasse_unbekannt");
+      if (["code_neu", "themen", "plaetze_frei", "klasse_loeschen", "testgeraet", "live", "hausuebung", "hausuebung_ergebnisse", "einheiten"].includes(a) && !c) return fehler(404, "klasse_unbekannt");
+      if (a === "hausuebung") {
+        const h = hueNorm(j.hausuebung === undefined ? false : j.hausuebung);
+        if (h === false) return fehler(400, "hausuebung");
+        Z.hueErg = (Z.hueErg || []).filter(x => x.klasse !== c.id);
+        let id = ""; for (const b of crypto.getRandomValues(new Uint8Array(5))) id += b.toString(16).padStart(2, "0");
+        c.hue = h ? Object.assign({ id }, h, { stand: Math.floor(Date.now() / 1000) }) : null; speichern();
+        return antwort(200, Object.assign(uebersicht(), { hausuebung: c.hue }));
+      }
+      if (a === "hausuebung_ergebnisse") {
+        const ger = Z.geraete.filter(x => x.klasse === c.id), platz = g2 => ger.indexOf(g2) + 1;
+        const erg = !c.hue ? [] : (Z.hueErg || []).filter(x => x.klasse === c.id && x.hue === c.hue.id).map(x => ({ x, p: platz(ger.find(y => y.gh === x.gh)) }))
+          .filter(o => o.p > 0).sort((u, v) => u.p - v.p).map(({ x, p }) => ({ platz: p, n: x.n, richtig: x.richtig, sterne: x.sterne, am: x.am }));
+        return antwort(200, { ok: true, id: c.id, hausuebung: c.hue || null, geraete: ger.length, ergebnisse: erg });
+      }
+      if (a === "einheiten") {
+        if (j.einheiten === undefined) return antwort(200, { ok: true, id: c.id, einheiten: c.einheiten || [] });
+        if (!Array.isArray(j.einheiten) || j.einheiten.length > 40) return fehler(400, "einheiten");
+        c.einheiten = j.einheiten; speichern(); return antwort(200, { ok: true, id: c.id, einheiten: c.einheiten });
+      }
       if (a === "code_neu") { const [s, h] = await neuerCode(); c.hash = h; c.hinweis = s.slice(-4); speichern(); return antwort(200, Object.assign(uebersicht(), { neu: { id: c.id, code: anz(s) } })); }
       if (a === "themen") {
         const t = j.themen;
@@ -335,7 +363,7 @@
         c.themen = t === null ? null : [...new Set(t)]; c.stand = Math.floor(Date.now() / 1000); speichern();
         return antwort(200, uebersicht());
       }
-      if (a === "plaetze_frei") { const vor = Z.geraete.length; Z.geraete = Z.geraete.filter(x => x.klasse !== c.id); speichern(); return antwort(200, Object.assign(uebersicht(), { frei: vor - Z.geraete.length })); }
+      if (a === "plaetze_frei") { const vor = Z.geraete.length; Z.geraete = Z.geraete.filter(x => x.klasse !== c.id); Z.hueErg = (Z.hueErg || []).filter(x => x.klasse !== c.id); speichern(); return antwort(200, Object.assign(uebersicht(), { frei: vor - Z.geraete.length })); }
       if (a === "klasse_loeschen") { Z.geraete = Z.geraete.filter(x => x.klasse !== c.id); Z.klassen = Z.klassen.filter(x => x !== c); speichern(); return antwort(200, uebersicht()); }
       if (a === "testgeraet") {   // nur Testumgebung: ein weiteres Schülergerät nachstellen (wie ein Handy in der Klasse)
         if (belegt(k.id) >= plaetzeVon(k)) return fehler(409, "voll", { plaetze: plaetzeVon(k) });
@@ -351,6 +379,21 @@
       }
       if (a === "zugang_code_neu" && z) { z.code = zugangCodeNeu(); speichern(); return antwort(200, Object.assign(uebersicht(), { zugang_code: z.code })); }
       return fehler(400, "aktion");
+    },
+    async "/api/hausuebung.php"(j) {   // Lehrer-Modus: Ergebnis der Klassen-Hausübung (wie public/api/hausuebung.php)
+      const [k, g, f] = await tokenUndGeraet(j); if (f) return f;
+      const s = status(k); if (s !== "aktiv") return fehler(STATUS_CODE[s], s);
+      const d = Z.geraete.find(x => x.sid === k.id && x.gh === g && x.klasse != null);
+      const c = d ? Z.klassen.find(x => x.id === d.klasse) : null;
+      if (!c) return fehler(404, "keine_klasse");
+      if (!c.hue || j.hue !== c.hue.id) return fehler(409, "hausuebung_vorbei");
+      if (!Number.isInteger(j.n) || j.n !== c.hue.n || !Number.isInteger(j.richtig) || j.richtig < 0 || j.richtig > j.n) return fehler(400, "anfrage");
+      Z.hueErg = Z.hueErg || [];
+      let e = Z.hueErg.find(x => x.klasse === c.id && x.hue === c.hue.id && x.gh === g);
+      if (!e) { e = { klasse: c.id, hue: c.hue.id, gh: g, n: j.n, richtig: -1, sterne: 0, am: heute() }; Z.hueErg.push(e); }
+      if (j.richtig > e.richtig) { e.richtig = j.richtig; e.sterne = hueSterne(j.n, j.richtig); e.am = heute(); }
+      speichern();
+      return antwort(200, { ok: true, sterne: hueSterne(j.n, j.richtig) });
     },
     async "/api/schule.php"(j) {
       const a = String(j.aktion || "");

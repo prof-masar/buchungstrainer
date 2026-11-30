@@ -699,7 +699,7 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 .lw-knopf[aria-pressed="true"]{border-color:#2f6f73;background:#e8f6ee;box-shadow:0 0 0 1px #2f6f73}
 .lw-knopf[aria-pressed="true"] b::before{content:"✓ ";color:#2f6f73}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026113003">
+<link rel="stylesheet" href="bf.css?v=2026113004">
 </head>
 <body>
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -710,11 +710,11 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 <div class="sheet-bg" id="sheetbg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026113003"></script>
-<script src="bf.js?v=2026113003"></script>
-<script src="bema-gen.js?v=2026113003"></script>
-<script src="startlektion.js?v=2026113003"></script>
-<script src="lizenz-test.js?v=2026113003"></script>
+<script src="konfig.js?v=2026113004"></script>
+<script src="bf.js?v=2026113004"></script>
+<script src="bema-gen.js?v=2026113004"></script>
+<script src="startlektion.js?v=2026113004"></script>
+<script src="lizenz-test.js?v=2026113004"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -1127,11 +1127,17 @@ const LZ = (() => {
       neuZeichnen();
     };
   }
+  /* Lehrer-Modus: Ergebnis der Klassen-Hausübung an die Lehrkraft (api/hausuebung.php). Gesendet: Kennung der Hausübung, Belege, richtige Belege.
+     Der Server ordnet es dem Geräteplatz in der Klasse zu, ohne Namen. */
+  function hausuebungMelden(hue, richtig, n) {
+    const t = ls.get(K_TOK); if (!t) return Promise.resolve({ ok: false, fehler: "kein_token" });
+    return post("/api/hausuebung.php", { token: t, geraet: geraet(), hue, richtig, n });
+  }
   const bereit = pruefen().then(() => { if (meldung || zustand) neuZeichnen(); });
   window.BT_LZ = { bereit, status: () => (bewerten(), zustand), demoGezaehlt: () => demoListe().length, _verifyJS: verifyJS, _tokenLesen: tokenLesen };
   return { aktiv: true, pflicht: !!C.pflicht, test: !!C.test, html, lernHtml, bind, status: () => zustand, darfBuchen, gebucht, hinweis,
     lehrkraft: () => !!(zustand && zustand.rol === "lehrer" && (bewerten(), !zustand.gesperrt)),
-    klasseBeitreten, klasseAktualisieren, abmelden, datumAT };
+    klasseBeitreten, klasseAktualisieren, abmelden, datumAT, hausuebungMelden };
 })();
 const r2 = x => Math.round(x * 100) / 100;
 const cents = x => Math.round(x * 100);
@@ -2361,10 +2367,12 @@ function renderAuswertung() {
 /* ---------- Hausübung: Auftrag der Lehrkraft per Link oder QR-Code ----------
    Link der Lehrkraft (beamer.html, Einheit): index.html?hue=<Belege>.<Thema>.<Thema>…&hn=<Titel>, z. B. ?hue=5.qs-01.qs-03&hn=Einheit%202.
    Die App merkt sich den Auftrag nur auf diesem Gerät (höchstens 5 Aufträge) und zeigt ihn getrennt vom freien Üben.
-   Gleiche Regeln wie beim Thema: je Beleg 1 Versuch, Sterne nach sterneFuer(). Gespeichert wird nur das beste Ergebnis. Nichts wird gesendet. */
+   Gleiche Regeln wie beim Thema: je Beleg 1 Versuch, Sterne nach sterneFuer(). Gespeichert wird nur das beste Ergebnis. Beim Link wird nichts gesendet.
+   Über den Klassencode (Lehrer-Modus): Die Lehrkraft gibt die Hausübung in beamer.html an ihre Klasse, das Gerät bekommt sie beim Abgleich (FG → ausKlasse).
+   Das Ergebnis (richtige Belege von n) geht an den Lizenzserver, die Lehrkraft sieht es je Geräteplatz, ohne Namen. */
 const HUE = (() => {
   const KEY = SKEY + ":hausuebung", MAX = 5, NMAX = 10;
-  const ok = x => x && typeof x.id === "string" && Number.isInteger(x.n) && x.n >= 1 && x.n <= NMAX && Array.isArray(x.themen) && x.themen.length > 0 && x.themen.every(id => qsKachel(id));
+  const ok = x => x && typeof x.id === "string" && (!x.klasse || /^[0-9a-f]{10}$/.test(x.hue || "")) && Number.isInteger(x.n) && x.n >= 1 && x.n <= NMAX && Array.isArray(x.themen) && x.themen.length > 0 && x.themen.every(id => qsKachel(id));
   function laden() { let l = null; try { l = JSON.parse(localStorage.getItem(KEY)); } catch (e) { l = null; } return Array.isArray(l) ? l.filter(ok).slice(0, MAX) : []; }
   let L = laden(), neuId = "", msg = "";
   function speichern() { try { L.length ? localStorage.setItem(KEY, JSON.stringify(L)) : localStorage.removeItem(KEY); } catch (e) { } }
@@ -2388,6 +2396,35 @@ const HUE = (() => {
     neuId = a.id;
   })();
   const finde = id => L.find(x => x.id === id) || null;
+  /* Hausübung der Klasse (vom Lizenzserver, h = { id, n, themen, titel } oder null). Neue ersetzt die alte, zurückgezogene verschwindet. */
+  function ausKlasse(h) {
+    const gut = h && typeof h.id === "string" && /^[0-9a-f]{10}$/.test(h.id) && Number.isInteger(h.n) && h.n >= 1 && h.n <= NMAX && Array.isArray(h.themen);
+    const themen = gut ? [...new Set(h.themen)].filter(id => { const k = qsKachel(id); return k && k.typ !== "auswahl"; }) : [];
+    const id = gut && themen.length ? "k:" + h.id : "";
+    const vor = L.length;
+    L = L.filter(x => !x.klasse || x.id === id);
+    let neu = L.length !== vor;
+    if (id && !finde(id)) {
+      L.unshift({ id, klasse: true, hue: h.id, n: h.n, themen, titel: String(h.titel || "").replace(/\s+/g, " ").trim().slice(0, 60), s: null, r: 0, am: new Date().toISOString().slice(0, 10), offen: false, gesendet: false });
+      L = L.slice(0, MAX); neu = true;
+    }
+    if (neu) speichern();
+    const a = id ? finde(id) : null;
+    if (a && a.offen) senden(a);
+    return neu;
+  }
+  function senden(a) {
+    a.offen = true; speichern();
+    LZ.hausuebungMelden(a.hue, a.r, a.n).then(j => {
+      const b = finde(a.id); if (!b) return;
+      if (j && j.ok) { b.offen = false; b.gesendet = true; }
+      else if (j && j.fehler !== "nicht_verfuegbar") b.offen = false;   // Hausübung vorbei oder Gerät nicht mehr in der Klasse: nicht wiederholen
+      speichern();
+      const st = document.querySelector(`[data-hue="${a.id}"] .hue-senden`);
+      if (st) st.textContent = sendeText(b);
+    });
+  }
+  const sendeText = a => a.gesendet ? "Dein Ergebnis ist bei deiner Lehrkraft (ohne Namen, nur Platz-Nummer)." : a.offen ? "Dein Ergebnis wird gesendet, sobald du online bist." : "";
   const titel = a => a.titel || "Hausübung";
   const themenText = a => a.themen.map(id => qsKachel(id).titel).join(", ");
   /* Plan: n Belege, abwechselnd aus den erlaubten Themen (Reihenfolge der Themen zufällig) */
@@ -2415,6 +2452,7 @@ const HUE = (() => {
     const a = finde(id); if (!a) return { beste: sterne };
     if (a.s === null || sterne > a.s) { a.s = sterne; a.r = richtig; }
     speichern();
+    if (a.klasse) senden(a);
     return { beste: a.s };
   }
   function karte(a) {
@@ -2423,13 +2461,15 @@ const HUE = (() => {
       <div class="hue-kopf"><b>${esc(titel(a))}</b><span class="pill">${a.n} ${a.n === 1 ? "Beleg" : "Belege"}</span></div>
       <p class="small">Themen: ${esc(themenText(a))}</p>
       ${erledigt ? `<p class="hue-stand" data-sterne="${a.s}">${MOT.sterneKlein(a.s, 3)} Erledigt: ${a.r} von ${a.n} richtig</p>` : `<p class="hue-stand small muted">Noch offen</p>`}
+      <p class="small muted hue-herkunft">${a.klasse ? "Von deiner Lehrkraft über den Klassencode. Deine Lehrkraft sieht Sterne und richtige Belege je Platz-Nummer, keinen Namen." : "Über den Link deiner Lehrkraft. Dein Ergebnis bleibt auf diesem Gerät."}</p>
+      ${a.klasse && erledigt ? `<p class="small hue-senden" role="status">${esc(sendeText(a))}</p>` : ""}
       <div class="row-btns"><button type="button" class="btn${erledigt ? "" : " primary"}" data-hue-start="${esc(a.id)}">${erledigt ? "Nochmal mit neuen Belegen" : "Hausübung starten"}</button>
-        <button type="button" class="linkbtn" data-hue-weg="${esc(a.id)}">Entfernen</button></div></div>`;
+        ${a.klasse ? "" : `<button type="button" class="linkbtn" data-hue-weg="${esc(a.id)}">Entfernen</button>`}</div></div>`;
   }
   function html() {
     if (!L.length && !msg) return "";
     return `<section class="card hue" id="hue" aria-labelledby="hue-h"><h2 id="hue-h">Hausübung</h2>
-      <p class="small muted">Auftrag deiner Lehrkraft, getrennt vom freien Üben. Je Beleg hast du einen Versuch. Dein Ergebnis bleibt auf diesem Gerät.</p>
+      <p class="small muted">Auftrag deiner Lehrkraft, getrennt vom freien Üben. Je Beleg hast du einen Versuch.</p>
       ${msg ? `<p class="klmsg bad" id="hue-msg" role="alert">${esc(msg)}</p>` : ""}${L.map(karte).join("")}</section>`;
   }
   function endeHtml(e) {
@@ -2458,7 +2498,7 @@ const HUE = (() => {
     msg = "";
   }
   function loeschen() { L = []; speichern(); }
-  return { html, bind, starten, fertig, endeHtml, plan, lesen, loeschen, get liste() { return L.slice(); } };
+  return { html, bind, starten, fertig, endeHtml, plan, lesen, loeschen, ausKlasse, get liste() { return L.slice(); } };
 })();
 
 /* ---------- Start ---------- */
@@ -2497,7 +2537,9 @@ const FG = (() => {
     if (st) status = "ok";
     else if (urlCode) { status = "laden"; eingabe = urlCode; }
   }
-  const speichern = () => { try { st ? localStorage.setItem(KEY, JSON.stringify(st)) : localStorage.removeItem(KEY); } catch (e) { } };
+  // Hausübung der Klasse an HUE weitergeben (neu, ersetzt oder zurückgezogen). Ohne Klasse: Klassen-Hausübungen verschwinden.
+  const hueMelden = () => { if (typeof HUE === "object") HUE.ausKlasse(st ? st.hausuebung : null); };
+  const speichern = () => { try { st ? localStorage.setItem(KEY, JSON.stringify(st)) : localStorage.removeItem(KEY); } catch (e) { } hueMelden(); };
   /* Lernwahl (Entwurf 29.11.2026): Hat die Lehrkraft Lektionen freigegeben, wählen Schüler „Von deiner Lehrkraft freigegeben“ oder „Frei lernen“.
      Gemerkt wird nur die Wahl und der Stand der Freigabe (gibt die Lehrkraft neu frei, steht die Wahl wieder auf „freigegeben“). */
   const KEY_WAHL = "buchungstrainer:lernwahl";
@@ -2518,7 +2560,7 @@ const FG = (() => {
   const nurBox = () => !!(C && (blockiert() || (!st && status === "laden")));
   const erlaubt = id => !gesperrt(id) && (!begrenzt() || st.themen.indexOf(id) >= 0);
   const kacheln = () => QS_KACHELN.filter(k => erlaubt(k.id));
-  const zustand = () => JSON.stringify([st, status, msg, offen, typeof KL === "object" ? KL.angebot() : ""]);
+  const zustand = () => JSON.stringify([st, status, msg, offen, typeof KL === "object" ? KL.angebot() : "", typeof HUE === "object" ? HUE.liste.map(a => a.id) : []]);
   const lehrkraftOhneKlasse = () => !st && LZ.lehrkraft();
 
   function neuZeichnen(vorher) {
@@ -2526,7 +2568,8 @@ const FG = (() => {
     if (vorher !== undefined && vorher === zustand()) return;
     renderStart();
   }
-  const klasseAus = k => ({ name: String((k && k.name) || "").slice(0, 40), themen: k && Array.isArray(k.themen) ? k.themen.filter(x => typeof x === "string") : null, stand: +(k && k.stand) || 0 });
+  const klasseAus = k => ({ name: String((k && k.name) || "").slice(0, 40), themen: k && Array.isArray(k.themen) ? k.themen.filter(x => typeof x === "string") : null, stand: +(k && k.stand) || 0,
+    hausuebung: k && k.hausuebung && typeof k.hausuebung === "object" ? { id: String(k.hausuebung.id || ""), n: k.hausuebung.n, themen: Array.isArray(k.hausuebung.themen) ? k.hausuebung.themen : [], titel: String(k.hausuebung.titel || "") } : null });
   /* Live-Stunde der eigenen Klasse (Update 7): Die Lehrkraft bindet die Stunde in beamer.html an genau eine Klasse. Der Server liefert den Code
      nur an Geräte dieser Klasse (Check-in/Beitritt). Die App bietet ihn als „Eine Live-Stunde läuft“ an, Schüler tippen keinen Code. */
   const liveMelden = k => { if (typeof KL === "object") KL.setzeAngebot(k && typeof k.live === "string" ? k.live : "", "klasse"); };
