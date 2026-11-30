@@ -1367,6 +1367,40 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 #ls-tab-weg{position:fixed;inset:0;z-index:20000;background:#f4f7f7;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center;font-family:inherit;color:#16325c}
 #ls-tab-weg h1{margin:0 0 12px;font-size:36px;line-height:1.2}
 #ls-tab-weg p{margin:0;font-size:22px;color:#3b4554}
+/* ===== Lehrer-Modus: Einheiten (bauen, durchführen, Hausübung, LZK) ===== */
+#lehrerstart .ls-kl-einh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:6px}
+#lehrerstart .ls-einh-chip{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1.2}
+#lehrerstart .ls-einh-chip small{font-size:12px;font-weight:500;color:#5d6778}
+.leb-schirm .leb-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;align-items:start}
+@media (max-width:820px){.leb-schirm .leb-layout{grid-template-columns:1fr}}
+.leb-karte{background:#fff;border:1px solid #d8dee6;border-radius:14px;padding:14px 16px;margin:0 0 14px}
+.leb-karte h2{font-size:18px;margin:12px 0 6px}
+.leb-karte h3{font-size:16px;margin:8px 0 6px}
+.leb-karte label{font-weight:600}
+#leb-name{display:block;width:100%;box-sizing:border-box;font:inherit;padding:8px 10px;border:2px solid #c9d1db;border-radius:10px;margin-top:4px}
+.leb-reihe{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.leb-item{display:flex;align-items:center;gap:6px;border:1px solid #dfe5ec;border-radius:10px;padding:6px 8px}
+.leb-item .leb-name{flex:1;min-width:0}
+.leb-nr{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:50%;background:#2f6f73;color:#fff;font-size:13px;font-weight:700;margin-right:6px}
+.leb-mini{appearance:none;border:1px solid #c9d1db;background:#fff;border-radius:8px;min-width:36px;min-height:36px;font:inherit;cursor:pointer}
+.leb-wahl{display:flex;flex-wrap:wrap;gap:6px}
+.leb-thema{appearance:none;display:inline-flex;align-items:center;border:2px solid #c9d1db;border-radius:999px;background:#fff;color:inherit;font:inherit;font-size:15px;padding:6px 12px;min-height:40px;cursor:pointer;text-align:left}
+.leb-thema.an{border-color:#2f6f73;background:#e6f1f1;font-weight:700}
+.leb-aktionen{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.leb-zeile{border-top:1px solid #e3e8ee;padding:8px 0}
+.leb-zeile:first-child{border-top:0}
+.leb-phasen{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.leb-phase{min-height:44px}
+.leb-phase-info{font-size:14px;color:#5d6778}
+.leb-haken{margin-left:6px;color:#1f7a4d;font-weight:700}
+.leb-lzk.an{border:2px solid #2f6f73;background:#f2f8f8}
+.leb-hue-form{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.leb-hue-form input[type=number]{width:5em;font:inherit;padding:6px 8px;border:2px solid #c9d1db;border-radius:8px}
+.leb-hue-themen{flex:1 1 100%;border:1px solid #dfe5ec;border-radius:10px;display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 10px;margin:0}
+.leb-hue-themen label{font-weight:500}
+.leb-hue-ergebnis{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:12px}
+.leb-hue-qr{width:180px;height:180px;image-rendering:pixelated;border:1px solid #dfe5ec;border-radius:8px}
+.leb-hue-url{width:100%;min-width:16rem;box-sizing:border-box;font:inherit;font-size:14px;padding:6px 8px;border:1px solid #c9d1db;border-radius:8px;margin:4px 0 8px}
 /* ===== Klassenleiste oben im Lehrer-Start: kleine Knöpfe je Klasse, „+“ für eine neue Klasse, Themen freigeben ===== */
 #lehrerstart .ls-klassen{flex:0 0 auto;margin:0 0 8px;display:flex;flex-direction:column;gap:6px}
 #lehrerstart .ls-kl-leiste{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
@@ -6074,7 +6108,7 @@ function lsHubHtml() {
       <span class="ls-kl-info">Bitte keine Namen von Schülerinnen und Schülern.</span></form>` : "";
   const k = lsHubKlasse();
   const frei = k ? `<div class="ls-kl-frei" id="ls-kl-frei"><p>Klasse ${esc(k.name)}<small id="ls-kl-frei-text">${esc(lsFreigabeText(k))}</small></p>
-      <button type="button" class="btn" id="ls-kl-freigeben">Themen freigeben</button></div>` : "";
+      <button type="button" class="btn" id="ls-kl-freigeben">Themen freigeben</button></div>${lsEinheitenHubHtml(k)}` : "";
   return `<section class="ls-klassen" id="ls-klassen" aria-label="Deine Klassen">
     <div class="ls-kl-leiste" role="group" aria-label="Klasse wählen"><span class="ls-kl-titel">Klasse:</span>${chips}${plus}${leer}${vollTxt}</div>
     ${form}${frei}${msg}</section>`;
@@ -6129,6 +6163,7 @@ function lsHubBinden() {
     lsHubNeu(h.form ? "#ls-kl-name" : null);
   };
   if ($h("ls-kl-freigeben")) $h("ls-kl-freigeben").onclick = () => lsFreigabeDialog(lsHubKlasse());
+  lsEinheitenHubBinden();
 }
 function lsFreigabeSchliessen() {
   const d = document.getElementById("lsfg");
@@ -6515,6 +6550,239 @@ function renderLzkThemenwahl() {
   return renderThemenwahl();
 }
 
+/* ===== Lehrer-Modus: Dreistufen-Einheit, Hausübung, Lernzielkontrolle (Entwurf 30.11.2026) =====
+   In der Klassenleiste baut die Lehrkraft für die gewählte Klasse eine Einheit als Reihe von Themen.
+   Je Thema drei Schritte: 1 Lehrvideo (Erklärvideo am Beamer), 2 Gemeinsamer Beleg (bestehendes „Gemeinsam üben“, Live-Server),
+   3 Eigenes Tempo (bestehendes „Im eigenen Tempo“, Live-Server). Am Ende: Hausübung als Link/QR-Code (Länge und Themen wählbar).
+   Ab der zweiten Einheit: freiwillige Lernzielkontrolle über die vorherige Einheit (3 Belege, bestehende LZK).
+   Gespeichert nur auf diesem Lehrgerät (localStorage buchungstrainer:lehrkraft:einheiten), je Klasse (Klassen-ID des Lizenzservers).
+   Keine Schülernamen, nichts wird zusätzlich gesendet. */
+const LS_EINH_KEY = "buchungstrainer:lehrkraft:einheiten";
+const LS_EINH = (() => {
+  function laden() {
+    let d = null;
+    try { d = JSON.parse(localStorage.getItem(LS_EINH_KEY)); } catch (e) { d = null; }
+    if (!d || typeof d !== "object" || !d.klassen || typeof d.klassen !== "object") d = { v: 1, klassen: {} };
+    return d;
+  }
+  function speichern(d) { try { localStorage.setItem(LS_EINH_KEY, JSON.stringify(d)); } catch (e) { } }
+  const gueltig = e => e && typeof e.id === "string" && Array.isArray(e.themen);
+  function liste(kid) { return (laden().klassen[String(kid)] || []).filter(gueltig).map(e => Object.assign({ phasen: {}, lzk: false, name: "" }, e)); }
+  function finde(kid, id) { return liste(kid).find(e => e.id === id) || null; }
+  function vorherige(kid, id) { const l = liste(kid), i = l.findIndex(e => e.id === id); return i > 0 ? l[i - 1] : null; }
+  function sichern(kid, e) {
+    const d = laden(), k = String(kid), l = d.klassen[k] = (d.klassen[k] || []).filter(gueltig);
+    const i = l.findIndex(x => x.id === e.id);
+    if (i >= 0) l[i] = e; else l.push(e);
+    speichern(d); return e;
+  }
+  function loeschen(kid, id) { const d = laden(), k = String(kid); d.klassen[k] = (d.klassen[k] || []).filter(x => x && x.id !== id); speichern(d); }
+  function neu(kid) {
+    return { id: "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: "Einheit " + (liste(kid).length + 1), themen: [], phasen: {}, lzk: false, erstellt: new Date().toISOString().slice(0, 10) };
+  }
+  return { liste, finde, vorherige, sichern, loeschen, neu };
+})();
+const LEB_THEMEN = () => QS_KACHELN.filter(k => k.typ !== "auswahl");
+const lebKachel = id => QS_KACHELN.find(k => k.id === id) || null;
+const lebTitel = id => { const k = lebKachel(id); return k ? k.titel : id; };
+function lebLiveDa() { return !!(window.LIVE && typeof LIVE.lobbyStarten === "function"); }
+function lebKlasse() {
+  const k = (S.lsEB && S.lsEB.klasse) || (S.lsEinheit && S.lsEinheit.klasse) || null;
+  return k;
+}
+/* Kurzliste der Einheiten unter der Klassenleiste (gewählte Klasse) */
+function lsEinheitenHubHtml(k) {
+  if (!k) return "";
+  const l = LS_EINH.liste(k.id);
+  const chips = l.map(e => `<button type="button" class="ls-kl-chip ls-einh-chip" data-hub-einheit="${esc(e.id)}" title="${esc(e.themen.map(lebTitel).join(", "))}">${esc(e.name || "Einheit")}<small>${e.themen.length} ${e.themen.length === 1 ? "Thema" : "Themen"}</small></button>`).join("");
+  return `<div class="ls-kl-einh" id="ls-kl-einh" role="group" aria-label="Einheiten der Klasse ${esc(k.name)}"><span class="ls-kl-titel">Einheiten:</span>${chips}
+    <button type="button" class="btn" id="ls-einh-neu">+ Einheit bauen</button>${l.length ? "" : `<span class="ls-kl-info">Eine Einheit ist eine Reihe von Themen: je Thema Lehrvideo, gemeinsamer Beleg, eigenes Tempo.</span>`}</div>`;
+}
+function lsEinheitenHubBinden() {
+  const k = lsHubKlasse(); if (!k) return;
+  const kl = { id: k.id, name: k.name, hinweis: k.hinweis || "" };
+  const n = document.getElementById("ls-einh-neu");
+  if (n) n.onclick = () => lsEinheitBauen(kl, null);
+  document.querySelectorAll("[data-hub-einheit]").forEach(b => { b.onclick = () => lsEinheitOeffnen(kl, b.dataset.hubEinheit); });
+}
+/* ---------- Einheit bauen ---------- */
+function lsEinheitBauen(klasse, id) {
+  const alt = id ? LS_EINH.finde(klasse.id, id) : null;
+  S.lsEB = { klasse, e: alt ? JSON.parse(JSON.stringify(alt)) : LS_EINH.neu(klasse.id), neu: !alt, msg: "" };
+  S.lehrerScreen = "einheit-bauen";
+  renderEinheitBauen();
+}
+function renderEinheitBauen() {
+  const eb = S.lsEB; if (!eb) { S.lehrerScreen = "hub"; return renderLehrerHub(); }
+  lsSetHubClass(true);
+  if (typeof bmChromeMitteSetzen === "function") bmChromeMitteSetzen("");
+  const e = eb.e;
+  const reihe = e.themen.length
+    ? `<ol class="leb-reihe" id="leb-reihe">${e.themen.map((t, i) => `<li class="leb-item" data-leb-item="${esc(t)}"><span class="leb-nr">${i + 1}</span><span class="leb-name">${esc(lebTitel(t))}</span>
+        ${i > 0 ? `<button type="button" class="leb-mini" data-leb-hoch="${i}" aria-label="${esc(lebTitel(t))} nach oben">↑</button>` : ""}
+        ${i < e.themen.length - 1 ? `<button type="button" class="leb-mini" data-leb-runter="${i}" aria-label="${esc(lebTitel(t))} nach unten">↓</button>` : ""}
+        <button type="button" class="leb-mini" data-leb-weg="${i}" aria-label="${esc(lebTitel(t))} entfernen">✕</button></li>`).join("")}</ol>`
+    : `<p class="ls-mini-hinweis" id="leb-leer">Noch kein Thema. Tippe unten die Themen in der Reihenfolge an, in der du sie unterrichten willst.</p>`;
+  const stufen = (typeof QS_STUFEN !== "undefined" ? QS_STUFEN.slice().sort((a, b) => a.reihenfolge - b.reihenfolge) : [{ id: "", titel: "Themen" }]).map(s => {
+    const l = LEB_THEMEN().filter(k => !s.id || k.stufe === s.id);
+    if (!l.length) return "";
+    return `<section class="leb-stufe"><h3>${esc(s.titel)}</h3><div class="leb-wahl">${l.map(k => {
+      const pos = e.themen.indexOf(k.id);
+      return `<button type="button" class="leb-thema${pos >= 0 ? " an" : ""}" data-leb-thema="${esc(k.id)}" aria-pressed="${pos >= 0}">${pos >= 0 ? `<span class="leb-nr">${pos + 1}</span>` : ""}${esc(k.titel)}</button>`;
+    }).join("")}</div></section>`;
+  }).join("");
+  app().innerHTML = `<div id="lehrerstart" class="leb-schirm">
+    <div class="ls-kopf"><h1>Einheit bauen</h1><p class="ls-lead">Klasse ${esc(eb.klasse.name)} · Reihe von Themen. Je Thema: 1 Lehrvideo, 2 gemeinsamer Beleg, 3 eigenes Tempo.</p></div>
+    <div class="leb-layout">
+      <section class="leb-karte" aria-labelledby="leb-name-l">
+        <label id="leb-name-l" for="leb-name">Name der Einheit</label>
+        <input id="leb-name" maxlength="40" value="${esc(e.name)}" autocomplete="off" spellcheck="false">
+        <h2>Reihenfolge</h2>${reihe}
+        <p class="ls-fehler" id="leb-msg" role="alert"${eb.msg ? "" : " hidden"}>${esc(eb.msg)}</p>
+        <div class="leb-aktionen"><button type="button" class="btn primary" id="leb-speichern">Einheit speichern</button>
+          <button type="button" class="btn" id="leb-abbrechen">Abbrechen</button>
+          ${eb.neu ? "" : `<button type="button" class="btn gefahr" id="leb-loeschen">Einheit löschen</button>`}</div>
+      </section>
+      <section class="leb-karte leb-themen" id="leb-themen" aria-label="Themen wählen">${stufen}</section>
+    </div></div>`;
+  const nameFeld = document.getElementById("leb-name");
+  nameFeld.oninput = () => { e.name = nameFeld.value; };
+  const neu = () => { const y = window.scrollY; renderEinheitBauen(); window.scrollTo(0, y); };
+  app().querySelectorAll("[data-leb-thema]").forEach(b => {
+    b.onclick = () => { const t = b.dataset.lebThema, i = e.themen.indexOf(t); if (i >= 0) e.themen.splice(i, 1); else e.themen.push(t); eb.msg = ""; neu(); };
+  });
+  const tausch = (i, j) => { const x = e.themen[i]; e.themen[i] = e.themen[j]; e.themen[j] = x; neu(); };
+  app().querySelectorAll("[data-leb-hoch]").forEach(b => { b.onclick = () => { const i = +b.dataset.lebHoch; tausch(i, i - 1); }; });
+  app().querySelectorAll("[data-leb-runter]").forEach(b => { b.onclick = () => { const i = +b.dataset.lebRunter; tausch(i, i + 1); }; });
+  app().querySelectorAll("[data-leb-weg]").forEach(b => { b.onclick = () => { e.themen.splice(+b.dataset.lebWeg, 1); neu(); }; });
+  document.getElementById("leb-abbrechen").onclick = () => { const w = eb.neu ? null : e.id; S.lsEB = null; if (w) lsEinheitOeffnen(eb.klasse, w); else { S.lehrerScreen = "hub"; renderLehrerHub(); } };
+  document.getElementById("leb-speichern").onclick = () => {
+    e.name = String(nameFeld.value || "").replace(/\s+/g, " ").trim().slice(0, 40) || "Einheit";
+    if (!e.themen.length) { eb.msg = "Wähle mindestens ein Thema für die Einheit."; return neu(); }
+    LS_EINH.sichern(eb.klasse.id, e);
+    S.lsEB = null;
+    lsEinheitOeffnen(eb.klasse, e.id);
+  };
+  const lo = document.getElementById("leb-loeschen");
+  if (lo) lo.onclick = () => {
+    if (!confirm(`„${e.name}“ von diesem Gerät löschen?`)) return;
+    LS_EINH.loeschen(eb.klasse.id, e.id); S.lsEB = null; S.lsEinheit = null; S.lehrerScreen = "hub"; renderLehrerHub();
+  };
+}
+/* ---------- Einheit durchführen ---------- */
+function lsEinheitOeffnen(klasse, id) {
+  S.lsEinheit = { klasse, id, hue: null };
+  S.lehrerScreen = "einheit";
+  renderEinheit();
+}
+function lsEinheitPhase(e, thema, nr) {
+  const p = e.phasen[thema] = Array.isArray(e.phasen[thema]) ? e.phasen[thema] : [];
+  if (p.indexOf(nr) < 0) p.push(nr);
+  LS_EINH.sichern(S.lsEinheit.klasse.id, e);
+}
+/* Schritt 2 und 3 und die LZK laufen über die bestehenden Live-Modi (lsStarteMitThemen): Klasse gebunden, Themen und Zahl vorgegeben */
+function lsEinheitLive(modus, themen, zahl) {
+  const k = S.lsEinheit.klasse;
+  const run = () => {
+    S.lehrerModus = modus;
+    S.lsKlasse = { id: k.id, name: k.name, hinweis: k.hinweis || "" };
+    lsHubWahlSetzen(k.id);
+    S.lehrerThemen = themen.slice();
+    S.lehrerZahl = zahl;
+    S.lsLosHinweis = "";
+    lsStarteMitThemen(zahl);
+  };
+  if (typeof bmWennNeueStunde === "function") bmWennNeueStunde(run); else run();
+}
+function lsHueLink(n, themen, titel) {
+  const u = new URL("index.html", location.href); u.search = ""; u.hash = "";
+  u.searchParams.set("hue", n + "." + themen.join("."));
+  if (titel) u.searchParams.set("hn", titel);
+  return u.href;
+}
+function lsQrBild(text) {
+  const V = window.BEMA_VENDOR;
+  if (!V || !V.qrcode) return "";
+  try { const qr = V.qrcode(0, "M"); qr.addData(text); qr.make(); return qr.createDataURL(5, 12); } catch (x) { return ""; }
+}
+function renderEinheit() {
+  const se = S.lsEinheit; const e = se ? LS_EINH.finde(se.klasse.id, se.id) : null;
+  if (!e) { S.lsEinheit = null; S.lehrerScreen = "hub"; return renderLehrerHub(); }
+  lsSetHubClass(true);
+  if (typeof bmChromeMitteSetzen === "function") bmChromeMitteSetzen("");
+  const live = lebLiveDa();
+  const vor = LS_EINH.vorherige(se.klasse.id, e.id);
+  const erl = (t, nr) => Array.isArray(e.phasen[t]) && e.phasen[t].indexOf(nr) >= 0;
+  const haken = (t, nr) => erl(t, nr) ? `<span class="leb-haken" aria-label="erledigt">✓</span>` : "";
+  const lzk = vor ? (e.lzk
+      ? `<section class="leb-karte leb-lzk an" id="leb-lzk" data-aktiv="true"><h2>Lernzielkontrolle ist aktiviert</h2>
+          <p>Zu Beginn: 3 Belege aus „${esc(vor.name)}“ (${esc(vor.themen.map(lebTitel).join(", "))}). Sterne wie beim Üben: je Beleg, der beim ersten Versuch richtig ist, ein Stern. Freiwillig, du kannst sie auch auslassen.</p>
+          <div class="leb-aktionen">${live ? `<button type="button" class="btn primary" id="leb-lzk-start">Lernzielkontrolle starten</button>` : `<span class="ls-mini-hinweis">Lernzielkontrolle braucht den Live-Server (Klasse-Live).</span>`}
+          <button type="button" class="btn" id="leb-lzk-aus">Doch keine Lernzielkontrolle</button></div></section>`
+      : `<section class="leb-karte leb-lzk" id="leb-lzk" data-aktiv="false"><h2>Lernzielkontrolle (freiwillig)</h2>
+          <p>Über die vorherige Einheit „${esc(vor.name)}“: 3 Belege, gleiche Sterne-Regel wie beim Üben.</p>
+          <div class="leb-aktionen"><button type="button" class="btn" id="leb-lzk-an">Lernzielkontrolle aktivieren</button></div></section>`)
+    : "";
+  const zeilen = e.themen.map((t, i) => {
+    const k = lebKachel(t), v = k && typeof qsVideo === "function" ? qsVideo(k) : null;
+    return `<article class="leb-zeile" data-leb-zeile="${esc(t)}"><h3><span class="leb-nr">${i + 1}</span>${esc(lebTitel(t))}</h3>
+      <div class="leb-phasen">
+        ${v ? `<button type="button" class="btn leb-phase" data-leb-video="${esc(t)}" data-qs-video="${esc(t)}">1 Lehrvideo${v.dauer ? ` (${esc(v.dauer)})` : ""}${haken(t, 1)}</button>` : `<span class="leb-phase-info">1 Für dieses Thema gibt es kein Erklärvideo.</span>`}
+        ${live ? `<button type="button" class="btn leb-phase" data-leb-gemeinsam="${esc(t)}">2 Gemeinsamer Beleg${haken(t, 2)}</button>
+        <button type="button" class="btn leb-phase" data-leb-tempo="${esc(t)}">3 Eigenes Tempo${haken(t, 3)}</button>` : `<span class="leb-phase-info">Schritt 2 und 3 brauchen den Live-Server (Klasse-Live).</span>`}
+      </div></article>`;
+  }).join("");
+  const alleThemen = [...new Set(LS_EINH.liste(se.klasse.id).flatMap(x => x.themen))];
+  const h = se.hue || { n: 3, themen: e.themen.slice(), link: "" };
+  const hue = `<section class="leb-karte leb-hue" id="leb-hue"><h2>Hausübung</h2>
+      <p class="ls-mini-hinweis">Die Schülerinnen und Schüler öffnen den Link oder QR-Code. Die Hausübung erscheint dann im Buchungstrainer als eigener Auftrag, getrennt vom freien Üben. Sterne wie beim Üben. Es wird nichts an dich zurückgemeldet.</p>
+      <div class="leb-hue-form"><label for="leb-hue-n">Wie viele Belege?</label><input type="number" id="leb-hue-n" min="1" max="10" step="1" value="${h.n}" inputmode="numeric">
+        <fieldset class="leb-hue-themen"><legend>Erlaubte Themen</legend>${alleThemen.map(t => `<label><input type="checkbox" name="leb-hue-thema" value="${esc(t)}"${h.themen.indexOf(t) >= 0 ? " checked" : ""}> ${esc(lebTitel(t))}</label>`).join("")}</fieldset>
+        <button type="button" class="btn primary" id="leb-hue-link">Hausübung erstellen</button></div>
+      <p class="ls-fehler" id="leb-hue-msg" role="alert" hidden></p>
+      ${h.link ? `<div class="leb-hue-ergebnis" id="leb-hue-ergebnis">${lsQrBild(h.link) ? `<img class="leb-hue-qr" id="leb-hue-qr" alt="QR-Code zur Hausübung" src="${lsQrBild(h.link)}">` : ""}
+        <div><p><b>${h.n} ${h.n === 1 ? "Beleg" : "Belege"}</b> aus ${esc(h.themen.map(lebTitel).join(", "))}</p>
+        <input class="leb-hue-url" id="leb-hue-url" readonly value="${esc(h.link)}" aria-label="Link zur Hausübung">
+        <button type="button" class="btn" id="leb-hue-kopieren">Link kopieren</button><span class="ls-mini-hinweis" id="leb-hue-kopiert" role="status"></span></div></div>` : ""}
+    </section>`;
+  app().innerHTML = `<div id="lehrerstart" class="leb-schirm leb-lauf">
+    <div class="ls-kopf"><h1>${esc(e.name)}</h1><p class="ls-lead">Klasse ${esc(se.klasse.name)} · ${e.themen.length} ${e.themen.length === 1 ? "Thema" : "Themen"} · je Thema: Lehrvideo, gemeinsamer Beleg, eigenes Tempo</p>
+      <div class="leb-aktionen"><button type="button" class="btn" id="leb-bearbeiten">Einheit bearbeiten</button><button type="button" class="linkbtn" id="leb-zur-start">Zur Startseite</button></div></div>
+    ${lzk}
+    <section class="leb-karte" id="leb-ablauf" aria-label="Ablauf der Einheit">${zeilen}
+      <p class="ls-mini-hinweis">2 Gemeinsamer Beleg: Alle lösen denselben Beleg. Wer fertig ist, bekommt eine ruhige Aufgabe zum selben Thema (oder ein Suchbild), bis du den Fall abschließt; dann sehen alle deine Lösung.
+      3 Eigenes Tempo: bis zu 4 Belege, jede(r) so weit sie oder er kommt. Danach zurück zu dieser Übersicht.</p></section>
+    ${hue}
+  </div>`;
+  const $i = id => document.getElementById(id);
+  $i("leb-bearbeiten").onclick = () => lsEinheitBauen(se.klasse, e.id);
+  $i("leb-zur-start").onclick = () => { S.lsEinheit = null; S.lehrerScreen = "hub"; renderLehrerHub(); };
+  if ($i("leb-lzk-an")) $i("leb-lzk-an").onclick = () => { e.lzk = true; LS_EINH.sichern(se.klasse.id, e); renderEinheit(); };
+  if ($i("leb-lzk-aus")) $i("leb-lzk-aus").onclick = () => { e.lzk = false; LS_EINH.sichern(se.klasse.id, e); renderEinheit(); };
+  if ($i("leb-lzk-start")) $i("leb-lzk-start").onclick = () => lsEinheitLive("lzk", vor.themen, 3);
+  app().querySelectorAll("[data-leb-video]").forEach(b => { b.onclick = ev => { ev.preventDefault(); lsEinheitPhase(e, b.dataset.lebVideo, 1); oeffneKachelVideo(b); const hk = b.querySelector(".leb-haken"); if (!hk) b.insertAdjacentHTML("beforeend", `<span class="leb-haken" aria-label="erledigt">✓</span>`); }; });
+  app().querySelectorAll("[data-leb-gemeinsam]").forEach(b => { b.onclick = () => { lsEinheitPhase(e, b.dataset.lebGemeinsam, 2); lsEinheitLive("live", [b.dataset.lebGemeinsam], 2); }; });
+  app().querySelectorAll("[data-leb-tempo]").forEach(b => { b.onclick = () => { lsEinheitPhase(e, b.dataset.lebTempo, 3); lsEinheitLive("tempo", [b.dataset.lebTempo], 4); }; });
+  const nFeld = $i("leb-hue-n");
+  $i("leb-hue-link").onclick = () => {
+    const n = Math.max(1, Math.min(10, parseInt(nFeld.value, 10) || 0));
+    const themen = [...app().querySelectorAll('input[name="leb-hue-thema"]:checked')].map(x => x.value);
+    const m = $i("leb-hue-msg");
+    if (!themen.length) { m.hidden = false; m.textContent = "Wähle mindestens ein Thema für die Hausübung."; return; }
+    se.hue = { n, themen, link: lsHueLink(n, themen, "Hausübung " + e.name) };
+    renderEinheit();
+    const z = $i("leb-hue"); if (z) z.scrollIntoView({ block: "start" });
+  };
+  const ko = $i("leb-hue-kopieren");
+  if (ko) ko.onclick = () => {
+    const f = $i("leb-hue-url"), t = $i("leb-hue-kopiert");
+    const ok = () => { t.textContent = "Link kopiert."; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(f.value).then(ok, () => { f.select(); t.textContent = "Link markiert. Mit Strg+C kopieren."; });
+    else { f.select(); t.textContent = "Link markiert. Mit Strg+C kopieren."; }
+  };
+  if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
+}
+
 /* ===== Klassenwahl vor „Gemeinsam üben“, „Im eigenen Tempo üben“ und „Lernzielkontrolle“ (klassenwahl.js) =====
    Die Lehrkraft wählt eine IHRER Klassen von der Lizenzseite (strikt getrennt: der Lizenzserver liefert nur die Klassen des eigenen Zugangs).
    Genau eine Klasse: vorausgewählt, wechselbar. Keine Klasse: eigener Bildschirm mit „Klasse anlegen“ oder „Solo starten“ (gleichwertig).
@@ -6772,6 +7040,8 @@ renderStart = function () {
   if (sc === "gratulation") { S.lsZeigeGratulation = true; S.lehrerScreen = "hub"; return renderLehrerHub(); }
   if (sc === "klasse") return renderKlassenScreen();
   if (sc === "klassenwahl") return renderKlassenwahl();
+  if (sc === "einheit") return renderEinheit();
+  if (sc === "einheit-bauen") return renderEinheitBauen();
   if (sc === "liste") return renderKlassenListe();
   if (sc === "anlegen") return renderKlasseAnlegen();
   return renderLehrerHub();
