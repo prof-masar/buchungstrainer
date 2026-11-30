@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
-<!-- cache-buster ?v=2026113005 -->
+<!-- cache-buster ?v=2026113006 -->
 <title>Buchungstrainer · Präsentationsansicht</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f73'/%3E%3Cpath d='M18 22h28M18 32h20M18 42h24' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -1453,7 +1453,24 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 #lsfg .lsfg-fuss{padding:10px 20px 16px;border-top:1px solid #e3e6eb;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 #lsfg .lsfg-msg{flex:1 1 100%;margin:0;font-size:15px;font-weight:600;color:#a4262c}
 #lsfg .lsfg-msg:empty{display:none}
-/* Klassenansicht (Entwurf 30.11.2026): Klassencode groß und am Beamer gut lesbar, Modi der Klasse darunter */
+
+/* Dauerhafter Einstieg (Kopfkarte): Klassencode + QR sichtbar, während die Lehrkraft vorbereitet */
+#lehrerstart .ls-einstieg-kopf{display:flex;align-items:center;gap:14px 20px;background:#fff;border:2px solid #1F4E79;border-radius:16px;padding:10px 16px;margin:0 0 12px;box-shadow:0 4px 16px rgba(31,46,64,.08);position:sticky;top:0;z-index:5}
+#lehrerstart .ls-einstieg-text{flex:1 1 auto;min-width:0}
+#lehrerstart .ls-einstieg-text p{margin:0}
+#lehrerstart .ls-einstieg-label{font-size:16px;color:#3d4757;font-weight:600}
+#lehrerstart .ls-einstieg-label b{color:#1d2430;font-weight:800}
+#lehrerstart .ls-einstieg-code{margin:0 0 2px;font-size:42px;line-height:1.05;font-weight:800;letter-spacing:.08em;color:#1F4E79;font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+#lehrerstart .ls-einstieg-hilfe{font-size:16px;color:#3d4757}
+#lehrerstart .ls-einstieg-dabei{margin-top:2px;font-size:16px;font-weight:700;color:#1F4E79}
+#lehrerstart .ls-einstieg-qr{flex:0 0 auto;width:120px;height:120px;image-rendering:pixelated;border-radius:8px}
+#lehrerstart .ls-einstieg-kopf .btn{margin-top:6px;min-height:44px}
+@media (max-width:500px){
+  #lehrerstart .ls-einstieg-kopf{flex-direction:column;align-items:flex-start;padding:10px 12px}
+  #lehrerstart .ls-einstieg-code{font-size:32px}
+  #lehrerstart .ls-einstieg-qr{width:120px;height:120px}
+}
+/* Klassenansicht (30.11.2026): Klassencode groß und am Beamer gut lesbar, Modi der Klasse darunter */
 #lehrerstart .ls-hub-inhalt{flex:0 0 auto}
 #lehrerstart .ls-ka-code{display:flex;align-items:center;gap:16px 28px;background:#fff;border:2px solid #1F4E79;border-radius:18px;padding:12px 22px;margin:10px 0 4px;box-shadow:0 4px 16px rgba(31,46,64,.08)}
 #lehrerstart .ls-ka-text{flex:1 1 auto;min-width:0}
@@ -1485,6 +1502,14 @@ body.ls-hub #lehrerstart:has(#ls-ka){overflow:auto}
 #lehrerstart .ls-kh-themen{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:4px 16px}
 #lehrerstart .ls-kh-stufe h3{margin:8px 0 4px;font-size:16px}
 #lehrerstart .ls-kh-stufe label{display:flex;align-items:center;gap:8px;min-height:36px;font-size:16px}
+#lehrerstart .lsfg-seite{background:#fff;border-radius:16px;padding:16px 18px;margin:0 0 16px;box-shadow:0 4px 16px rgba(31,46,64,.08)}
+#lehrerstart .lsfg-seite .lsfg-schnell{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+#lehrerstart .lsfg-seite .lsfg-liste{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:6px 16px}
+#lehrerstart .lsfg-seite .lsfg-opt{display:flex;align-items:flex-start;gap:8px;min-height:36px}
+#lehrerstart .lsfg-seite .lsfg-opt span{display:flex;flex-direction:column;gap:0;line-height:1.2}
+#lehrerstart .lsfg-seite .lsfg-opt span span{font-size:13px;font-weight:500;color:#5d6778}
+#lehrerstart .lsfg-seite .lsfg-msg{margin:8px 0;font-size:15px;font-weight:600;color:#a4262c}
+#lehrerstart .lsfg-seite .lsfg-msg:empty{display:none}
 @media (max-width:1100px){
   #lehrerstart .ls-ka-modi{grid-template-columns:1fr 1fr}
 }
@@ -1739,7 +1764,7 @@ body.ls-hub #lehrerstart:has(#ls-ka){overflow:auto}
 #lehrerstart .ls-kw-form input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #lehrerstart .ls-klasse-name{font-size:30px;font-weight:800;margin:2px 0 6px;text-align:center;overflow-wrap:anywhere}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026113005">
+<link rel="stylesheet" href="bf.css?v=2026113006">
 </head>
 <body class="beamer ls-hub bm-am-start">
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -1768,11 +1793,11 @@ body.ls-hub #lehrerstart:has(#ls-ka){overflow:auto}
 <div class="sheet-bg" id="sheetbg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026113005"></script>
-<script src="bf.js?v=2026113005"></script>
-<script src="startlektion.js?v=2026113005"></script>
-<script src="lizenz-test.js?v=2026113005"></script>
-<script src="klassenwahl.js?v=2026113005"></script>
+<script src="konfig.js?v=2026113006"></script>
+<script src="bf.js?v=2026113006"></script>
+<script src="startlektion.js?v=2026113006"></script>
+<script src="lizenz-test.js?v=2026113006"></script>
+<script src="klassenwahl.js?v=2026113006"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -5299,6 +5324,7 @@ function renderThemenwahl() {
       .then(function () { if (S.lehrerScreen === "themen") renderThemenwahl(); });
   }
   if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
+  if (!solo) lsEinstiegBeobachten(true);
   qsKeinKachelAutofokus();
 }
 
@@ -5325,7 +5351,7 @@ function lsStarteMitThemen(zahl) {
     }
     const weiter = () => {
       if (window.LIVE && typeof LIVE.planSetzen === "function") {
-        LIVE.planSetzen(plan).then(function () { if (LIVE.oeffnen) LIVE.oeffnen(); });
+        LIVE.planSetzen(plan).then(function () { if (LIVE.direktLos) LIVE.direktLos(); else if (LIVE.oeffnen) LIVE.oeffnen(); });
       } else if (window.LIVE && LIVE.starten) {
         LIVE.starten({ modus: S.lehrerModus === "live" ? "live" : S.lehrerModus, plan, titel: lsThemenTitel() });
       }
@@ -6093,10 +6119,53 @@ function lsEinstiegQr(code) {
   if (!(url in LS_QR_CACHE)) LS_QR_CACHE[url] = lsQrBild(url);
   return LS_QR_CACHE[url];
 }
+
+function lsEinstiegSatz() { return "Mit Klassencode oder QR-Code einsteigen."; }
+function lsGeraeteZahl(k) {
+  const live = (window.LIVE && LIVE.daten && Array.isArray(LIVE.daten.teilnehmer)) ? LIVE.daten.teilnehmer.length : 0;
+  return Math.max(live, +((k && k.belegt) || 0));
+}
+function lsGeraeteText(k) { const n = lsGeraeteZahl(k); return n === 1 ? "1 Gerät dabei" : n + " Geräte dabei"; }
+let lsEinstiegTimer = 0;
+function lsEinstiegBeobachten(an) {
+  if (lsEinstiegTimer) { clearInterval(lsEinstiegTimer); lsEinstiegTimer = 0; }
+  if (!an || !window.LS_KW) return;
+  const tick = () => {
+    LS_KW.klassen().then(r => {
+      if (!r || r.status !== "ok") return;
+      if (r.klassen) LS_HUB.klassen = r.klassen;
+      const k = lsHubKlasse();
+      const el = document.getElementById("ls-einstieg-dabei") || document.getElementById("ls-ka-dabei") || document.getElementById("ls-klasse-dabei");
+      if (el && k) el.textContent = lsGeraeteText(k);
+    }, () => {});
+  };
+  tick();
+  lsEinstiegTimer = setInterval(tick, 10000);
+}
+function lsEinstiegKopfHtml(k) {
+  if (!k) return "";
+  const code = lsKlassenCode(k);
+  const qr = code ? lsEinstiegQr(code) : "";
+  if (!code) {
+    const txt = k.hinweis
+      ? `<p class="ls-einstieg-code" id="ls-einstieg-code">…-${esc(k.hinweis)}</p><p class="ls-einstieg-hilfe">Der Klassencode ist nur auf dem Gerät zu sehen, auf dem er erzeugt wurde.</p>`
+      : `<p class="ls-einstieg-hilfe">Diese Klasse hat noch keinen Klassencode.</p>`;
+    return `<aside class="ls-einstieg-kopf" id="ls-einstieg" aria-label="Klassencode der Klasse ${esc(k.name)}"><div class="ls-einstieg-text">
+      <p class="ls-einstieg-label">Klasse <b>${esc(k.name)}</b></p>${txt}
+      <p><button type="button" class="btn primary" id="ls-ka-code-neu">${k.hinweis ? "Neuen Klassencode erzeugen" : "Klassencode erzeugen"}</button></p>
+      <p class="ls-einstieg-dabei" id="ls-einstieg-dabei">${esc(lsGeraeteText(k))}</p></div></aside>`;
+  }
+  return `<aside class="ls-einstieg-kopf" id="ls-einstieg" aria-label="Klassencode der Klasse ${esc(k.name)}"><div class="ls-einstieg-text">
+      <p class="ls-einstieg-label">Klasse <b>${esc(k.name)}</b></p>
+      <p class="ls-einstieg-code" id="ls-einstieg-code">${esc(code)}</p>
+      <p class="ls-einstieg-hilfe">${lsEinstiegSatz()}</p>
+      <p class="ls-einstieg-dabei" id="ls-einstieg-dabei">${esc(lsGeraeteText(k))}</p></div>
+      ${qr ? `<img class="ls-einstieg-qr" id="ls-einstieg-qr" alt="QR-Code zum Einsteigen in die Klasse ${esc(k.name)}" src="${qr}">` : ""}</aside>`;
+}
 function lsKaCodeHtml(k) {
   const code = lsKlassenCode(k);
   const n = +k.belegt || 0;
-  const meta = `<p class="ls-ka-meta" id="ls-ka-meta">${n === 1 ? "1 Gerät" : n + " Geräte"} in der Klasse · ${esc(lsFreigabeText(k))}</p>`;
+  const meta = `<p class="ls-ka-meta" id="ls-ka-meta"><span id="ls-ka-dabei">${esc(lsGeraeteText(k))}</span> · ${esc(lsFreigabeText(k))}</p>`;
   if (!code) {
     const txt = k.hinweis
       ? `<p class="ls-ka-wert ls-ka-teil" id="ls-ka-wert">…-${esc(k.hinweis)}</p><p class="ls-ka-hilfe">Der Klassencode ist nur auf dem Gerät zu sehen, auf dem er erzeugt wurde. Ein neuer Code gilt sofort; Geräte, die schon in der Klasse sind, bleiben drin.</p>`
@@ -6109,7 +6178,7 @@ function lsKaCodeHtml(k) {
   return `<section class="ls-ka-code" id="ls-ka-code" aria-label="Klassencode der Klasse ${esc(k.name)}"><div class="ls-ka-text">
       <p class="ls-ka-label">Klasse <b id="ls-ka-name">${esc(k.name)}</b> · Klassencode</p>
       <p class="ls-ka-wert" id="ls-ka-wert">${esc(code)}</p>
-      <p class="ls-ka-hilfe">Einsteigen: Buchungstrainer öffnen und den Klassencode eingeben oder den QR-Code scannen. Wer in der Klasse ist, kommt ohne weiteren Code in jede Live-Stunde.</p>
+      <p class="ls-ka-hilfe">Mit Klassencode oder QR-Code einsteigen.</p>
       ${meta}</div>
       ${qr ? `<img class="ls-ka-qr" id="ls-ka-qr" alt="QR-Code zum Einsteigen in die Klasse ${esc(k.name)}" src="${qr}">` : ""}</section>`;
 }
@@ -6247,54 +6316,58 @@ function lsHubBinden() {
     if (r.fehler === "zu_viele_klassen") { h.form = false; lsHubLaden(true); }
     lsHubNeu(h.form ? "#ls-kl-name" : null);
   };
-  if ($h("ls-kl-freigeben")) $h("ls-kl-freigeben").onclick = () => lsFreigabeDialog(lsHubKlasse());
+  if ($h("ls-kl-freigeben")) $h("ls-kl-freigeben").onclick = () => lsFreigabeOeffnen(lsHubKlasse());
   lsEinheitenHubBinden();
   lsModiBinden();
+  lsEinstiegBeobachten(!!lsHubKlasse());
 }
 function lsFreigabeSchliessen() {
-  const d = document.getElementById("lsfg");
-  if (d && d._key) document.removeEventListener("keydown", d._key, true);
-  if (d) d.remove();
-  const b = document.getElementById("ls-kl-freigeben"); if (b) b.focus();
+  S.lsFG = null;
+  S.lehrerScreen = "hub";
+  renderLehrerHub();
 }
-function lsFreigabeDialog(k) {
+function lsFreigabeOeffnen(k) {
   if (!k) return;
-  lsFreigabeSchliessen();
-  const lekt = QS_KACHELN.filter(x => x.typ !== "auswahl");   // ohne Startlektion (in der Schülerversion keine eigene Kachel mehr)
+  S.lsFG = { klasse: k };
+  S.lehrerScreen = "freigabe";
+  renderFreigabe();
+}
+function lsFreigabeDialog(k) { lsFreigabeOeffnen(k); }
+function renderFreigabe() {
+  const k = S.lsFG && S.lsFG.klasse && lsHubKlasse() && lsHubKlasse().id === S.lsFG.klasse.id ? lsHubKlasse() : (S.lsFG && S.lsFG.klasse);
+  if (!k) { S.lsFG = null; S.lehrerScreen = "hub"; return renderLehrerHub(); }
+  lsSetHubClass(true);
+  if (typeof bmChromeMitteSetzen === "function") bmChromeMitteSetzen("");
+  const lekt = QS_KACHELN.filter(x => x.typ !== "auswahl");
   const opts = lekt.map(x => `<label class="lsfg-opt"><input type="checkbox" name="lsfg" value="${esc(x.id)}"${k.themen === null || k.themen.indexOf(x.id) >= 0 ? " checked" : ""}>
       <span><b>${esc(x.titel)}</b><span>${esc(LS_STUFE[x.stufe] || "")}</span></span></label>`).join("");
-  const d = document.createElement("div");
-  d.id = "lsfg"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-labelledby", "lsfg-titel");
-  d.innerHTML = `<form class="lsfg-box" id="lsfg-form" novalidate>
-    <div class="lsfg-kopf"><h2 id="lsfg-titel">Themen für ${esc(k.name)} freigeben</h2>
-      <p class="lsfg-leit">Die Schülerinnen und Schüler sehen diese Themen unter „Von deiner Lehrkraft freigegeben“. Frei lernen können sie trotzdem alle Themen.</p>
-      <div class="lsfg-schnell"><button type="button" class="btn" id="lsfg-alle">Alle wählen</button><button type="button" class="btn" id="lsfg-keine">Keine wählen</button></div></div>
-    <fieldset class="lsfg-liste" id="lsfg-liste"><legend>Freigegebene Themen</legend>${opts}</fieldset>
-    <div class="lsfg-fuss"><p class="lsfg-msg" id="lsfg-msg" role="alert"></p>
-      <button type="submit" class="btn primary" id="lsfg-ok">Freigabe speichern</button><button type="button" class="btn" id="lsfg-ab">Abbrechen</button></div></form>`;
-  document.body.appendChild(d);
-  const boxen = () => [...d.querySelectorAll('input[name="lsfg"]')];
-  d.querySelector("#lsfg-alle").onclick = () => boxen().forEach(c => { c.checked = true; });
-  d.querySelector("#lsfg-keine").onclick = () => boxen().forEach(c => { c.checked = false; });
-  d.querySelector("#lsfg-ab").onclick = lsFreigabeSchliessen;
-  d.addEventListener("click", ev => { if (ev.target === d) lsFreigabeSchliessen(); });
-  d._key = ev => {
-    if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); lsFreigabeSchliessen(); return; }
-    if (ev.key === "Tab") {   // Fokus bleibt im Dialog
-      const f = [...d.querySelectorAll("button, input")].filter(x => !x.disabled);
-      if (!f.length) return;
-      if (ev.shiftKey && document.activeElement === f[0]) { ev.preventDefault(); f[f.length - 1].focus(); }
-      else if (!ev.shiftKey && document.activeElement === f[f.length - 1]) { ev.preventDefault(); f[0].focus(); }
-    }
-  };
-  document.addEventListener("keydown", d._key, true);
+  app().innerHTML = `<div id="lehrerstart" class="ls-fg-schirm">
+    ${lsEinstiegKopfHtml(k)}
+    <div class="ls-kopf"><h1 id="lsfg-titel">Themen für ${esc(k.name)} freigeben</h1>
+      <p class="ls-lead">Die Klasse sieht diese Themen unter „Von deiner Lehrkraft freigegeben“. Frei lernen bleibt möglich.</p></div>
+    <form class="lsfg-seite" id="lsfg-form" novalidate>
+      <div class="lsfg-schnell"><button type="button" class="btn" id="lsfg-alle">Alle wählen</button><button type="button" class="btn" id="lsfg-keine">Keine wählen</button></div>
+      <fieldset class="lsfg-liste" id="lsfg-liste"><legend>Freigegebene Themen</legend>${opts}</fieldset>
+      <p class="lsfg-msg" id="lsfg-msg" role="alert"></p>
+      <div class="leb-aktionen">
+        <button type="submit" class="btn primary" id="lsfg-ok">Freigabe speichern</button>
+        <button type="button" class="btn" id="lsfg-ab">Zurück zur Klasse</button>
+      </div>
+    </form>
+  </div>`;
+  const boxen = () => [...app().querySelectorAll('input[name="lsfg"]')];
+  document.getElementById("lsfg-alle").onclick = () => boxen().forEach(c => { c.checked = true; });
+  document.getElementById("lsfg-keine").onclick = () => boxen().forEach(c => { c.checked = false; });
+  document.getElementById("lsfg-ab").onclick = lsFreigabeSchliessen;
+  if (typeof lsModiBinden === "function") lsModiBinden();
+  lsEinstiegBeobachten(true);
   let laeuft = false;
-  d.querySelector("#lsfg-form").onsubmit = async ev => {
+  document.getElementById("lsfg-form").onsubmit = async ev => {
     ev.preventDefault();
     if (laeuft) return;
     const gew = boxen().filter(c => c.checked).map(c => c.value);
     const themen = gew.length === lekt.length ? null : gew;
-    const m = d.querySelector("#lsfg-msg"), ok = d.querySelector("#lsfg-ok");
+    const m = document.getElementById("lsfg-msg"), ok = document.getElementById("lsfg-ok");
     laeuft = true; ok.textContent = "Wird gespeichert …"; m.textContent = "";
     const r = window.LS_KW ? await LS_KW.freigeben(k.id, themen) : { ok: false, fehler: "nicht_verfuegbar" };
     laeuft = false; ok.textContent = "Freigabe speichern";
@@ -6309,10 +6382,9 @@ function lsFreigabeDialog(k) {
     LS_HUB.t = Date.now();
     LS_HUB.msg = `Gespeichert. Die Schülergeräte von ${k.name} sehen die Freigabe beim nächsten Öffnen der Startseite (spätestens nach einer Minute).`; LS_HUB.bad = false;
     lsFreigabeSchliessen();
-    lsHubNeu("#ls-kl-freigeben");
   };
-  const erste = d.querySelector('input[name="lsfg"]'); if (erste) erste.focus();
 }
+
 
 function renderLehrerHub() {
   lsSetHubClass(true);
@@ -6671,6 +6743,7 @@ function renderEinheitBauen() {
     }).join("")}</div></section>`;
   }).join("");
   app().innerHTML = `<div id="lehrerstart" class="leb-schirm">
+    ${lsEinstiegKopfHtml(eb.klasse)}
     <div class="ls-kopf"><h1>Einheit bauen</h1><p class="ls-lead">Klasse ${esc(eb.klasse.name)} · Reihe von Themen. Je Thema: 1 Lehrvideo, 2 gemeinsamer Beleg, 3 eigenes Tempo.</p></div>
     <div class="leb-layout">
       <section class="leb-karte" aria-labelledby="leb-name-l">
@@ -6707,6 +6780,9 @@ function renderEinheitBauen() {
     if (!confirm(`„${e.name}“ von diesem Gerät löschen?`)) return;
     LS_EINH.loeschen(eb.klasse.id, e.id); S.lsEB = null; S.lsEinheit = null; S.lehrerScreen = "hub"; renderLehrerHub();
   };
+  const cn = document.getElementById("ls-ka-code-neu");
+  if (cn && typeof lsModiBinden === "function") lsModiBinden();
+  lsEinstiegBeobachten(true);
 }
 /* ---------- Einheit durchführen ---------- */
 function lsEinheitOeffnen(klasse, id) {
@@ -6794,6 +6870,7 @@ function renderEinheit() {
       ${klHue ? `<div class="leb-hue-rueck" id="leb-hue-rueck" aria-live="polite"><p class="ls-mini-hinweis">Hausübung der Klasse wird geladen …</p></div>` : ""}
     </section>`;
   app().innerHTML = `<div id="lehrerstart" class="leb-schirm leb-lauf">
+    ${lsEinstiegKopfHtml(se.klasse)}
     <div class="ls-kopf"><h1>${esc(e.name)}</h1><p class="ls-lead">Klasse ${esc(se.klasse.name)} · ${e.themen.length} ${e.themen.length === 1 ? "Thema" : "Themen"} · je Thema: Lehrvideo, gemeinsamer Beleg, eigenes Tempo</p>
       <div class="leb-aktionen"><button type="button" class="btn" id="leb-bearbeiten">Einheit bearbeiten</button><button type="button" class="linkbtn" id="leb-zur-start">Zur Startseite</button></div></div>
     ${lzk}
@@ -6805,6 +6882,8 @@ function renderEinheit() {
   const $i = id => document.getElementById(id);
   $i("leb-bearbeiten").onclick = () => lsEinheitBauen(se.klasse, e.id);
   $i("leb-zur-start").onclick = () => { S.lsEinheit = null; S.lehrerScreen = "hub"; renderLehrerHub(); };
+  if (typeof lsModiBinden === "function") lsModiBinden();
+  lsEinstiegBeobachten(true);
   if ($i("leb-lzk-an")) $i("leb-lzk-an").onclick = () => { e.lzk = true; LS_EINH.sichern(se.klasse.id, e); renderEinheit(); };
   if ($i("leb-lzk-aus")) $i("leb-lzk-aus").onclick = () => { e.lzk = false; LS_EINH.sichern(se.klasse.id, e); renderEinheit(); };
   if ($i("leb-lzk-start")) $i("leb-lzk-start").onclick = () => lsEinheitLive("lzk", vor.themen, 3);
@@ -6900,6 +6979,7 @@ function renderKlasseHue() {
     return `<div class="ls-kh-stufe"><h3>${esc(st.titel)}</h3>${l.map(t => `<label><input type="checkbox" name="leb-hue-thema" value="${esc(t.id)}"${h.themen.indexOf(t.id) >= 0 ? " checked" : ""}> ${esc(t.titel)}</label>`).join("")}</div>`;
   }).join("");
   app().innerHTML = `<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh">
+    ${lsEinstiegKopfHtml(se.klasse)}
     <div class="ls-kopf"><h1>Hausübung</h1><p class="ls-lead">Klasse ${esc(se.klasse.name)}</p>
       <div class="leb-aktionen"><button type="button" class="btn" id="ls-kh-zurueck">Zurück zur Klasse</button></div></div>
     <section class="leb-karte leb-hue" id="leb-hue">
@@ -6923,6 +7003,8 @@ function renderKlasseHue() {
   </div>`;
   const $i = id => document.getElementById(id);
   $i("ls-kh-zurueck").onclick = () => { S.lsKH = null; S.lehrerScreen = "hub"; renderLehrerHub(); };
+  if (typeof lsModiBinden === "function") lsModiBinden();
+  lsEinstiegBeobachten(true);
   const wahl = () => {
     se.name = String($i("leb-hue-name").value || "").replace(/\s+/g, " ").trim().slice(0, 40) || "Hausübung";
     se.n = Math.max(1, Math.min(10, parseInt($i("leb-hue-n").value, 10) || 0));
@@ -6967,13 +7049,16 @@ function lsKlasseDerStunde(sitz) {
   return S.lsKlasse ? { id: S.lsKlasse.id, name: S.lsKlasse.name, status: "binde" } : null;
 }
 function lsKlassenKarteHtml(kl) {
-  const code = lsKlassenCode(S.lsKlasse && S.lsKlasse.id === kl.id ? S.lsKlasse : kl);
+  const k = S.lsKlasse && S.lsKlasse.id === kl.id ? S.lsKlasse : kl;
+  const code = lsKlassenCode(k);
   const qr = code ? lsEinstiegQr(code) : "";
   const kaputt = kl.status === "nicht_unterstuetzt" || kl.status === "fehler";
+  const voll = (LS_HUB.klassen || []).find(x => x.id === kl.id) || k;
   return `<aside class="ls-code-karte" id="ls-live-code"><div class="lk-klein">Klasse</div><p class="ls-klasse-name" id="ls-klasse-name">${esc(kl.name)}</p>
     ${code ? `<div class="lk-klein">Klassencode</div><div class="lk-code" id="ls-klasse-code">${esc(code)}</div>${qr ? `<img class="ls-klasse-qr" id="ls-klasse-qr" alt="QR-Code zum Einsteigen in die Klasse ${esc(kl.name)}" src="${qr}">` : ""}` : ""}
-    <p class="ls-mini-hinweis" id="ls-klasse-hinweis">Wer in der Klasse ist, sieht die Stunde auf der Startseite und tippt auf „Mitmachen“.${code ? " Neue Geräte geben den Klassencode ein oder scannen den QR-Code." : ""}</p>
-    <p class="ls-mini-hinweis" role="status" id="ls-klasse-status">${kl.status === "gebunden" ? "Die Live-Stunde ist für die Klasse offen." : kaputt ? "Die Live-Stunde konnte nicht für die Klasse geöffnet werden." : "Die Live-Stunde wird für die Klasse geöffnet …"}</p>
+    <p class="ls-mini-hinweis" id="ls-klasse-hinweis">${lsEinstiegSatz()}</p>
+    <p class="ls-einstieg-dabei" id="ls-klasse-dabei">${esc(lsGeraeteText(voll))}</p>
+    <p class="ls-mini-hinweis" role="status" id="ls-klasse-status">${kl.status === "gebunden" ? "Die Klasse ist offen." : kaputt ? "Die Live-Stunde konnte nicht für die Klasse geöffnet werden." : "Die Klasse wird geöffnet …"}</p>
     ${kaputt ? `<button type="button" class="ls-person-knopf" id="ls-klasse-nochmal">Nochmal versuchen</button>` : ""}</aside>`;
 }
 function lsKlassenwahlStart(modus, wechseln, danach) {
@@ -12518,7 +12603,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     if (ansicht === "stundenstatistik" && daten) return renderStundenStatistik(o);
     o.innerHTML = kopf("Gemeinsam üben", daten ? `${(daten.faelle || []).length} von ${plan().length} Fällen` : "verbinde …", { titelZusatz: sitz.titel, keinKopfCode: true }) + `
       <div class="lk-lobby" id="lklobby">${klassenKarte()}
-        <div><div class="lk-dabei" id="lkdabei">${tn.length ? `${tn.length} ${tn.length === 1 ? "ist" : "sind"} dabei` : "Warte auf die Klasse …"}</div>
+        <div><div class="lk-dabei" id="lkdabei">${tn.length === 1 ? "1 Gerät dabei" : `${tn.length} Geräte dabei`}</div>
           <div class="lk-chips" id="lkchips">${tn.map(n => `<span class="lk-chip ${bekannt && !bekannt.has(n) ? "neu" : ""}"><span class="emo" aria-hidden="true">${emoji(n)}</span>${e(n)}</span>`).join("")}</div>
           <div class="lk-weiter">${weiterKnopf(true)}</div><div class="lk-msg" id="lkmsg">${e(fehlerMsg)}</div></div></div>`;
     bekannt = new Set(tn);
@@ -12597,8 +12682,8 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     const kc = kcode(), qr = kqr();
     const kaputt = !klasseOk();
     return `<div class="lk-karte" id="lkklassenkarte"><div class="lk-klein" style="text-align:center">Klasse</div><div class="lk-code lk-klassenname" id="lkklasse">${e(k.name)}</div>
-      ${kc ? `<div class="lk-klein" style="text-align:center">Klassencode</div><div class="lk-code" id="lkklassecode">${e(kc)}</div>${qr ? `<img class="lk-qr" id="lkqr" alt="QR-Code zum Einsteigen in die Klasse ${e(k.name)}" src="${qr}">` : ""}<div class="lk-url">${e(kurl())}</div>` : ""}
-      <p class="lk-klein" style="text-align:center" id="lkklassehinweis">${kaputt ? "Die Live-Stunde konnte nicht für die Klasse geöffnet werden." : "Wer in der Klasse ist, sieht die Stunde auf der Startseite und tippt auf „Mitmachen“."}${kc && !kaputt ? " Neue Geräte geben den Klassencode ein oder scannen den QR-Code." : ""}</p>
+      ${kc ? `<div class="lk-klein" style="text-align:center">Klassencode</div><div class="lk-code" id="lkklassecode">${e(kc)}</div>${qr ? `<img class="lk-qr" id="lkqr" alt="QR-Code zum Einsteigen in die Klasse ${e(k.name)}" src="${qr}">` : ""}` : ""}
+      <p class="lk-klein" style="text-align:center" id="lkklassehinweis">${kaputt ? "Die Live-Stunde konnte nicht für die Klasse geöffnet werden." : (typeof lsEinstiegSatz === "function" ? lsEinstiegSatz() : "Mit Klassencode oder QR-Code einsteigen.")}</p>
       ${kaputt ? `<p style="text-align:center;margin:10px 0 0"><button type="button" class="lk-b prim" id="lkklnochmal">Nochmal versuchen</button></p>` : ""}</div>`;
   }
   function codeLeisteHtml() {
@@ -12616,7 +12701,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
   function zeigeQrGross() {
     const kc = kcode();
     if (!sitz || !sitz.klasse || !kc) return;
-    const qr = kqr(), url = kurl();
+    const qr = kqr();
     let o = document.getElementById("lkqrov");
     if (!o) {
       o = document.createElement("div");
@@ -12630,7 +12715,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
       <p class="lk-code-label">Klasse ${e(sitz.klasse.name)} · Klassencode</p>
       <div class="lk-code-wert">${e(kc)}</div>
       ${qr ? `<img alt="QR-Code zum Einsteigen in die Klasse ${e(sitz.klasse.name)}" src="${qr}">` : ""}
-      <p class="lkqr-url">${e(url)}</p>
+      <p class="lk-klein">${typeof lsEinstiegSatz === "function" ? lsEinstiegSatz() : "Mit Klassencode oder QR-Code einsteigen."}</p>
       <button type="button" class="lk-b" id="lkqrzu">Schließen</button>
     </div>`;
     const zu = () => { o.hidden = true; o.innerHTML = ""; };
@@ -12657,7 +12742,8 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     const tabTaste = tabelleAusFall
       ? `<button type="button" class="lk-b" id="lkzurueck">Zurück</button>`
       : `<button type="button" class="lk-b" id="lklive">Tabelle</button>`;
-    b.innerHTML = `${codeLeisteHtml()}<span class="lkz" id="lkzaehler">${x.erster + x.spaeter} von ${x.von} fertig</span>
+    const dabei = ((daten && daten.teilnehmer) || []).length;
+    b.innerHTML = `${codeLeisteHtml()}<span class="lkz" id="lkdabei">${dabei === 1 ? "1 Gerät dabei" : dabei + " Geräte dabei"}</span><span class="lkz" id="lkzaehler">${x.erster + x.spaeter} von ${x.von} fertig</span>
       <button type="button" class="lk-b prim" id="lkabschl">Lösung zeigen</button>${tabTaste}`;
     b.querySelector("#lkabschl").onclick = abschliessen;
     const tab = b.querySelector("#lklive");
@@ -13009,6 +13095,14 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
       return true;
     } catch (x) { fehlerMsg = "Server nicht erreichbar oder Fehler (" + (x.message || x) + ")."; ov().hidden = false; render(); return false; }
   }
+  async function direktLos() {
+    if (!sitz) return oeffnen();
+    if (sitz.modus === "lzk") { ansicht = "lzk"; ov().hidden = false; render(); renderBar(); poll(); return; }
+    if (sitz.modus === "tempo") { ansicht = "tempo"; ov().hidden = false; render(); renderBar(); poll(); return; }
+    const n = naechster();
+    if (n) return verteilen(n);
+    oeffnen();
+  }
   function oeffnen() {
     ov().hidden = false;
     if (sitz && sitz.modus === "lzk") ansicht = "lzk";
@@ -13088,7 +13182,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     poll();
   }
 
-  global.LIVE = { klassencodeZeigen: zeigeQrGross, klasseNeuBinden, klasseSetzen, oeffnen, schliessen, starten, lobbyStarten, neuStarten, planSetzen, stoppen, uebernehmen, fallStat, fallWert, stundeWert, topFehler, fehlerSaetze, fehlerSatz, svgStapel, konfetti, hinweis: toast, get sitzung() { return sitz; }, get daten() { return daten; }, get ansicht() { return ansicht; } };
+  global.LIVE = { klassencodeZeigen: zeigeQrGross, klasseNeuBinden, klasseSetzen, oeffnen, direktLos, schliessen, starten, lobbyStarten, neuStarten, planSetzen, stoppen, uebernehmen, fallStat, fallWert, stundeWert, topFehler, fehlerSaetze, fehlerSatz, svgStapel, konfetti, hinweis: toast, get sitzung() { return sitz; }, get daten() { return daten; }, get ansicht() { return ansicht; } };
   if (typeof lsTabWaechter === "function") try { lsTabWaechter(); } catch (e) {}
 })(window);
 </script>
