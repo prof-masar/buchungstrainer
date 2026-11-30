@@ -648,7 +648,7 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 @media (max-width:900px){.qs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:480px){.qs-grid{grid-template-columns:1fr}.qs-stufe-titel{font-size:1.2rem}}
 .qs-stufe-titel{font-size:1.2rem}}
-/* Themen-Durchlauf (30.11.2026): 3 Belege, je 3 Versuche, Sterne je Thema */
+/* Themen-Durchlauf (30.11.2026): 3 Belege, je 1 Versuch, Sterne je Thema */
 .qs-regel{margin:2px 0 10px;color:var(--muted);font-size:.92rem;line-height:1.35}
 .qs-fort.leer{color:var(--muted)}
 .lauf-ende{position:relative;text-align:center;padding-top:18px}
@@ -659,12 +659,11 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 .pill.laufpill{display:inline-flex;align-items:center;gap:1px;background:#fff4e0;color:#8a5a00}
 .pill.laufpill .sterne{margin:0;gap:1px;color:#8a5a00}
 .pill.laufpill .stern:not(.an){color:#8a6a3a}
-.pill.versuchpill.letzter{background:#fdecea;color:#a3261b}
-.bar:has(#versuchpill){flex-wrap:wrap;row-gap:6px}
+.bar:has(#belegpill){flex-wrap:wrap;row-gap:6px}
 .lauf-video{margin:10px 0;border:2px solid var(--accent);background:var(--accent-soft)}
 .lauf-video .btn{margin-top:8px}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026113001">
+<link rel="stylesheet" href="bf.css?v=2026113002">
 </head>
 <body>
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -675,11 +674,11 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 <div class="sheet-bg" id="sheetbg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026113001"></script>
-<script src="bf.js?v=2026113001"></script>
-<script src="bema-gen.js?v=2026113001"></script>
-<script src="startlektion.js?v=2026113001"></script>
-<script src="lizenz-test.js?v=2026113001"></script>
+<script src="konfig.js?v=2026113002"></script>
+<script src="bf.js?v=2026113002"></script>
+<script src="bema-gen.js?v=2026113002"></script>
+<script src="startlektion.js?v=2026113002"></script>
+<script src="lizenz-test.js?v=2026113002"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -1341,7 +1340,7 @@ function fitBelege() {
 }
 window.addEventListener("resize", fitBelege);
 /* ---------- Zustand ---------- */
-/* lauf: laufender Themen-Durchlauf (3 Belege, je höchstens 3 Versuche); laufEnde: Ergebnis des letzten Durchlaufs für die Übersicht */
+/* lauf: laufender Themen-Durchlauf (3 Belege, je 1 Versuch); laufEnde: Ergebnis des letzten Durchlaufs für die Übersicht */
 const S = { queue: [], idx: 0, ergebnisse: [], cur: null, serie: 0, besteSerie: 0, lauf: null, laufEnde: null };
 const app = () => $("#app");
 
@@ -1474,7 +1473,7 @@ function qsShuffle(arr) {
   }
   return a;
 }
-const QS_ZAHL_MIN = 1, QS_ZAHL_MAX = 40, LAUF_BELEGE = 3, LAUF_VERSUCHE = 3;
+const QS_ZAHL_MIN = 1, QS_ZAHL_MAX = 40, LAUF_BELEGE = 3;
 function qsClampZahl(n) {
   n = parseInt(n, 10);
   if (!isFinite(n)) return LAUF_BELEGE;
@@ -1694,7 +1693,7 @@ function renderStart(opt) {
       <div class="qs-kopf-titel">
         <h2>Was möchtest du üben?</h2>
       </div>
-      <p class="qs-regel" id="qs-regel">Tippe auf ein Thema. Du bekommst ${LAUF_BELEGE} Belege und hast bei jedem Beleg ${LAUF_VERSUCHE} Versuche. Für jeden richtigen Beleg gibt es einen Stern.</p>
+      <p class="qs-regel" id="qs-regel">Tippe auf ein Thema. Du bekommst ${LAUF_BELEGE} Belege. Für jeden Beleg, den du richtig buchst, gibt es einen Stern.</p>
     </div>
       ${qsStufenHtml()}`;
   if (typeof LZ === "object") h += LZ.html();
@@ -1799,7 +1798,7 @@ function drawAufgabe() {
   const c = S.cur, a = c.a, e = EINHEITEN.find(x => x.nr === a.einheit), L = S.lauf, LK = L ? qsKachel(L.thema) : null;
   const punkte = S.ergebnisse.reduce((s, r) => s + r.punkte, 0);
   let h = `<div class="bar" style="margin-top:4px"><button class="linkbtn" id="ende"><span aria-hidden="true">✕</span> Beenden</button>
-      ${L ? `<span class="pill" id="belegpill">Beleg ${S.idx + 1} von ${L.n}</span><span class="pill versuchpill${c.versuch >= LAUF_VERSUCHE ? " letzter" : ""}" id="versuchpill" data-versuch="${c.versuch}">Versuch ${c.versuch} von ${LAUF_VERSUCHE}</span><span class="pill laufpill" id="laufsterne" data-sterne="${L.richtig}" title="Sterne in diesem Durchlauf">${MOT.sterneKlein(L.richtig, L.n)}</span>`
+      ${L ? `<span class="pill" id="belegpill">Beleg ${S.idx + 1} von ${L.n}</span><span class="pill laufpill" id="laufsterne" data-sterne="${L.richtig}" title="Sterne in diesem Durchlauf">${MOT.sterneKlein(L.richtig, L.n)}</span>`
         : `<span class="pill">${typeof KL === "object" && KL.pillText && KL.pillText() ? KL.pillText() : `Aufgabe ${S.idx + 1} von ${S.queue.length}`}</span><span class="pill" id="punkte" title="Punkte">${punkteTxt(punkte)} P.</span>`}${zielPillHtml()}</div>
     <div class="progress"><i style="width:${(S.idx / S.queue.length) * 100}%"></i></div>${typeof KL === "object" && KL.lzkBanner ? KL.lzkBanner() : ""}${typeof KL === "object" ? KL.endeHtml(c) : ""}
     <div class="serie ${S.serie ? "" : "leer"}" id="serie" data-serie="${S.serie}">${S.serie ? `${FLAMME}<span>${S.serie} richtig in Folge</span>` : ""}</div>
@@ -1819,8 +1818,6 @@ function drawAufgabe() {
     </div>`}`;
   h += `<div class="sticky"><div class="inner">${typeof KL === "object" && KL.sticky(c) ? KL.sticky(c) : c.rz && !c.rz.fertig
       ? `<button class="btn tippbtn" data-tipp ${c.tipps >= 3 ? "disabled" : ""} aria-label="Tipp anzeigen">${BULB}<span>${c.tipps === 0 ? "Tipp" : c.tipps < 3 ? "Tipp " + (c.tipps + 1) : "Tipps"}</span></button><button class="btn primary" id="rzpruefen" ${rzBereit() ? "" : "disabled"}>Rechnung prüfen</button>`
-      : c.geprueft && L && !c.ok && c.versuch < LAUF_VERSUCHE
-      ? `<button class="btn primary" id="nochmalversuch">Nochmal versuchen (Versuch ${c.versuch + 1} von ${LAUF_VERSUCHE})</button>`
       : c.geprueft
       ? `<button class="btn primary" id="weiter">${S.idx + 1 < S.queue.length ? (L ? "Nächster Beleg" : "Weiter") : (L ? "Zur Übersicht" : "Zur Auswertung")}</button>`
       : `<button class="btn tippbtn" data-tipp ${c.tipps >= 3 ? "disabled" : ""} aria-label="Tipp anzeigen">${BULB}<span>${c.tipps === 0 ? "Tipp" : c.tipps < 3 ? "Tipp " + (c.tipps + 1) : "Tipps"}</span></button><button class="btn primary" id="pruefen" ${bereit() ? "" : "disabled"}>Prüfen</button>`}</div></div>`;
@@ -1864,7 +1861,6 @@ function bindAufgabe() {
   app().querySelectorAll("[data-tipp]").forEach(b => b.onclick = naechsterTipp);
   app().querySelectorAll("#tipps details").forEach(d => d.addEventListener("toggle", () => { S.cur.tippZu[d.dataset.stufe] = !d.open; }));
   const w = $("#weiter"); if (w) w.onclick = () => { S.idx++; S.idx < S.queue.length ? renderAufgabe() : (S.lauf ? laufAbschluss() : renderAuswertung()); };
-  const nv = $("#nochmalversuch"); if (nv) nv.onclick = () => { const c = S.cur; c.geprueft = false; c.res = null; c.ok = false; c.teilVorrat = false; c.versuch++; drawAufgabe(); window.scrollTo(0, 0); const b = $("#buchung"); if (b) b.scrollIntoView({ block: "start" }); };
   app().querySelectorAll("[data-qs-video]").forEach(b => { b.onclick = ev => { ev.preventDefault(); oeffneKachelVideo(b); }; });
   if (typeof KL === "object") KL.bindAufgabe();
 }
@@ -2122,7 +2118,7 @@ function pruefen() {
   } else S.serie = 0;
   S.besteSerie = Math.max(S.besteSerie, S.serie);
   const punkte = alles ? (tp > 0 ? 0.5 : 1) : (teilerfolg ? 0.5 : 0);
-  const L = S.lauf, belegFertig = !L || alles || c.versuch >= LAUF_VERSUCHE;   // im Themen-Durchlauf: Beleg erst nach „richtig“ oder dem 3. Versuch erledigt
+  const L = S.lauf, belegFertig = true;   // im Themen-Durchlauf: ein Versuch pro Beleg, danach Lösung
   c.belegFertig = belegFertig;
   if (belegFertig) S.ergebnisse.push({ id: a.id, einheit: a.einheit, ok: alles, tipp: tp > 0, tipps: tp, punkte, teil: teilerfolg, versuch: c.versuch });
   if (L && belegFertig) {
@@ -2245,25 +2241,20 @@ function feedbackHtml() {
     ${loesungTeil}`;
 }
 
-/* Rückmeldung im Themen-Durchlauf: falsch und noch Versuche übrig -> Hinweise ohne Lösung; erledigt -> Lösung (und nach 3 falschen Versuchen das Erklärvideo, wenn es eines gibt) */
+/* Rückmeldung im Themen-Durchlauf (1 Versuch): richtig -> Stern + Lösung; falsch -> Hinweise, Lösung und Erklärvideo zum Thema (wenn es eines gibt) */
 function feedbackLaufHtml(c) {
   const k = qsKachel(S.lauf.thema), v = qsVideo(k);
   const loesung = `<div class="loesung"><div style="font-weight:700;margin-bottom:6px">Lösung</div>${loesungHtml(c.a, c.res && c.res.order)}</div>${c.a.erklaerung ? `<div class="erkl"><b>Erklärung:</b> ${esc(c.a.erklaerung)}</div>` : ""}`;
   const vorrat = ((c.res && c.res.hinweisVorrat) || []).map(tx => `<p class="hinweis-vorrat">${esc(tx)}</p>`).join("");
   if (c.ok) {
-    const wann = c.versuch > 1 ? ` im ${c.versuch}. Versuch` : "";
-    return `<div class="msg ok" id="ergebnis" data-ok="true" data-versuch="${c.versuch}"><span class="lobzeile">${HAKEN}<span><b>${esc(c.lob || "Richtig gebucht!")}</b> Richtig${wann}: Dafür bekommst du einen Stern.</span></span></div>
+    return `<div class="msg ok" id="ergebnis" data-ok="true" data-versuch="${c.versuch}"><span class="lobzeile">${HAKEN}<span><b>${esc(c.lob || "Richtig gebucht!")}</b> Dafür bekommst du einen Stern.</span></span></div>
     ${c.meilenstein ? `<div class="meilenstein" id="meilenstein">${FLAMME}<span>${esc(meilensteinText(c.meilenstein))}</span></div>` : ""}
     ${loesung}`;
   }
   const hinweise = konkreterHinweis(c, false).map(tx => `<p class="hinweis">${esc(tx)}</p>`).join("");
-  if (!c.belegFertig) {
-    const rest = LAUF_VERSUCHE - c.versuch;
-    return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(c.res && c.res.art || "")}" data-versuch="${c.versuch}"><b>Noch nicht ganz richtig.</b>${hinweise}${vorrat}<p class="mut">Du hast noch ${rest === 1 ? "einen Versuch" : rest + " Versuche"}. Ändere deinen Buchungssatz und prüfe noch einmal.</p></div>`;
-  }
-  const video = v ? `<div class="card lauf-video" id="lauf-video"><b>Schau dir das Erklärvideo an, bevor es weitergeht.</b><p class="small muted">Es erklärt das Thema ${esc(k.titel)} von Anfang an.</p>
+  const video = v ? `<div class="card lauf-video" id="lauf-video"><b>Unsicher? Schau dir das Erklärvideo an, bevor es weitergeht.</b><p class="small muted">Es erklärt das Thema ${esc(k.titel)} von Anfang an.</p>
       <button type="button" class="btn" data-qs-video="${esc(k.id)}" id="lauf-video-btn">Erklärvideo ansehen${v.dauer ? ` (${esc(v.dauer)})` : ""}</button></div>` : "";
-  return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(c.res && c.res.art || "")}" data-versuch="${c.versuch}" data-fertig="true"><b>Drei Versuche sind vorbei.</b>${hinweise}${vorrat}<p class="mut">Dieser Beleg zählt nicht. Schau dir die Lösung genau an.</p></div>
+  return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(c.res && c.res.art || "")}" data-versuch="${c.versuch}" data-fertig="true"><b>Leider nicht richtig.</b>${hinweise}${vorrat}<p class="mut">Dieser Beleg zählt nicht. Schau dir die Lösung genau an.</p></div>
     ${video}${loesung}`;
 }
 /* Sterne eines Durchlaufs = richtige Belege. Hat ein Thema nur 2 Belege (zu wenig Fälle in der Sammlung), gibt „alle richtig“ trotzdem 3 Sterne. */
