@@ -143,7 +143,10 @@
   const belegt = sid => Z.geraete.filter(g => g.sid === sid && g.klasse != null).length;
   const aktivSeit = () => tagPlus(-28);
   const liveVon = c => (c.live && c.liveBis > Date.now()) ? c.live : "";
-  const klasseFuerApp = c => Object.assign({ name: c.name, themen: c.themen, stand: c.stand }, liveVon(c) ? { live: liveVon(c) } : {}, c.hue ? { hausuebung: c.hue } : {});
+  /* Platz bleibt fix (Lücke statt Nachrücken), sobald ein Gerät der Klasse beigetreten ist. */
+  const platzNeu = cid => { let m = 0; Z.geraete.forEach(x => { if (x.klasse === cid && x.platz > m) m = x.platz; }); return m + 1; };
+  const platzSichern = (d, cid) => { if (!d) return 0; if (d.klasse === cid && d.platz > 0) return d.platz; d.platz = platzNeu(cid); return d.platz; };
+  const klasseFuerApp = (c, d) => Object.assign({ name: c.name, themen: c.themen, stand: c.stand }, liveVon(c) ? { live: liveVon(c) } : {}, c.hue ? { hausuebung: c.hue } : {}, (d && platzSichern(d, c.id)) ? { platz: d.platz } : {});
   /* Lehrer-Modus: Hausübung je Klasse, Rückmeldung je Geräteplatz (wie src/lehrermodus.php) */
   const hueSterne = (n, r) => !(n > 0) || !(r > 0) ? 0 : r >= n ? 3 : Math.max(1, Math.min(2, Math.floor(3 * r / n)));
   const hueNorm = h => {
@@ -268,7 +271,7 @@
       }
       d.zuletzt = heute(); speichern();
       const [t, p] = await token(k, g, ex);
-      return antwort(200, { ok: true, token: t, typ: k.typ, gueltig_bis: k.bis, token_bis: p.exp, demo_eintraege: null, rolle: p.rol, test: true, klasse: c ? klasseFuerApp(c) : null });
+      return antwort(200, { ok: true, token: t, typ: k.typ, gueltig_bis: k.bis, token_bis: p.exp, demo_eintraege: null, rolle: p.rol, test: true, klasse: c ? klasseFuerApp(c, d) : null });
     },
     async "/api/release.php"(j) {
       const [k, g, f] = await tokenUndGeraet(j); if (f) return f;
@@ -288,18 +291,19 @@
       if (!k || (k.rolle !== "lehrer" && k.rolle !== "schule")) return fehler(404, "klasse_unbekannt");
       const s = status(k); if (s !== "aktiv") return fehler(STATUS_CODE[s], s, { gueltig_bis: k.bis });
       const g = await gh(j.geraet);
-      const d = Z.geraete.find(x => x.sid === k.id && x.gh === g);
+      let d = Z.geraete.find(x => x.sid === k.id && x.gh === g);
       if (c.za && !(d && d.klasse === c.id)) { const z = zugangVon(k.id, c.za); if (!z || z.status !== "aktiv") return fehler(403, "inaktiv", { grund: "zugang_gesperrt", gueltig_bis: k.bis }); }
       let rol = "schueler";
       if (d && d.klasse == null) { rol = "lehrer"; d.zuletzt = heute(); }
-      else if (d) { d.klasse = c.id; d.zuletzt = heute(); }
+      else if (d) { d.klasse = c.id; d.zuletzt = heute(); if (rol === "schueler") platzSichern(d, c.id); }
       else {
         if (belegt(k.id) >= plaetzeVon(k)) return fehler(409, "voll", { plaetze: plaetzeVon(k) });
-        Z.geraete.push({ sid: k.id, gh: g, klasse: c.id, zuletzt: heute() }); zaehleAktivierung(k.id, c.id, c.name);
+        d = { sid: k.id, gh: g, klasse: c.id, zuletzt: heute(), platz: platzNeu(c.id) };
+        Z.geraete.push(d); zaehleAktivierung(k.id, c.id, c.name);
       }
       speichern();
       const [t, p] = await token(k, g, rol === "schueler" ? { rol: "schueler", kl: c.id } : (d && d.za ? { za: d.za } : null));
-      return antwort(200, { ok: true, token: t, typ: k.typ, gueltig_bis: k.bis, token_bis: p.exp, rolle: p.rol, test: true, klasse: klasseFuerApp(c) });
+      return antwort(200, { ok: true, token: t, typ: k.typ, gueltig_bis: k.bis, token_bis: p.exp, rolle: p.rol, test: true, klasse: klasseFuerApp(c, rol === "schueler" ? d : null) });
     },
     async "/api/lehrer.php"(j) {
       const [k, g, f] = await tokenUndGeraet(j); if (f) return f;
@@ -346,7 +350,9 @@
         return antwort(200, Object.assign(uebersicht(), { hausuebung: c.hue }));
       }
       if (a === "hausuebung_ergebnisse") {
-        const ger = Z.geraete.filter(x => x.klasse === c.id), platz = g2 => ger.indexOf(g2) + 1;
+        const ger = Z.geraete.filter(x => x.klasse === c.id);
+        ger.forEach(g2 => platzSichern(g2, c.id));
+        const platz = g2 => g2 && g2.platz ? g2.platz : 0;
         const erg = !c.hue ? [] : (Z.hueErg || []).filter(x => x.klasse === c.id && x.hue === c.hue.id).map(x => ({ x, p: platz(ger.find(y => y.gh === x.gh)) }))
           .filter(o => o.p > 0).sort((u, v) => u.p - v.p).map(({ x, p }) => ({ platz: p, n: x.n, richtig: x.richtig, sterne: x.sterne, am: x.am }));
         return antwort(200, { ok: true, id: c.id, hausuebung: c.hue || null, geraete: ger.length, ergebnisse: erg });
@@ -367,7 +373,7 @@
       if (a === "klasse_loeschen") { Z.geraete = Z.geraete.filter(x => x.klasse !== c.id); Z.klassen = Z.klassen.filter(x => x !== c); speichern(); return antwort(200, uebersicht()); }
       if (a === "testgeraet") {   // nur Testumgebung: ein weiteres Schülergerät nachstellen (wie ein Handy in der Klasse)
         if (belegt(k.id) >= plaetzeVon(k)) return fehler(409, "voll", { plaetze: plaetzeVon(k) });
-        Z.geraete.push({ sid: k.id, gh: "sim-" + Math.random().toString(36).slice(2), klasse: c.id, zuletzt: heute() }); zaehleAktivierung(k.id, c.id, c.name); speichern();
+        Z.geraete.push({ sid: k.id, gh: "sim-" + Math.random().toString(36).slice(2), klasse: c.id, zuletzt: heute(), platz: platzNeu(c.id) }); zaehleAktivierung(k.id, c.id, c.name); speichern();
         return antwort(200, uebersicht());
       }
       if (a === "live") {   // Update 7: Live-Stunde an genau diese Klasse binden (null = lösen), läuft nach 6 Stunden ab

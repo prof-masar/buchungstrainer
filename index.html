@@ -502,6 +502,13 @@ body.vidoffen{overflow:hidden}
 .thf .thfwarn{color:#7a5200;font-size:.84rem;font-weight:400;display:block}
 #app.qs-start .thf{padding:8px 12px;margin-bottom:8px}
 .thf .fgknoepfe{display:flex;gap:4px 14px;flex-wrap:wrap;margin:0}
+.fg-platz{margin:6px 0 2px;font-size:26px;font-weight:800;color:#1F4E79;line-height:1.2}
+.hue-auftrag .hue-stand[data-sterne]{margin:8px 0 6px;font-size:18px;font-weight:700;color:#1d2430}
+.hue-auftrag .hue-stand[data-sterne] .sterne{margin:0 8px 0 0;display:inline-flex;vertical-align:middle;transform:scale(1.15);transform-origin:left center}
+.fg-wechsel{margin:4px 16px 28px;text-align:center}
+.fg-wechsel-link{appearance:none;background:none;border:0;padding:4px 6px;font:inherit;font-size:13px;line-height:1.4;color:#8a929c;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.fg-wechsel-link:hover,.fg-wechsel-link:focus-visible{color:#5d6778;outline:none}
+.fg-wechsel .fg-wechsel-opt{display:inline;margin:0 6px}
 .thf.fgfeld{border:2px solid var(--accent,#1f6feb);background:#fff}
 .thf.fgfeld h2{font-size:1.15rem}
 .thf.fgfeld input{width:9.5em}
@@ -1708,7 +1715,8 @@ function renderStart(opt) {
     let h = KL.htmlOben() + `<div class="card" id="kltempo-start"><h2>Im eigenen Tempo</h2>
       <p>${st.fertig ? "Du hast alle Belege dieser Einheit geschafft. Du kannst die Klasse verlassen oder auf die Lehrkraft warten." : (!st.fall ? "Bitte kurz warten. Die Lehrkraft legt gerade die Aufgaben fest." : "Alle starten mit demselben ersten Beleg. Danach kommt die Reihe innerhalb des Themas automatisch – du wählst nicht selbst.")}</p>
       ${!st.fertig && st.fall && hatFall(st.fall) ? `<div class="row-btns" style="margin-top:8px"><button type="button" class="btn primary" id="klzumfall">Zum aktuellen Beleg</button></div>` : ""}</div>
-      <footer class="foot">${esc(CONFIG.titel)} · Keine Anmeldung, keine Namen, kein Tracking.<br>Alle Firmen auf den Belegen sind erfunden: Fiktive Firma, Stammdaten sind Musterwerte.</footer>`;
+      <footer class="foot">${esc(CONFIG.titel)} · Keine Anmeldung, keine Namen, kein Tracking.<br>Alle Firmen auf den Belegen sind erfunden: Fiktive Firma, Stammdaten sind Musterwerte.</footer>`
+      + (typeof FG === "object" && FG.htmlUnten ? FG.htmlUnten() : "");
     app().innerHTML = h;
     if (typeof KL === "object") KL.bind();
     return;
@@ -1716,7 +1724,8 @@ function renderStart(opt) {
   if (typeof FG === "object" && FG.nurBox()) {   // ohne Freigabe: nur Code-Eingabe bzw. Hinweis
     qsStartLeisteWeg();
     app().innerHTML = testHinweis() + FG.htmlOben() + (typeof KL === "object" ? KL.htmlOben() : "")
-      + `<footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""}<br>Keine Anmeldung, keine Namen, kein Tracking.</footer>`;
+      + `<footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""}<br>Keine Anmeldung, keine Namen, kein Tracking.</footer>`
+      + FG.htmlUnten();
     FG.bind();
     if (typeof KL === "object") KL.bind();
     testHinweisBinden();
@@ -1731,7 +1740,7 @@ function renderStart(opt) {
     </div>
       ${qsStufenHtml()}`;
   if (typeof LZ === "object") h += LZ.html();
-  h += fuss;
+  h += fuss + (typeof FG === "object" && FG.htmlUnten ? FG.htmlUnten() : "");
   qsStartLeisteWeg();
   app().innerHTML = h;
   app().querySelectorAll("[data-qs]").forEach(b => { b.onclick = () => starteThema(b.dataset.qs); });
@@ -2460,8 +2469,8 @@ const HUE = (() => {
     return `<div class="hue-auftrag${a.id === neuId ? " neu" : ""}" data-hue="${esc(a.id)}" data-erledigt="${erledigt}">
       <div class="hue-kopf"><b>${esc(titel(a))}</b><span class="pill">${a.n} ${a.n === 1 ? "Beleg" : "Belege"}</span></div>
       <p class="small">Themen: ${esc(themenText(a))}</p>
-      ${erledigt ? `<p class="hue-stand" data-sterne="${a.s}">${MOT.sterneKlein(a.s, 3)} Erledigt: ${a.r} von ${a.n} richtig</p>` : `<p class="hue-stand small muted">Noch offen</p>`}
-      <p class="small muted hue-herkunft">${a.klasse ? "Von deiner Lehrkraft über den Klassencode. Deine Lehrkraft sieht Sterne und richtige Belege je Platz-Nummer, keinen Namen." : "Über den Link deiner Lehrkraft. Dein Ergebnis bleibt auf diesem Gerät."}</p>
+      ${erledigt ? `<p class="hue-stand" id="hue-ergebnis" data-sterne="${a.s}">${MOT.sterneKlein(a.s, 3)} Dein Ergebnis: ${a.r} von ${a.n} richtig${a.klasse && typeof FG === "object" && FG.stand && FG.stand.platz ? " · Platz " + FG.stand.platz : ""}</p>` : `<p class="hue-stand small muted">Noch offen</p>`}
+      <p class="small muted hue-herkunft">${a.klasse ? "Von deiner Lehrkraft über den Klassencode. Deine Lehrkraft sieht Sterne und richtige Belege nur nach Platz-Nummer, keinen Namen und keinen Nickname." : "Über den Link deiner Lehrkraft. Dein Ergebnis bleibt auf diesem Gerät."}</p>
       ${a.klasse && erledigt ? `<p class="small hue-senden" role="status">${esc(sendeText(a))}</p>` : ""}
       <div class="row-btns"><button type="button" class="btn${erledigt ? "" : " primary"}" data-hue-start="${esc(a.id)}">${erledigt ? "Nochmal mit neuen Belegen" : "Hausübung starten"}</button>
         ${a.klasse ? "" : `<button type="button" class="linkbtn" data-hue-weg="${esc(a.id)}">Entfernen</button>`}</div></div>`;
@@ -2522,14 +2531,14 @@ function init() {
    Live-Stunden laufen nur über die Klasse: Der Lizenzserver liefert die laufende Stunde beim Check-in (siehe KL). Ohne Code: kein einziger Request. */
 const FG = (() => {
   const C = (CONFIG.klassencode && CONFIG.klassencode.aktiv && typeof LZ === "object" && LZ.aktiv) ? CONFIG.klassencode : null;
-  const KEY = "buchungstrainer:klassencode", NACHFRAGEN_MS = 60000;
+  const KEY = "buchungstrainer:klassencode", NACHFRAGEN_MS = 30000;
   const ZEICHEN = /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]+$/;
   const norm = c => String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
   const istKlasse = c => c.length === 8 && ZEICHEN.test(c);
   const zeit = ts => { try { return new Date(ts * 1000).toLocaleString("de-AT", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).replace(",", ""); } catch (e) { return ""; } };
   let st = null;            // { cid, name, themen: null (= alle) | [ids], stand }
   let status = "";          // "" | laden | ok | offline
-  let msg = "", msgBad = false, offen = false, busy = false, eingabe = "", holt = false;
+  let msg = "", msgBad = false, offen = false, busy = false, eingabe = "", holt = false, wechselOffen = false;
   const urlCode = (() => { try { const c = norm(new URLSearchParams(location.search).get("klasse")); return istKlasse(c) ? c : ""; } catch (e) { return ""; } })();
   if (C) {
     try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) { st = null; }
@@ -2569,6 +2578,7 @@ const FG = (() => {
     renderStart();
   }
   const klasseAus = k => ({ name: String((k && k.name) || "").slice(0, 40), themen: k && Array.isArray(k.themen) ? k.themen.filter(x => typeof x === "string") : null, stand: +(k && k.stand) || 0,
+    platz: (k && Number.isInteger(+k.platz) && +k.platz > 0) ? (+k.platz) : ((st && st.platz) || 0),
     hausuebung: k && k.hausuebung && typeof k.hausuebung === "object" ? { id: String(k.hausuebung.id || ""), n: k.hausuebung.n, themen: Array.isArray(k.hausuebung.themen) ? k.hausuebung.themen : [], titel: String(k.hausuebung.titel || "") } : null });
   /* Live-Stunde der eigenen Klasse (Update 7): Die Lehrkraft bindet die Stunde in beamer.html an genau eine Klasse. Der Server liefert den Code
      nur an Geräte dieser Klasse (Check-in/Beitritt). Die App bietet ihn als „Eine Live-Stunde läuft“ an, Schüler tippen keinen Code. */
@@ -2593,8 +2603,10 @@ const FG = (() => {
         if (r.ok && LZ.status() && !LZ.status().kl) {   // Gerät der Lehrkraft (eigener Schlüssel): bleibt Lehrkraft, belegt keinen Platz
           st = null; speichern(); status = ""; msg = "Dieses Gerät ist mit deinem Lehrkraft-Schlüssel angemeldet und belegt keinen Platz in der Klasse."; msgBad = false; offen = false; eingabe = "";
         } else if (r.ok && LZ.status()) {
+          const altCid = st && st.cid;
           st = Object.assign({ cid: LZ.status().cid }, klasseAus(r.klasse)); speichern();
-          status = "ok"; msg = ""; offen = false; eingabe = ""; liveMelden(r.klasse);
+          if (altCid && altCid !== st.cid) nameLoeschen();
+          status = "ok"; msg = ""; offen = false; eingabe = ""; wechselOffen = false; liveMelden(r.klasse);
         } else { if (!st) status = ""; msg = fehlerText(r); msgBad = true; offen = true; }
       }
     } catch (e) { msg = "Keine Verbindung. Bitte versuche es gleich noch einmal."; msgBad = true; offen = true; }
@@ -2647,16 +2659,23 @@ const FG = (() => {
     if (st) {
       const klasse = st.name ? "Klasse " + esc(st.name) : "Deine Klasse";
       const z = LZ.status(), bis = z && z.bis ? ` · freigeschaltet bis ${esc(LZ.datumAT(z.bis))}` : "";
-      const knoepfe = `<div class="row-btns fgknoepfe"><button type="button" class="linkbtn" id="fgneu">Anderen Klassencode eingeben</button><button type="button" class="linkbtn" id="fgweg">Klasse verlassen</button></div>`;
       const was = !Array.isArray(st.themen) ? "Alle Themen freigegeben" : st.themen.length ? `Freigabe vom ${esc(zeit(st.stand))}` : "Noch kein Thema freigegeben, du lernst frei";
-      return `<div class="card thf ok" id="fg"><div class="thfzeile"><div class="thftext">${klasse}<small>${was}${bis}</small>
-        ${status === "offline" ? `<span class="thfwarn">Keine Verbindung. Du siehst die Freigabe vom letzten Mal.</span>` : ""}</div>${knoepfe}</div>${offen ? formHtml() : msg ? `<div class="thfmsg" id="fgmsg" role="status">${esc(msg)}</div>` : ""}</div>`;
+      const platz = st.platz ? `<p class="fg-platz" id="fg-platz">Dein Platz: ${esc(String(st.platz))}</p>` : "";
+      return `<div class="card thf ok" id="fg"><div class="thfzeile"><div class="thftext">${klasse}${platz}<small>${was}${bis}</small>
+        ${status === "offline" ? `<span class="thfwarn">Keine Verbindung. Du siehst die Freigabe vom letzten Mal.</span>` : ""}</div></div>${offen ? formHtml() : msg ? `<div class="thfmsg" id="fgmsg" role="status">${esc(msg)}</div>` : ""}</div>`;
     }
     if (status === "laden") return `<div class="card thf" id="fg"><h2>Deine Klasse</h2><p>Der Klassencode wird geprüft.</p></div>`;
     if (lehrkraftOhneKlasse() && !offen) return msg ? `<div class="card thf" id="fg"><div class="thfmsg" id="fgmsg" role="status">${esc(msg)}</div></div>` : "";
     if (demo()) return `<div class="card thf fgfeld" id="fg"><h2>Klassencode</h2><p class="fgdemo">Ohne Klassencode übst du die Demo: die ersten 4 Themen. Alle anderen Themen schaltest du mit dem Klassencode deiner Lehrkraft frei.</p><p>Gib den Klassencode ein (8 Zeichen, z. B. ABCD-EFGH).</p>${formHtml()}</div>`;
     return `<div class="card thf fgfeld" id="fg"><h2>Klassencode</h2><p>Gib den Klassencode deiner Lehrkraft ein (8 Zeichen, z. B. ABCD-EFGH).</p>${formHtml()}</div>`;
   }
+  /** Klein und unauffällig ganz unten: Klasse wechseln erst nach Tippen, mit Bestätigung. */
+  function htmlUnten() {
+    if (!C || !st) return "";
+    if (!wechselOffen) return `<p class="fg-wechsel" id="fg-wechsel"><button type="button" class="fg-wechsel-link" id="fgwechsel">Klasse wechseln</button></p>`;
+    return `<p class="fg-wechsel" id="fg-wechsel"><button type="button" class="fg-wechsel-link" id="fgneu">Anderen Klassencode eingeben</button><span class="fg-wechsel-opt"></span><button type="button" class="fg-wechsel-link" id="fgweg">Klasse verlassen</button></p>`;
+  }
+  function nameLoeschen() { if (typeof KL === "object" && typeof KL.nameWeg === "function") KL.nameWeg(); }
   /** Wahl „Von deiner Lehrkraft freigegeben“ / „Frei lernen“ (nur wenn die Lehrkraft etwas freigegeben hat) */
   function wahlHtml() {
     if (!hatFreigabe()) return "";
@@ -2682,14 +2701,20 @@ const FG = (() => {
         const n = document.querySelector(`[data-lernwahl="${b.dataset.lernwahl}"]`); if (n) { try { n.focus({ preventScroll: true }); } catch (e) { n.focus(); } }
       };
     });
+    const wech = document.getElementById("fgwechsel");
+    if (wech) wech.onclick = () => { wechselOffen = true; renderStart(); const el = document.getElementById("fg-wechsel"); if (el) el.scrollIntoView({ block: "end" }); };
     const neu = document.getElementById("fgneu");
-    if (neu) neu.onclick = () => { offen = true; msg = ""; msgBad = false; eingabe = ""; renderStart(); const f = document.getElementById("fgcode"); if (f) f.focus(); };
+    if (neu) neu.onclick = () => {
+      if (!confirm("Anderen Klassencode eingeben? Du verlässt damit diese Klasse, dein Platz wird frei.")) return;
+      offen = true; msg = ""; msgBad = false; eingabe = ""; renderStart();
+      const f = document.getElementById("fgcode"); if (f) { f.scrollIntoView({ block: "center" }); f.focus(); }
+    };
     const weg = document.getElementById("fgweg");
     if (weg) weg.onclick = async () => {
-      if (!confirm("Klasse verlassen? Dein Platz wird für andere frei.")) return;
+      if (!confirm("Klasse verlassen? Dein Platz wird frei. Dein Nickname wird auf diesem Gerät gelöscht.")) return;
       weg.disabled = true;
       const ok = await LZ.abmelden(true);
-      if (ok) { st = null; speichern(); status = ""; msg = "Du hast die Klasse verlassen. Dein Platz ist wieder frei."; msgBad = false; offen = false; }
+      if (ok) { st = null; speichern(); nameLoeschen(); status = ""; msg = "Du hast die Klasse verlassen. Dein Platz ist wieder frei."; msgBad = false; offen = false; wechselOffen = false; }
       else { msg = "Keine Verbindung. Bitte versuche es gleich noch einmal."; msgBad = true; offen = true; }
       renderStart();
     };
@@ -2704,14 +2729,14 @@ const FG = (() => {
       };
     }
   }
-  return { aktiv: () => !!C, begrenzt, hatFreigabe, wahlHtml, nurBox, blockiert, erlaubt, kacheln, htmlOben, bind, start, nachfragen, demo, gesperrt, zuKlick, DEMO, get status() { return status; }, get stand() { return st; } };
+  return { aktiv: () => !!C, begrenzt, hatFreigabe, wahlHtml, nurBox, blockiert, erlaubt, kacheln, htmlOben, htmlUnten, bind, start, nachfragen, nachfragenMs: NACHFRAGEN_MS, demo, gesperrt, zuKlick, DEMO, get status() { return status; }, get stand() { return st; } };
 })();
 
 /* ---------- KLASSE-LIVE v2: Live-Klasse mit Klassencode und Nickname ----------
    Den Nickname fragt die App gleich beim Einstieg über Klassencode oder QR-Code (ein kurzer Satz, gespeichert nur auf dem Gerät).
    Läuft bereits eine Live-Stunde, steigt, wer den Nickname hat, automatisch ein; sonst erscheint dasselbe Formular. Die Lehrkraft gibt den Fall vor:
    die App fragt alle 3 s fall.php (ETag/304) und öffnet den Fall automatisch. Gesendet wird pro Prüfen nur: Code, Nickname,
-   Teilnahme-Schlüssel, Aufgaben-ID, Schritt, Fehlerart, geschafft. Der Nickname liegt im localStorage ab dem Klasseneinstieg; Code der Stunde (intern) und Teilnahme-Schlüssel erst mit der Live-Stunde (bis „Verlassen“ oder Stundenende). */
+   Teilnahme-Schlüssel, Aufgaben-ID, Schritt, Fehlerart, geschafft. Der Nickname liegt im localStorage ab dem Klasseneinstieg und bleibt für alle Stunden dieser Klasse; gelöscht wird er nur beim Verlassen der Klasse. Er geht nicht mit der Hausübung an den Server. Code der Stunde (intern) und Teilnahme-Schlüssel erst mit der Live-Stunde (bis „Verlassen“ oder Stundenende). */
 const KL = (() => {
   const C = (CONFIG.klassenLive && CONFIG.klassenLive.aktiv && CONFIG.klassenLive.server) ? CONFIG.klassenLive : null;
   const KEY = "buchungstrainer:klasse", NAME_KEY = "buchungstrainer:klasse-name", POLL_MS = 3000;
@@ -2723,6 +2748,7 @@ const KL = (() => {
   if (!st || !ALPH.test(st.code || "") || !st.name || !st.t) st = null;
   const speichern = () => { try { st ? localStorage.setItem(KEY, JSON.stringify(st)) : localStorage.removeItem(KEY); if (st && st.name) localStorage.setItem(NAME_KEY, st.name); } catch (e) { } };
   const merkeName = n => { try { if (n) localStorage.setItem(NAME_KEY, n); } catch (e) { } };
+  const nameWeg = () => { try { localStorage.removeItem(NAME_KEY); } catch (e) { } eingabe = { name: "" }; };
   const srv = p => C.server.replace(/\/+$/, "") + "/" + p;
   const OPT = { mode: "cors", credentials: "omit", referrerPolicy: "no-referrer" };
   const aktiv = () => !!(C && st && !st.status);
@@ -3081,7 +3107,7 @@ const KL = (() => {
     return `<div class="klhinweis" id="kl-lzk-hinweis">Lernzielkontrolle: je Fall 3 Punkte. Jeder Tipp und jeder falsche Versuch kostet 1 Punkt (mindestens 0). Keine Musterlösung.</div>`;
   }
   function pillText() { return imLzk() && st.von ? (`Fall ${st.pos || 1} von ${st.von}`) : (imTempo() && st.von ? (`Beleg ${st.pos || 1} von ${st.von}`) : ""); }
-  return { htmlOben, htmlUnten, ruheHtml, lzkErgebnis, bind, versuch, fehlerart, fehlerDetail, tippZahl, zahlHtml, sticky, bindAufgabe, versteckeLoesung, feedbackHtmlLzk, lzkPunkteFall, lzkBanner, endeHtml, imFall, imTempo, imLzk, imTempoArt, pillText, aktiv, emoji, angebot: () => angebot, setzeAngebot, get stand() { return st; } };
+  return { htmlOben, htmlUnten, ruheHtml, lzkErgebnis, bind, versuch, fehlerart, fehlerDetail, tippZahl, zahlHtml, sticky, bindAufgabe, versteckeLoesung, feedbackHtmlLzk, lzkPunkteFall, lzkBanner, endeHtml, imFall, imTempo, imLzk, imTempoArt, pillText, aktiv, emoji, angebot: () => angebot, setzeAngebot, merkeName, nameWeg, get stand() { return st; } };
 })();
 
 /* ---------- Motivation: Sterne, Rang, Abzeichen, Tagesziel, Ergebnis-Karte (nur lokal auf diesem Gerät, kein Tracking) ---------- */

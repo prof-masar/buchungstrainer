@@ -1330,7 +1330,6 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 #lehrerstart #ls-live-code .lk-code#ls-klasse-code{font-size:28px;letter-spacing:.08em;font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
 #lehrerstart .ls-klasse-qr{display:block;width:96px;height:96px;margin:4px auto;image-rendering:pixelated}
 #lehrerstart #ls-live-code .ls-mini-hinweis{margin:4px 0}
-#lehrerstart .ls-nachbereitung{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 12px}
 #lehrerstart .ls-grat{display:flex;align-items:center;justify-content:center}
 #lehrerstart .ls-grat-box{background:#fff;border-radius:18px;padding:36px 40px;text-align:center;box-shadow:0 8px 28px rgba(31,46,64,.12);max-width:560px}
 #lehrerstart .ls-grat-box h1{font-size:48px;margin-bottom:8px}
@@ -1347,28 +1346,9 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 }
 @media (prefers-reduced-motion: reduce){
   #lehrerstart .ls-konfetti{display:none !important}
-  #lehrerstart .ls-grat-banner,#lehrerstart .ls-stunde.neu{animation:none !important;transition:none !important}
+  #lehrerstart .ls-grat-banner{animation:none !important;transition:none !important}
 }
-#lehrerstart .ls-verlauf{margin:12px 0 0;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
-#lehrerstart .ls-verlauf > h2{margin:0 0 8px;font-size:22px;flex:0 0 auto}
-#lehrerstart .ls-verlauf-box{position:relative;flex:1 1 auto;min-height:0;display:flex;overflow:hidden;background:#eef1f5;border:1px solid #c9d0d8;border-radius:14px}
-#lehrerstart .ls-verlauf-liste{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:scroll;padding:8px 20px 8px 8px;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
-#lehrerstart .ls-verlauf-liste::-webkit-scrollbar{width:0;height:0;display:none}
-#lehrerstart .ls-verlauf-sb{flex:0 0 14px;width:14px;background:#d5dae1;border-left:1px solid #c0c6ce;border-radius:0 13px 13px 0;position:relative;align-self:stretch}
-#lehrerstart .ls-verlauf-sb[hidden]{display:none}
-#lehrerstart .ls-verlauf-sb i{position:absolute;left:2px;right:2px;top:0;width:auto;min-height:28px;background:#5d6778;border-radius:8px;pointer-events:none}
-#lehrerstart .ls-verlauf-liste .ls-stunde:last-child{margin-bottom:0}
-#lehrerstart .ls-stunde{background:#fff;border:1px solid #d8dee6;border-radius:14px;padding:12px 14px;margin:0 0 10px}
-#lehrerstart .ls-stunde.neu{border-color:#1f9d8f;box-shadow:0 0 0 2px #1f9d8f;background:#f3fafa}
-#lehrerstart .ls-stunde h3{margin:0 0 4px;font-size:18px;font-weight:800}
-#lehrerstart .ls-stunde-meta{margin:0 0 8px;font-size:15px;color:#5d6778}
-#lehrerstart .ls-stunde-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-#lehrerstart .ls-zuordnen-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-#lehrerstart .ls-zuordnen-name{min-height:40px;padding:6px 10px;border:2px solid #d8dee6;border-radius:10px;font-size:16px;font-weight:600;min-width:10ch;max-width:18ch;box-sizing:border-box}
-#lehrerstart .ls-zuordnen-name:focus{border-color:var(--accent);outline:none}
-#lehrerstart .ls-verlauf-leer{color:#5d6778;font-size:16px;margin:0}
 .ls-visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-#lehrerstart .ls-stunde .ls-fehler{margin:6px 0 0;color:#a33a2b;font-weight:600}
 .bema-dlg{z-index:9600}
 #ls-tab-weg{position:fixed;inset:0;z-index:20000;background:#f4f7f7;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center;font-family:inherit;color:#16325c}
 #ls-tab-weg h1{margin:0 0 12px;font-size:36px;line-height:1.2}
@@ -1496,8 +1476,6 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 #lehrerstart .ls-ka-leer p{margin:0 0 12px;font-size:18px;color:#3d4757}
 #lehrerstart .ls-ka-leer .btn{min-height:48px;font-size:18px}
 body.ls-hub #lehrerstart:has(#ls-ka){overflow:auto}
-#lehrerstart:has(#ls-ka) .ls-verlauf{flex:0 0 auto}
-#lehrerstart:has(#ls-ka) .ls-verlauf-box{flex:0 0 auto;height:220px}
 #lehrerstart.ls-kh{overflow:auto}
 #lehrerstart .ls-kh-themen{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:4px 16px}
 #lehrerstart .ls-kh-stufe h3{margin:8px 0 4px;font-size:16px}
@@ -1722,7 +1700,6 @@ body.ls-hub #lehrerstart:has(#ls-ka){overflow:auto}
   #lehrerstart.ls-themen-schirm .ls-themen-layout{grid-template-columns:1fr;overflow:auto}
   #lehrerstart.ls-themen-schirm .ls-themen-seite{position:sticky;bottom:0;top:auto;background:linear-gradient(180deg,rgba(244,247,247,0),#eef1f4 12px);padding:12px 0 8px;z-index:5}
 }
-#lehrerstart.ls-themen-schirm .ls-nachbereitung{display:none}
 
 /* Fiktive Firmen: Firmenschrift für Kopfzeilen, Hinweis-Fußzeile, Mindestschrift 10 pt (13,5 px) auf Belegen */
 .bl h4,.bl .absender b,.bl.bon .fn,.bl .wm{font-family:var(--bk,inherit)}
@@ -5026,7 +5003,7 @@ function lsFaelleWort(n) {
 function lsBasisAufgabe(ids) {
   if (S.cur && S.cur.a) return S.cur.a;
   const liste = (ids && ids.length) ? ids
-    : ((S.letzteStunde && S.letzteStunde.ids) || (typeof LS_STUNDEN === "object" && LS_STUNDEN.liste && (LS_STUNDEN.liste()[0] || {}).ids) || []);
+    : ((S.letzteStunde && S.letzteStunde.ids) || []);
   for (let i = 0; i < liste.length; i++) {
     const id = liste[i];
     const a = (typeof AUFG === "object" && AUFG[id]) || ((typeof DATA === "object" && DATA.aufgaben) || []).find(x => x.id === id);
@@ -5049,44 +5026,10 @@ function lsMerkeLetzteStunde(extra) {
     const k = LS_KLASSEN.finde(st.klasseId);
     if (k) st.klasseName = k.name;
   }
-  if (typeof LS_STUNDEN === "object" && typeof LS_STUNDEN.hinzufuegen === "function") {
-    const gespeichert = LS_STUNDEN.hinzufuegen(st);
-    if (gespeichert && gespeichert.id) st.id = gespeichert.id;
-  }
   S.letzteStunde = st;
   S.lsZeigeGratulation = true;
   S.lsGratulationId = st.id || null;
   return st;
-}
-function lsKlassePerName(name) {
-  const n = String(name || "").trim().replace(/\s+/g, " ");
-  if (!n) return { ok: false, fehler: "Bitte einen Klassennamen eingeben, zum Beispiel 2FWA." };
-  const da = (typeof LS_KLASSEN === "object" && LS_KLASSEN.klassen) ? LS_KLASSEN.klassen().find(k => k.name.toLowerCase() === n.toLowerCase()) : null;
-  if (da) return { ok: true, klasse: da };
-  return LS_KLASSEN.anlegen(n);
-}
-function lsZuordnen(klasseId, stundeId) {
-  const st = (stundeId && typeof LS_STUNDEN === "object" && LS_STUNDEN.finde) ? LS_STUNDEN.finde(stundeId) : S.letzteStunde;
-  if (!st || !st.ids || !st.ids.length) return { ok: false, fehler: "Keine Stunde zum Zuordnen." };
-  if (!LS_KLASSEN.finde(klasseId)) return { ok: false, fehler: "Die Klasse wurde nicht gefunden." };
-  S.lehrerKlasseId = klasseId;
-  try { LS_KLASSEN.protokolliere(st.ids); } catch (e) { return { ok: false, fehler: "Zuordnen hat nicht geklappt." }; }
-  const k = LS_KLASSEN.finde(klasseId);
-  if (typeof LS_STUNDEN === "object" && LS_STUNDEN.zuordnen && (st.id || stundeId)) LS_STUNDEN.zuordnen(st.id || stundeId, klasseId, k && k.name);
-  st.klasseId = klasseId;
-  st.klasseName = k ? k.name : "";
-  st.zugeordnet = true;
-  if (S.letzteStunde && (S.letzteStunde.id === st.id || (!stundeId && S.letzteStunde === st))) {
-    S.letzteStunde.klasseId = klasseId;
-    S.letzteStunde.klasseName = st.klasseName;
-    S.letzteStunde.zugeordnet = true;
-  }
-  return { ok: true, klasse: k };
-}
-function lsStundeZuordnenPerName(stundeId, name) {
-  const r = lsKlassePerName(name);
-  if (!r.ok) return r;
-  return lsZuordnen(r.klasse.id, stundeId);
 }
 function lsKonfetti(host) {
   if (!host) return;
@@ -5107,51 +5050,6 @@ function lsKonfetti(host) {
     box.appendChild(s);
   }
   host.appendChild(box);
-}
-function lsOeffneDokumente() {
-  const d = document.createElement("div");
-  d.className = "bema-dlg";
-  d.id = "ls-docs-wahl";
-  d.setAttribute("role", "dialog");
-  d.setAttribute("aria-modal", "true");
-  d.setAttribute("aria-labelledby", "ls-docs-titel");
-  d.innerHTML = `<div class="box">
-      <h2 id="ls-docs-titel">Dokumente erstellen</h2>
-      <p>Was möchtest du erstellen?</p>
-      <div class="actions">
-        <button type="button" id="ls-docs-wh">Schriftliche Wiederholung</button>
-        <button type="button" id="ls-docs-hu">Hausübung</button>
-        <button type="button" class="sec" id="ls-docs-ab">Abbrechen</button>
-      </div>
-    </div>`;
-  const zu = function () { if (d.parentNode) d.remove(); };
-  d.addEventListener("click", ev => { if (ev.target === d) zu(); });
-  d.querySelector("#ls-docs-ab").onclick = zu;
-  d.querySelector("#ls-docs-wh").onclick = () => { zu(); if (window.BEMA_UI && typeof BEMA_UI.dialogWH === "function") BEMA_UI.dialogWH(); };
-  d.querySelector("#ls-docs-hu").onclick = () => { zu(); if (window.BEMA_UI && typeof BEMA_UI.dialogHaus === "function") BEMA_UI.dialogHaus(); };
-  document.body.appendChild(d);
-  d.querySelector("#ls-docs-wh").focus();
-}
-function lsVerlaufScrollbalken() {
-  const liste = document.getElementById("ls-verlauf-liste");
-  const thumb = document.getElementById("ls-verlauf-thumb");
-  const sb = document.getElementById("ls-verlauf-sb");
-  if (!liste || !thumb || !sb) return;
-  const sync = () => {
-    const sh = liste.scrollHeight, ch = liste.clientHeight, st = liste.scrollTop;
-    if (sh <= ch + 1) { sb.hidden = true; return; }
-    sb.hidden = false;
-    const h = Math.max(28, Math.round(ch * ch / sh));
-    const max = Math.max(0, ch - h);
-    const y = (sh - ch) > 0 ? Math.round(st / (sh - ch) * max) : 0;
-    thumb.style.height = h + "px";
-    thumb.style.transform = "translateY(" + y + "px)";
-  };
-  liste.addEventListener("scroll", sync, { passive: true });
-  if (typeof ResizeObserver === "function") {
-    try { new ResizeObserver(() => requestAnimationFrame(sync)).observe(liste); } catch (e) {}
-  }
-  sync();
 }
 function renderGratulation() {
   S.lsZeigeGratulation = true;
@@ -5539,82 +5437,7 @@ const LS_KLASSEN = (() => {
   return { KEY: LS_KLASSEN_KEY, laden, speichern, klassen, finde, aktive, hatHistorie, anlegen, umbenennen, loeschen, letzteZuEinheit, themenAnzahl, naechsteEinheit, histMark, protokolliere, datumAT, heuteDatum, neueId };
 })();
 
-const LS_STUNDEN_KEY = "buchungstrainer:lehrer-stunden";
-const LS_STUNDEN = (() => {
-  const leer = () => ({ version: 1, kind: "buchungstrainer.lehrer.stunden", items: [] });
-  function laden() {
-    let d = null;
-    try { d = JSON.parse(localStorage.getItem(LS_STUNDEN_KEY)); } catch (e) { d = null; }
-    if (!d || typeof d !== "object" || !Array.isArray(d.items)) d = leer();
-    d.version = 1;
-    d.kind = "buchungstrainer.lehrer.stunden";
-    d.items = d.items.filter(s => s && s.id && Array.isArray(s.ids)).map(s => ({
-      id: String(s.id),
-      ids: s.ids.slice(),
-      modus: s.modus || "solo",
-      titel: s.titel || "",
-      beendetAt: s.beendetAt || "",
-      klasseId: s.klasseId || null,
-      klasseName: s.klasseName || "",
-      zugeordnet: !!s.zugeordnet
-    }));
-    return d;
-  }
-  function speichern(d) {
-    try { localStorage.setItem(LS_STUNDEN_KEY, JSON.stringify(d)); } catch (e) {}
-    return d;
-  }
-  function liste() { return laden().items.slice(); }
-  function finde(id) { return laden().items.find(s => s.id === id) || null; }
-  function hinzufuegen(st) {
-    if (!st || !st.ids || !st.ids.length) return null;
-    const d = laden();
-    const ids = st.ids.join(",");
-    const t0 = Date.parse(st.beendetAt || 0) || Date.now();
-    const da = d.items.find(s => s.ids.join(",") === ids && Math.abs((Date.parse(s.beendetAt || 0) || 0) - t0) < 15000);
-    if (da) {
-      if (st.titel) da.titel = st.titel;
-      if (st.modus) da.modus = st.modus;
-      if (st.klasseId) { da.klasseId = st.klasseId; da.klasseName = st.klasseName || da.klasseName; da.zugeordnet = true; }
-      speichern(d);
-      return da;
-    }
-    const neu = {
-      id: (typeof LS_KLASSEN === "object" && LS_KLASSEN.neueId) ? LS_KLASSEN.neueId("s_") : ("s_" + Math.random().toString(36).slice(2)),
-      ids: st.ids.slice(),
-      modus: st.modus || "solo",
-      titel: st.titel || "",
-      beendetAt: st.beendetAt || new Date().toISOString(),
-      klasseId: st.klasseId || null,
-      klasseName: st.klasseName || "",
-      zugeordnet: !!st.zugeordnet
-    };
-    d.items.unshift(neu);
-    speichern(d);
-    return neu;
-  }
-  function zuordnen(id, klasseId, klasseName) {
-    const d = laden();
-    const s = d.items.find(x => x.id === id);
-    if (!s) return null;
-    s.klasseId = klasseId;
-    s.klasseName = klasseName || "";
-    s.zugeordnet = true;
-    speichern(d);
-    return s;
-  }
-  function loeschen(id) {
-    const d = laden();
-    const vor = d.items.length;
-    d.items = d.items.filter(s => s.id !== id);
-    if (d.items.length === vor) return { ok: false };
-    speichern(d);
-    if (S.letzteStunde && S.letzteStunde.id === id) S.letzteStunde = d.items[0] || null;
-    if (S.lsGratulationId === id) S.lsGratulationId = null;
-    return { ok: true };
-  }
-  return { KEY: LS_STUNDEN_KEY, laden, liste, finde, hinzufuegen, zuordnen, loeschen };
-})();
+try { localStorage.removeItem("buchungstrainer:lehrer-stunden"); } catch (e) {}
 
 function lsSetHubClass(an) {
   document.body.classList.toggle("ls-hub", !!an);
@@ -6380,7 +6203,7 @@ function renderFreigabe() {
     if (r.klassen && r.klassen.length) LS_HUB.klassen = r.klassen;
     else { const x = LS_HUB.klassen.find(c => c.id === k.id); if (x) x.themen = themen; }
     LS_HUB.t = Date.now();
-    LS_HUB.msg = `Gespeichert. Die Schülergeräte von ${k.name} sehen die Freigabe beim nächsten Öffnen der Startseite (spätestens nach einer Minute).`; LS_HUB.bad = false;
+    LS_HUB.msg = `Gespeichert. Die Schülergeräte von ${k.name} sehen die Freigabe beim nächsten Öffnen der Startseite (spätestens nach 30 Sekunden).`; LS_HUB.bad = false;
     lsFreigabeSchliessen();
   };
 }
@@ -6395,48 +6218,14 @@ function renderLehrerHub() {
   const fort = (typeof bmStundeOffen === "function" && bmStundeOffen())
     ? (() => { const k = typeof bmStundeKurz === "function" ? bmStundeKurz() : { meta: "" }; return `<button type="button" class="ls-fortsetzen" id="ls-fortsetzen"><span class="ls-fort-titel">Stunde fortsetzen</span><span class="ls-fort-meta">${esc(k.meta || "")}</span></button>`; })()
     : "";
-  const verlauf = (typeof LS_STUNDEN === "object" && LS_STUNDEN.liste) ? LS_STUNDEN.liste() : [];
-  const gratId = S.lsGratulationId || (S.letzteStunde && S.letzteStunde.id) || (verlauf[0] && verlauf[0].id) || "";
   const zeigeGrat = !!S.lsZeigeGratulation;
-  const nGrat = (S.letzteStunde && S.letzteStunde.ids && S.letzteStunde.ids.length) || (verlauf[0] && verlauf[0].ids && verlauf[0].ids.length) || 0;
+  const nGrat = (S.letzteStunde && S.letzteStunde.ids && S.letzteStunde.ids.length) || 0;
   const grat = zeigeGrat
     ? `<div class="ls-grat-banner" id="ls-gratulation">
          <h2>Geschafft!</h2>
          <p class="ls-lead">Die Stunde ist zu Ende${nGrat ? " · " + lsFaelleWort(nGrat) : ""}.</p>
        </div>`
     : "";
-  const klassenNamen = klassen.map(k => `<option value="${esc(k.name)}"></option>`).join("");
-  const datalist = `<datalist id="ls-klassen-liste">${klassenNamen}</datalist>`;
-  const stundenHtml = verlauf.length
-    ? verlauf.map((st, i) => {
-        const neu = !!(zeigeGrat && st.id && st.id === gratId) || (zeigeGrat && i === 0 && !gratId);
-        const datum = st.beendetAt && typeof LS_KLASSEN.datumAT === "function" ? LS_KLASSEN.datumAT(st.beendetAt) : "";
-        const meta = [datum, lsFaelleWort((st.ids || []).length), lsModusTitel(st.modus), st.zugeordnet && st.klasseName ? ("Klasse " + st.klasseName) : ""].filter(Boolean).join(" · ");
-        const tools = i === 0
-          ? `<button type="button" class="btn" id="ls-mitschr">Mitschrift</button>
-             <button type="button" class="btn" id="ls-statistik">Statistik</button>
-             <button type="button" class="btn" id="ls-docs">Dokumente erstellen</button>`
-          : "";
-        const zu = st.zugeordnet && st.klasseName
-          ? `<p class="ls-mini-hinweis">Klasse ${esc(st.klasseName)}</p>
-             <form class="ls-zuordnen-form" data-zuordnen-form="${esc(st.id)}">
-               <label class="ls-visually-hidden" for="ls-zuordnen-name-${esc(st.id)}">Klasse ändern</label>
-               <input class="ls-zuordnen-name" id="ls-zuordnen-name-${esc(st.id)}" list="ls-klassen-liste" maxlength="40" placeholder="2FWA" autocomplete="off">
-               <button type="submit" class="btn" data-zuordnen-stunde="${esc(st.id)}">Klasse ändern</button>
-             </form>`
-          : `<form class="ls-zuordnen-form" data-zuordnen-form="${esc(st.id)}">
-               <label class="ls-visually-hidden" for="ls-zuordnen-name-${esc(st.id)}">Klasse</label>
-               <input class="ls-zuordnen-name" id="ls-zuordnen-name-${esc(st.id)}" list="ls-klassen-liste" maxlength="40" placeholder="2FWA" autocomplete="off">
-               <button type="submit" class="btn" data-zuordnen-stunde="${esc(st.id)}">Einer Klasse zuordnen</button>
-             </form>`;
-        return `<article class="ls-stunde${neu ? " neu" : ""}" data-stunde="${esc(st.id)}"${i === 0 ? ' id="ls-nachbereitung"' : ""}>
-          <h3>${esc(st.titel || lsModusTitel(st.modus))}</h3>
-          <p class="ls-stunde-meta">${esc(meta)}</p>
-          <div class="ls-stunde-acts">${tools}${zu}<button type="button" class="btn" data-loeschen-stunde="${esc(st.id)}">Löschen</button></div>
-          <p class="ls-fehler" data-zuordnen-fehler="${esc(st.id)}" hidden></p>
-        </article>`;
-      }).join("")
-    : `<p class="ls-verlauf-leer">Noch keine Stunde im Verlauf.</p>`;
   app().innerHTML = `<div id="lehrerstart">
     <div class="ls-kopf">
       <h1>Buchungstrainer</h1>
@@ -6445,73 +6234,14 @@ function renderLehrerHub() {
     ${grat}
     ${typeof window !== "undefined" && window.LS_KONTO && LS_KONTO.html ? LS_KONTO.html() : ""}
     <div class="ls-hub-inhalt" id="ls-hub-inhalt">${lsHubInhaltHtml()}</div>
-    <section class="ls-verlauf" id="ls-verlauf">
-      <h2>Verlauf</h2>
-      ${datalist}
-      <div class="ls-verlauf-box">
-        <div class="ls-verlauf-liste" id="ls-verlauf-liste">${stundenHtml}</div>
-        <div class="ls-verlauf-sb" id="ls-verlauf-sb" aria-hidden="true" hidden><i id="ls-verlauf-thumb"></i></div>
-      </div>
-    </section>
     <footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""} · Keine Namen, kein Tracking.</footer>
   </div>`;
   lsHubBinden();
   lsHubLaden(false);
   if (zeigeGrat) lsKonfetti(document.getElementById("ls-gratulation"));
-  if (typeof lsVerlaufScrollbalken === "function") lsVerlaufScrollbalken();
   const fs = document.getElementById("ls-fortsetzen");
   if (fs && typeof bmStundeFortsetzen === "function") fs.onclick = () => bmStundeFortsetzen();
   if (window.LS_KONTO && typeof LS_KONTO.bind === "function") LS_KONTO.bind();
-  const mits = document.getElementById("ls-mitschr");
-  if (mits) mits.onclick = () => {
-    if (window.BEMA && typeof BEMA.exportMitschrift === "function") BEMA.exportMitschrift();
-    else if (typeof exportMitschrift === "function") exportMitschrift();
-  };
-  const stat = document.getElementById("ls-statistik");
-  if (stat) stat.onclick = () => {
-    if (window.LIVE && LIVE.daten && typeof LIVE.oeffnen === "function") { try { LIVE.oeffnen(); } catch (e) {} }
-    else if (typeof _auswVorLehrer === "function") _auswVorLehrer();
-    else if (typeof renderAuswertung === "function" && S.ergebnisse && S.ergebnisse.length) renderAuswertung();
-  };
-  const docs = document.getElementById("ls-docs");
-  if (docs) docs.onclick = () => lsOeffneDokumente();
-  app().querySelectorAll("[data-zuordnen-form]").forEach(form => {
-    form.onsubmit = ev => {
-      ev.preventDefault();
-      const id = form.getAttribute("data-zuordnen-form");
-      const inp = form.querySelector(".ls-zuordnen-name");
-      const r = lsStundeZuordnenPerName(id, inp && inp.value);
-      const err = app().querySelector('[data-zuordnen-fehler="' + id + '"]');
-      if (!r.ok) {
-        if (err) { err.hidden = false; err.textContent = r.fehler; }
-        return;
-      }
-      S.lsZeigeGratulation = !!S.lsZeigeGratulation;
-      renderLehrerHub();
-    };
-  });
-  app().querySelectorAll("[data-loeschen-stunde]").forEach(b => {
-    b.onclick = () => {
-      const id = b.getAttribute("data-loeschen-stunde");
-      const frage = (typeof bmFrage === "function") ? bmFrage : null;
-      const wirklich = () => {
-        if (typeof LS_STUNDEN === "object") LS_STUNDEN.loeschen(id);
-        renderLehrerHub();
-      };
-      if (frage) {
-        frage({
-          frage: "Diese Stunde aus dem Verlauf löschen?",
-          primaer: "Löschen",
-          sekundaer: "Abbrechen",
-          aktionen: [
-            { id: "bmfrage-ab", text: "Abbrechen", klasse: "btn", wert: "ab" },
-            { id: "bmfrage-ok", text: "Löschen", klasse: "btn gefahr", wert: "ok" }
-          ],
-          onPrimaer: wirklich
-        });
-      } else wirklich();
-    };
-  });
   if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
 }
 
@@ -6914,7 +6644,7 @@ function renderEinheit() {
     b.disabled = false;
     if (!r.ok) return lebHueFehler(r.fehler);
     se.hue = { n: w.n, themen: w.themen, link: "" };
-    lebHueRueck(se, "Die Hausübung ist bei der Klasse. Die Geräte bekommen sie beim nächsten Öffnen des Buchungstrainers (spätestens nach einer Minute).");
+    lebHueRueck(se, "Die Hausübung ist bei der Klasse. Die Geräte bekommen sie beim nächsten Öffnen des Buchungstrainers (spätestens nach 30 Sekunden).");
   };
   if ($i("leb-hue-rueck")) lebHueRueck(se, "");
   const ko = $i("leb-hue-kopieren");
@@ -7026,7 +6756,7 @@ function renderKlasseHue() {
     if (S.lsKH !== se) return;
     b.textContent = `Der Klasse ${se.klasse.name} geben`;
     if (!r.ok) return lebHueFehler(r.fehler);
-    lebHueRueck(se, "Die Hausübung ist bei der Klasse. Die Geräte bekommen sie beim nächsten Öffnen des Buchungstrainers (spätestens nach einer Minute).");
+    lebHueRueck(se, "Die Hausübung ist bei der Klasse. Die Geräte bekommen sie beim nächsten Öffnen des Buchungstrainers (spätestens nach 30 Sekunden).");
     const z = $i("leb-hue-rueck"); if (z) z.scrollIntoView({ block: "start" });
   };
   if ($i("leb-hue-rueck")) lebHueRueck(se, "");
@@ -7333,12 +7063,9 @@ renderAuswertung = function () {
   return renderGratulation();
 };
 
-window.LS_STUNDEN = LS_STUNDEN;
 window.BT_LEHRER = {
   KEY: LS_KLASSEN_KEY,
-  STUNDEN_KEY: LS_STUNDEN_KEY,
   klassen: LS_KLASSEN.klassen,
-  stunden: LS_STUNDEN.liste,
   laden: LS_KLASSEN.laden,
   anlegen: LS_KLASSEN.anlegen,
   umbenennen: LS_KLASSEN.umbenennen,
