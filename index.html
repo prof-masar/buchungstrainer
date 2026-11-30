@@ -2782,10 +2782,13 @@ const KL = (() => {
         if (!j.offen) { st.status = "beendet"; speichern(); aktualisieren(); return; }
         const prev = st.fall, prevPhase = st.phase, prevFertig = st.fertig;
         st.modus = j.modus === "lzk" ? "lzk" : "tempo";
+        st.versuche = j.versuche === 1 ? 1 : 0;   // Lehrer-Modus (Server mit Spalte versuche): 1 = ein Versuch je Beleg, danach Lösung und weiter
         st.fall = j.fall || ""; st.phase = j.phase || "tempo"; st.stand = j.stand;
         st.pos = j.pos || 0; st.von = j.von || 0; st.erledigt = j.erledigt || 0; st.fertig = !!j.fertig; st.stat = null; speichern();
         const neuerFall = !st.fertig && j.fall && (j.fall !== prev || !($("#aufgabe") && S.cur && S.cur.a.id === j.fall));
-        if (neuerFall && hatFall(j.fall)) starte([j.fall]);
+        const loesungAnsehen = st.versuche === 1 && S.cur && S.cur.geprueft && !S.cur.ok && $("#aufgabe");   // falsch gebucht: erst Lösung ansehen, dann „Weiter“
+        if (neuerFall && hatFall(j.fall) && loesungAnsehen) { if (j.fall !== prev) drawKeepScroll(); }
+        else if (neuerFall && hatFall(j.fall)) starte([j.fall]);
         else if (st.fertig && !prevFertig) aktualisieren();
         else if (j.fall !== prev || j.phase !== prevPhase) aktualisieren();
       }
@@ -2971,6 +2974,7 @@ const KL = (() => {
     if (st.modus === "lzk") {
       if (st.fertig) return `<button class="btn" id="klwarte" disabled>Lernzielkontrolle beendet</button>`;
       if (c.geprueft && c.ok) return `<button class="btn" id="klwarte" disabled>Richtig — nächster Fall folgt …</button>`;
+      if (c.geprueft && st.versuche === 1) return einVersuchWeiter(c);
       if (c.geprueft) return `<button class="btn primary" id="klnochmal">Nochmal versuchen</button>`;
       const tippBtn = `<button class="btn tippbtn" data-tipp ${c.tipps >= 3 ? "disabled" : ""} aria-label="Tipp anzeigen">${typeof BULB === "string" ? BULB : ""}<span>${c.tipps === 0 ? "Tipp" : c.tipps < 3 ? "Tipp " + (c.tipps + 1) : "Tipps"}</span></button>`;
       return `${tippBtn}<button class="btn primary" id="pruefen" ${typeof bereit === "function" && bereit() ? "" : "disabled"}>Prüfen</button>`;
@@ -2978,6 +2982,7 @@ const KL = (() => {
     if (st.modus === "tempo") {
       if (st.fertig) return `<button class="btn" id="klwarte" disabled>Alle Belege dieser Einheit geschafft</button>`;
       if (c.geprueft && c.ok) return `<button class="btn" id="klwarte" disabled>Geschafft! Nächster Beleg folgt …</button>`;
+      if (c.geprueft && st.versuche === 1) return einVersuchWeiter(c);
       if (c.geprueft) return `<button class="btn primary" id="klnochmal">Nochmal versuchen</button>`;
       return "";
     }
@@ -2986,8 +2991,14 @@ const KL = (() => {
     if (c.geprueft) return `<button class="btn primary" id="klnochmal">Nochmal versuchen</button>`;
     return "";
   }
-  function bindAufgabe() { const n = $("#klnochmal"); if (n) n.onclick = () => { const c = S.cur; c.geprueft = false; c.res = null; c.ok = false; drawKeepScroll(); }; bindRuhe(); }
-  const versteckeLoesung = c => imFall(c.a.id) && (st.phase === "fall" || st.phase === "tempo") && c.geprueft && !c.ok && !imLzk();
+  /* Ein Versuch je Beleg (Tempo/LZK im Lehrer-Modus): nach falscher Buchung Lösung zeigen, „Weiter“ holt den nächsten Beleg */
+  function einVersuchWeiter(c) {
+    const naechster = !st.fertig && st.fall && st.fall !== c.a.id && hatFall(st.fall);
+    return naechster ? `<button class="btn primary" id="klweiter">Weiter zum nächsten Beleg</button>`
+      : `<p class="msg" id="klwarte" role="status">${st.fertig ? "Alle Belege erledigt." : imLzk() ? "Nicht richtig. Der nächste Beleg kommt gleich." : "Nicht richtig. Schau dir die Lösung an, der nächste Beleg kommt gleich."}</p>`;
+  }
+  function bindAufgabe() { const w = $("#klweiter"); if (w) w.onclick = () => { if (st.fall && hatFall(st.fall)) starte([st.fall]); }; const n = $("#klnochmal"); if (n) n.onclick = () => { const c = S.cur; c.geprueft = false; c.res = null; c.ok = false; drawKeepScroll(); }; bindRuhe(); }
+  const versteckeLoesung = c => imFall(c.a.id) && (st.phase === "fall" || st.phase === "tempo") && c.geprueft && !c.ok && !imLzk() && !(st.modus !== "live" && st.versuche === 1);
   function lzkPunkteFall(c) {
     if (!c || !c.ok) return 0;
     return Math.max(0, 3 - (c.tipps || 0) - (c.lzkFehl || 0));

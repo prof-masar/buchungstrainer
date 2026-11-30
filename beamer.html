@@ -12741,7 +12741,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     fehlerMsg = "";
     try {
       const body = { aktion: "neu" };
-      if (opts.modus === "tempo" || istLzk) { body.modus = istLzk ? "lzk" : "tempo"; body.faelle = liste; }
+      if (opts.modus === "tempo" || istLzk) { body.modus = istLzk ? "lzk" : "tempo"; body.faelle = liste; body.versuche = 1; }   // versuche: 1 Versuch je Beleg (ältere Server ignorieren das Feld)
       let { r, j } = await post(body, false);
       if (istLzk && (!r.ok || !j.ok) && (j.grund === "modus_ungueltig" || r.status === 400)) {
         body.modus = "tempo";
@@ -12808,7 +12808,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     }
     try {
       const body = { aktion: "neu" };
-      if (modus === "tempo" || modus === "lzk") body.modus = modus;
+      if (modus === "tempo" || modus === "lzk") { body.modus = modus; body.versuche = 1; }   // 1 Versuch je Beleg (ältere Server ignorieren das Feld)
       const { r, j } = await post(body, false);
       if (!r.ok || !j.ok) throw new Error(j.grund || r.status);
       sitz = { code: j.code, token: j.token, plan: [], qr: "", modus: modus, titel: opts.titel || "", detailName: "", lzk: modus === "lzk", begonnen: false };
