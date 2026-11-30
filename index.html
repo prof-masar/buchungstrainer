@@ -662,6 +662,14 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 .bar:has(#belegpill){flex-wrap:wrap;row-gap:6px}
 .lauf-video{margin:10px 0;border:2px solid var(--accent);background:var(--accent-soft)}
 .lauf-video .btn{margin-top:8px}
+.lw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 10px}
+.lw-knopf{appearance:none;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:56px;padding:8px 12px;border:2px solid #c9d1db;border-radius:12px;background:#fff;color:inherit;font:inherit;cursor:pointer}
+.lw-knopf b{font-size:0.98rem;font-weight:700;font-synthesis:none;line-height:1.25}
+.lw-knopf small{font-size:0.82rem;color:#5d6778}
+.lw-knopf:hover{border-color:var(--accent,#2f6f73)}
+.lw-knopf:focus-visible{outline:3px solid var(--accent,#2f6f73);outline-offset:2px}
+.lw-knopf[aria-pressed="true"]{border-color:#2f6f73;background:#e8f6ee;box-shadow:0 0 0 1px #2f6f73}
+.lw-knopf[aria-pressed="true"] b::before{content:"✓ ";color:#2f6f73}
 </style>
 <link rel="stylesheet" href="bf.css?v=2026113002">
 </head>
@@ -1681,7 +1689,7 @@ function renderStart(opt) {
     return;
   }
   const fuss = `<footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""}<br><a href="${esc(CONFIG.kontenplanPdf)}" target="_blank" rel="noopener">Kontenplan Buchungstrainer (PDF)</a> · Keine Anmeldung, keine Namen, kein Tracking${CONFIG.fortschrittSpeichern ? " – Fortschritt bleibt nur auf diesem Gerät" : ""}.${MOT.hatFortschritt() || Object.keys(progress).length ? ` <button type="button" class="linkbtn" id="reset">Fortschritt löschen</button>` : ""}${typeof FB === "object" ? FB.footerHtml() : ""}</footer>`;
-  let h = testHinweis() + laufEndeHtml() + (typeof LZ === "object" && LZ.lernHtml ? LZ.lernHtml() : "") + (typeof FG === "object" ? FG.htmlOben() : "") + (typeof KL === "object" ? KL.htmlOben() : "") + `<div class="qs-kopf">
+  let h = testHinweis() + laufEndeHtml() + (typeof LZ === "object" && LZ.lernHtml ? LZ.lernHtml() : "") + (typeof FG === "object" ? FG.htmlOben() : "") + (typeof KL === "object" ? KL.htmlOben() : "") + (typeof FG === "object" ? FG.wahlHtml() : "") + `<div class="qs-kopf">
       <div class="qs-kopf-titel">
         <h2>Was möchtest du üben?</h2>
       </div>
@@ -2346,7 +2354,13 @@ const FG = (() => {
     else if (urlCode) { status = "laden"; eingabe = urlCode; }
   }
   const speichern = () => { try { st ? localStorage.setItem(KEY, JSON.stringify(st)) : localStorage.removeItem(KEY); } catch (e) { } };
-  const begrenzt = () => !!(C && st && Array.isArray(st.themen));
+  /* Lernwahl (Entwurf 29.11.2026): Hat die Lehrkraft Lektionen freigegeben, wählen Schüler „Von deiner Lehrkraft freigegeben“ oder „Frei lernen“.
+     Gemerkt wird nur die Wahl und der Stand der Freigabe (gibt die Lehrkraft neu frei, steht die Wahl wieder auf „freigegeben“). */
+  const KEY_WAHL = "buchungstrainer:lernwahl";
+  const hatFreigabe = () => !!(C && st && Array.isArray(st.themen) && st.themen.length > 0);
+  const wahl = () => { if (!hatFreigabe()) return "frei"; try { const w = JSON.parse(localStorage.getItem(KEY_WAHL)); if (w && w.w === "frei" && w.stand === st.stand) return "frei"; } catch (e) { } return "lehrkraft"; };
+  const wahlSetzen = w => { try { localStorage.setItem(KEY_WAHL, JSON.stringify({ w: w === "frei" ? "frei" : "lehrkraft", stand: st ? st.stand : 0 })); } catch (e) { } };
+  const begrenzt = () => hatFreigabe() && wahl() === "lehrkraft";
   const blockiert = () => !!(C && C.pflicht && !st);
   /* Demo ohne Zugang: Ohne Klassencode und ohne gültige Freischaltung (kein Token) gibt es nur die Startlektion qs-00 und die ersten 4 Themen im Kern.
      Jede gültige Freischaltung schaltet wie bisher alles frei: Klassencode, Lehrkraft-Gerät, direkt eingelöster Schüler-/Einzel-Schlüssel, Demo-Schlüssel
@@ -2357,7 +2371,7 @@ const FG = (() => {
   const demo = () => !!(C && !C.pflicht && !st && !LZ.status());
   const gesperrt = id => demo() && DEMO.indexOf(id) < 0;
   let demoGezeichnet = null;
-  const nurBox = () => !!(C && (blockiert() || (st && Array.isArray(st.themen) && st.themen.length === 0) || (!st && status === "laden")));
+  const nurBox = () => !!(C && (blockiert() || (!st && status === "laden")));
   const erlaubt = id => !gesperrt(id) && (!begrenzt() || st.themen.indexOf(id) >= 0);
   const kacheln = () => QS_KACHELN.filter(k => erlaubt(k.id));
   const zustand = () => JSON.stringify([st, status, msg, offen, typeof KL === "object" ? KL.angebot() : ""]);
@@ -2450,16 +2464,24 @@ const FG = (() => {
       const klasse = st.name ? "Klasse " + esc(st.name) : "Deine Klasse";
       const z = LZ.status(), bis = z && z.bis ? ` · freigeschaltet bis ${esc(LZ.datumAT(z.bis))}` : "";
       const knoepfe = `<div class="row-btns fgknoepfe"><button type="button" class="linkbtn" id="fgneu">Anderen Klassencode eingeben</button><button type="button" class="linkbtn" id="fgweg">Klasse verlassen</button></div>`;
-      if (Array.isArray(st.themen) && st.themen.length === 0) {
-        return `<div class="card thf" id="fg"><h2>${klasse}</h2><p>Für deine Klasse sind noch keine Themen freigegeben. Bitte frage deine Lehrkraft.</p>${knoepfe}${offen ? formHtml() : msg ? `<div class="thfmsg" id="fgmsg" role="status">${esc(msg)}</div>` : ""}</div>`;
-      }
-      return `<div class="card thf ok" id="fg"><div class="thfzeile"><div class="thftext">${klasse}<small>${Array.isArray(st.themen) ? `Themen vom ${esc(zeit(st.stand))}` : "Alle Themen"}${bis}</small>
-        ${status === "offline" ? `<span class="thfwarn">Keine Verbindung. Du siehst die Themen vom letzten Mal.</span>` : ""}</div>${knoepfe}</div>${offen ? formHtml() : ""}</div>`;
+      const was = !Array.isArray(st.themen) ? "Alle Themen freigegeben" : st.themen.length ? `Freigabe vom ${esc(zeit(st.stand))}` : "Noch kein Thema freigegeben, du lernst frei";
+      return `<div class="card thf ok" id="fg"><div class="thfzeile"><div class="thftext">${klasse}<small>${was}${bis}</small>
+        ${status === "offline" ? `<span class="thfwarn">Keine Verbindung. Du siehst die Freigabe vom letzten Mal.</span>` : ""}</div>${knoepfe}</div>${offen ? formHtml() : msg ? `<div class="thfmsg" id="fgmsg" role="status">${esc(msg)}</div>` : ""}</div>`;
     }
     if (status === "laden") return `<div class="card thf" id="fg"><h2>Deine Klasse</h2><p>Der Klassencode wird geprüft.</p></div>`;
     if (lehrkraftOhneKlasse() && !offen) return msg ? `<div class="card thf" id="fg"><div class="thfmsg" id="fgmsg" role="status">${esc(msg)}</div></div>` : "";
     if (demo()) return `<div class="card thf fgfeld" id="fg"><h2>Klassencode</h2><p class="fgdemo">Ohne Klassencode übst du die Demo: die ersten 4 Themen. Alle anderen Themen schaltest du mit dem Klassencode deiner Lehrkraft frei.</p><p>Gib den Klassencode ein (8 Zeichen, z. B. ABCD-EFGH).</p>${formHtml()}</div>`;
     return `<div class="card thf fgfeld" id="fg"><h2>Klassencode</h2><p>Gib den Klassencode deiner Lehrkraft ein (8 Zeichen, z. B. ABCD-EFGH).</p>${formHtml()}</div>`;
+  }
+  /** Wahl „Von deiner Lehrkraft freigegeben“ / „Frei lernen“ (nur wenn die Lehrkraft etwas freigegeben hat) */
+  function wahlHtml() {
+    if (!hatFreigabe()) return "";
+    const w = wahl();
+    const n = st.themen.filter(id => qsKachel(id)).length;
+    const knopf = (wert, titel, unter) => `<button type="button" class="lw-knopf" data-lernwahl="${wert}" aria-pressed="${w === wert ? "true" : "false"}"><b>${titel}</b><small>${unter}</small></button>`;
+    return `<div class="lw" id="lernwahl" role="group" aria-label="Was möchtest du lernen?">
+      ${knopf("lehrkraft", "Von deiner Lehrkraft freigegeben", n === 1 ? "1 Thema" : n + " Themen")}
+      ${knopf("frei", "Frei lernen", "Alle Themen")}</div>`;
   }
   /** Klick auf ein gesperrtes Thema: direkt zur Code-Eingabe */
   function zuKlick() {
@@ -2468,6 +2490,14 @@ const FG = (() => {
     const f = document.getElementById("fgcode"); if (f) { f.scrollIntoView({ block: "center" }); f.focus(); }
   }
   function bind() {
+    document.querySelectorAll("[data-lernwahl]").forEach(b => {
+      b.onclick = () => {
+        wahlSetzen(b.dataset.lernwahl);
+        S.laufEnde = null;
+        renderStart();
+        const n = document.querySelector(`[data-lernwahl="${b.dataset.lernwahl}"]`); if (n) { try { n.focus({ preventScroll: true }); } catch (e) { n.focus(); } }
+      };
+    });
     const neu = document.getElementById("fgneu");
     if (neu) neu.onclick = () => { offen = true; msg = ""; msgBad = false; eingabe = ""; renderStart(); const f = document.getElementById("fgcode"); if (f) f.focus(); };
     const weg = document.getElementById("fgweg");
@@ -2490,7 +2520,7 @@ const FG = (() => {
       };
     }
   }
-  return { aktiv: () => !!C, begrenzt, nurBox, blockiert, erlaubt, kacheln, htmlOben, bind, start, nachfragen, demo, gesperrt, zuKlick, DEMO, get status() { return status; }, get stand() { return st; } };
+  return { aktiv: () => !!C, begrenzt, hatFreigabe, wahlHtml, nurBox, blockiert, erlaubt, kacheln, htmlOben, bind, start, nachfragen, demo, gesperrt, zuKlick, DEMO, get status() { return status; }, get stand() { return st; } };
 })();
 
 /* ---------- KLASSE-LIVE v2: Live-Klasse mit Klassencode und Nickname ----------

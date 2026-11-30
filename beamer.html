@@ -1367,6 +1367,54 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 #ls-tab-weg{position:fixed;inset:0;z-index:20000;background:#f4f7f7;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center;font-family:inherit;color:#16325c}
 #ls-tab-weg h1{margin:0 0 12px;font-size:36px;line-height:1.2}
 #ls-tab-weg p{margin:0;font-size:22px;color:#3b4554}
+/* ===== Klassenleiste oben im Lehrer-Start: kleine Knöpfe je Klasse, „+“ für eine neue Klasse, Themen freigeben ===== */
+#lehrerstart .ls-klassen{flex:0 0 auto;margin:0 0 8px;display:flex;flex-direction:column;gap:6px}
+#lehrerstart .ls-kl-leiste{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#lehrerstart .ls-kl-titel{font-size:15px;font-weight:700;color:#5d6778;margin-right:4px}
+#lehrerstart .ls-kl-chip{appearance:none;min-height:44px;min-width:44px;padding:6px 14px;border:2px solid #c9d1db;border-radius:999px;background:#fff;color:#1d2430;font:inherit;font-size:16px;font-weight:700;font-synthesis:none;cursor:pointer;line-height:1.1;display:inline-flex;align-items:center;gap:6px}
+#lehrerstart .ls-kl-chip:hover{border-color:var(--accent)}
+#lehrerstart .ls-kl-chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#lehrerstart .ls-kl-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+#lehrerstart .ls-kl-chip[aria-pressed="true"]::before{content:"";width:8px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px);flex:none}
+#lehrerstart .ls-kl-plus{font-size:24px;font-weight:700;padding:0;width:44px;justify-content:center;color:var(--accent);border-style:dashed;border-color:var(--accent)}
+#lehrerstart .ls-kl-info{margin:0;font-size:15px;font-weight:500;color:#5d6778}
+#lehrerstart .ls-kl-info a{color:var(--accent);font-weight:700}
+#lehrerstart .ls-kl-form{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#lehrerstart .ls-kl-form input{min-height:44px;padding:6px 12px;border:2px solid #c9d1db;border-radius:10px;font:inherit;font-size:16px;font-weight:600;width:14ch;box-sizing:border-box}
+#lehrerstart .ls-kl-form input:focus{border-color:var(--accent);outline:none}
+#lehrerstart .ls-kl-form .btn{min-height:44px;padding:8px 14px}
+#lehrerstart .ls-kl-frei{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:#fff;border:1px solid #d8dee6;border-radius:12px;padding:6px 12px}
+#lehrerstart .ls-kl-frei p{margin:0;font-size:16px;font-weight:600;color:#1d2430;flex:1 1 18rem;min-width:0}
+#lehrerstart .ls-kl-frei p small{display:block;font-size:14px;font-weight:500;color:#5d6778}
+#lehrerstart .ls-kl-frei .btn{min-height:44px;padding:8px 14px}
+#lehrerstart .ls-kl-msg{margin:0;font-size:15px;font-weight:600;color:#2f6f73}
+#lehrerstart .ls-kl-msg.bad{color:#a4262c}
+#lehrerstart .ls-kl-msg:empty{display:none}
+#lsfg{position:fixed;inset:0;z-index:9600;background:rgba(20,28,40,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+#lsfg .lsfg-box{background:#fff;color:#1d2430;border-radius:16px;max-width:640px;width:100%;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;box-shadow:0 8px 40px rgba(0,0,0,.22);box-sizing:border-box}
+#lsfg .lsfg-kopf{padding:18px 20px 8px}
+#lsfg h2{margin:0;font-size:22px;line-height:1.25;font-weight:700;font-synthesis:none}
+#lsfg .lsfg-leit{margin:6px 0 0;font-size:15px;color:#4a5465;line-height:1.35}
+#lsfg .lsfg-schnell{display:flex;gap:8px;margin-top:8px}
+#lsfg .lsfg-schnell .btn{min-height:40px;padding:6px 12px;font-size:15px}
+#lsfg .lsfg-liste{overflow:auto;padding:4px 20px;display:flex;flex-direction:column;gap:4px;margin:0;border:0;min-height:0}
+#lsfg .lsfg-liste legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+#lsfg .lsfg-opt{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border:2px solid #e3e6eb;border-radius:10px;cursor:pointer}
+#lsfg .lsfg-opt:has(input:checked){border-color:var(--accent);background:#f3fafa}
+#lsfg .lsfg-opt:focus-within{outline:3px solid var(--accent);outline-offset:1px}
+#lsfg .lsfg-opt input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--accent);flex:none}
+#lsfg .lsfg-opt b{display:block;font-size:16px;font-weight:700;font-synthesis:none}
+#lsfg .lsfg-opt span span{display:block;font-size:14px;color:#5d6778;line-height:1.3}
+#lsfg .lsfg-fuss{padding:10px 20px 16px;border-top:1px solid #e3e6eb;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#lsfg .lsfg-msg{flex:1 1 100%;margin:0;font-size:15px;font-weight:600;color:#a4262c}
+#lsfg .lsfg-msg:empty{display:none}
+@media (max-width:500px){
+  #lehrerstart .ls-kl-frei p{flex-basis:100%}
+  #lsfg{padding:8px}
+  #lsfg .lsfg-kopf{padding:14px 14px 6px}
+  #lsfg .lsfg-liste{padding:4px 14px}
+  #lsfg .lsfg-fuss{padding:10px 14px 14px}
+}
 @media (max-width:1100px){
   #lehrerstart .ls-modi-start{grid-template-columns:1fr 1fr}
   #lehrerstart .ls-themen-layout{grid-template-columns:1fr}
@@ -5961,6 +6009,190 @@ window.LS_KONTO = (() => {
   return { aktiv, sitzung, laden, linkSenden, einloesen, ausUrl, abmelden, nachStand, flush, html, bind, server };
 })();
 
+/* ===== Klassenleiste oben im Lehrer-Start (Entwurf 29.11.2026) =====
+   Kleine Knöpfe für jede Klasse der Lehrkraft (vom Lizenzserver, klassenwahl.js), dazu „+“ für eine neue Klasse.
+   Die gewählte Klasse gilt für „Gemeinsam üben“, „Im eigenen Tempo üben“ und „Lernzielkontrolle“ (keine eigene Klassenwahl mehr nötig).
+   Mit gewählter Klasse: „Themen freigeben“ (Themen qs-NN wie in der Schülerversion). Gespeichert wird am Lizenzserver (lehrer.php, aktion „themen“),
+   die Schülergeräte der Klasse sehen die Freigabe beim nächsten Abgleich unter „Von deiner Lehrkraft freigegeben“. Frei lernen bleibt immer möglich.
+   Gemerkt wird auf diesem Gerät nur die ID der gewählten Klasse. Keine Namen, kein Tracking. */
+const LS_HUB_KEY = "buchungstrainer:lehrkraft:hubklasse";
+const LS_HUB = { status: "", klassen: [], lizenz: {}, t: 0, wahl: null, form: false, name: "", msg: "", bad: false, laeuft: false };
+try { const w = parseInt(localStorage.getItem(LS_HUB_KEY) || "", 10); if (w > 0) LS_HUB.wahl = w; } catch (e) { }
+function lsHubWahlSetzen(id) {
+  LS_HUB.wahl = id || null;
+  try { id ? localStorage.setItem(LS_HUB_KEY, String(id)) : localStorage.removeItem(LS_HUB_KEY); } catch (e) { }
+}
+function lsHubKlasse() { return LS_HUB.status === "ok" ? (LS_HUB.klassen.find(k => k.id === LS_HUB.wahl) || null) : null; }
+/* Vorgewählte Klasse für einen Modus mit Schülergeräten (oder undefined = Klasse im nächsten Schritt wählen) */
+function lsKlasseVorwahl() { const k = lsHubKlasse(); return k ? { id: k.id, name: k.name, hinweis: k.hinweis || "" } : undefined; }
+/* Freigabe nach Themen (wie die Themen der Schülerversion, qs-NN). null = alle Themen. */
+const LS_STUFE = { einstieg: "Einstieg", kern: "Kern", aufbau: "Aufbau", vertiefung: "Vertiefung" };
+function lsFreigabeText(k) {
+  if (!k) return "";
+  if (k.themen === null) return "Alle Themen freigegeben";
+  const frei = QS_KACHELN.filter(x => k.themen.indexOf(x.id) >= 0);
+  if (!frei.length) return "Noch kein Thema freigegeben";
+  const namen = frei.map(x => x.titel);
+  return (frei.length === 1 ? "1 Thema" : frei.length + " Themen") + " freigegeben: " + (namen.length > 5 ? namen.slice(0, 5).join(", ") + " …" : namen.join(", "));
+}
+function lsHubLaden(neu) {
+  if (!window.LS_KW) { LS_HUB.status = "offline"; return; }
+  if (!neu && LS_HUB.status === "ok" && Date.now() - LS_HUB.t < 30000) return;
+  if (LS_HUB.holt) return;
+  LS_HUB.holt = true;
+  if (LS_HUB.status !== "ok") LS_HUB.status = "laden";
+  LS_KW.klassen().then(r => r, () => ({ status: "offline" })).then(r => {
+    LS_HUB.holt = false;
+    LS_HUB.status = r.status; LS_HUB.t = Date.now();
+    if (r.status === "ok") { LS_HUB.klassen = r.klassen || []; LS_HUB.lizenz = r.lizenz || {}; }
+    if (r.status === "ok" && LS_HUB.wahl && !LS_HUB.klassen.some(k => k.id === LS_HUB.wahl)) lsHubWahlSetzen(null);
+    if (r.status === "ok" && !LS_HUB.wahl && LS_HUB.klassen.length === 1) lsHubWahlSetzen(LS_HUB.klassen[0].id);
+    lsHubNeu();
+  });
+}
+function lsHubVoll() {
+  const l = LS_HUB.lizenz || {}, max = +l.max_klassen || 0;
+  const anzahl = Number.isInteger(l.klassen_schule) ? l.klassen_schule : LS_HUB.klassen.length;
+  return max > 0 && anzahl >= max ? max : 0;
+}
+function lsHubHtml() {
+  const h = LS_HUB;
+  const msg = `<p class="ls-kl-msg${h.bad ? " bad" : ""}" id="ls-kl-msg" role="${h.bad ? "alert" : "status"}">${esc(h.msg || "")}</p>`;
+  if (h.status === "laden" || h.status === "") return `<section class="ls-klassen" id="ls-klassen" aria-label="Deine Klassen"><p class="ls-kl-info" role="status">Deine Klassen werden geladen …</p></section>`;
+  if (h.status === "abgemeldet") return `<section class="ls-klassen" id="ls-klassen" aria-label="Deine Klassen"><p class="ls-kl-info" id="ls-kl-abgemeldet">Deine Klassen erscheinen hier, sobald du auf diesem Gerät mit deinem Lehrkraft-Zugang angemeldet bist. <a href="lehrkraft.html">Zur Lizenzseite</a></p></section>`;
+  if (h.status !== "ok") return `<section class="ls-klassen" id="ls-klassen" aria-label="Deine Klassen"><div class="ls-kl-leiste"><p class="ls-kl-info" id="ls-kl-offline">Deine Klassen konnten nicht geladen werden (keine Verbindung zum Lizenzserver).</p><button type="button" class="linkbtn" id="ls-kl-nochmal">Nochmal versuchen</button></div></section>`;
+  const voll = lsHubVoll();
+  const chips = h.klassen.map(k => `<button type="button" class="ls-kl-chip" data-hub-klasse="${k.id}" aria-pressed="${k.id === h.wahl ? "true" : "false"}">${esc(k.name)}</button>`).join("");
+  const plus = voll ? "" : `<button type="button" class="ls-kl-chip ls-kl-plus" id="ls-kl-plus" aria-label="Neue Klasse anlegen" aria-expanded="${h.form ? "true" : "false"}" title="Neue Klasse anlegen">+</button>`;
+  const vollTxt = voll ? `<span class="ls-kl-info" id="ls-kl-voll">Höchstzahl erreicht: ${voll} Klassen laut Lizenz</span>` : "";
+  const leer = h.klassen.length ? "" : `<span class="ls-kl-info" id="ls-kl-leer">Noch keine Klasse. Mit „+“ legst du eine an.</span>`;
+  const form = h.form && !voll ? `<form class="ls-kl-form" id="ls-kl-form" novalidate autocomplete="off">
+      <label class="ls-visually-hidden" for="ls-kl-name">Name der neuen Klasse</label>
+      <input id="ls-kl-name" maxlength="40" spellcheck="false" placeholder="z. B. 2AK" value="${esc(h.name || "")}" aria-describedby="ls-kl-msg">
+      <button type="submit" class="btn primary" id="ls-kl-anlegen">Klasse anlegen</button>
+      <button type="button" class="btn" id="ls-kl-abbrechen">Abbrechen</button>
+      <span class="ls-kl-info">Bitte keine Namen von Schülerinnen und Schülern.</span></form>` : "";
+  const k = lsHubKlasse();
+  const frei = k ? `<div class="ls-kl-frei" id="ls-kl-frei"><p>Klasse ${esc(k.name)}<small id="ls-kl-frei-text">${esc(lsFreigabeText(k))}</small></p>
+      <button type="button" class="btn" id="ls-kl-freigeben">Themen freigeben</button></div>` : "";
+  return `<section class="ls-klassen" id="ls-klassen" aria-label="Deine Klassen">
+    <div class="ls-kl-leiste" role="group" aria-label="Klasse wählen"><span class="ls-kl-titel">Klasse:</span>${chips}${plus}${leer}${vollTxt}</div>
+    ${form}${frei}${msg}</section>`;
+}
+function lsHubNeu(fokusSel) {
+  if (S.lehrerScreen !== "hub" || !document.getElementById("lehrerstart")) return;
+  const alt = document.getElementById("ls-klassen");
+  if (!alt) return;
+  const aktivId = document.activeElement && alt.contains(document.activeElement) ? (document.activeElement.id || "") : "";
+  const tmp = document.createElement("div"); tmp.innerHTML = lsHubHtml();
+  alt.replaceWith(tmp.firstElementChild);
+  const lead = document.getElementById("ls-hub-lead");
+  if (lead) lead.textContent = lsHubLeadText();
+  lsHubBinden();
+  const f = (fokusSel && document.querySelector(fokusSel)) || (aktivId && document.getElementById(aktivId));
+  if (f) { try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); } }
+}
+function lsHubLeadText() { const k = lsHubKlasse(); return k ? `Klasse ${k.name}: Welchen Modus möchtest du starten?` : "Welchen Modus möchtest du starten?"; }
+function lsHubBinden() {
+  const h = LS_HUB, $h = id => document.getElementById(id);
+  document.querySelectorAll("[data-hub-klasse]").forEach(b => {
+    b.onclick = () => { const id = +b.dataset.hubKlasse; lsHubWahlSetzen(h.wahl === id ? null : id); h.msg = ""; h.bad = false; lsHubNeu(`[data-hub-klasse="${id}"]`); };
+  });
+  if ($h("ls-kl-nochmal")) $h("ls-kl-nochmal").onclick = () => { LS_HUB.status = "laden"; lsHubNeu(); lsHubLaden(true); };
+  if ($h("ls-kl-plus")) $h("ls-kl-plus").onclick = () => { h.form = !h.form; h.msg = ""; h.bad = false; lsHubNeu(h.form ? "#ls-kl-name" : "#ls-kl-plus"); };
+  if ($h("ls-kl-abbrechen")) $h("ls-kl-abbrechen").onclick = () => { h.form = false; h.name = ""; h.msg = ""; h.bad = false; lsHubNeu("#ls-kl-plus"); };
+  const form = $h("ls-kl-form");
+  if (form) form.onsubmit = async ev => {
+    ev.preventDefault();
+    const name = String($h("ls-kl-name").value || "").replace(/\s+/g, " ").trim();
+    h.name = name;
+    if (!name) { h.msg = "Bitte gib einen Namen für die Klasse ein."; h.bad = true; return lsHubNeu("#ls-kl-name"); }
+    if (h.laeuft) return;
+    h.laeuft = true; h.msg = "Einen Moment …"; h.bad = false; lsHubNeu("#ls-kl-name");
+    const r = window.LS_KW ? await LS_KW.anlegen(name) : { ok: false, fehler: "nicht_verfuegbar" };
+    h.laeuft = false;
+    if (r.ok) {
+      if (r.klassen && r.klassen.length) h.klassen = r.klassen; else h.klassen = h.klassen.concat([r.klasse]);
+      if (r.lizenz && Object.keys(r.lizenz).length) h.lizenz = r.lizenz;
+      h.t = Date.now();
+      lsHubWahlSetzen(r.klasse.id);
+      h.form = false; h.name = "";
+      h.msg = r.code ? `Klasse ${r.klasse.name} ist angelegt. Klassencode für die Schülergeräte: ${r.code}` : `Klasse ${r.klasse.name} ist angelegt.`; h.bad = false;
+      return lsHubNeu(`[data-hub-klasse="${r.klasse.id}"]`);
+    }
+    h.bad = true;
+    h.msg = r.fehler === "zu_viele_klassen" ? `Deine Lizenz erlaubt höchstens ${r.max_klassen || ""} Klassen. Lösche auf der Lizenzseite eine alte Klasse.`.replace("höchstens  ", "höchstens ")
+      : r.fehler === "name" ? "Dieser Name geht nicht (1 bis 40 Zeichen)."
+      : r.fehler === "nicht_verfuegbar" ? "Keine Verbindung zum Lizenzserver. Bitte versuche es gleich noch einmal."
+      : "Das hat nicht geklappt. Bitte melde dich auf der Lizenzseite neu an.";
+    if (r.fehler === "zu_viele_klassen") { h.form = false; lsHubLaden(true); }
+    lsHubNeu(h.form ? "#ls-kl-name" : null);
+  };
+  if ($h("ls-kl-freigeben")) $h("ls-kl-freigeben").onclick = () => lsFreigabeDialog(lsHubKlasse());
+}
+function lsFreigabeSchliessen() {
+  const d = document.getElementById("lsfg");
+  if (d && d._key) document.removeEventListener("keydown", d._key, true);
+  if (d) d.remove();
+  const b = document.getElementById("ls-kl-freigeben"); if (b) b.focus();
+}
+function lsFreigabeDialog(k) {
+  if (!k) return;
+  lsFreigabeSchliessen();
+  const lekt = QS_KACHELN.slice();
+  const opts = lekt.map(x => `<label class="lsfg-opt"><input type="checkbox" name="lsfg" value="${esc(x.id)}"${k.themen === null || k.themen.indexOf(x.id) >= 0 ? " checked" : ""}>
+      <span><b>${esc(x.titel)}</b><span>${esc(LS_STUFE[x.stufe] || "")}</span></span></label>`).join("");
+  const d = document.createElement("div");
+  d.id = "lsfg"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-labelledby", "lsfg-titel");
+  d.innerHTML = `<form class="lsfg-box" id="lsfg-form" novalidate>
+    <div class="lsfg-kopf"><h2 id="lsfg-titel">Themen für ${esc(k.name)} freigeben</h2>
+      <p class="lsfg-leit">Die Schülerinnen und Schüler sehen diese Themen unter „Von deiner Lehrkraft freigegeben“. Frei lernen können sie trotzdem alle Themen.</p>
+      <div class="lsfg-schnell"><button type="button" class="btn" id="lsfg-alle">Alle wählen</button><button type="button" class="btn" id="lsfg-keine">Keine wählen</button></div></div>
+    <fieldset class="lsfg-liste" id="lsfg-liste"><legend>Freigegebene Themen</legend>${opts}</fieldset>
+    <div class="lsfg-fuss"><p class="lsfg-msg" id="lsfg-msg" role="alert"></p>
+      <button type="submit" class="btn primary" id="lsfg-ok">Freigabe speichern</button><button type="button" class="btn" id="lsfg-ab">Abbrechen</button></div></form>`;
+  document.body.appendChild(d);
+  const boxen = () => [...d.querySelectorAll('input[name="lsfg"]')];
+  d.querySelector("#lsfg-alle").onclick = () => boxen().forEach(c => { c.checked = true; });
+  d.querySelector("#lsfg-keine").onclick = () => boxen().forEach(c => { c.checked = false; });
+  d.querySelector("#lsfg-ab").onclick = lsFreigabeSchliessen;
+  d.addEventListener("click", ev => { if (ev.target === d) lsFreigabeSchliessen(); });
+  d._key = ev => {
+    if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); lsFreigabeSchliessen(); return; }
+    if (ev.key === "Tab") {   // Fokus bleibt im Dialog
+      const f = [...d.querySelectorAll("button, input")].filter(x => !x.disabled);
+      if (!f.length) return;
+      if (ev.shiftKey && document.activeElement === f[0]) { ev.preventDefault(); f[f.length - 1].focus(); }
+      else if (!ev.shiftKey && document.activeElement === f[f.length - 1]) { ev.preventDefault(); f[0].focus(); }
+    }
+  };
+  document.addEventListener("keydown", d._key, true);
+  let laeuft = false;
+  d.querySelector("#lsfg-form").onsubmit = async ev => {
+    ev.preventDefault();
+    if (laeuft) return;
+    const gew = boxen().filter(c => c.checked).map(c => c.value);
+    const themen = gew.length === lekt.length ? null : gew;
+    const m = d.querySelector("#lsfg-msg"), ok = d.querySelector("#lsfg-ok");
+    laeuft = true; ok.textContent = "Wird gespeichert …"; m.textContent = "";
+    const r = window.LS_KW ? await LS_KW.freigeben(k.id, themen) : { ok: false, fehler: "nicht_verfuegbar" };
+    laeuft = false; ok.textContent = "Freigabe speichern";
+    if (!r.ok) {
+      m.textContent = r.fehler === "nicht_verfuegbar" ? "Keine Verbindung zum Lizenzserver. Bitte versuche es gleich noch einmal."
+        : r.fehler === "klasse_unbekannt" ? "Diese Klasse gibt es nicht mehr. Bitte lade die Seite neu."
+        : "Das hat nicht geklappt. Bitte melde dich auf der Lizenzseite neu an.";
+      return;
+    }
+    if (r.klassen && r.klassen.length) LS_HUB.klassen = r.klassen;
+    else { const x = LS_HUB.klassen.find(c => c.id === k.id); if (x) x.themen = themen; }
+    LS_HUB.t = Date.now();
+    LS_HUB.msg = `Gespeichert. Die Schülergeräte von ${k.name} sehen die Freigabe beim nächsten Öffnen der Startseite (spätestens nach einer Minute).`; LS_HUB.bad = false;
+    lsFreigabeSchliessen();
+    lsHubNeu("#ls-kl-freigeben");
+  };
+  const erste = d.querySelector('input[name="lsfg"]'); if (erste) erste.focus();
+}
+
 function renderLehrerHub() {
   lsSetHubClass(true);
   S.lehrerScreen = "hub";
@@ -6041,7 +6273,8 @@ function renderLehrerHub() {
   app().innerHTML = `<div id="lehrerstart">
     <div class="ls-kopf">
       <h1>Buchungstrainer</h1>
-      <p class="ls-lead">Welchen Modus möchtest du starten?</p>
+      ${lsHubHtml()}
+      <p class="ls-lead" id="ls-hub-lead">${esc(lsHubLeadText())}</p>
       ${fort}
     </div>
     ${grat}
@@ -6057,13 +6290,15 @@ function renderLehrerHub() {
     </section>
     <footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""} · Keine Namen, kein Tracking.</footer>
   </div>`;
+  lsHubBinden();
+  lsHubLaden(false);
   if (zeigeGrat) lsKonfetti(document.getElementById("ls-gratulation"));
   if (typeof lsVerlaufScrollbalken === "function") lsVerlaufScrollbalken();
   const geheThemen = modus => {
     const run = () => {
       S.lehrerModus = modus;
       S.lehrerScreen = "themen";
-      S.lsKlasse = undefined;   // neue Stunde: Klasse wird im nächsten Schritt gewählt (nicht bei „Lehrgerät solo“)
+      S.lsKlasse = modus === "solo" ? undefined : lsKlasseVorwahl();   // neue Stunde: oben gewählte Klasse, sonst im nächsten Schritt wählen (nicht bei „Lehrgerät solo“)
       S.lehrerKlasseId = null;
       S.lehrerZahl = null;
       S.lsZeigeGratulation = false;
@@ -6258,7 +6493,11 @@ function lzkThemenListe() {
   };
 }
 function lsStarteLzk(item) {
-  if (S.lsKlasse === undefined || S.lehrerModus !== "lzk") { S.lsKlasse = undefined; return lsKlassenwahlStart("lzk", false, () => lsStarteLzk(item)), true; }
+  if (S.lsKlasse === undefined || S.lehrerModus !== "lzk") {
+    const vor = lsKlasseVorwahl();
+    if (vor) { S.lsKlasse = vor; S.lehrerModus = "lzk"; }
+    else { S.lsKlasse = undefined; return lsKlassenwahlStart("lzk", false, () => lsStarteLzk(item)), true; }
+  }
   const go = () => {
     const plan = lzkPlan(item.kat, 3);
     if (!plan.length || typeof LIVE !== "object" || typeof LIVE.starten !== "function") return false;
@@ -6313,6 +6552,7 @@ function lsKlassenwahlStart(modus, wechseln, danach) {
 function lsKlasseGewaehlt(k) {
   const kw = S.lsKw || {};
   S.lsKlasse = k ? { id: k.id, name: k.name, hinweis: k.hinweis || "" } : null;
+  if (k) { lsHubWahlSetzen(k.id); LS_HUB.t = 0; }   // gilt auch oben in der Klassenleiste
   if (k && window.LIVE && typeof LIVE.klasseSetzen === "function") LIVE.klasseSetzen(S.lsKlasse);   // laufende Lobby: an die neue Klasse binden
   S.lsKw = null;
   if (typeof kw.danach === "function") return kw.danach();
@@ -6497,7 +6737,7 @@ function renderKlassenScreen() {
     const go = () => {
       S.lehrerModus = modus === "live" ? "live" : modus;
       S.lehrerScreen = "themen";
-      S.lsKlasse = undefined;
+      S.lsKlasse = modus === "solo" ? undefined : lsKlasseVorwahl();
       S.lehrerZahl = null;
       if (info && info.katId && !(S.lehrerThemen && S.lehrerThemen.length)) S.lehrerThemen = [info.katId];
       renderStart();

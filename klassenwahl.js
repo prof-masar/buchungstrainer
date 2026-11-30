@@ -23,6 +23,8 @@ window.LS_KW = (function () {
   const angemeldet = () => !!(ls.get(K_TOK) && ls.get(K_GER));
   const lehrer = (aktion, x) => post("/api/lehrer.php", Object.assign({ token: ls.get(K_TOK), geraet: ls.get(K_GER), aktion }, x || {}));
   let lizenzHinweis = "";
+  /* themen: null = alle Lektionen freigegeben, [] = keine, sonst Themen-IDs (qs-NN) der freigegebenen Lektionen */
+  const klasseAus = k => ({ id: k.id, name: k.name, hinweis: k.hinweis || "", belegt: k.belegt || 0, themen: Array.isArray(k.themen) ? k.themen.filter(x => typeof x === "string") : null, stand: +k.stand || 0 });
   /* Klassen der angemeldeten Lehrkraft. status: ok | abgemeldet | offline */
   async function klassen() {
     if (!angemeldet()) return { status: "abgemeldet" };
@@ -31,7 +33,7 @@ window.LS_KW = (function () {
     else if (r.fehler === "nicht_verfuegbar") return { status: "offline" };
     else if (AUTH.includes(r.fehler)) return { status: "abgemeldet", grund: r.grund || r.fehler };
     const j = await lehrer("uebersicht");
-    if (j.ok) { lizenzHinweis = (j.lizenz && j.lizenz.hinweis) || ""; return { status: "ok", klassen: (j.klassen || []).map(k => ({ id: k.id, name: k.name, hinweis: k.hinweis || "", belegt: k.belegt || 0 })), lizenz: j.lizenz || {} }; }
+    if (j.ok) { lizenzHinweis = (j.lizenz && j.lizenz.hinweis) || ""; return { status: "ok", klassen: (j.klassen || []).map(klasseAus), lizenz: j.lizenz || {} }; }
     if (j.fehler === "nicht_verfuegbar") return { status: "offline" };
     return { status: "abgemeldet", grund: j.grund || j.fehler };
   }
@@ -42,7 +44,7 @@ window.LS_KW = (function () {
       lizenzHinweis = (j.lizenz && j.lizenz.hinweis) || lizenzHinweis;
       try { const c = JSON.parse(ls.get(K_CODES) || "{}") || {}; c[lizenzHinweis] = c[lizenzHinweis] || {}; c[lizenzHinweis][j.neu.id] = j.neu.code; ls.set(K_CODES, JSON.stringify(c)); } catch (e) { }
       const k = (j.klassen || []).find(x => x.id === j.neu.id) || { id: j.neu.id, name };
-      return { ok: true, klasse: { id: k.id, name: k.name, hinweis: k.hinweis || "", belegt: 0 }, code: j.neu.code };
+      return { ok: true, klasse: Object.assign(klasseAus(k), { belegt: 0 }), code: j.neu.code, klassen: (j.klassen || []).map(klasseAus), lizenz: j.lizenz || {} };
     }
     return { ok: false, fehler: j.fehler || "nicht_verfuegbar", max_klassen: j.max_klassen };
   }
@@ -64,5 +66,12 @@ window.LS_KW = (function () {
     if (j.fehler === "aktion") return "nicht_unterstuetzt";   // Lizenzserver mit Update 6
     return "fehler";
   }
-  return { angemeldet, klassen, anlegen, klassencode, binden };
+  /* Themen für eine Klasse freigeben (lehrer.php, aktion „themen“; gibt es am Lizenzserver seit Update 6).
+     Die Schülergeräte der Klasse bekommen die Freigabe beim nächsten Abgleich (refresh.php → klasse.themen). */
+  async function freigeben(id, themen) {
+    const j = await lehrer("themen", { id, themen: themen === null ? null : themen });
+    if (j.ok) return { ok: true, klassen: (j.klassen || []).map(klasseAus), lizenz: j.lizenz || {} };
+    return { ok: false, fehler: j.fehler || "nicht_verfuegbar" };
+  }
+  return { angemeldet, klassen, anlegen, klassencode, binden, freigeben };
 })();
