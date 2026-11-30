@@ -6690,7 +6690,11 @@ function lsEinheitLive(modus, themen, zahl) {
     S.lehrerThemen = themen.slice();
     S.lehrerZahl = zahl;
     S.lsLosHinweis = "";
-    lsStarteMitThemen(zahl);
+    const sitz = window.LIVE ? LIVE.sitzung : null;
+    const go = () => lsStarteMitThemen(zahl);
+    // Gemeinsam üben: dieselbe Stunde bleibt, nur der nächste Fall kommt aus dem neuen Thema. Eigenes Tempo und LZK: immer eine frische Stunde.
+    if (sitz && (modus !== "live" || sitz.modus !== "live") && typeof LIVE.neuStarten === "function") LIVE.neuStarten({ modus, titel: themen.map(lebTitel).join(", ") }).then(go);
+    else go();
   };
   if (typeof bmWennNeueStunde === "function") bmWennNeueStunde(run); else run();
 }
@@ -12926,6 +12930,11 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     } catch (x) { return false; }
   }
   function stoppen() { stopp(); ov().hidden = true; }
+  /* Lehrer-Modus (Einheit): laufende Stunde beenden und eine neue im gewünschten Modus anlegen (Eigenes Tempo und LZK brauchen eine frische Reihe) */
+  async function neuStarten(opts) {
+    if (sitz) { try { await post({ aktion: "ende", code: sitz.code }, true); } catch (x) {} stopp(); sitz = null; daten = null; merken(); }
+    return lobbyStarten(opts);
+  }
   function uebernehmen(neu) {
     if (!neu || !neu.code) return;
     sitz = neu;
@@ -12935,7 +12944,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     poll();
   }
 
-  global.LIVE = { personZeigen: zeigePerson, klasseSetzen, oeffnen, schliessen, starten, lobbyStarten, planSetzen, stoppen, uebernehmen, fallStat, fallWert, stundeWert, topFehler, fehlerSaetze, fehlerSatz, svgStapel, konfetti, hinweis: toast, get sitzung() { return sitz; }, get daten() { return daten; }, get ansicht() { return ansicht; } };
+  global.LIVE = { personZeigen: zeigePerson, klasseSetzen, oeffnen, schliessen, starten, lobbyStarten, neuStarten, planSetzen, stoppen, uebernehmen, fallStat, fallWert, stundeWert, topFehler, fehlerSaetze, fehlerSatz, svgStapel, konfetti, hinweis: toast, get sitzung() { return sitz; }, get daten() { return daten; }, get ansicht() { return ansicht; } };
   if (typeof lsTabWaechter === "function") try { lsTabWaechter(); } catch (e) {}
 })(window);
 </script>
