@@ -1636,7 +1636,7 @@ function qsStufenHtml() {
         ${qsVideoBtnHtml(k, "qs-video")}
       </div>`;
   if (typeof FG === "object" && FG.begrenzt()) {   // Freigabe der Lehrkraft: nur diese Themen, ohne Stufen und ohne ausgegraute Reste
-    return `<section class="qs-stufe" id="fg-themen"><div class="qs-grid">${FG.kacheln().map(kachelHtml).join("")}</div></section>`;
+    return `<section class="qs-stufe" id="fg-themen"><div class="qs-grid">${FG.kacheln().filter(k => k.typ !== "auswahl").map(kachelHtml).join("")}</div></section>`;
   }
   // Demo ohne Klassencode: gesperrte Themen bleiben sichtbar, klar beschriftet (Text + Schloss, nicht nur Farbe). Klick führt zur Code-Eingabe.
   const schloss = `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 7V5a3 3 0 0 1 6 0v2h.5A1.5 1.5 0 0 1 13 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 13.5v-5A1.5 1.5 0 0 1 4.5 7H5Zm1.5 0h3V5a1.5 1.5 0 0 0-3 0v2Z"/></svg>`;
@@ -1646,18 +1646,10 @@ function qsStufenHtml() {
           <p class="qs-zu">${schloss}<span>Gesperrt · Klassencode deiner Lehrkraft eingeben</span></p>
         </button>
       </div>`;
-  return QS_STUFEN.slice().sort((a, b) => a.reihenfolge - b.reihenfolge).map(s => {
-    const kats = QS_KACHELN.filter(k => k.stufe === s.id);
-    const kacheln = kats.map(k => {
-      if (typeof FG === "object" && FG.gesperrt(k.id)) return zuHtml(k);
-      return kachelHtml(k);
-    }).join("");
-    return `<section class="qs-stufe" data-stufe="${esc(s.id)}">
-      <h2 class="qs-stufe-titel">${esc(s.titel)}</h2>
-      <p class="qs-stufe-leit">${esc(s.leitidee)}</p>
-      <div class="qs-grid">${kacheln}</div>
-    </section>`;
-  }).join("");
+  // Nur die Überschrift „Was möchtest du üben?“: keine Gruppen-Überschriften und -Texte, alle Themen in einem Raster (Reihenfolge wie bisher)
+  const kacheln = QS_STUFEN.slice().sort((a, b) => a.reihenfolge - b.reihenfolge).map(s =>
+    QS_KACHELN.filter(k => k.stufe === s.id && k.typ !== "auswahl").map(k => (typeof FG === "object" && FG.gesperrt(k.id)) ? zuHtml(k) : kachelHtml(k)).join("")).join("");
+  return `<section class="qs-stufe" id="qs-themen" aria-label="Themen"><div class="qs-grid">${kacheln}</div></section>`;
 }
 
 /* Testumgebung (konfig.js testmodus:true): klar beschrifteter Hinweis mit Testcodes oben auf der Startseite */
@@ -1769,9 +1761,9 @@ function starte(ids, geordnet, lauf) {
 function neueZeile() { return { konto: null, betrag: null }; }
 /* Startlektion qs-00: Anbindung an startlektion.js (eigener Aufgabentyp, keine Buchungszeilen) */
 function qs0Host() {
-  return { S, app, esc, punkteTxt, BULB, FLAMME, HAKEN, LOB, beamer: false,
-    weiter: () => { S.idx++; if (S.idx < S.queue.length) renderAufgabe(); else { S.cur = null; renderAuswertung(); } },
-    beenden: () => { if (S.ergebnisse.length === 0 || confirm("Übung beenden und Auswertung anzeigen?")) { S.cur = null; renderAuswertung(); } },
+  return { S, app, esc, punkteTxt, BULB, FLAMME, HAKEN, LOB, beamer: false, endeText: S.laufPause ? "Zurück zum Thema" : null,
+    weiter: () => { S.idx++; if (S.idx < S.queue.length) renderAufgabe(); else if (S.laufPause) zurueckAusHilfe(); else { S.cur = null; renderAuswertung(); } },
+    beenden: () => { if (S.laufPause) return zurueckAusHilfe(); if (S.ergebnisse.length === 0 || confirm("Übung beenden und Auswertung anzeigen?")) { S.cur = null; renderAuswertung(); } },
     geheZu: i => { if (i >= 0 && i < S.queue.length) { S.idx = i; renderAufgabe(); } } };
 }
 function renderAufgabe() {
@@ -1862,6 +1854,7 @@ function bindAufgabe() {
   app().querySelectorAll("#tipps details").forEach(d => d.addEventListener("toggle", () => { S.cur.tippZu[d.dataset.stufe] = !d.open; }));
   const w = $("#weiter"); if (w) w.onclick = () => { S.idx++; S.idx < S.queue.length ? renderAufgabe() : (S.lauf ? laufAbschluss() : renderAuswertung()); };
   app().querySelectorAll("[data-qs-video]").forEach(b => { b.onclick = ev => { ev.preventDefault(); oeffneKachelVideo(b); }; });
+  const lh = $("#lauf-hilfe-btn"); if (lh) lh.onclick = starteHilfeLektion;
   if (typeof KL === "object") KL.bindAufgabe();
 }
 function drawKeepScroll() { const y = window.scrollY; drawAufgabe(); window.scrollTo(0, y); }
@@ -2254,10 +2247,32 @@ function feedbackLaufHtml(c) {
   const hinweise = konkreterHinweis(c, false).map(tx => `<p class="hinweis">${esc(tx)}</p>`).join("");
   const video = v ? `<div class="card lauf-video" id="lauf-video"><b>Unsicher? Schau dir das Erklärvideo an, bevor es weitergeht.</b><p class="small muted">Es erklärt das Thema ${esc(k.titel)} von Anfang an.</p>
       <button type="button" class="btn" data-qs-video="${esc(k.id)}" id="lauf-video-btn">Erklärvideo ansehen${v.dauer ? ` (${esc(v.dauer)})` : ""}</button></div>` : "";
+  const hilfe = qsErstesThema() === k.id && typeof QS0 === "object" ? `<div class="card lauf-video lauf-hilfe" id="lauf-hilfe"><b>Neu beim Buchen? Die kurze Startlektion zeigt dir Schritt für Schritt, wie Buchen funktioniert.</b><p class="small muted">Freiwillig. Danach geht es mit dem nächsten Beleg weiter.</p>
+      <button type="button" class="btn" id="lauf-hilfe-btn">So funktioniert Buchen</button></div>` : "";
   return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(c.res && c.res.art || "")}" data-versuch="${c.versuch}" data-fertig="true"><b>Leider nicht richtig.</b>${hinweise}${vorrat}<p class="mut">Dieser Beleg zählt nicht. Schau dir die Lösung genau an.</p></div>
-    ${video}${loesung}`;
+    ${hilfe}${video}${loesung}`;
 }
 /* Sterne eines Durchlaufs = richtige Belege. Hat ein Thema nur 2 Belege (zu wenig Fälle in der Sammlung), gibt „alle richtig“ trotzdem 3 Sterne. */
+/* Erstes Thema der Liste (ohne die Startlektion qs-00): nur dort wird nach einem Fehler „So funktioniert Buchen“ angeboten */
+function qsErstesThema() {
+  const st = QS_STUFEN.slice().sort((a, b) => a.reihenfolge - b.reihenfolge);
+  for (const s of st) { const k = QS_KACHELN.find(x => x.stufe === s.id && x.typ !== "auswahl"); if (k) return k.id; }
+  return null;
+}
+/* Startlektion als Hilfe aus dem Themen-Durchlauf: Durchlauf merken, Startlektion spielen, danach mit dem nächsten Beleg weiter */
+function starteHilfeLektion() {
+  if (!S.lauf || typeof QS0 !== "object") return;
+  S.laufPause = { lauf: S.lauf, queue: S.queue, idx: S.idx, ergebnisse: S.ergebnisse, serie: S.serie, besteSerie: S.besteSerie, vorher: S.vorher };
+  const k = qsKachel("qs-00"), plan = qsMischPlan(["qs-00"], (k && k.uebungen) || 5);
+  if (!plan.length) { S.laufPause = null; return; }
+  starte(plan, true);
+}
+function zurueckAusHilfe() {
+  const P = S.laufPause; S.laufPause = null; S.cur = null;
+  if (!P) return renderAuswertung();
+  S.lauf = P.lauf; S.queue = P.queue; S.idx = P.idx + 1; S.ergebnisse = P.ergebnisse; S.serie = P.serie; S.besteSerie = P.besteSerie; S.vorher = P.vorher;
+  S.idx < S.queue.length ? renderAufgabe() : laufAbschluss();
+}
 function laufSterne(L) { return L.n > 0 && L.richtig >= L.n ? 3 : L.richtig; }
 /* Nach dem letzten Beleg: zurück in die Themen-Übersicht, oben das Ergebnis des Durchlaufs */
 function laufAbschluss() {
@@ -2443,7 +2458,7 @@ const FG = (() => {
     }
     if (status === "laden") return `<div class="card thf" id="fg"><h2>Deine Klasse</h2><p>Der Klassencode wird geprüft.</p></div>`;
     if (lehrkraftOhneKlasse() && !offen) return msg ? `<div class="card thf" id="fg"><div class="thfmsg" id="fgmsg" role="status">${esc(msg)}</div></div>` : "";
-    if (demo()) return `<div class="card thf fgfeld" id="fg"><h2>Klassencode</h2><p class="fgdemo">Ohne Klassencode übst du die Demo: die Startlektion und die ersten 4 Themen im Kern. Alle anderen Themen schaltest du mit dem Klassencode deiner Lehrkraft frei.</p><p>Gib den Klassencode ein (8 Zeichen, z. B. ABCD-EFGH).</p>${formHtml()}</div>`;
+    if (demo()) return `<div class="card thf fgfeld" id="fg"><h2>Klassencode</h2><p class="fgdemo">Ohne Klassencode übst du die Demo: die ersten 4 Themen. Alle anderen Themen schaltest du mit dem Klassencode deiner Lehrkraft frei.</p><p>Gib den Klassencode ein (8 Zeichen, z. B. ABCD-EFGH).</p>${formHtml()}</div>`;
     return `<div class="card thf fgfeld" id="fg"><h2>Klassencode</h2><p>Gib den Klassencode deiner Lehrkraft ein (8 Zeichen, z. B. ABCD-EFGH).</p>${formHtml()}</div>`;
   }
   /** Klick auf ein gesperrtes Thema: direkt zur Code-Eingabe */

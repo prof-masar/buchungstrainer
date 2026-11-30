@@ -439,7 +439,7 @@
   }
   function aktionen(c, host) {
     const S = host.S, letzte = S.idx + 1 >= S.queue.length;
-    if (c.geprueft) return `<button class="btn primary" id="weiter">${letzte ? "Zur Auswertung" : "Weiter"}</button>`;
+    if (c.geprueft) return `<button class="btn primary" id="weiter">${letzte ? (host.endeText || "Zur Auswertung") : "Weiter"}</button>`;
     return `<button class="btn tippbtn" data-tipp ${c.tipps >= 1 ? "disabled" : ""} aria-label="Tipp anzeigen">${host.BULB || ""}<span>${c.tipps ? "Tipp" : "Tipp"}</span></button>
       <button class="btn primary" id="pruefen" ${bereit(c) ? "" : "disabled"}>Prüfen</button>`;
   }
