@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
-<!-- cache-buster ?v=2026113009 -->
+<!-- cache-buster ?v=2026113010 -->
 <title>Buchungstrainer · Präsentationsansicht</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f73'/%3E%3Cpath d='M18 22h28M18 32h20M18 42h24' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -1741,7 +1741,7 @@ body.ls-hub #lehrerstart:has(#ls-ka){overflow:auto}
 #lehrerstart .ls-kw-form input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #lehrerstart .ls-klasse-name{font-size:30px;font-weight:800;margin:2px 0 6px;text-align:center;overflow-wrap:anywhere}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026113009">
+<link rel="stylesheet" href="bf.css?v=2026113010">
 </head>
 <body class="beamer ls-hub bm-am-start">
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -1770,11 +1770,11 @@ body.ls-hub #lehrerstart:has(#ls-ka){overflow:auto}
 <div class="sheet-bg" id="sheetbg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026113009"></script>
-<script src="bf.js?v=2026113009"></script>
-<script src="startlektion.js?v=2026113009"></script>
-<script src="lizenz-test.js?v=2026113009"></script>
-<script src="klassenwahl.js?v=2026113009"></script>
+<script src="konfig.js?v=2026113010"></script>
+<script src="bf.js?v=2026113010"></script>
+<script src="startlektion.js?v=2026113010"></script>
+<script src="lizenz-test.js?v=2026113010"></script>
+<script src="klassenwahl.js?v=2026113010"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -6031,7 +6031,7 @@ function lsKaModiHtml(k) {
       </button>
       <button type="button" class="ls-karte ls-modus ls-ka-hue" id="ls-ka-hue">
         <h2>Hausübung</h2>
-        <p class="ls-erkl">Der Klasse geben und die Rückmeldung ansehen: Sterne je Platz, ohne Namen.</p>
+        <p class="ls-erkl">Der Klasse geben und die Rückmeldung ansehen: Sterne je Nr., ohne Namen.</p>
       </button>
       <button type="button" class="ls-karte ls-modus ls-ka-frei" id="ls-kl-freigeben">
         <h2>Themen freigeben</h2>
@@ -6586,7 +6586,7 @@ function renderEinheit() {
   const klHue = !!(window.LS_KW && LS_KW.angemeldet() && se.klasse && Number.isInteger(+se.klasse.id) && se.hueKlasse !== "nicht_unterstuetzt");
   const hue = `<section class="leb-karte leb-hue" id="leb-hue"><h2>Hausübung</h2>
       <p class="ls-mini-hinweis">Die Hausübung erscheint im Buchungstrainer als eigener Auftrag, getrennt vom freien Üben. Sterne wie beim Üben.
-        ${klHue ? `Gibst du sie der Klasse ${esc(se.klasse.name)}, bekommen sie alle Geräte mit dem Klassencode. Du siehst je Platz-Nummer Sterne und richtige Belege, keine Namen. Ergebnisse werden nach 30 Tagen gelöscht.` : ""}
+        ${klHue ? `Gibst du sie der Klasse ${esc(se.klasse.name)}, bekommen sie alle Geräte mit dem Klassencode. Du siehst je Nr. Sterne und richtige Belege, keine Namen. Ergebnisse werden nach 30 Tagen gelöscht.` : ""}
         Über Link oder QR-Code wird nichts an dich zurückgemeldet.</p>
       <div class="leb-hue-form"><label for="leb-hue-n">Wie viele Belege?</label><input type="number" id="leb-hue-n" min="1" max="10" step="1" value="${h.n}" inputmode="numeric">
         <fieldset class="leb-hue-themen"><legend>Erlaubte Themen</legend>${alleThemen.map(t => `<label><input type="checkbox" name="leb-hue-thema" value="${esc(t)}"${h.themen.indexOf(t) >= 0 ? " checked" : ""}> ${esc(lebTitel(t))}</label>`).join("")}</fieldset>
@@ -6678,8 +6678,8 @@ async function lebHueRueck(se, info) {
       ${info ? `<p class="leb-hue-info" role="status">${esc(info)}</p>` : ""}
       <p><b>${h.n} ${h.n === 1 ? "Beleg" : "Belege"}</b> aus ${esc((h.themen || []).map(lebTitel).join(", "))}</p>
       <p id="leb-hue-zahl">${erg.length} von ${r.geraete || 0} ${r.geraete === 1 ? "Gerät" : "Geräten"} erledigt</p>
-      ${erg.length ? `<ul class="leb-hue-liste" id="leb-hue-liste">${erg.map(x => `<li data-platz="${+x.platz}" data-sterne="${+x.sterne}"><b>Platz ${+x.platz}:</b> ${sterne(+x.sterne)} <span class="ls-visually-hidden">${+x.sterne} von 3 Sternen,</span> ${+x.richtig} von ${+x.n} richtig <span class="ls-mini-hinweis">${datum(x.am)}</span></li>`).join("")}</ul>` : ""}
-      <p class="ls-mini-hinweis">Platz-Nummer = Reihenfolge, in der die Geräte der Klasse beigetreten sind. Keine Namen. Gezählt wird das beste Ergebnis je Gerät.</p>
+      ${erg.length ? `<ul class="leb-hue-liste" id="leb-hue-liste">${erg.map(x => `<li data-platz="${+x.platz}" data-sterne="${+x.sterne}"><b>Nr. ${+x.platz}:</b> ${sterne(+x.sterne)} <span class="ls-visually-hidden">${+x.sterne} von 3 Sternen,</span> ${+x.richtig} von ${+x.n} richtig <span class="ls-mini-hinweis">${datum(x.am)}</span></li>`).join("")}</ul>` : ""}
+      <p class="ls-mini-hinweis">Nr. ist die feste Nummer des Geräts in der Klasse. Keine Namen. Gezählt wird das beste Ergebnis je Gerät.</p>
       <div class="leb-aktionen"><button type="button" class="btn" id="leb-hue-neu">Aktualisieren</button><button type="button" class="linkbtn" id="leb-hue-weg">Hausübung zurückziehen</button></div>`;
   const nu = document.getElementById("leb-hue-neu"); if (nu) nu.onclick = () => lebHueRueck(se, "");
   const weg = document.getElementById("leb-hue-weg");
@@ -6716,7 +6716,7 @@ function renderKlasseHue() {
       ${klHue ? `<div class="leb-hue-rueck" id="leb-hue-rueck" aria-live="polite"><p class="ls-mini-hinweis">Hausübung der Klasse wird geladen …</p></div>` : ""}
       <h2>Neue Hausübung</h2>
       <p class="ls-mini-hinweis">Die Hausübung erscheint im Buchungstrainer als eigener Auftrag, getrennt vom freien Üben. Sterne wie beim Üben.
-        ${klHue ? `Gibst du sie der Klasse ${esc(se.klasse.name)}, bekommen sie alle Geräte der Klasse. Du siehst je Platz-Nummer Sterne und richtige Belege, keine Namen. Eine neue Hausübung ersetzt die alte samt Ergebnissen. Ergebnisse werden nach 30 Tagen gelöscht.` : ""}
+        ${klHue ? `Gibst du sie der Klasse ${esc(se.klasse.name)}, bekommen sie alle Geräte der Klasse. Du siehst je Nr. Sterne und richtige Belege, keine Namen. Eine neue Hausübung ersetzt die alte samt Ergebnissen. Ergebnisse werden nach 30 Tagen gelöscht.` : ""}
         Über Link oder QR-Code wird nichts an dich zurückgemeldet.</p>
       <div class="leb-hue-form">
         <label for="leb-hue-name">Name</label><input id="leb-hue-name" maxlength="40" value="${esc(se.name)}" autocomplete="off" spellcheck="false">
