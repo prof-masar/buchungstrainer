@@ -1834,7 +1834,7 @@ function drawAufgabe() {
     <div class="progress"><i style="width:${(S.idx / S.queue.length) * 100}%"></i></div>${typeof KL === "object" && KL.lzkBanner ? KL.lzkBanner() : ""}${typeof KL === "object" ? KL.endeHtml(c) : ""}
     <div class="serie ${S.serie ? "" : "leer"}" id="serie" data-serie="${S.serie}">${S.serie ? `${FLAMME}<span>${S.serie} richtig in Folge</span>` : ""}</div>
     <div class="card" id="aufgabe" data-id="${esc(a.id)}">
-      <div class="einheit-tag">${L && L.hue ? "Hausübung · " : ""}${LK ? esc(LK.titel) : `Einheit ${a.einheit} · ${esc(e ? e.titel : "")}`}</div>
+      <div class="einheit-tag">${L && L.hue ? "Hausübung · " : ""}${LK ? esc(LK.titel) : esc(fallThemaTitel(a))}</div>
       <div class="wir" style="margin-top:8px">Wir sind: <b>${esc(a.wir)}</b></div>
       <div class="fall">${nbsp(esc(a.text)).replace(/\(([A-Z]{1,2}) (\d+)\)/g, "($1\u00a0$2)")}</div>
       ${a.zusatzbeleg ? `<div class="beleg-frame zusatz" id="zusatzframe"><div class="scaler">${belegHtml(a.zusatzbeleg, zusatzSymbol(a.zusatzbeleg, a.text))}</div></div>` : ""}
@@ -1895,6 +1895,11 @@ function bindAufgabe() {
   app().querySelectorAll("[data-qs-video]").forEach(b => { b.onclick = ev => { ev.preventDefault(); oeffneKachelVideo(b); }; });
   const lh = $("#lauf-hilfe-btn"); if (lh) lh.onclick = starteHilfeLektion;
   if (typeof KL === "object") KL.bindAufgabe();
+}
+/* Thema eines Belegs außerhalb eines Themen-Durchlaufs (Live-Klasse, „Falsche nochmal üben“): erstes Thema, das den Beleg enthält */
+function fallThemaTitel(a) {
+  const k = QS_KACHELN.find(x => x.typ !== "auswahl" && (x.faelle || []).indexOf(a.id) >= 0);
+  return k ? k.titel : "Geschäftsfall";
 }
 function drawKeepScroll() { const y = window.scrollY; drawAufgabe(); window.scrollTo(0, y); }
 
@@ -2786,9 +2791,10 @@ const KL = (() => {
         st.fall = j.fall || ""; st.phase = j.phase || "tempo"; st.stand = j.stand;
         st.pos = j.pos || 0; st.von = j.von || 0; st.erledigt = j.erledigt || 0; st.fertig = !!j.fertig; st.stat = null; speichern();
         const neuerFall = !st.fertig && j.fall && (j.fall !== prev || !($("#aufgabe") && S.cur && S.cur.a.id === j.fall));
-        const loesungAnsehen = st.versuche === 1 && S.cur && S.cur.geprueft && !S.cur.ok && $("#aufgabe");   // falsch gebucht: erst Lösung ansehen, dann „Weiter“
-        if (neuerFall && hatFall(j.fall) && loesungAnsehen) { if (j.fall !== prev) drawKeepScroll(); }
-        else if (neuerFall && hatFall(j.fall)) starte([j.fall]);
+        // 1 Versuch je Beleg: nach falscher Buchung bleibt der Beleg stehen (Lösung bzw. Ergebnis ansehen), „Weiter“ holt den nächsten
+        const loesungAnsehen = st.versuche === 1 && !st.fertig && j.fall && j.fall !== prev && S.cur && S.cur.a.id === prev && S.cur.geprueft && !S.cur.ok && $("#aufgabe") && hatFall(j.fall);
+        if (loesungAnsehen) { const neu = st.fall; st.fall = prev; if (st.naechster !== neu) { st.naechster = neu; speichern(); drawKeepScroll(); } }
+        else if (neuerFall && hatFall(j.fall)) { st.naechster = ""; starte([j.fall]); }
         else if (st.fertig && !prevFertig) aktualisieren();
         else if (j.fall !== prev || j.phase !== prevPhase) aktualisieren();
       }
@@ -2993,11 +2999,11 @@ const KL = (() => {
   }
   /* Ein Versuch je Beleg (Tempo/LZK im Lehrer-Modus): nach falscher Buchung Lösung zeigen, „Weiter“ holt den nächsten Beleg */
   function einVersuchWeiter(c) {
-    const naechster = !st.fertig && st.fall && st.fall !== c.a.id && hatFall(st.fall);
+    const naechster = !st.fertig && st.naechster && st.naechster !== c.a.id && hatFall(st.naechster);
     return naechster ? `<button class="btn primary" id="klweiter">Weiter zum nächsten Beleg</button>`
       : `<p class="msg" id="klwarte" role="status">${st.fertig ? "Alle Belege erledigt." : imLzk() ? "Nicht richtig. Der nächste Beleg kommt gleich." : "Nicht richtig. Schau dir die Lösung an, der nächste Beleg kommt gleich."}</p>`;
   }
-  function bindAufgabe() { const w = $("#klweiter"); if (w) w.onclick = () => { if (st.fall && hatFall(st.fall)) starte([st.fall]); }; const n = $("#klnochmal"); if (n) n.onclick = () => { const c = S.cur; c.geprueft = false; c.res = null; c.ok = false; drawKeepScroll(); }; bindRuhe(); }
+  function bindAufgabe() { const w = $("#klweiter"); if (w) w.onclick = () => { const n = st.naechster; if (n && hatFall(n)) { st.fall = n; st.naechster = ""; speichern(); starte([n]); } }; const n = $("#klnochmal"); if (n) n.onclick = () => { const c = S.cur; c.geprueft = false; c.res = null; c.ok = false; drawKeepScroll(); }; bindRuhe(); }
   const versteckeLoesung = c => imFall(c.a.id) && (st.phase === "fall" || st.phase === "tempo") && c.geprueft && !c.ok && !imLzk() && !(st.modus !== "live" && st.versuche === 1);
   function lzkPunkteFall(c) {
     if (!c || !c.ok) return 0;
@@ -3013,7 +3019,7 @@ const KL = (() => {
       const texte = (c.res && c.res.hinweisVorrat) || [];
       return `<div class="msg teil" id="ergebnis" data-ok="false" data-art="vorrat" data-teil="vorrat"><b>Guter Ansatz. Abzug: nur ½ Punkt statt 1.</b>${texte.map(tx => `<p class="hinweis-vorrat">${esc(tx)}</p>`).join("")}<div class="mut">Das kostet ½ Punkt. Du kannst es noch einmal versuchen. Die Musterlösung bleibt verborgen.</div></div>`;
     }
-    return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(c.res && c.res.art || "")}">${esc((c.res && c.res.gesamt) || "Leider nicht richtig.")}<div class="mut">Das kostet 1 Punkt. Du kannst es noch einmal versuchen. Die Musterlösung bleibt verborgen.</div></div>`;
+    return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(c.res && c.res.art || "")}">${esc((c.res && c.res.gesamt) || "Leider nicht richtig.")}<div class="mut">${st.versuche === 1 ? "Das kostet 1 Punkt. Die Musterlösung bleibt verborgen." : "Das kostet 1 Punkt. Du kannst es noch einmal versuchen. Die Musterlösung bleibt verborgen."}</div></div>`;
   }
   function endeHtml(c) {
     if (!imFall(c.a.id) || st.phase !== "abschluss") return "";
