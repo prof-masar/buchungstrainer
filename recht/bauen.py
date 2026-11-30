@@ -498,7 +498,7 @@ def datenschutz_body(d: dict) -> str:
   <h3>2.9 Speicherung im Browser (Local Storage)</h3>
   <p>Die App speichert auf deinem Gerät, in deinem Browser (Local Storage), nur was für die Nutzung nötig ist:</p>
   <ul>
-    <li>deinen <strong>Lernstand</strong> und die <strong>Themenauswahl</strong>, dazu deine <strong>Punkte und Sterne je Einheit</strong>;</li>
+    <li>deinen <strong>Lernstand</strong> und die <strong>Themenauswahl</strong>, dazu deine <strong>Punkte und Sterne je Einheit</strong> und deine <strong>Sterne je Thema</strong>;</li>
     <li>das <strong>Lizenz-Token</strong> und die zufällige <strong>Gerätekennung</strong>, dazu die technischen Werte für die Offline-Prüfung (letzter Check, Uhrzeit, Abweichung der Geräteuhr) und bei einer Demo die lokal gezählten Belege;</li>
     <li>die <strong>Klasse ohne Klassencode</strong> (Name und freigegebene Themen; der Klassencode selbst wird im Browser der Schülerinnen und Schüler nicht gespeichert);</li>
     <li>die Einstellungen zur <strong>Barrierefreiheit</strong> (Schalter und einzelne Teile, Schlüssel <code>bt-barrierefreiheit</code>);</li>
