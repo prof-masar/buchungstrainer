@@ -2857,7 +2857,7 @@ const MOT = (() => {
   }
   function themenSpeichern() { if (!CONFIG.fortschrittSpeichern) return; try { localStorage.setItem(KEY_T, JSON.stringify(T)); } catch (e) { } }
   let T = themenLaden();
-  const UEBUNG = QS_KACHELN.filter(k => k.typ !== "auswahl");
+  let uebungListe = null; const uebung = () => uebungListe || (uebungListe = QS_KACHELN.filter(k => k.typ !== "auswahl"));   // Beamer: QS_KACHELN steht weiter hinten
   function thema(k) { const x = (k && T[k.id]) || null; return { sterne: x ? x.s : 0, geuebt: !!x, ohneTipp: !!(x && x.o) }; }
   function themaFertig(id, sterne, ohneTipp) {
     const b = T[id] || { s: 0, o: false };
@@ -2869,11 +2869,11 @@ const MOT = (() => {
   const punkteTxtM = p => Number.isInteger(p) ? String(p) : String(p).replace(".", ",");
   function gesamtPunkte() { return Object.values(M.punkte).reduce((s, p) => s + (+p || 0), 0); }
   /* Rang (der Reihe nach) und Abzeichen */
-  const SKONTO = UEBUNG.filter(k => /skonto/i.test(k.titel)).map(k => k.id);
+  const skonto = () => uebung().filter(k => /skonto/i.test(k.titel)).map(k => k.id);
   function stand() {
-    const E = UEBUNG.map(k => thema(k));
+    const E = uebung().map(k => thema(k));
     return { richtig: Object.keys(M.punkte).filter(istRichtig).length, e1: E.filter(x => x.sterne >= 1).length, e2: E.filter(x => x.sterne >= 2).length, e3: E.filter(x => x.sterne >= 3).length, alle: E.length,
-             voll: E.filter(x => x.ohneTipp).length, skonto: SKONTO.length > 0 && SKONTO.every(id => thema(qsKachel(id)).sterne >= 3), serie: M.besteSerie };
+             voll: E.filter(x => x.ohneTipp).length, skonto: skonto().length > 0 && skonto().every(id => thema(qsKachel(id)).sterne >= 3), serie: M.besteSerie };
   }
   const mehr = (n, eins, viele) => n === 1 ? eins : viele;
   const RAENGE = [
@@ -2917,7 +2917,7 @@ const MOT = (() => {
     speichern();
     return zielNeu;
   }
-  function schnappschuss() { const s = stand(); return { sterne: UEBUNG.map(k => thema(k).sterne), rang: rangIndex(s), abz: abzeichen(s), ziel: tagHeute() >= ZIEL }; }
+  function schnappschuss() { const s = stand(); return { sterne: uebung().map(k => thema(k).sterne), rang: rangIndex(s), abz: abzeichen(s), ziel: tagHeute() >= ZIEL }; }
 
   /* ---------- Anzeige ---------- */
   const STERN = on => `<svg class="stern ${on ? "an" : ""}" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z" fill="${on ? "currentColor" : "none"}" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
@@ -2946,7 +2946,7 @@ const MOT = (() => {
   function neuHtml(vorher) {
     if (!vorher) return "";
     const nach = schnappschuss(), z = [];
-    UEBUNG.forEach((k, i) => { if (nach.sterne[i] > vorher.sterne[i]) z.push(`<li data-neu="sterne" data-thema="${esc(k.id)}"><span class="sterne">${STERNE(nach.sterne[i], 3, 18)}</span> ${esc(k.titel)}: jetzt ${nach.sterne[i]} ${nach.sterne[i] === 1 ? "Stern" : "Sterne"}</li>`); });
+    uebung().forEach((k, i) => { if (nach.sterne[i] > vorher.sterne[i]) z.push(`<li data-neu="sterne" data-thema="${esc(k.id)}"><span class="sterne">${STERNE(nach.sterne[i], 3, 18)}</span> ${esc(k.titel)}: jetzt ${nach.sterne[i]} ${nach.sterne[i] === 1 ? "Stern" : "Sterne"}</li>`); });
     if (nach.rang > vorher.rang) z.push(`<li data-neu="rang"><b>Neuer Rang: ${esc(RAENGE[nach.rang].name)}</b></li>`);
     nach.abz.filter(b => !vorher.abz.includes(b)).forEach(b => z.push(`<li data-neu="abz" data-abz="${b}">${ICON[b]} Neues Abzeichen: <b>${esc(ABZ.find(x => x.id === b).name)}</b></li>`));
     if (nach.ziel && !vorher.ziel) z.push(`<li data-neu="ziel">Tagesziel geschafft: ${ZIEL} richtige Buchungen heute</li>`);
@@ -2955,7 +2955,7 @@ const MOT = (() => {
 
   /* ---------- Ergebnis-Karte (kein Name, keine Geräte-ID, nichts wird gesendet) ---------- */
   function ergebnis() {
-    const h = heute(), voll = UEBUNG.filter(k => thema(k).ohneTipp), drei = UEBUNG.filter(k => thema(k).sterne >= 3 && !thema(k).ohneTipp), ziel = tagHeute() >= ZIEL;
+    const h = heute(), voll = uebung().filter(k => thema(k).ohneTipp), drei = uebung().filter(k => thema(k).sterne >= 3 && !thema(k).ohneTipp), ziel = tagHeute() >= ZIEL;
     const code = "BT-" + h.slice(8, 10) + h.slice(5, 7) + (voll.length ? "-" + voll.map(k => "T" + k.nr).join("-") + "-OT" : "") + (drei.length ? "-" + drei.map(k => "T" + k.nr).join("-") + "-3S" : "") + (ziel ? "-Z" + ZIEL : "");
     const zeilen = voll.map(k => `${k.titel}: 3 Sterne ohne Tipp`).concat(drei.map(k => `${k.titel}: 3 Sterne`), ziel ? [`Tagesziel: ${ZIEL} Buchungen`] : []);
     return { datum: datumAT(h), code, zeilen, text: `Buchungstrainer – ${datumAT(h)}\n${zeilen.join("\n")}\nCode: ${code}` };
@@ -3013,7 +3013,7 @@ const MOT = (() => {
   }
   function bind() { document.querySelectorAll("#teilen").forEach(b => b.onclick = karte); }
   function loeschen() { try { localStorage.removeItem(KEY); localStorage.removeItem(KEY_T); } catch (e) { } M = leer(); T = {}; }
-  return { ZIEL, RAENGE, ABZ, SKONTO, heute, stand, rangIndex, abzeichen, tagHeute, folge, buchung, schnappschuss, themaHtml, themaText, thema, themaFertig, hatFortschritt, sterneKlein, sterneGross, istRichtig, istTeil, gesamtPunkte, startHtml, neuHtml, zielFeiern, zielZu, ergebnis, teilbar, karte, bind, loeschen, get M() { return M; }, get T() { return T; } };
+  return { ZIEL, RAENGE, ABZ, get SKONTO() { return skonto(); }, heute, stand, rangIndex, abzeichen, tagHeute, folge, buchung, schnappschuss, themaHtml, themaText, thema, themaFertig, hatFortschritt, sterneKlein, sterneGross, istRichtig, istTeil, gesamtPunkte, startHtml, neuHtml, zielFeiern, zielZu, ergebnis, teilbar, karte, bind, loeschen, get M() { return M; }, get T() { return T; } };
 })();
 
 
@@ -3437,6 +3437,18 @@ function gewaehlteAufgaben() {
   const ids = [];
   (S.lehrerThemen || []).forEach(t => { const k = QS_KACHELN.find(x => x.id === t); ((k && k.faelle) || []).forEach(id => { if (AUFG[id] && ids.indexOf(id) < 0) ids.push(id); }); });
   return ids;
+}
+/* Thema eines Geschäftsfalls am Beamer: zuerst unter den gewählten Themen, sonst in allen Themen; generierte Fälle gehören zum gewählten Thema */
+function bmThemaVon(a) {
+  if (!a || typeof QS_KACHELN === "undefined") return null;
+  const drin = k => (k.faelle || []).indexOf(a.id) >= 0;
+  const gew = (S.lehrerThemen || []).map(id => QS_KACHELN.find(k => k.id === id)).filter(Boolean);
+  return gew.find(drin) || QS_KACHELN.find(k => k.typ !== "auswahl" && drin(k)) || (gew.length === 1 ? gew[0] : null);
+}
+function bmThemaTitel(a) {
+  const k = bmThemaVon(a);
+  if (k) return k.titel;
+  return (typeof lsThemenTitel === "function" && lsThemenTitel()) || "Geschäftsfall";
 }
 /* Thema eines Geschäftsfalls am Beamer: zuerst unter den gewählten Themen, sonst in allen Themen; generierte Fälle gehören zum gewählten Thema */
 function bmThemaVon(a) {
