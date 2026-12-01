@@ -503,12 +503,18 @@ body.vidoffen{overflow:hidden}
 #app.qs-start .thf{padding:8px 12px;margin-bottom:8px}
 .thf .fgknoepfe{display:flex;gap:4px 14px;flex-wrap:wrap;margin:0}
 .fg-name{margin:0 0 4px;font-size:1.45rem;font-weight:700;line-height:1.2;color:var(--text)}
+.fg-unten{margin:8px 16px 24px;text-align:center}
+.fg-freigabe{margin:10px 0 0;font-size:12px;line-height:1.35;font-weight:400;color:#9aa3af}
+.fg-freigabe .thfwarn{margin-top:4px;font-size:12px}
+.hue-lernen{margin:10px 0 8px}
+.hue-lernen-k{margin:0 0 4px;font-size:1.02rem}
+.hue-lernen p.small{margin:0 0 6px}
 .fg-sterne{margin:0 0 6px;font-size:1.2rem;letter-spacing:.04em;line-height:1.2}
 .fg-klasse{margin:0 0 2px;font-weight:600}
 .fg-platz{display:inline;margin:0 0 0 .45em;font-size:13px;font-weight:500;color:#8a929c}
 .hue-auftrag .hue-stand[data-sterne]{margin:8px 0 6px;font-size:18px;font-weight:700;color:#1d2430}
 .hue-auftrag .hue-stand[data-sterne] .sterne{margin:0 8px 0 0;display:inline-flex;vertical-align:middle;transform:scale(1.15);transform-origin:left center}
-.fg-wechsel{margin:4px 16px 28px;text-align:center}
+.fg-wechsel{margin:4px 16px 0;text-align:center}
 .fg-wechsel-link{appearance:none;background:none;border:0;padding:4px 6px;font:inherit;font-size:13px;line-height:1.4;color:#8a929c;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .fg-wechsel-link:hover,.fg-wechsel-link:focus-visible{color:#5d6778;outline:none}
 .fg-wechsel .fg-wechsel-opt{display:inline;margin:0 6px}
@@ -714,7 +720,7 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 .lw-knopf[aria-pressed="true"]{border-color:#2f6f73;background:#e8f6ee;box-shadow:0 0 0 1px #2f6f73}
 .lw-knopf[aria-pressed="true"] b::before{content:"✓ ";color:#2f6f73}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026120101">
+<link rel="stylesheet" href="bf.css?v=2026120102">
 </head>
 <body>
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -725,11 +731,11 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 <div class="sheet-bg" id="sheetbg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026120101"></script>
-<script src="bf.js?v=2026120101"></script>
-<script src="bema-gen.js?v=2026120101"></script>
-<script src="startlektion.js?v=2026120101"></script>
-<script src="lizenz-test.js?v=2026120101"></script>
+<script src="konfig.js?v=2026120102"></script>
+<script src="bf.js?v=2026120102"></script>
+<script src="bema-gen.js?v=2026120102"></script>
+<script src="startlektion.js?v=2026120102"></script>
+<script src="lizenz-test.js?v=2026120102"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -2183,7 +2189,11 @@ function pruefen() {
   if (L && belegFertig) {
     if (alles) L.richtig++;
     if (!alles || tp > 0) L.ohneTipp = false;
-    if (S.idx + 1 >= S.queue.length) L.ergebnis = L.hue ? HUE.fertig(L.hue, laufSterne(L), L.richtig, L.n) : MOT.themaFertig(L.thema, laufSterne(L), L.ohneTipp && L.richtig === L.n);   // sofort speichern
+    if (S.idx + 1 >= S.queue.length) {
+      const falsch = [];
+      if (L.hue) (S.ergebnisse || []).forEach(e => { if (!e.ok) { const th = laufThema(L, e.id); if (th && falsch.indexOf(th) < 0) falsch.push(th); } });
+      L.ergebnis = L.hue ? HUE.fertig(L.hue, laufSterne(L), L.richtig, L.n, falsch) : MOT.themaFertig(L.thema, laufSterne(L), L.ohneTipp && L.richtig === L.n);   // sofort speichern
+    }
   }
   if (typeof LZ === "object") LZ.gebucht(a.id);   // Lizenz: ein gebuchter Beleg (Demo-Zähler)
   merke(a.id, alles);
@@ -2348,7 +2358,9 @@ function laufSterne(L) { return sterneFuer(L.n, L.richtig); }
 /* Nach dem letzten Beleg: zurück in die Themen-Übersicht, oben das Ergebnis des Durchlaufs */
 function laufAbschluss() {
   const L = S.lauf; if (!L) return renderStart();
-  const r = L.ergebnis || (L.hue ? HUE.fertig(L.hue, laufSterne(L), L.richtig, L.n) : MOT.themaFertig(L.thema, laufSterne(L), false));
+  const falsch = [];
+  if (L.hue) (S.ergebnisse || []).forEach(e => { if (!e.ok) { const th = laufThema(L, e.id); if (th && falsch.indexOf(th) < 0) falsch.push(th); } });
+  const r = L.ergebnis || (L.hue ? HUE.fertig(L.hue, laufSterne(L), L.richtig, L.n, falsch) : MOT.themaFertig(L.thema, laufSterne(L), false));
   S.laufEnde = { thema: L.thema, hue: L.hue || "", n: L.n, richtig: L.richtig, sterne: laufSterne(L), beste: r.beste, neu: MOT.neuHtml(S.vorher), neuZeile: MOT.neuZeile(S.vorher) };
   S.lauf = null; S.cur = null;
   renderStart({ oben: true });
@@ -2468,31 +2480,58 @@ const HUE = (() => {
     S.laufEnde = null; neuId = "";
     starte(p.ids, true, { hue: a.id, thema: "", themaVon: p.von, n: p.ids.length, richtig: 0, ohneTipp: true });
   }
-  function fertig(id, sterne, richtig, n) {
+  function fertig(id, sterne, richtig, n, fehler) {
     const a = finde(id); if (!a) return { beste: sterne };
-    if (a.s === null || sterne > a.s) { a.s = sterne; a.r = richtig; }
+    if (a.s === null || sterne > a.s) {
+      a.s = sterne; a.r = richtig;
+      a.fehler = (richtig < n && Array.isArray(fehler)) ? fehler.slice() : [];
+    }
     speichern();
     if (a.klasse) senden(a);
     return { beste: a.s };
   }
+  const kurzTitel = a => {
+    const t = titel(a);
+    if (/^Hausübung\b/i.test(t)) return t.replace(/^Hausübung\b/i, "HÜ").replace(/\s+/g, " ").trim();
+    if (/^HÜ\b/i.test(t)) return t;
+    return "HÜ " + t;
+  };
+  function lernHtml(a) {
+    const ids = Array.isArray(a.fehler) ? a.fehler : [];
+    if (!ids.length || a.r >= a.n) return "";
+    const zeilen = [];
+    ids.forEach(id => {
+      const k = qsKachel(id); if (!k) return;
+      const g = String(k.gedanke || "").trim();
+      zeilen.push(g ? `Nächstes Mal achte besonders auf ${k.titel}. ${g}` : `Nächstes Mal achte besonders auf ${k.titel}.`);
+    });
+    if (!zeilen.length) return "";
+    return `<div class="hue-lernen" id="hue-lernen"><p class="hue-lernen-k"><b>Aus Fehlern lernen</b></p>${zeilen.map(z => `<p class="small">${esc(z)}</p>`).join("")}</div>`;
+  }
   function karte(a) {
     const erledigt = a.s !== null;
     const endeOffen = !!(S.laufEnde && S.laufEnde.hue === a.id);
-    const stand = erledigt ? `<p class="hue-stand" id="hue-ergebnis" data-sterne="${a.s}">Erledigt</p>` : `<p class="hue-stand small muted">Noch offen</p>`;
     const startBtn = !erledigt ? `<button type="button" class="btn primary" data-hue-start="${esc(a.id)}">Hausübung starten</button>` : (!endeOffen ? `<button type="button" class="btn" data-hue-start="${esc(a.id)}">Nochmal mit neuen Belegen</button>` : "");
     const wegBtn = a.klasse ? "" : `<button type="button" class="linkbtn" data-hue-weg="${esc(a.id)}">Entfernen</button>`;
     const knoepfe = (startBtn || wegBtn) ? `<div class="row-btns">${startBtn}${wegBtn}</div>` : "";
-    return `<div class="hue-auftrag${a.id === neuId ? " neu" : ""}" data-hue="${esc(a.id)}" data-erledigt="${erledigt}">
+    if (erledigt) {
+      return `<div class="hue-auftrag${a.id === neuId ? " neu" : ""}" data-hue="${esc(a.id)}" data-erledigt="true">
+      <p class="hue-stand" id="hue-ergebnis" data-sterne="${a.s}">${MOT.sterneKlein(a.s, 3)} <b>${esc(kurzTitel(a))} erledigt, fleißig!</b> ${a.r} von ${a.n} richtig</p>
+      ${lernHtml(a)}
+      ${knoepfe}</div>`;
+    }
+    return `<div class="hue-auftrag${a.id === neuId ? " neu" : ""}" data-hue="${esc(a.id)}" data-erledigt="false">
       <div class="hue-kopf"><b>${esc(titel(a))}</b><span class="pill">${a.n} ${a.n === 1 ? "Beleg" : "Belege"}</span></div>
       <p class="small">Themen: ${esc(themenText(a))}</p>
-      ${stand}
+      <p class="hue-stand small muted">Noch offen</p>
       <p class="small muted hue-herkunft">${esc(hinweis(a))}</p>
       ${knoepfe}</div>`;
   }
   function html() {
     if (!L.length && !msg) return "";
+    const intro = L.some(a => a.s === null) ? `<p class="small muted">Auftrag deiner Lehrkraft, getrennt vom freien Üben. Je Beleg hast du einen Versuch.</p>` : "";
     return `<section class="card hue" id="hue" aria-labelledby="hue-h"><h2 id="hue-h">Hausübung</h2>
-      <p class="small muted">Auftrag deiner Lehrkraft, getrennt vom freien Üben. Je Beleg hast du einen Versuch.</p>
+      ${intro}
       ${msg ? `<p class="klmsg bad" id="hue-msg" role="alert">${esc(msg)}</p>` : ""}${L.map(karte).join("")}</section>`;
   }
   function endeHtml(e) {
@@ -2672,17 +2711,14 @@ const FG = (() => {
     demoGezeichnet = demo();
     if (st) {
       const klasse = st.name ? "Klasse " + esc(st.name) : "Deine Klasse";
-      const z = LZ.status(), bis = z && z.bis ? ` · freigeschaltet bis ${esc(LZ.datumAT(z.bis))}` : "";
-      const was = !Array.isArray(st.themen) ? "Alle Themen freigegeben" : st.themen.length ? `Freigabe vom ${esc(zeit(st.stand))}` : "Noch kein Thema freigegeben, du lernst frei";
-      const nick = (typeof KL === "object" && typeof KL.name === "function" && KL.name()) ? `<p class="fg-name" id="fg-name">${esc(KL.name())}</p>` : "";
+      const nick = (typeof KL === "object" && typeof KL.name === "function" && KL.name()) ? `<p class="fg-name" id="fg-name">Willkommen, ${esc(KL.name())}.</p>` : "";
       let sterne = "";
       if (typeof HUE === "object") {
         const a = (HUE.liste || []).find(x => x.klasse && x.s);
         if (a && a.s && typeof MOT === "object" && MOT.sterneKlein) sterne = `<p class="fg-sterne" id="fg-sterne">${MOT.sterneKlein(a.s, 3)}</p>`;
       }
       const platz = st.platz ? `<span class="fg-platz" id="fg-platz">Nr. ${esc(String(st.platz))}</span>` : "";
-      return `<div class="card thf ok" id="fg"><div class="thfzeile"><div class="thftext">${nick}${sterne}<p class="fg-klasse">${klasse}${platz}</p><small>${was}${bis}</small>
-        ${status === "offline" ? `<span class="thfwarn">Keine Verbindung. Du siehst die Freigabe vom letzten Mal.</span>` : ""}</div></div>${offen ? formHtml() : msg ? `<div class="thfmsg" id="fgmsg" role="status">${esc(msg)}</div>` : ""}</div>`;
+      return `<div class="card thf ok" id="fg"><div class="thfzeile"><div class="thftext">${nick}${sterne}<p class="fg-klasse">${klasse}${platz}</p></div></div>${offen ? formHtml() : msg ? `<div class="thfmsg" id="fgmsg" role="status">${esc(msg)}</div>` : ""}</div>`;
     }
     if (status === "laden") return `<div class="card thf" id="fg"><h2>Deine Klasse</h2><p>Der Klassencode wird geprüft.</p></div>`;
     if (lehrkraftOhneKlasse() && !offen) return msg ? `<div class="card thf" id="fg"><div class="thfmsg" id="fgmsg" role="status">${esc(msg)}</div></div>` : "";
@@ -2692,8 +2728,12 @@ const FG = (() => {
   /** Klein und unauffällig ganz unten: Klasse wechseln erst nach Tippen, mit Bestätigung. */
   function htmlUnten() {
     if (!C || !st) return "";
-    if (!wechselOffen) return `<p class="fg-wechsel" id="fg-wechsel"><button type="button" class="fg-wechsel-link" id="fgwechsel">Klasse wechseln</button></p>`;
-    return `<p class="fg-wechsel" id="fg-wechsel"><button type="button" class="fg-wechsel-link" id="fgneu">Anderen Klassencode eingeben</button><span class="fg-wechsel-opt"></span><button type="button" class="fg-wechsel-link" id="fgweg">Klasse verlassen</button></p>`;
+    const was = !Array.isArray(st.themen) ? "Alle Themen freigegeben" : st.themen.length ? `Freigabe vom ${esc(zeit(st.stand))}` : "Noch kein Thema freigegeben, du lernst frei";
+    const offline = status === "offline" ? `<span class="thfwarn">Keine Verbindung. Du siehst die Freigabe vom letzten Mal.</span>` : "";
+    const wechsel = !wechselOffen
+      ? `<p class="fg-wechsel" id="fg-wechsel"><button type="button" class="fg-wechsel-link" id="fgwechsel">Klasse wechseln</button></p>`
+      : `<p class="fg-wechsel" id="fg-wechsel"><button type="button" class="fg-wechsel-link" id="fgneu">Anderen Klassencode eingeben</button><span class="fg-wechsel-opt"></span><button type="button" class="fg-wechsel-link" id="fgweg">Klasse verlassen</button></p>`;
+    return `<div class="fg-unten" id="fg-unten">${wechsel}<p class="fg-freigabe" id="fg-freigabe">${was}${offline}</p></div>`;
   }
   function nameLoeschen() { if (typeof KL === "object" && typeof KL.nameWeg === "function") KL.nameWeg(); }
   /** Wahl „Von deiner Lehrkraft freigegeben“ / „Frei lernen“ (nur wenn die Lehrkraft etwas freigegeben hat) */
@@ -2765,6 +2805,7 @@ const KL = (() => {
   try { const n = localStorage.getItem(NAME_KEY); if (n) eingabe = { name: n }; } catch (e) { }
   let angebot = "";   // interner Code der laufenden Live-Stunde der eigenen Klasse (kommt beim Check-in vom Lizenzserver; wird nie gezeigt oder eingetippt)
   try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) { st = null; }
+  if (st && st.status) { try { localStorage.removeItem(KEY); } catch (e) { } st = null; }
   if (!st || !ALPH.test(st.code || "") || !st.name || !st.t) st = null;
   const speichern = () => { try { st ? localStorage.setItem(KEY, JSON.stringify(st)) : localStorage.removeItem(KEY); if (st && st.name) localStorage.setItem(NAME_KEY, st.name); } catch (e) { } };
   const merkeName = n => { try { if (n) localStorage.setItem(NAME_KEY, n); } catch (e) { } };
@@ -2772,6 +2813,8 @@ const KL = (() => {
   const srv = p => C.server.replace(/\/+$/, "") + "/" + p;
   const OPT = { mode: "cors", credentials: "omit", referrerPolicy: "no-referrer" };
   const aktiv = () => !!(C && st && !st.status);
+  function stundeWeg() { st = null; clearTimeout(timer); timer = null; speichern(); }
+  function stundeVorbei() { stundeWeg(); aktualisieren(); }
   const imTempo = () => !!(aktiv() && st.modus === "tempo");
   const imLzk = () => !!(aktiv() && st.modus === "lzk");
   const imTempoArt = () => !!(aktiv() && (st.modus === "tempo" || st.modus === "lzk"));
@@ -2789,9 +2832,9 @@ const KL = (() => {
   }
   function htmlOben() {
     if (!C) return "";
+    if (st && st.status) { stundeWeg(); }
     if (st) {
-      const t = st.status === "beendet" ? "Die Lehrkraft hat die Stunde beendet. Es wird nichts mehr gesendet." : st.status === "unbekannt" ? "Diese Live-Stunde gibt es nicht mehr. Es wird nichts gesendet."
-        : (st.modus === "lzk" || st.modus === "tempo") && !st.fall && !st.fertig ? "Bitte kurz warten. Die Lehrkraft legt gerade die Aufgaben fest."
+      const t = (st.modus === "lzk" || st.modus === "tempo") && !st.fall && !st.fertig ? "Bitte kurz warten. Die Lehrkraft legt gerade die Aufgaben fest."
         : st.modus === "lzk" && st.fertig ? "Du hast die Lernzielkontrolle beendet."
         : st.modus === "lzk" ? (`Lernzielkontrolle` + (st.von ? `: Fall ${st.pos || 1} von ${st.von}` : "") + ". Je Fall 3 Punkte; Tipp und falscher Versuch kosten 1 Punkt. Keine Musterlösung.")
         : st.modus === "tempo" && st.fertig ? "Du hast alle Belege dieser Einheit geschafft."
@@ -2847,12 +2890,12 @@ const KL = (() => {
       let r, j;
       if (st.modus !== "tempo" && st.modus !== "lzk") {
         r = await fetch(srv("fall.php?code=" + encodeURIComponent(st.code)), { ...OPT, method: "GET", cache: "no-cache" });
-        if (r.status === 404) { st.status = "unbekannt"; speichern(); aktualisieren(); return; }
+        if (r.status === 404) { stundeVorbei(); return; }
         j = await r.json();
         if (j && j.ok && (j.modus === "tempo" || j.modus === "lzk")) st.modus = j.modus;
         else {
           if (j && j.ok) {
-            if (!j.offen) { st.status = "beendet"; speichern(); aktualisieren(); return; }
+            if (!j.offen) { stundeVorbei(); return; }
             if (j.stand !== st.stand) {
               const neuerFall = j.phase === "fall" && (j.fall !== st.fall || st.phase !== "fall");
               st.fall = j.fall; st.phase = j.phase; st.stand = j.stand; st.stat = j.statistik || null; speichern();
@@ -2865,10 +2908,10 @@ const KL = (() => {
         }
       }
       r = await fetch(srv("fall.php"), { ...OPT, method: "POST", cache: "no-store", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify({ c: st.code, n: st.name, t: st.t }) });
-      if (r.status === 404 || r.status === 403) { st.status = "unbekannt"; speichern(); aktualisieren(); return; }
+      if (r.status === 404 || r.status === 403) { stundeVorbei(); return; }
       j = await r.json();
       if (j && j.ok) {
-        if (!j.offen) { st.status = "beendet"; speichern(); aktualisieren(); return; }
+        if (!j.offen) { stundeVorbei(); return; }
         const prev = st.fall, prevPhase = st.phase, prevFertig = st.fertig;
         st.modus = j.modus === "lzk" ? "lzk" : "tempo";
         st.versuche = j.versuche === 1 ? 1 : 0;   // Lehrer-Modus (Server mit Spalte versuche): 1 = ein Versuch je Beleg, danach Lösung und weiter
@@ -2919,8 +2962,8 @@ const KL = (() => {
     try {
       fetch(srv("versuch.php"), { ...OPT, method: "POST", cache: "no-store", keepalive: true, headers: { "Content-Type": "text/plain;charset=UTF-8" }, body })
         .then(r => {
-          if (r.status === 410) { st.status = "beendet"; speichern(); }
-          else if (r.status === 404) { st.status = "unbekannt"; speichern(); }
+          if (r.status === 410) { stundeWeg(); }
+          else if (r.status === 404) { stundeWeg(); }
           else if (r.status === 409) poll();
           else if ((r.status === 204 || r.status === 200) && (st.modus === "tempo" || st.modus === "lzk") && ok && schritt === "buchung") setTimeout(() => poll(), 400);
           if (r.status === 200 && !ok && schritt === "buchung") {
