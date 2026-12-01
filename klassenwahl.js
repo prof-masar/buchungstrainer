@@ -21,10 +21,31 @@ window.LS_KW = (function () {
     } catch (e) { return { ok: false, fehler: "nicht_verfuegbar" }; } finally { clearTimeout(to); }
   }
   const angemeldet = () => !!(ls.get(K_TOK) && ls.get(K_GER));
-  const lehrer = (aktion, x) => post("/api/lehrer.php", Object.assign({ token: ls.get(K_TOK), geraet: ls.get(K_GER), aktion }, x || {}));
+  const lehrer = (aktion, x) => post("/api/lehrer.php", Object.assign({ token: ls.get(K_TOK), geraet: ls.get(K_GER), aktion, codes: lokaleCodes() }, x || {})).then(codesVomServer);
   let lizenzHinweis = "";
+  const lokaleCodes = () => {
+    const out = {};
+    try {
+      const c = JSON.parse(ls.get(K_CODES) || "{}") || {};
+      for (const liz of Object.values(c)) {
+        if (liz && typeof liz === "object") for (const [id, code] of Object.entries(liz)) if (code) out[id] = code;
+      }
+    } catch (e) { }
+    return out;
+  };
+  function codeMerken(lizenz, id, code) {
+    if (!lizenz || !id || !code) return;
+    try { const c = JSON.parse(ls.get(K_CODES) || "{}") || {}; c[lizenz] = c[lizenz] || {}; c[lizenz][id] = code; ls.set(K_CODES, JSON.stringify(c)); } catch (e) { }
+  }
+  function codesVomServer(j) {
+    if (!j || !j.ok) return j;
+    lizenzHinweis = (j.lizenz && j.lizenz.hinweis) || lizenzHinweis;
+    if (j.neu && j.neu.code) codeMerken(lizenzHinweis, j.neu.id, j.neu.code);
+    for (const k of j.klassen || []) if (k.code) codeMerken(lizenzHinweis, k.id, k.code);
+    return j;
+  }
   /* themen: null = alle Lektionen freigegeben, [] = keine, sonst Themen-IDs (qs-NN) der freigegebenen Lektionen */
-  const klasseAus = k => ({ id: k.id, name: k.name, hinweis: k.hinweis || "", belegt: k.belegt || 0, themen: Array.isArray(k.themen) ? k.themen.filter(x => typeof x === "string") : null, stand: +k.stand || 0 });
+  const klasseAus = k => ({ id: k.id, name: k.name, hinweis: k.hinweis || "", code: k.code || "", belegt: k.belegt || 0, themen: Array.isArray(k.themen) ? k.themen.filter(x => typeof x === "string") : null, stand: +k.stand || 0 });
   /* Klassen der angemeldeten Lehrkraft. status: ok | abgemeldet | offline */
   async function klassen() {
     if (!angemeldet()) return { status: "abgemeldet" };
@@ -33,11 +54,11 @@ window.LS_KW = (function () {
     else if (r.fehler === "nicht_verfuegbar") return { status: "offline" };
     else if (AUTH.includes(r.fehler)) return { status: "abgemeldet", grund: r.grund || r.fehler };
     const j = await lehrer("uebersicht");
-    if (j.ok) { lizenzHinweis = (j.lizenz && j.lizenz.hinweis) || ""; return { status: "ok", klassen: (j.klassen || []).map(klasseAus), lizenz: j.lizenz || {} }; }
+    if (j.ok) { lizenzHinweis = (j.lizenz && j.lizenz.hinweis) || lizenzHinweis; return { status: "ok", klassen: (j.klassen || []).map(klasseAus), lizenz: j.lizenz || {} }; }
     if (j.fehler === "nicht_verfuegbar") return { status: "offline" };
     return { status: "abgemeldet", grund: j.grund || j.fehler };
   }
-  /* Neue Klasse (wie auf der Lizenzseite). Der Klassencode wird für die Lizenzseite gemerkt (nur auf diesem Gerät). */
+  /* Neue Klasse (wie auf der Lizenzseite). Der Klassencode liegt am Lizenzserver und wird zusätzlich lokal gemerkt. */
   async function anlegen(name) {
     const j = await lehrer("klasse_neu", { name });
     if (j.ok && j.neu) {
@@ -48,9 +69,10 @@ window.LS_KW = (function () {
     }
     return { ok: false, fehler: j.fehler || "nicht_verfuegbar", max_klassen: j.max_klassen };
   }
-  /* Klassencode (8 Zeichen) einer Klasse, falls auf diesem Gerät bekannt (Lizenzseite merkt ihn beim Erzeugen) */
+  /* Klassencode (8 Zeichen): zuerst vom Lizenzserver (jedes Gerät derselben Lizenz), sonst lokal, sonst Testdaten. */
   function klassencode(k) {
     if (!k) return "";
+    if (k.code && (!k.hinweis || k.code.slice(-4) === k.hinweis)) return k.code;
     try {
       const c = JSON.parse(ls.get(K_CODES) || "{}") || {};
       const x = (c[lizenzHinweis] || {})[k.id];
@@ -59,8 +81,8 @@ window.LS_KW = (function () {
     if (T && k.hinweis) { const f = (T.KLASSEN || []).find(f => f.name === k.name && f.code.slice(-4) === k.hinweis); if (f) return f.code.slice(0, 4) + "-" + f.code.slice(4); }
     return "";
   }
-  /* Neuer Klassencode für eine Klasse (lehrer.php, aktion „code_neu“, wie „Code neu erzeugen“ auf der Lizenzseite). Der alte Code gilt dann nicht mehr,
-     Geräte in der Klasse bleiben drin. Der neue Code wird nur auf diesem Gerät gemerkt (der Server kennt ihn nur als Hash). */
+  /* Neuer Klassencode für eine Klasse (lehrer.php, aktion „code_neu“). Der alte Code gilt dann nicht mehr,
+     Geräte in der Klasse bleiben drin. Server und alle Geräte der Lizenz zeigen danach den neuen Code. */
   async function codeNeu(id) {
     const j = await lehrer("code_neu", { id });
     if (j.ok && j.neu && j.neu.code) {

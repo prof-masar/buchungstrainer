@@ -2,7 +2,7 @@
    belegte Plätze sehen und freigeben, optional Themen freigeben. Server-Adresse nur in konfig.js; im Testmodus antwortet lizenz-test.js.
    Schullizenz (Server-Update 7): Mit dem Schulschlüssel legt jede Lehrkraft einmal ihren eigenen Zugang an und bekommt einen persönlichen Code
    (keine Namen, keine E-Mail). Sie sieht nur ihre eigenen Klassen; die Plätze teilt sich die ganze Schule. Ohne Update 7 am Server bleibt alles wie bisher.
-   Im Browser gespeichert (nur auf diesem Gerät): Geräte-Kennung und Token dieser Seite, die Klassencodes (der Server kennt sie nur als Hash). */
+   Im Browser gespeichert (nur auf diesem Gerät): Geräte-Kennung und Token dieser Seite. Die Klassencodes liegen am Lizenzserver und werden zusätzlich lokal gemerkt. */
 (function () {
   "use strict";
   const K = window.BT_KONFIG || {}, T = K.testmodus ? window.BT_TESTSERVER : null;
@@ -25,9 +25,24 @@
   }
   const codes = () => { try { const c = JSON.parse(ls.get(K_CODES) || "{}"); return c && typeof c === "object" ? c : {}; } catch (e) { return {}; } };
   function codeMerken(lizenz, id, code) { const c = codes(); c[lizenz] = c[lizenz] || {}; if (code) c[lizenz][id] = code; else delete c[lizenz][id]; ls.set(K_CODES, JSON.stringify(c)); }
+  const lokaleCodes = () => {
+    const out = {};
+    const c = codes();
+    for (const liz of Object.values(c)) {
+      if (liz && typeof liz === "object") for (const [id, code] of Object.entries(liz)) if (code) out[id] = code;
+    }
+    return out;
+  };
+  function codesVomServer(j) {
+    if (!j || !j.ok || !j.lizenz) return;
+    const liz = j.lizenz.hinweis || "";
+    if (j.neu && j.neu.code) codeMerken(liz, j.neu.id, j.neu.code);
+    for (const k of j.klassen || []) if (k.code) codeMerken(liz, k.id, k.code);
+  }
   function codeVon(lizenz, k) {
+    if (k && k.code && (!k.hinweis || k.code.slice(-4) === k.hinweis)) return k.code;
     const c = (codes()[lizenz] || {})[k.id];
-    if (c && c.slice(-4) === k.hinweis) return c;
+    if (c && (!k.hinweis || c.slice(-4) === k.hinweis)) return c;
     if (T && k.hinweis) { const f = (T.KLASSEN || T.FEST.map(x => x.klasse)).find(f => f.name === k.name && f.code.slice(-4) === k.hinweis); if (f) return f.code.slice(0, 4) + "-" + f.code.slice(4); }
     return "";
   }
@@ -74,7 +89,7 @@
   const grund = j => j.grund === "zugang_gesperrt" ? "zugang_gesperrt" : j.fehler;
   // Geteilte Schulrechner: Gerätekennung, Anmeldung und Klassencodes dieser Seite aus dem Browser entfernen. Der Server wird nicht angesprochen.
   function lokalLoeschen() {
-    if (!confirm("Lokale Daten dieser Seite löschen?\n\nGelöscht werden Gerätekennung, Anmeldung und gespeicherte Klassencodes in diesem Browser. Danach musst du dich neu anmelden; einen Klassencode siehst du dann nur nach „Code neu erzeugen“. Am Server ändert sich nichts.")) return;
+    if (!confirm("Lokale Daten dieser Seite löschen?\n\nGelöscht werden Gerätekennung, Anmeldung und gespeicherte Klassencodes in diesem Browser. Danach musst du dich neu anmelden. Die Klassencodes siehst du nach dem Anmelden wieder, sie liegen am Lizenzserver. Am Server ändert sich sonst nichts.")) return;
     ls.del(K_GER); ls.del(K_TOK); ls.del(K_CODES);
     daten = null; offenThemen = {};
     meldung = { art: "ok", text: "Lokale Daten gelöscht: Gerätekennung, Anmeldung und Klassencodes sind aus diesem Browser entfernt." };
@@ -84,8 +99,8 @@
   function lokalBinden() { const b = document.getElementById("lokalweg"); if (b) b.onclick = lokalLoeschen; }
   const LOKAL_HINWEIS = `<p class="small muted lokalhinweis" id="lokalhinweis">Geteilter Rechner? „Lokale Daten löschen“ entfernt Gerätekennung, Anmeldung und Klassencodes aus diesem Browser. Mit „Abmelden“ vorher wird auch der Platz am Server frei.</p>`;
   async function lehrer(aktion, x) {
-    const j = await post("/api/lehrer.php", Object.assign({ token: ls.get(K_TOK), geraet: geraet(), aktion }, x || {}));
-    if (j.ok) { daten = j; return j; }
+    const j = await post("/api/lehrer.php", Object.assign({ token: ls.get(K_TOK), geraet: geraet(), aktion, codes: lokaleCodes() }, x || {}));
+    if (j.ok) { codesVomServer(j); daten = j; return j; }
     if (["freigegeben", "token_ungueltig", "abgelaufen", "inaktiv", "keine_lehrkraft", "anfrage", "zugang_gesperrt"].includes(j.fehler)) abmeldenLokal(grund(j));
     else meldung = { art: "err", text: j.fehler === "voll" ? `Voll: Alle ${j.plaetze || ""} Plätze sind belegt.` : text(j.fehler) };
     return null;
@@ -132,10 +147,10 @@
       <div class="muted small">Klassencode für die Schülerinnen und Schüler</div>
       ${code ? `<div class="code" id="code-${k.id}">${esc(code)}</div>`
              : !k.hinweis ? `<div class="code versteckt" id="code-${k.id}">Noch kein Klassencode. Die Klasse wurde aus dem Vorjahr übernommen. „Code erzeugen“ erstellt einen.</div>`
-             : `<div class="code versteckt" id="code-${k.id}">…-${esc(k.hinweis)} · Der Code ist nur auf dem Gerät sichtbar, auf dem er erzeugt wurde. „Code neu erzeugen“ zeigt einen neuen.</div>`}
+             : `<div class="code versteckt" id="code-${k.id}">Klassencode noch nicht auf diesem Gerät. „Code neu erzeugen“ zeigt einen neuen; Geräte in der Klasse bleiben drin.</div>`}
       <div class="knoepfe">
         ${code ? `<button type="button" class="linkbtn" data-a="kopieren">Code kopieren</button><button type="button" class="linkbtn" data-a="link">Link für die Klasse kopieren</button>` : ""}
-        <button type="button" class="linkbtn" data-a="code_neu">${k.hinweis ? "Code neu erzeugen" : "Code erzeugen"}</button>
+        <button type="button" class="linkbtn klein" data-a="code_neu">${k.hinweis ? "Code neu erzeugen" : "Code erzeugen"}</button>
         ${k.belegt ? `<button type="button" class="linkbtn" data-a="plaetze_frei">Plätze freigeben</button>` : ""}
         ${T ? `<button type="button" class="linkbtn" data-a="testgeraet">+1 Testgerät</button>` : ""}
         <button type="button" class="linkbtn" data-a="klasse_loeschen">Klasse löschen</button>

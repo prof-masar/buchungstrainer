@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
-<!-- cache-buster ?v=2026120103 -->
+<!-- cache-buster ?v=2026120113 -->
 <title>Buchungstrainer · Präsentationsansicht</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f73'/%3E%3Cpath d='M18 22h28M18 32h20M18 42h24' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -1460,6 +1460,8 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 #lehrerstart .ls-ka-text .ls-ka-wert{margin:2px 0 6px;font-size:76px;line-height:1.05;font-weight:800;letter-spacing:.08em;color:#1F4E79;font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
 #lehrerstart .ls-ka-text .ls-ka-wert.ls-ka-teil{font-size:40px;color:#5d6778}
 #lehrerstart .ls-ka-hilfe{font-size:18px;color:#3d4757;max-width:62ch;line-height:1.35}
+#lehrerstart .ls-code-neu-klein{display:inline;margin:2px 0 0;padding:4px 0;border:0;background:none;font:inherit;font-size:14px;font-weight:500;color:#5d6778;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+#lehrerstart .ls-code-neu-klein:focus-visible{outline:3px solid #1f6feb;outline-offset:2px}
 #lehrerstart .ls-ka-text .ls-ka-meta{margin-top:6px;font-size:16px;color:#5d6778}
 #lehrerstart .ls-ka-text .btn{margin-top:8px;min-height:44px}
 #lehrerstart .ls-ka-qr{flex:0 0 auto;width:190px;height:190px;image-rendering:pixelated;border-radius:8px}
@@ -1741,7 +1743,7 @@ body.ls-hub #lehrerstart:has(#ls-ka){overflow:auto}
 #lehrerstart .ls-kw-form input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #lehrerstart .ls-klasse-name{font-size:30px;font-weight:800;margin:2px 0 6px;text-align:center;overflow-wrap:anywhere}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026120103">
+<link rel="stylesheet" href="bf.css?v=2026120113">
 </head>
 <body class="beamer ls-hub bm-am-start">
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -1770,11 +1772,11 @@ body.ls-hub #lehrerstart:has(#ls-ka){overflow:auto}
 <div class="sheet-bg" id="sheetbg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026120103"></script>
-<script src="bf.js?v=2026120103"></script>
-<script src="startlektion.js?v=2026120103"></script>
-<script src="lizenz-test.js?v=2026120103"></script>
-<script src="klassenwahl.js?v=2026120103"></script>
+<script src="konfig.js?v=2026120113"></script>
+<script src="bf.js?v=2026120113"></script>
+<script src="startlektion.js?v=2026120113"></script>
+<script src="lizenz-test.js?v=2026120113"></script>
+<script src="klassenwahl.js?v=2026120113"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -5971,7 +5973,7 @@ function lsEinstiegKopfHtml(k) {
   const qr = code ? lsEinstiegQr(code) : "";
   if (!code) {
     const txt = k.hinweis
-      ? `<p class="ls-einstieg-code" id="ls-einstieg-code">…-${esc(k.hinweis)}</p><p class="ls-einstieg-hilfe">Der Klassencode ist nur auf dem Gerät zu sehen, auf dem er erzeugt wurde.</p>`
+      ? `<p class="ls-einstieg-hilfe">Klassencode noch nicht auf diesem Gerät. „Code neu erzeugen“ zeigt einen neuen; Geräte in der Klasse bleiben drin.</p>`
       : `<p class="ls-einstieg-hilfe">Diese Klasse hat noch keinen Klassencode.</p>`;
     return `<aside class="ls-einstieg-kopf" id="ls-einstieg" aria-label="Klassencode der Klasse ${esc(k.name)}"><div class="ls-einstieg-text">
       <p class="ls-einstieg-label">Klasse <b>${esc(k.name)}</b></p>${txt}
@@ -5982,7 +5984,8 @@ function lsEinstiegKopfHtml(k) {
       <p class="ls-einstieg-label">Klasse <b>${esc(k.name)}</b></p>
       <p class="ls-einstieg-code" id="ls-einstieg-code">${esc(code)}</p>
       <p class="ls-einstieg-hilfe">${lsEinstiegSatz()}</p>
-      <p class="ls-einstieg-dabei" id="ls-einstieg-dabei">${esc(lsGeraeteText(k))}</p></div>
+      <p class="ls-einstieg-dabei" id="ls-einstieg-dabei">${esc(lsGeraeteText(k))}</p>
+      <p><button type="button" class="ls-code-neu-klein" id="ls-ka-code-neu">Code neu erzeugen</button></p></div>
       ${qr ? `<img class="ls-einstieg-qr" id="ls-einstieg-qr" alt="QR-Code zum Einsteigen in die Klasse ${esc(k.name)}" src="${qr}">` : ""}</aside>`;
 }
 function lsKaCodeHtml(k) {
@@ -5991,8 +5994,8 @@ function lsKaCodeHtml(k) {
   const meta = `<p class="ls-ka-meta" id="ls-ka-meta"><span id="ls-ka-dabei">${esc(lsGeraeteText(k))}</span> · ${esc(lsFreigabeText(k))}</p>`;
   if (!code) {
     const txt = k.hinweis
-      ? `<p class="ls-ka-wert ls-ka-teil" id="ls-ka-wert">…-${esc(k.hinweis)}</p><p class="ls-ka-hilfe">Der Klassencode ist nur auf dem Gerät zu sehen, auf dem er erzeugt wurde. Ein neuer Code gilt sofort; Geräte, die schon in der Klasse sind, bleiben drin.</p>`
-      : `<p class="ls-ka-hilfe">Diese Klasse hat noch keinen Klassencode.</p>`;
+      ? `<p class="ls-ka-hilfe" id="ls-ka-wert">Klassencode noch nicht auf diesem Gerät. „Code neu erzeugen“ zeigt einen neuen; Geräte in der Klasse bleiben drin.</p>`
+      : `<p class="ls-ka-hilfe" id="ls-ka-wert">Diese Klasse hat noch keinen Klassencode.</p>`;
     return `<section class="ls-ka-code" id="ls-ka-code" aria-label="Klassencode der Klasse ${esc(k.name)}"><div class="ls-ka-text">
       <p class="ls-ka-label">Klasse <b id="ls-ka-name">${esc(k.name)}</b> · Klassencode</p>${txt}
       <p><button type="button" class="btn primary" id="ls-ka-code-neu">${k.hinweis ? "Neuen Klassencode erzeugen" : "Klassencode erzeugen"}</button></p>${meta}</div></section>`;
@@ -6002,7 +6005,8 @@ function lsKaCodeHtml(k) {
       <p class="ls-ka-label">Klasse <b id="ls-ka-name">${esc(k.name)}</b> · Klassencode</p>
       <p class="ls-ka-wert" id="ls-ka-wert">${esc(code)}</p>
       <p class="ls-ka-hilfe">Mit Klassencode oder QR-Code einsteigen.</p>
-      ${meta}</div>
+      ${meta}
+      <p><button type="button" class="ls-code-neu-klein" id="ls-ka-code-neu">Code neu erzeugen</button></p></div>
       ${qr ? `<img class="ls-ka-qr" id="ls-ka-qr" alt="QR-Code zum Einsteigen in die Klasse ${esc(k.name)}" src="${qr}">` : ""}</section>`;
 }
 function lsKaModiHtml(k) {

@@ -98,7 +98,7 @@
       const id = ++Z.nr.k;
       Z.schluessel.push({ id, code: f.code, hinweis: f.code.slice(-4), typ: "klasse", rolle: "lehrer", plaetze: f.plaetze, max_nutzer: 2, von: heute(), bis: testEnde(), status: "aktiv", schule: "Testschule" });
       const cid = ++Z.nr.c;
-      Z.klassen.push({ id: cid, sid: id, hash: await sha256hex("klasse|" + f.klasse.code), hinweis: f.klasse.code.slice(-4), name: f.klasse.name, themen: null, stand: Math.floor(Date.now() / 1000) });
+      Z.klassen.push({ id: cid, sid: id, hash: await sha256hex("klasse|" + f.klasse.code), hinweis: f.klasse.code.slice(-4), code: f.klasse.code, name: f.klasse.name, themen: null, stand: Math.floor(Date.now() / 1000) });
     }
     for (const f of SCHULEN) {
       const id = ++Z.nr.k, ende = schuljahrEnde();
@@ -108,7 +108,7 @@
       f.zugaenge.forEach((z, i) => {
         const zid = ++Z.nr.z;
         Z.zugaenge.push({ id: zid, sid: id, nr: i + 1, code: z.code, status: "aktiv", herkunft: null });
-        Z.klassen.push({ id: ++Z.nr.c, sid: id, za: zid, hash: null, _code: z.klasse.code, hinweis: z.klasse.code.slice(-4), name: z.klasse.name, themen: z.klasse.themen, stand: Math.floor(Date.now() / 1000) });
+        Z.klassen.push({ id: ++Z.nr.c, sid: id, za: zid, hash: null, _code: z.klasse.code, code: z.klasse.code, hinweis: z.klasse.code.slice(-4), name: z.klasse.name, themen: z.klasse.themen, stand: Math.floor(Date.now() / 1000) });
       });
     }
     for (const c of Z.klassen) if (c._code) { c.hash = await sha256hex("klasse|" + c._code); delete c._code; }
@@ -319,24 +319,43 @@
       }
       const zid = z ? z.id : 0;
       const eigene = () => Z.klassen.filter(c => c.sid === k.id && (c.za || 0) === zid);
+      const anz = s => s.slice(0, 4) + "-" + s.slice(4);
+      const klasseZeile = c => {
+        const o = { id: c.id, name: c.name, hinweis: c.hinweis, themen: c.themen, stand: c.stand, live: !!liveVon(c), belegt: Z.geraete.filter(x => x.klasse === c.id).length, hausuebung: c.hue || null };
+        if (c.code) o.code = anz(c.code);
+        return o;
+      };
+      const codesSichern = async codes => {
+        if (!codes || typeof codes !== "object") return;
+        for (const [id, roh] of Object.entries(codes)) {
+          const c = eigene().find(x => x.id === +id);
+          if (!c) continue;
+          const s = String(roh || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+          if (s.length !== 8 || [...s].some(ch => ZEICHEN.indexOf(ch) < 0)) continue;
+          const h = await sha256hex("klasse|" + s);
+          if (h !== c.hash) continue;
+          if (c.code === s) continue;
+          c.code = s;
+        }
+        speichern();
+      };
       const uebersicht = () => {
-        const kl = eigene().sort((a, b) => a.name.localeCompare(b.name, "de") || a.id - b.id)
-          .map(c => ({ id: c.id, name: c.name, hinweis: c.hinweis, themen: c.themen, stand: c.stand, live: !!liveVon(c), belegt: Z.geraete.filter(x => x.klasse === c.id).length, hausuebung: c.hue || null }));
+        const kl = eigene().sort((a, b) => a.name.localeCompare(b.name, "de") || a.id - b.id).map(klasseZeile);
         const l = { hinweis: k.hinweis, typ: k.typ, schule: k.schule, gueltig_bis: k.bis, test: true, plaetze: plaetzeVon(k), belegt: belegt(k.id), max_klassen: maxKlassen(k) };
         if (z) { l.eigene = kl.reduce((n, c) => n + c.belegt, 0); l.klassen_schule = Z.klassen.filter(c => c.sid === k.id).length; l.zugang = { nr: z.nr, hinweis: z.code.slice(-4) }; }
         return { ok: true, lizenz: l, klassen: kl };
       };
       const laden = id => (Number.isInteger(id) || (typeof id === "string" && /^\d+$/.test(id))) ? eigene().find(c => c.id === +id) : null;
       const neuerCode = async () => { for (;;) { let s = ""; const r = crypto.getRandomValues(new Uint8Array(8)); for (const b of r) s += ZEICHEN[b % ZEICHEN.length]; const h = await sha256hex("klasse|" + s); if (!Z.klassen.some(c => c.hash === h)) return [s, h]; } };
-      const anz = s => s.slice(0, 4) + "-" + s.slice(4);
       const a = String(j.aktion || "");
+      await codesSichern(j.codes);
       if (a === "uebersicht") return antwort(200, uebersicht());
       if (a === "klasse_neu") {
         const name = String(j.name == null ? "" : j.name).replace(/[\x00-\x1F\x7F]/g, "").replace(/\s+/g, " ").trim();
         if (!name || name.length > 40) return fehler(400, "name");
         if (Z.klassen.filter(c => c.sid === k.id).length >= maxKlassen(k)) return fehler(409, "zu_viele_klassen", { max_klassen: maxKlassen(k) });
         const [s, h] = await neuerCode(), id = ++Z.nr.c;
-        Z.klassen.push({ id, sid: k.id, za: zid || null, hash: h, hinweis: s.slice(-4), name, themen: null, stand: Math.floor(Date.now() / 1000) }); speichern();
+        Z.klassen.push({ id, sid: k.id, za: zid || null, hash: h, hinweis: s.slice(-4), code: s, name, themen: null, stand: Math.floor(Date.now() / 1000) }); speichern();
         return antwort(200, Object.assign(uebersicht(), { neu: { id, code: anz(s) } }));
       }
       const c = laden(j.id);
@@ -362,7 +381,7 @@
         if (!Array.isArray(j.einheiten) || j.einheiten.length > 40) return fehler(400, "einheiten");
         c.einheiten = j.einheiten; speichern(); return antwort(200, { ok: true, id: c.id, einheiten: c.einheiten });
       }
-      if (a === "code_neu") { const [s, h] = await neuerCode(); c.hash = h; c.hinweis = s.slice(-4); speichern(); return antwort(200, Object.assign(uebersicht(), { neu: { id: c.id, code: anz(s) } })); }
+      if (a === "code_neu") { const [s, h] = await neuerCode(); c.hash = h; c.hinweis = s.slice(-4); c.code = s; speichern(); return antwort(200, Object.assign(uebersicht(), { neu: { id: c.id, code: anz(s) } })); }
       if (a === "themen") {
         const t = j.themen;
         if (t !== null && (!Array.isArray(t) || t.length > 100 || t.some(x => typeof x !== "string" || !/^qs-\d{2}$/.test(x)))) return fehler(400, "themen");
