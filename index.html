@@ -670,6 +670,7 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 .lauf-sterne .sterne{justify-content:center;color:#d59a12;gap:6px;margin:6px 0 2px}
 .lauf-sterne .sterne .stern:not(.an){color:#9aa3af}
 .lauf-ende .neu{text-align:left;margin-top:10px}
+.lauf-ende .lauf-neu-zeile{margin:8px 0 0;font-size:.98rem;font-weight:600;text-align:center;color:var(--text)}
 .pill.laufpill{display:inline-flex;align-items:center;gap:1px;background:#fff4e0;color:#8a5a00}
 .pill.laufpill .sterne{margin:0;gap:1px;color:#8a5a00}
 .pill.laufpill .stern:not(.an){color:#8a6a3a}
@@ -713,7 +714,7 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 .lw-knopf[aria-pressed="true"]{border-color:#2f6f73;background:#e8f6ee;box-shadow:0 0 0 1px #2f6f73}
 .lw-knopf[aria-pressed="true"] b::before{content:"✓ ";color:#2f6f73}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026113010">
+<link rel="stylesheet" href="bf.css?v=2026120101">
 </head>
 <body>
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -724,11 +725,11 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 <div class="sheet-bg" id="sheetbg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026113010"></script>
-<script src="bf.js?v=2026113010"></script>
-<script src="bema-gen.js?v=2026113010"></script>
-<script src="startlektion.js?v=2026113010"></script>
-<script src="lizenz-test.js?v=2026113010"></script>
+<script src="konfig.js?v=2026120101"></script>
+<script src="bf.js?v=2026120101"></script>
+<script src="bema-gen.js?v=2026120101"></script>
+<script src="startlektion.js?v=2026120101"></script>
+<script src="lizenz-test.js?v=2026120101"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -1756,7 +1757,7 @@ function renderStart(opt) {
   if (nochmal && nochmal.dataset.thema) nochmal.onclick = () => starteThema(nochmal.dataset.thema);
   HUE.bind();
   const lzu = document.getElementById("lauf-zu");
-  if (lzu) lzu.onclick = () => { S.laufEnde = null; const el = document.getElementById("lauf-ende"); if (el) el.remove(); };
+  if (lzu) lzu.onclick = () => { S.laufEnde = null; renderStart(); };
   const rs = document.getElementById("reset");
   if (rs) rs.onclick = () => { if (confirm("Gespeicherten Fortschritt auf diesem Gerät löschen?")) { store.clear(); MOT.loeschen(); HUE.loeschen(); try { localStorage.removeItem(SKEY + ":erklaert"); } catch (e) { } progress = {}; S.laufEnde = null; renderStart(); } };
   if (typeof FB === "object") FB.bindFooter();
@@ -2348,7 +2349,7 @@ function laufSterne(L) { return sterneFuer(L.n, L.richtig); }
 function laufAbschluss() {
   const L = S.lauf; if (!L) return renderStart();
   const r = L.ergebnis || (L.hue ? HUE.fertig(L.hue, laufSterne(L), L.richtig, L.n) : MOT.themaFertig(L.thema, laufSterne(L), false));
-  S.laufEnde = { thema: L.thema, hue: L.hue || "", n: L.n, richtig: L.richtig, sterne: laufSterne(L), beste: r.beste, neu: MOT.neuHtml(S.vorher) };
+  S.laufEnde = { thema: L.thema, hue: L.hue || "", n: L.n, richtig: L.richtig, sterne: laufSterne(L), beste: r.beste, neu: MOT.neuHtml(S.vorher), neuZeile: MOT.neuZeile(S.vorher) };
   S.lauf = null; S.cur = null;
   renderStart({ oben: true });
 }
@@ -2435,11 +2436,15 @@ const HUE = (() => {
       if (j && j.ok) { b.offen = false; b.gesendet = true; }
       else if (j && j.fehler !== "nicht_verfuegbar") b.offen = false;   // Hausübung vorbei oder Gerät nicht mehr in der Klasse: nicht wiederholen
       speichern();
-      const st = document.querySelector(`[data-hue="${a.id}"] .hue-senden`);
-      if (st) st.textContent = sendeText(b);
+      const st = document.querySelector(`[data-hue="${CSS.escape(a.id)}"] .hue-herkunft`);
+      if (st) st.textContent = hinweis(b);
     });
   }
-  const sendeText = a => a.gesendet ? "Dein Ergebnis ist bei deiner Lehrkraft (ohne Namen, nur die Nr.)." : a.offen ? "Dein Ergebnis wird gesendet, sobald du online bist." : "";
+  const hinweis = a => {
+    if (!a.klasse) return "Dein Ergebnis bleibt auf diesem Gerät.";
+    if (a.offen && !a.gesendet) return "Das Ergebnis wird gesendet, sobald du online bist.";
+    return "Deine Lehrkraft sieht nur Sterne und richtige Belege zu deiner Nr., keinen Namen.";
+  };
   const titel = a => a.titel || "Hausübung";
   const themenText = a => a.themen.map(id => qsKachel(id).titel).join(", ");
   /* Plan: n Belege, abwechselnd aus den erlaubten Themen (Reihenfolge der Themen zufällig) */
@@ -2472,14 +2477,17 @@ const HUE = (() => {
   }
   function karte(a) {
     const erledigt = a.s !== null;
+    const endeOffen = !!(S.laufEnde && S.laufEnde.hue === a.id);
+    const stand = erledigt ? `<p class="hue-stand" id="hue-ergebnis" data-sterne="${a.s}">Erledigt</p>` : `<p class="hue-stand small muted">Noch offen</p>`;
+    const startBtn = !erledigt ? `<button type="button" class="btn primary" data-hue-start="${esc(a.id)}">Hausübung starten</button>` : (!endeOffen ? `<button type="button" class="btn" data-hue-start="${esc(a.id)}">Nochmal mit neuen Belegen</button>` : "");
+    const wegBtn = a.klasse ? "" : `<button type="button" class="linkbtn" data-hue-weg="${esc(a.id)}">Entfernen</button>`;
+    const knoepfe = (startBtn || wegBtn) ? `<div class="row-btns">${startBtn}${wegBtn}</div>` : "";
     return `<div class="hue-auftrag${a.id === neuId ? " neu" : ""}" data-hue="${esc(a.id)}" data-erledigt="${erledigt}">
       <div class="hue-kopf"><b>${esc(titel(a))}</b><span class="pill">${a.n} ${a.n === 1 ? "Beleg" : "Belege"}</span></div>
       <p class="small">Themen: ${esc(themenText(a))}</p>
-      ${erledigt ? `<p class="hue-stand" id="hue-ergebnis" data-sterne="${a.s}">${MOT.sterneKlein(a.s, 3)} Dein Ergebnis: ${a.r} von ${a.n} richtig${a.klasse && typeof FG === "object" && FG.stand && FG.stand.platz ? " · Nr. " + FG.stand.platz : ""}</p>` : `<p class="hue-stand small muted">Noch offen</p>`}
-      <p class="small muted hue-herkunft">${a.klasse ? "Von deiner Lehrkraft über den Klassencode. Deine Lehrkraft sieht Sterne und richtige Belege nur nach Nr., keinen Namen und keinen Nickname." : "Über den Link deiner Lehrkraft. Dein Ergebnis bleibt auf diesem Gerät."}</p>
-      ${a.klasse && erledigt ? `<p class="small hue-senden" role="status">${esc(sendeText(a))}</p>` : ""}
-      <div class="row-btns"><button type="button" class="btn${erledigt ? "" : " primary"}" data-hue-start="${esc(a.id)}">${erledigt ? "Nochmal mit neuen Belegen" : "Hausübung starten"}</button>
-        ${a.klasse ? "" : `<button type="button" class="linkbtn" data-hue-weg="${esc(a.id)}">Entfernen</button>`}</div></div>`;
+      ${stand}
+      <p class="small muted hue-herkunft">${esc(hinweis(a))}</p>
+      ${knoepfe}</div>`;
   }
   function html() {
     if (!L.length && !msg) return "";
@@ -2496,7 +2504,7 @@ const HUE = (() => {
       <div class="lauf-sterne">${MOT.sterneGross(e.sterne)}</div>
       <div class="big">${e.richtig} von ${e.n} Belegen richtig</div>
       <p class="small muted">${esc(satz)}${e.beste > e.sterne ? ` Dein bestes Ergebnis: ${e.beste} ${e.beste === 1 ? "Stern" : "Sterne"}.` : ""}</p>
-      ${e.neu || ""}
+      ${e.neuZeile || ""}
       <div class="row-btns" style="justify-content:center;margin-top:8px"><button type="button" class="btn primary" id="lauf-nochmal" data-hue-start="${esc(a.id)}">Nochmal mit neuen Belegen</button></div>
     </div>`;
   }
@@ -3258,6 +3266,14 @@ const MOT = (() => {
     if (nach.ziel && !vorher.ziel) z.push(`<li data-neu="ziel">Tagesziel geschafft: ${ZIEL} richtige Buchungen heute</li>`);
     return z.length || teilbar() ? `<div class="card neu" id="neu">${z.length ? `<div style="font-weight:700">Neu erreicht</div><ul>${z.join("")}</ul>` : ""}${teilbar() ? `<button class="btn teilbtn" id="teilen" type="button">Ergebnis-Karte zeigen</button>` : ""}</div>` : "";
   }
+  /** Eine Zeile für die Hausübungs-Fertig-Karte: neuer Rang und neue Abzeichen, ohne eigene Box. */
+  function neuZeile(vorher) {
+    if (!vorher) return "";
+    const nach = schnappschuss(), teile = [];
+    if (nach.rang > vorher.rang) teile.push("Neuer Rang: " + RAENGE[nach.rang].name);
+    nach.abz.filter(b => !vorher.abz.includes(b)).forEach(b => teile.push("Neues Abzeichen: " + ABZ.find(x => x.id === b).name));
+    return teile.length ? `<p class="lauf-neu-zeile" id="lauf-neu">${esc(teile.join(" · "))}</p>` : "";
+  }
 
   /* ---------- Ergebnis-Karte (kein Name, keine Geräte-ID, nichts wird gesendet) ---------- */
   function ergebnis() {
@@ -3319,7 +3335,7 @@ const MOT = (() => {
   }
   function bind() { document.querySelectorAll("#teilen").forEach(b => b.onclick = karte); }
   function loeschen() { try { localStorage.removeItem(KEY); localStorage.removeItem(KEY_T); } catch (e) { } M = leer(); T = {}; }
-  return { ZIEL, RAENGE, ABZ, SKONTO, heute, stand, rangIndex, abzeichen, tagHeute, folge, buchung, schnappschuss, themaHtml, themaText, thema, themaFertig, hatFortschritt, sterneKlein, sterneGross, istRichtig, istTeil, gesamtPunkte, startHtml, neuHtml, zielFeiern, zielZu, ergebnis, teilbar, karte, bind, loeschen, get M() { return M; }, get T() { return T; } };
+  return { ZIEL, RAENGE, ABZ, SKONTO, heute, stand, rangIndex, abzeichen, tagHeute, folge, buchung, schnappschuss, themaHtml, themaText, thema, themaFertig, hatFortschritt, sterneKlein, sterneGross, istRichtig, istTeil, gesamtPunkte, startHtml, neuHtml, neuZeile, zielFeiern, zielZu, ergebnis, teilbar, karte, bind, loeschen, get M() { return M; }, get T() { return T; } };
 })();
 
 
