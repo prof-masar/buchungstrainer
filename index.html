@@ -3000,13 +3000,8 @@ const FG = (() => {
     demoGezeichnet = demo();
     if (st) {
       const klasse = st.name ? "Klasse " + esc(st.name) : "Deine Klasse";
-      let sterne = "";
-      if (typeof HUE === "object") {
-        const a = (HUE.liste || []).find(x => x.klasse && x.s);
-        if (a && a.s && typeof MOT === "object" && MOT.sterneKlein) sterne = `<p class="fg-sterne" id="fg-sterne">${MOT.sterneKlein(a.s, 3)}</p>`;
-      }
       const platz = st.platz ? `<span class="fg-platz" id="fg-platz">Nr. ${esc(String(st.platz))}</span>` : "";
-      return `<div class="card thf ok" id="fg"><div class="thfzeile"><div class="thftext">${sterne}<p class="fg-klasse">${klasse}${platz}</p></div></div>${offen ? formHtml() : msg ? `<div class="thfmsg" id="fgmsg" role="status">${esc(msg)}</div>` : ""}</div>`;
+      return `<div class="card thf ok" id="fg"><div class="thfzeile"><div class="thftext"><p class="fg-klasse">${klasse}${platz}</p></div></div>${offen ? formHtml() : msg ? `<div class="thfmsg" id="fgmsg" role="status">${esc(msg)}</div>` : ""}</div>`;
     }
     if (status === "laden") return `<div class="card thf" id="fg"><h2>Deine Klasse</h2><p>Der Klassencode wird geprüft.</p></div>`;
     if (lehrkraftOhneKlasse() && !offen) return msg ? `<div class="card thf" id="fg"><div class="thfmsg" id="fgmsg" role="status">${esc(msg)}</div></div>` : "";
