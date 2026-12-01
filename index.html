@@ -720,7 +720,7 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 .lw-knopf[aria-pressed="true"]{border-color:#2f6f73;background:#e8f6ee;box-shadow:0 0 0 1px #2f6f73}
 .lw-knopf[aria-pressed="true"] b::before{content:"✓ ";color:#2f6f73}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026120102">
+<link rel="stylesheet" href="bf.css?v=2026120103">
 </head>
 <body>
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -731,11 +731,11 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 <div class="sheet-bg" id="sheetbg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026120102"></script>
-<script src="bf.js?v=2026120102"></script>
-<script src="bema-gen.js?v=2026120102"></script>
-<script src="startlektion.js?v=2026120102"></script>
-<script src="lizenz-test.js?v=2026120102"></script>
+<script src="konfig.js?v=2026120103"></script>
+<script src="bf.js?v=2026120103"></script>
+<script src="bema-gen.js?v=2026120103"></script>
+<script src="startlektion.js?v=2026120103"></script>
+<script src="lizenz-test.js?v=2026120103"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -2511,7 +2511,7 @@ const HUE = (() => {
   function karte(a) {
     const erledigt = a.s !== null;
     const endeOffen = !!(S.laufEnde && S.laufEnde.hue === a.id);
-    const startBtn = !erledigt ? `<button type="button" class="btn primary" data-hue-start="${esc(a.id)}">Hausübung starten</button>` : (!endeOffen ? `<button type="button" class="btn" data-hue-start="${esc(a.id)}">Nochmal mit neuen Belegen</button>` : "");
+    const startBtn = !erledigt ? `<button type="button" class="btn primary" data-hue-start="${esc(a.id)}">Hausübung starten</button>` : (a.s !== 3 && !endeOffen ? `<button type="button" class="btn" data-hue-start="${esc(a.id)}">Nochmal mit neuen Belegen</button>` : "");
     const wegBtn = a.klasse ? "" : `<button type="button" class="linkbtn" data-hue-weg="${esc(a.id)}">Entfernen</button>`;
     const knoepfe = (startBtn || wegBtn) ? `<div class="row-btns">${startBtn}${wegBtn}</div>` : "";
     if (erledigt) {
@@ -2544,7 +2544,7 @@ const HUE = (() => {
       <div class="big">${e.richtig} von ${e.n} Belegen richtig</div>
       <p class="small muted">${esc(satz)}${e.beste > e.sterne ? ` Dein bestes Ergebnis: ${e.beste} ${e.beste === 1 ? "Stern" : "Sterne"}.` : ""}</p>
       ${e.neuZeile || ""}
-      <div class="row-btns" style="justify-content:center;margin-top:8px"><button type="button" class="btn primary" id="lauf-nochmal" data-hue-start="${esc(a.id)}">Nochmal mit neuen Belegen</button></div>
+      ${e.sterne === 3 ? "" : `<div class="row-btns" style="justify-content:center;margin-top:8px"><button type="button" class="btn primary" id="lauf-nochmal" data-hue-start="${esc(a.id)}">Nochmal mit neuen Belegen</button></div>`}
     </div>`;
   }
   function bind() {
@@ -2729,11 +2729,13 @@ const FG = (() => {
   function htmlUnten() {
     if (!C || !st) return "";
     const was = !Array.isArray(st.themen) ? "Alle Themen freigegeben" : st.themen.length ? `Freigabe vom ${esc(zeit(st.stand))}` : "Noch kein Thema freigegeben, du lernst frei";
+    const z = typeof LZ === "object" && LZ.status ? LZ.status() : null;
+    const bis = z && z.bis && typeof LZ.datumAT === "function" ? ` · freigeschaltet bis ${esc(LZ.datumAT(z.bis))}` : "";
     const offline = status === "offline" ? `<span class="thfwarn">Keine Verbindung. Du siehst die Freigabe vom letzten Mal.</span>` : "";
     const wechsel = !wechselOffen
       ? `<p class="fg-wechsel" id="fg-wechsel"><button type="button" class="fg-wechsel-link" id="fgwechsel">Klasse wechseln</button></p>`
       : `<p class="fg-wechsel" id="fg-wechsel"><button type="button" class="fg-wechsel-link" id="fgneu">Anderen Klassencode eingeben</button><span class="fg-wechsel-opt"></span><button type="button" class="fg-wechsel-link" id="fgweg">Klasse verlassen</button></p>`;
-    return `<div class="fg-unten" id="fg-unten">${wechsel}<p class="fg-freigabe" id="fg-freigabe">${was}${offline}</p></div>`;
+    return `<div class="fg-unten" id="fg-unten">${wechsel}<p class="fg-freigabe" id="fg-freigabe">${was}${bis}${offline}</p></div>`;
   }
   function nameLoeschen() { if (typeof KL === "object" && typeof KL.nameWeg === "function") KL.nameWeg(); }
   /** Wahl „Von deiner Lehrkraft freigegeben“ / „Frei lernen“ (nur wenn die Lehrkraft etwas freigegeben hat) */
