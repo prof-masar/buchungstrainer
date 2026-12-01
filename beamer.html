@@ -1272,10 +1272,6 @@ body.ls-hub #bmport{overflow:hidden;background:transparent}
 body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !important;transform:none !important;margin:0 !important;background:transparent}
 #lehrerstart{height:100%;min-height:0;display:flex;flex-direction:column;padding:14px 16px 14px;overflow:hidden;box-sizing:border-box;background:linear-gradient(180deg,#f4f7f7 0%,#e8eaee 100%)}
 #lehrerstart .ls-kopf{flex:0 0 auto;margin-bottom:10px}
-#lehrerstart .ls-fortsetzen{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;box-sizing:border-box;margin:12px 0 4px;padding:16px 20px;border:3px solid var(--accent);border-radius:16px;background:#e8f6ee;color:#16325c;cursor:pointer;text-align:left;box-shadow:0 4px 16px rgba(31,46,64,.1);font:inherit;}
-#lehrerstart .ls-fortsetzen:hover,#lehrerstart .ls-fortsetzen:focus-visible{background:#d8efe6;outline:3px solid var(--accent);outline-offset:2px;}
-#lehrerstart .ls-fort-titel{font-size:24px;font-weight:700;font-synthesis:none;letter-spacing:0;line-height:1.2;}
-#lehrerstart .ls-fort-meta{font-size:18px;font-weight:600;color:#2f6f73;}
 #bmfrage .btn.gefahr{background:#b42318;border-color:#b42318;color:#fff;}
 #bmfrage .btn.gefahr:hover,#bmfrage .btn.gefahr:focus-visible{background:#912018;border-color:#912018;}
 
@@ -1660,9 +1656,6 @@ body.ls-hub #lehrerstart:has(#ls-ka){overflow:auto}
   #bmstage #lehrerstart .ls-kicker { display: none !important; }
   #lehrerstart h1,
   #bmstage #lehrerstart h1 { font-size: 22px !important; line-height: 1.2; }
-  #lehrerstart .ls-fortsetzen{margin:8px 0 6px;padding:12px 14px;}
-  #lehrerstart .ls-fort-titel{font-size:20px;}
-  #lehrerstart .ls-fort-meta{font-size:16px;}
   #lehrerstart .ls-lead,
   #bmstage #lehrerstart .ls-lead { font-size: 15px !important; margin-top: 2px; }
   #lehrerstart .ls-hinweis,
@@ -4032,14 +4025,6 @@ function bmStundeOffen() {
   if (window.LIVE && LIVE.sitzung) return true;
   return false;
 }
-function bmStundeKurz() {
-  const klasse = (typeof LS_KLASSEN === "object" && LS_KLASSEN.aktive) ? LS_KLASSEN.aktive() : null;
-  const ausKlasse = klasse || (S.stundeKlasseId && LS_KLASSEN && LS_KLASSEN.finde && LS_KLASSEN.finde(S.stundeKlasseId));
-  const a = (S.cur && S.cur.a) || (S.queue && S.queue[S.idx] != null && typeof AUFG === "object" && AUFG[S.queue[S.idx]]) || null;
-  const klasseTxt = ausKlasse ? ("Klasse " + ausKlasse.name) : "Ohne Klasse";
-  const einheitTxt = a ? bmThemaTitel(a) : "";   // Thema des aktuellen Falls
-  return { klasseTxt, einheitTxt, meta: [klasseTxt, einheitTxt].filter(Boolean).join(" · ") };
-}
 function bmStundeLeeren() {
   S.stundeOffen = false;
   S.stundeKlasseId = null;
@@ -4068,15 +4053,10 @@ function bmWennNeueStunde(fn) {
   }
   fn();
 }
-function bmStundeFortsetzen() {
-  S.lehrerScreen = "";
-  if (typeof lsSetHubClass === "function") lsSetHubClass(false);
-  if (S.cur && typeof drawAufgabe === "function") drawAufgabe();
-  else if (typeof renderAufgabe === "function" && S.queue && S.queue.length) renderAufgabe();
-  if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
-}
 function bmGeheZurStartansicht() {
   try { if (window.LIVE && typeof LIVE.schliessen === "function") LIVE.schliessen(); } catch (e) {}
+  /* Solo-Stunde: der Stand auf diesem Gerät wird geleert. Neu starten geht mit zwei Klicks. Eine offene Live-Stunde bleibt bestehen, bis eine andere Klasse oder ein anderer Modus startet. */
+  if (!(window.LIVE && LIVE.sitzung)) bmStundeLeeren();
   S.lehrerScreen = "hub";
   if (typeof renderLehrerHub === "function") renderLehrerHub();
   else if (typeof renderStart === "function") renderStart();
@@ -5865,7 +5845,7 @@ function lsHubKlasse() { return LS_HUB.status === "ok" ? (LS_HUB.klassen.find(k 
 function lsKlasseVorwahl() { const k = lsHubKlasse(); return k ? { id: k.id, name: k.name, hinweis: k.hinweis || "" } : undefined; }
 /* Klassenwechsel: Eine laufende Live-Stunde gehört zu genau einer Klasse und einem Modus. Wählt die Lehrkraft für „Gemeinsam üben“, „Im eigenen Tempo üben“
    oder die Lernzielkontrolle eine andere Klasse (oder einen anderen Modus), wird die alte Stunde beendet (Server „ende“, Speicher geleert, alte Klasse entbunden)
-   und es startet eine neue Stunde für die gewählte Klasse. Gleiche Klasse und gleicher Modus: die Stunde läuft weiter („Stunde fortsetzen“). */
+   und es startet eine neue Stunde für die gewählte Klasse. Gleiche Klasse und gleicher Modus: die bestehende Stunde läuft weiter. */
 function lsLiveModus(m) { return m === "lzk" ? "lzk" : (m === "tempo" ? "tempo" : "live"); }
 function lsLiveStundePasst(sitz, klasse, modus) {
   if (!sitz || !klasse) return true;
@@ -6238,9 +6218,6 @@ function renderLehrerHub() {
   if (typeof bmChromeMitteSetzen === "function") bmChromeMitteSetzen("");
   const klassen = LS_KLASSEN.klassen();
   const edit = S.lehrerUmbenennenId || "";
-  const fort = (typeof bmStundeOffen === "function" && bmStundeOffen())
-    ? (() => { const k = typeof bmStundeKurz === "function" ? bmStundeKurz() : { meta: "" }; return `<button type="button" class="ls-fortsetzen" id="ls-fortsetzen"><span class="ls-fort-titel">Stunde fortsetzen</span><span class="ls-fort-meta">${esc(k.meta || "")}</span></button>`; })()
-    : "";
   const zeigeGrat = !!S.lsZeigeGratulation;
   const nGrat = (S.letzteStunde && S.letzteStunde.ids && S.letzteStunde.ids.length) || 0;
   const grat = zeigeGrat
@@ -6252,7 +6229,6 @@ function renderLehrerHub() {
   app().innerHTML = `<div id="lehrerstart">
     <div class="ls-kopf">
       <h1>Buchungstrainer</h1>
-      ${fort}
     </div>
     ${grat}
     ${typeof window !== "undefined" && window.LS_KONTO && LS_KONTO.html ? LS_KONTO.html() : ""}
@@ -6262,8 +6238,6 @@ function renderLehrerHub() {
   lsHubBinden();
   lsHubLaden(false);
   if (zeigeGrat) lsKonfetti(document.getElementById("ls-gratulation"));
-  const fs = document.getElementById("ls-fortsetzen");
-  if (fs && typeof bmStundeFortsetzen === "function") fs.onclick = () => bmStundeFortsetzen();
   if (window.LS_KONTO && typeof LS_KONTO.bind === "function") LS_KONTO.bind();
   if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
 }
