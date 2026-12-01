@@ -719,8 +719,48 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 .lw-knopf:focus-visible{outline:3px solid var(--accent,#2f6f73);outline-offset:2px}
 .lw-knopf[aria-pressed="true"]{border-color:#2f6f73;background:#e8f6ee;box-shadow:0 0 0 1px #2f6f73}
 .lw-knopf[aria-pressed="true"] b::before{content:"✓ ";color:#2f6f73}
+
+/* Kontenplan in der App: sichtbarer Zurück-Knopf inkl. iOS-Safe-Area; kein neuer Tab */
+body.kpoffen{overflow:hidden;overscroll-behavior:none}
+.kpview{position:fixed;inset:0;z-index:80;background:var(--bg);display:none;flex-direction:column}
+.kpview.open{display:flex}
+.kpkopf{flex:0 0 auto;display:flex;align-items:center;gap:10px;background:var(--card);border-bottom:1px solid var(--line);padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top, 0px));padding-left:calc(12px + env(safe-area-inset-left, 0px));padding-right:calc(12px + env(safe-area-inset-right, 0px))}
+.kpzu{min-height:44px;min-width:44px;padding:0 16px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-weight:700;flex:0 0 auto}
+.kpzu:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#kptitel{margin:0;font-size:1.05rem;line-height:1.25;font-weight:650;min-width:0;flex:1 1 auto}
+.kpliste{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;padding:14px 16px;padding-left:calc(16px + env(safe-area-inset-left, 0px));padding-right:calc(16px + env(safe-area-inset-right, 0px));padding-bottom:calc(24px + env(safe-area-inset-bottom, 0px));max-width:760px;width:100%;margin:0 auto}
+.kpleit{color:var(--muted);font-size:.92rem;margin:0 0 10px}
+.kpliste > p{margin:0 0 10px}
+.kpkl{margin:18px 0 0;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.kpkl h3{margin:0;padding:10px 14px;font-size:.95rem;background:var(--accent-soft);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.kpkl h3 .kpart{color:var(--muted);font-weight:600;font-size:.82rem}
+.kpkl ul{list-style:none;margin:0;padding:0}
+.kpkl li{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-top:1px solid var(--line)}
+.kpnr{flex:0 0 4.6em;font-variant-numeric:tabular-nums;font-weight:700}
+.kpname{font-weight:650}
+.kpverw{margin:2px 0 0;color:var(--muted);font-size:.88rem}
+.kppers .kpnr{padding-left:.7em;font-weight:650}
+.kpsammel{background:#f7f8fa}
+.kpleg{margin:18px 0 8px;font-size:.9rem;color:var(--muted)}
+.kpleg h3{margin:0 0 8px;font-size:.95rem;color:var(--text)}
+.kpleg p{margin:0 0 8px}
+.kppdf{margin:16px 0 8px}
+.kppdf a{color:var(--accent);font-weight:600}
+
+/* Vorschlag: Kontenplan-Knopf bei der Kontenwahl, So geht’s am ersten Beleg */
+.buchung-kopf{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.buchung-kopf .kpnaben{margin:0;padding:6px 4px;min-height:44px;flex:0 0 auto}
+.kpblatt{display:flex;align-items:center;justify-content:center;width:100%;margin:0 0 12px;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
+.kpblatt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sogehts{margin:12px 0 2px;padding:10px 12px;border-radius:10px;background:var(--accent-soft)}
+.sogehts-kopf{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sogehts-kopf b{font-weight:700;font-size:1rem}
+.sogehts-kopf .linkbtn{margin:0;padding:6px 4px;min-height:44px}
+.sogehts p{margin:6px 0 0;font-size:.95rem;line-height:1.45}
+.sogehts-auf{display:block;width:100%;margin:12px 0 2px;padding:10px 12px;border-radius:10px;border:0;background:var(--accent-soft);color:var(--accent);font-weight:700;text-align:left;min-height:44px}
+.sogehts-auf:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026120120">
+<link rel="stylesheet" href="bf.css?v=2026120122">
 </head>
 <body>
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -730,12 +770,13 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 </div>
 <div class="sheet-bg" id="sheetbg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+<div class="kpview" id="kpview" hidden role="dialog" aria-modal="true" aria-labelledby="kptitel"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026120120"></script>
-<script src="bf.js?v=2026120120"></script>
-<script src="bema-gen.js?v=2026120120"></script>
-<script src="startlektion.js?v=2026120120"></script>
-<script src="lizenz-test.js?v=2026120120"></script>
+<script src="konfig.js?v=2026120122"></script>
+<script src="bf.js?v=2026120122"></script>
+<script src="bema-gen.js?v=2026120122"></script>
+<script src="startlektion.js?v=2026120122"></script>
+<script src="lizenz-test.js?v=2026120122"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -1745,7 +1786,7 @@ function renderStart(opt) {
     testHinweisBinden();
     return;
   }
-  const fuss = `<footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""}<br><a href="${esc(CONFIG.kontenplanPdf)}" target="_blank" rel="noopener">Kontenplan Buchungstrainer (PDF)</a> · Keine Anmeldung, keine Namen, kein Tracking${CONFIG.fortschrittSpeichern ? " – Fortschritt bleibt nur auf diesem Gerät" : ""}.${MOT.hatFortschritt() || Object.keys(progress).length ? ` <button type="button" class="linkbtn" id="reset">Fortschritt löschen</button>` : ""}${typeof FB === "object" ? FB.footerHtml() : ""}</footer>`;
+  const fuss = `<footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""}<br><a href="${esc(CONFIG.kontenplanPdf)}" id="kplink">Kontenplan Buchungstrainer (PDF)</a> · Keine Anmeldung, keine Namen, kein Tracking${CONFIG.fortschrittSpeichern ? " – Fortschritt bleibt nur auf diesem Gerät" : ""}.${MOT.hatFortschritt() || Object.keys(progress).length ? ` <button type="button" class="linkbtn" id="reset">Fortschritt löschen</button>` : ""}${typeof FB === "object" ? FB.footerHtml() : ""}</footer>`;
   let h = testHinweis() + laufEndeHtml() + (typeof LZ === "object" && LZ.lernHtml ? LZ.lernHtml() : "") + (typeof FG === "object" ? FG.htmlOben() : "") + (typeof KL === "object" ? KL.htmlOben() : "") + HUE.html() + (typeof FG === "object" ? FG.wahlHtml() : "") + `<div class="qs-kopf">
       <div class="qs-kopf-titel">
         <h2>Was möchtest du üben?</h2>
@@ -1773,7 +1814,166 @@ function renderStart(opt) {
   if (typeof LZ === "object") LZ.bind();
   testHinweisBinden();
   qsStartLeisteSetzen();
+  kpBinden();
 }
+/* Kontenplan: in der App öffnen (iOS-Safari: target=_blank + PDF erzeugt einen Tab ohne history.back). Texte wie im PDF. */
+const KP_PLAN = {
+  leit: "Orientiert am österreichischen Einheitskontenrahmen · Einheiten E 1–E 17",
+  intro: [
+    "Dieser Kontenplan ist das eigene Verzeichnis des Buchungstrainers. Er ist am österreichischen Einheitskontenrahmen orientiert und enthält alle Konten, die in den Einheiten E 1–E 17 vorkommen.",
+    "Aufbau der Kontonummer: Die erste Stelle ist die Kontenklasse, die ersten beiden Stellen die Kontengruppe, alle vier Stellen das Konto. Beispiel: 2800 – Klasse 2, Gruppe 28, Konto 2800 Bank. Fünfstellige Nummern (etwa 20010 oder 33050) sind Personenkonten unter 2000 bzw. 3300."
+  ],
+  klassen: [
+    { titel: "Klasse 0 Anlagevermögen", art: "Aktiv", konten: [
+      ["0200", "Unbebaute Grundstücke", "Betriebsgrundstück ohne Gebäude."],
+      ["0630", "Pkw und Kombis", "Anschaffung eines Firmen-Pkw oder -Kombis."],
+      ["0640", "Lkw", "Anschaffung eines Lieferwagens."]
+    ]},
+    { titel: "Klasse 1 Vorräte", art: "Aktiv", konten: [
+      ["1340", "Vorrat Verpackungsmaterial", "Bestand; Veränderung über 5340."],
+      ["1360", "Vorrat Heizöl", "Bestand; Veränderung über 7240."],
+      ["1364", "Vorrat feste Brennstoffe", "Bestand; Veränderung über 7280."],
+      ["1370", "Vorrat Reinigungsmaterial", "Bestand; Veränderung über 5450."],
+      ["1390", "Vorrat Büromaterial", "Bestand; Veränderung über 7600."]
+    ]},
+    { titel: "Klasse 2 Forderungen und liquide Mittel", art: "Aktiv", konten: [
+      ["2000", "Lieferforderungen (Forderungen aus Lieferungen und Leistungen Inland, Kundensammelkonto)", "Sammelkonto; Kunden als Personenkonten darunter.", "sammel"],
+      ["20010", "Kammfeder Fitness e.U.", "Personenkonto eines Kunden.", "person"],
+      ["20020", "Atemweide Yoga & Pilates e.U.", "Personenkonto eines Kunden.", "person"],
+      ["20030", "Innquell Möbelmanufaktur GmbH", "Personenkonto eines Kunden.", "person"],
+      ["2500", "Vorsteuer", "Vorsteuer aus Eingängen; nicht beim Pkw (Benziner)."],
+      ["2700", "Kassa", "Nur bei Barzahlung (Beleggruppe K)."],
+      ["2800", "Bank (Guthaben bei Kreditinstituten)", "Überweisung, Kontoauszug, Sammelabbuchung."],
+      ["2870", "Barverkehr mit Banken", "Zwischenkonto für Bareinzahlung und Barbehebung."],
+      ["2880", "Forderungen Kreditkartenunternehmen", "Nach Kreditkartenzahlung unserer Kunden."],
+      ["2885", "Forderungen Debitkarten", "Nach Debitkartenzahlung unserer Kunden."]
+    ]},
+    { titel: "Klasse 3 Verbindlichkeiten", art: "Passiv", konten: [
+      ["3180", "Verbindlichkeiten Kreditkartenunternehmen", "Bis zur späteren Sammelabbuchung."],
+      ["3190", "Verbindlichkeiten Debitkarten", "Bis zur späteren Sammelabbuchung."],
+      ["3300", "Lieferverbindlichkeiten (Verbindlichkeiten aus Lieferungen und Leistungen Inland, Lieferantensammelkonto)", "Sammelkonto; Lieferanten als Personenkonten darunter.", "sammel"],
+      ["33010", "Nadelstrom Elektronik Großhandel GmbH", "Personenkonto eines Lieferanten.", "person"],
+      ["33020", "Schallkern Audio GmbH", "Personenkonto eines Lieferanten.", "person"],
+      ["33030", "Tauernlogistik Spedition GmbH", "Personenkonto eines Lieferanten.", "person"],
+      ["33040", "Wachaustern Transport AG", "Personenkonto eines Lieferanten.", "person"],
+      ["33050", "Kammerstapel Großhandel GmbH", "Personenkonto eines Lieferanten.", "person"],
+      ["3500", "Umsatzsteuer", "Umsatzsteuer aus Ausgangsrechnungen."],
+      ["3520", "USt-Zahllast", "Zahllast an das Finanzamt."]
+    ]},
+    { titel: "Klasse 4 Betriebliche Erträge", art: "Ertrag", konten: [
+      ["4000", "Handelswarenerlöse 20 %", "Nettoerlös aus Verkäufen."],
+      ["4400", "Erlösberichtigungen 20 %", "Nachträgliche Minderung der Erlöse."],
+      ["4410", "Kundenskonti 20 %", "Skonto, den wir dem Kunden gewähren."],
+      ["4890", "Mahnspesenvergütungen", "Mahnspesen, die wir weiterverrechnen."],
+      ["4900", "Eigenverbrauch 20 %", "Warenentnahme für private Zwecke."]
+    ]},
+    { titel: "Klasse 5 Materialaufwand und Wareneinsatz", art: "Aufwand", konten: [
+      ["5000", "Handelswareneinsatz 20 %", "Wareneinkauf, aufwandsorientiert."],
+      ["5340", "Verpackungsmaterialverbrauch", "Verpackung, die wir selbst verbrauchen."],
+      ["5450", "Reinigungsmaterialverbrauch", "Reinigungsmaterial, das wir selbst verbrauchen."],
+      ["5880", "Lieferantenskonti auf Wareneinkauf (Materialaufwand) 20 %", "Skonto, den uns der Lieferant gewährt."]
+    ]},
+    { titel: "Klasse 7 Abschreibungen und sonstige betriebliche Aufwendungen", art: "Aufwand", konten: [
+      ["7010", "Abschreibungen von Sachanlagen (Absetzung für Abnutzung, AfA)", "Absetzung für Abnutzung."],
+      ["7100", "Grundsteuer", "Steuer auf das Betriebsgrundstück."],
+      ["7180", "Gebühren", "Behördliche und ähnliche Gebühren."],
+      ["7240", "Heizölverbrauch", "Heizöl, das wir verbrauchen."],
+      ["7280", "Heizmaterialverbrauch (feste Brennstoffe)", "Feste Brennstoffe, die wir verbrauchen."],
+      ["7300", "Ausgangsfrachten 20 % (Transporte durch Dritte)", "Versand durch einen Frachtführer."],
+      ["7310", "Paketgebühren 20 %", "Paketversand mit USt."],
+      ["7311", "Paketgebühren 0 %", "Paketversand ohne USt."],
+      ["7320", "Pkw- und Kombi-Betriebsaufwand", "Laufende Kosten; beim Benziner ohne Vorsteuerabzug."],
+      ["7330", "Lkw-Betriebsaufwand", "Laufende Kosten des Lieferwagens; Vorsteuer abziehbar."],
+      ["7600", "Büromaterial (Büroaufwand, Bürobedarf)", "Büromaterial, das wir selbst verbrauchen."],
+      ["7780", "Kammerumlage", "Umlage an die Wirtschaftskammer."],
+      ["7790", "Spesen des Geldverkehrs", "Kontoführung und Bankspesen, ohne USt."],
+      ["7792", "Provisionen, Gebühren Kredit- und Debitkarten", "Entgelte der Kartenunternehmen."]
+    ]},
+    { titel: "Klasse 8 Finanzerträge und Finanzaufwendungen", art: "Ertrag / Aufwand", konten: [
+      ["8050", "Zinsenerträge aus Bankguthaben", "Habenzinsen, brutto."],
+      ["8055", "Verzugszinsenerträge", "Verzugszinsen, die wir erhalten."],
+      ["8310", "Zinsenaufwand für Bankkredite", "Sollzinsen der Bank."],
+      ["8320", "Verzugszinsenaufwand", "Verzugszinsen, die wir zahlen."],
+      ["8321", "Mahnspesen", "Mahnspesen, die wir zahlen."]
+    ]},
+    { titel: "Klasse 9 Kapital und Abschlusskonten", art: "Passiv", konten: [
+      ["9600", "Privat", "Privatentnahmen des Inhabers, auch ESt und KESt."]
+    ]}
+  ],
+  legende: [
+    "◇ Sammelkonto zur Gliederung der Personenkonten (2000 Kunden, 3300 Lieferanten).",
+    "Personenkonten stehen eingerückt unter dem Sammelkonto und tragen eine fünfstellige Nummer, zum Beispiel 20010 oder 33050.",
+    "Die Spalte „Verwendung“ nennt typische Fälle im Buchungstrainer, nicht alle möglichen Buchungen."
+  ]
+};
+let kpOffen = false, kpVonLink = null, kpStateGeschoben = false;
+function kpIstHash() { return location.hash === "#kontenplan"; }
+function kpHtml() {
+  const pdf = (typeof CONFIG === "object" && CONFIG.kontenplanPdf) ? CONFIG.kontenplanPdf : "docs/Kontenplan_Buchungstrainer.pdf";
+  let h = `<div class="kpkopf"><button type="button" class="kpzu" id="kpzu">Zurück</button><h2 id="kptitel">Kontenplan Buchungstrainer</h2></div><div class="kpliste" id="kpliste">`;
+  h += `<p class="kpleit">${esc(KP_PLAN.leit)}</p>` + KP_PLAN.intro.map(p => `<p>${esc(p)}</p>`).join("");
+  KP_PLAN.klassen.forEach(kl => {
+    h += `<section class="kpkl"><h3>${esc(kl.titel)} <span class="kpart">${esc(kl.art)}</span></h3><ul>`;
+    kl.konten.forEach(k => {
+      const typ = k[3] || "", nr = typ === "sammel" ? (k[0] + " ◇") : k[0];
+      h += `<li class="${typ === "sammel" ? "kpsammel" : typ === "person" ? "kppers" : ""}"><span class="kpnr">${esc(nr)}</span><div><div class="kpname">${esc(k[1])}</div><p class="kpverw">${esc(k[2])}</p></div></li>`;
+    });
+    h += `</ul></section>`;
+  });
+  h += `<div class="kpleg"><h3>Legende</h3>${KP_PLAN.legende.map(p => `<p>${esc(p)}</p>`).join("")}</div>`;
+  h += `<p class="kppdf"><a href="${esc(pdf)}" id="kppdf" download="Kontenplan_Buchungstrainer.pdf">Kontenplan als PDF sichern</a></p></div>`;
+  return h;
+}
+function oeffneKontenplan(opt) {
+  const v = $("#kpview"); if (!v) return;
+  if (!v.innerHTML) {
+    v.innerHTML = kpHtml();
+    $("#kpzu").onclick = () => schliesseKontenplan();
+  }
+  if (!kpOffen) {
+    kpOffen = true;
+    v.classList.add("open"); v.removeAttribute("hidden");
+    document.body.classList.add("kpoffen");
+    if (!(opt && opt.ausHistory) && !kpIstHash()) {
+      try { history.pushState({ btKp: 1 }, "", location.pathname + location.search + "#kontenplan"); kpStateGeschoben = true; } catch (e) { }
+    }
+    const zu = $("#kpzu"); if (zu) zu.focus();
+    const liste = $("#kpliste"); if (liste) liste.scrollTop = 0;
+  }
+}
+function schliesseKontenplan(opt) {
+  const v = $("#kpview"); if (!v || !kpOffen) return;
+  kpOffen = false;
+  v.classList.remove("open"); v.setAttribute("hidden", "");
+  document.body.classList.remove("kpoffen");
+  if (kpVonLink && document.contains(kpVonLink)) kpVonLink.focus();
+  kpVonLink = null;
+  if (opt && opt.ausHistory) return;
+  if (kpIstHash()) {
+    if (kpStateGeschoben) { kpStateGeschoben = false; try { history.back(); } catch (e) { } }
+    else { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { } }
+  }
+}
+function kpBinden() {
+  const a = $("#kplink");
+  if (a && !a.dataset.kpBound) {
+    a.dataset.kpBound = "1";
+    a.addEventListener("click", ev => {
+      if (ev.defaultPrevented) return;
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button) return;
+      ev.preventDefault();
+      kpVonLink = a;
+      oeffneKontenplan();
+    });
+  }
+  if (kpIstHash()) oeffneKontenplan({ ausHistory: true });
+}
+window.addEventListener("popstate", () => {
+  if (kpIstHash()) oeffneKontenplan({ ausHistory: true });
+  else if (kpOffen) schliesseKontenplan({ ausHistory: true });
+});
+window.addEventListener("keydown", ev => { if (ev.key === "Escape" && kpOffen) { ev.preventDefault(); schliesseKontenplan(); } });
+
 /* Ergebnis des letzten Durchlaufs oben in der Themen-Übersicht */
 function laufEndeHtml() {
   const e = S.laufEnde; if (!e) return "";
@@ -1871,7 +2071,8 @@ function drawAufgabe() {
       ${typeof LZ === "object" && LZ.lehrkraft() ? `<details class="lklsg" id="lklsg"><summary>Lösung anzeigen (Lehrkraft)</summary><div class="loesung">${loesungHtml(a)}</div>${a.erklaerung ? `<div class="erkl"><b>Erklärung:</b> ${esc(a.erklaerung)}</div>` : ""}</details>` : ""}
     </div>
     ${c.rz ? rechenzeileHtml() : ""}
-    ${c.rz && !c.rz.fertig ? "" : `<div class="card" id="buchung"><div style="font-weight:700">${c.rz ? "Schritt 2: Dein Buchungssatz" : "Dein Buchungssatz"}</div>
+    ${c.rz && !c.rz.fertig ? "" : `<div class="card" id="buchung"><div class="buchung-kopf"><div style="font-weight:700">${c.rz ? "Schritt 2: Dein Buchungssatz" : "Dein Buchungssatz"}</div><button type="button" class="linkbtn kpnaben" id="buchungkp">Kontenplan</button></div>
+      ${soGehtsHtml(c)}
       ${seiteHtml("Soll")}${seiteHtml("Haben")}
       <div id="fb"></div>
     </div>`}${typeof KL === "object" && KL.ruheHtml ? KL.ruheHtml(c) : ""}`;
@@ -1922,6 +2123,8 @@ function bindAufgabe() {
   const w = $("#weiter"); if (w) w.onclick = () => { S.idx++; S.idx < S.queue.length ? renderAufgabe() : (S.lauf ? laufAbschluss() : renderAuswertung()); };
   app().querySelectorAll("[data-qs-video]").forEach(b => { b.onclick = ev => { ev.preventDefault(); oeffneKachelVideo(b); }; });
   const lh = $("#lauf-hilfe-btn"); if (lh) lh.onclick = starteHilfeLektion;
+  const bkp = $("#buchungkp"); if (bkp) bkp.onclick = () => { kpVonLink = bkp; oeffneKontenplan(); };
+  soGehtsBinden();
   if (typeof KL === "object") KL.bindAufgabe();
 }
 /* Thema eines Belegs außerhalb eines Themen-Durchlaufs (Live-Klasse, „Falsche nochmal üben“): erstes Thema, das den Beleg enthält */
@@ -2046,12 +2249,37 @@ function tippHtml() {
   return h;
 }
 
+/* So geht’s: nur am ersten Buchungsbeleg, wegklappbar, nur in dieser Sitzung merken (kein Server). */
+let soGehtsZu = false;
+try { soGehtsZu = sessionStorage.getItem("btSoGehtsZu") === "1"; } catch (e) { }
+function soGehtsSichtbar(c) {
+  if (!c || c.qs0 || c.geprueft || S.idx !== 0) return false;
+  if (typeof LZ === "object" && LZ.lehrkraft && LZ.lehrkraft()) return false;
+  return true;
+}
+function soGehtsMerken(zu) {
+  soGehtsZu = !!zu;
+  try { sessionStorage.setItem("btSoGehtsZu", soGehtsZu ? "1" : "0"); } catch (e) { }
+}
+function soGehtsHtml(c) {
+  if (!soGehtsSichtbar(c)) return "";
+  if (soGehtsZu) return `<button type="button" class="sogehts-auf" id="sogehts-auf">So geht’s anzeigen</button>`;
+  return `<div class="sogehts" id="sogehts"><div class="sogehts-kopf"><b>So geht’s</b><button type="button" class="linkbtn" id="sogehts-zu">Einklappen</button></div><p>Lies zuerst den Beleg. Tippe bei Soll und bei Haben auf „Konto wählen“, suche das Konto und dann den Betrag. Wenn beide Seiten fertig sind, tippe auf „Prüfen“.</p></div>`;
+}
+function soGehtsBinden() {
+  const zu = $("#sogehts-zu");
+  if (zu) zu.onclick = () => { soGehtsMerken(true); const box = $("#sogehts"); if (box) box.outerHTML = soGehtsHtml(S.cur); soGehtsBinden(); };
+  const auf = $("#sogehts-auf");
+  if (auf) auf.onclick = () => { soGehtsMerken(false); const box = $("#sogehts-auf"); if (box) box.outerHTML = soGehtsHtml(S.cur); soGehtsBinden(); };
+}
+
 /* ---------- Auswahl-Sheet ---------- */
 function openSheet(seite, i, art) {
   const c = S.cur, r = c.rows[seite][i];
   const sc = seite === "Soll" ? "s" : "h";
   let h = `<div class="grip"></div><h3><span class="${sc}">${seite}</span>, Zeile ${i + 1}: ${art === "konto" ? "Konto wählen" : "Betrag wählen"}</h3>`;
   if (art === "konto") {
+    h += `<button type="button" class="kpblatt" id="sheetkp">Kontenplan anzeigen</button>`;
     h += `<div class="klist">${c.konten.map(k => `<button class="kchip ${r.konto === k ? "cur" : ""}" data-konto="${k}"><span class="nr">${k}</span><span>${esc(KONTO[k])}</span></button>`).join("")}</div>`;
   } else {
     h += `<div class="bgrid">${c.betraege.map(v => `<button class="bchip ${r.betrag != null && cents(r.betrag) === cents(v) ? "cur" : ""}" data-betrag="${v.toFixed(2)}">${eur(v)}</button>`).join("")}</div>`;
@@ -2066,6 +2294,8 @@ function openSheet(seite, i, art) {
     r.betrag = parseFloat(b.dataset.betrag); closeSheet(); drawKeepScroll();
   });
   $("#sheetzu").onclick = closeSheet;
+  const skp = $("#sheetkp");
+  if (skp) skp.onclick = () => { kpVonLink = skp; oeffneKontenplan(); };
 }
 function closeSheet() { $("#sheet").classList.remove("open"); $("#sheetbg").classList.remove("open"); }
 
@@ -3495,7 +3725,7 @@ const FB = (() => {
   return { aktiv, pruefen, lade, zeige, footerHtml, bindFooter, NACH };
 })();
 
-window.BT = { DATA, S, zusatzSymbol, oeffneKachelVideo, schliesseVideo, starteThema, laufPlan, kontenFuer, betraegeFuer, belegHtml, eur, starte, MOT, rzZahl, FB: typeof FB === "object" ? FB : null };
+window.BT = { DATA, S, zusatzSymbol, oeffneKachelVideo, schliesseVideo, starteThema, laufPlan, kontenFuer, betraegeFuer, belegHtml, eur, starte, MOT, rzZahl, FB: typeof FB === "object" ? FB : null, oeffneKontenplan, schliesseKontenplan };
 init();
 
 </script>
