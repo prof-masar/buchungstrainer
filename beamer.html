@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
-<!-- cache-buster ?v=2026120113 -->
+<!-- cache-buster ?v=2026120120 -->
 <title>Buchungstrainer · Präsentationsansicht</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f73'/%3E%3Cpath d='M18 22h28M18 32h20M18 42h24' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -1743,7 +1743,7 @@ body.ls-hub #lehrerstart:has(#ls-ka){overflow:auto}
 #lehrerstart .ls-kw-form input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #lehrerstart .ls-klasse-name{font-size:30px;font-weight:800;margin:2px 0 6px;text-align:center;overflow-wrap:anywhere}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026120113">
+<link rel="stylesheet" href="bf.css?v=2026120120">
 </head>
 <body class="beamer ls-hub bm-am-start">
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -1772,11 +1772,11 @@ body.ls-hub #lehrerstart:has(#ls-ka){overflow:auto}
 <div class="sheet-bg" id="sheetbg"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026120113"></script>
-<script src="bf.js?v=2026120113"></script>
-<script src="startlektion.js?v=2026120113"></script>
-<script src="lizenz-test.js?v=2026120113"></script>
-<script src="klassenwahl.js?v=2026120113"></script>
+<script src="konfig.js?v=2026120120"></script>
+<script src="bf.js?v=2026120120"></script>
+<script src="startlektion.js?v=2026120120"></script>
+<script src="lizenz-test.js?v=2026120120"></script>
+<script src="klassenwahl.js?v=2026120120"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -5128,6 +5128,7 @@ function renderThemenwahl() {
   lsSetHubClass(true);
   S.lehrerScreen = "themen";
   S.bmModus = "mit";
+  lsLiveStundeAbgleichen(S.lsKlasse, S.lehrerModus);   // andere Klasse oder anderer Modus: alte Live-Stunde beenden, unten startet eine neue
   if (!Array.isArray(S.lehrerThemen)) S.lehrerThemen = [];
   const kats = lsThemenKats();
   const zahl = lsGewuenschteZahl();
@@ -5249,6 +5250,7 @@ function lsStarteMitThemen(zahl) {
       starteFest(plan);
       return;
     }
+    lsLiveStundeAbgleichen(S.lsKlasse, S.lehrerModus);   // nie in eine Stunde einer anderen Klasse oder eines anderen Modus hinein starten
     const weiter = () => {
       if (window.LIVE && typeof LIVE.planSetzen === "function") {
         LIVE.planSetzen(plan).then(function () { if (LIVE.direktLos) LIVE.direktLos(); else if (LIVE.oeffnen) LIVE.oeffnen(); });
@@ -5861,6 +5863,23 @@ function lsHubWahlSetzen(id) {
 function lsHubKlasse() { return LS_HUB.status === "ok" ? (LS_HUB.klassen.find(k => k.id === LS_HUB.wahl) || null) : null; }
 /* Vorgewählte Klasse für einen Modus mit Schülergeräten (oder undefined = Klasse im nächsten Schritt wählen) */
 function lsKlasseVorwahl() { const k = lsHubKlasse(); return k ? { id: k.id, name: k.name, hinweis: k.hinweis || "" } : undefined; }
+/* Klassenwechsel: Eine laufende Live-Stunde gehört zu genau einer Klasse und einem Modus. Wählt die Lehrkraft für „Gemeinsam üben“, „Im eigenen Tempo üben“
+   oder die Lernzielkontrolle eine andere Klasse (oder einen anderen Modus), wird die alte Stunde beendet (Server „ende“, Speicher geleert, alte Klasse entbunden)
+   und es startet eine neue Stunde für die gewählte Klasse. Gleiche Klasse und gleicher Modus: die Stunde läuft weiter („Stunde fortsetzen“). */
+function lsLiveModus(m) { return m === "lzk" ? "lzk" : (m === "tempo" ? "tempo" : "live"); }
+function lsLiveStundePasst(sitz, klasse, modus) {
+  if (!sitz || !klasse) return true;
+  if (sitz.klasse && sitz.klasse.id !== klasse.id) return false;
+  return lsLiveModus(sitz.modus) === lsLiveModus(modus);
+}
+/* true = die alte Stunde wurde beendet (die Sitzung ist danach leer) */
+function lsLiveStundeAbgleichen(klasse, modus) {
+  if (!modus || modus === "solo" || !window.LIVE || typeof LIVE.beenden !== "function") return false;
+  const sitz = LIVE.sitzung;
+  if (lsLiveStundePasst(sitz, klasse, modus)) return false;
+  LIVE.beenden();
+  return true;
+}
 /* Freigabe nach Themen (wie die Themen der Schülerversion, qs-NN). null = alle Themen. */
 const LS_STUFE = { einstieg: "Einstieg", kern: "Kern", aufbau: "Aufbau", vertiefung: "Vertiefung" };
 function lsFreigabeText(k) {
@@ -6383,6 +6402,7 @@ function lsStarteLzk(item) {
     if (!plan.length || typeof LIVE !== "object" || typeof LIVE.starten !== "function") return false;
     S.stundeOffen = true;
     S.stundeKlasseId = (typeof LS_KLASSEN === "object" && LS_KLASSEN.aktive() && LS_KLASSEN.aktive().id) || null;
+    if (LIVE.sitzung && typeof LIVE.beenden === "function") LIVE.beenden();   // alte Stunde (auch einer anderen Klasse) sauber beenden
     LIVE.starten({ modus: "lzk", plan, titel: item.titel });
     return true;
   };
@@ -12904,6 +12924,16 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     if (sitz) { try { await post({ aktion: "ende", code: sitz.code }, true); } catch (x) {} stopp(); sitz = null; daten = null; merken(); }
     return lobbyStarten(opts);
   }
+  /* Laufende Live-Stunde sofort lokal lösen (Speicher leer, alte Klasse am Lizenzserver entbunden, Leiste weg) und am Live-Server beenden.
+     Der Server-Aufruf läuft im Hintergrund, die Oberfläche wartet nicht darauf. Dann kann eine neue Stunde für eine andere Klasse starten. */
+  function beenden() {
+    const alt = sitz;
+    if (!alt) return Promise.resolve(false);
+    const fertig = post({ aktion: "ende", code: alt.code }, true).catch(() => { });   // Token wird beim Aufruf gelesen, noch vor dem Leeren von sitz
+    stopp(); sitz = null; daten = null; bekannt = null; fehlerMsg = ""; ansicht = "lobby";
+    ov().hidden = true; setzeLeisteSichtbar(false); merken();
+    return fertig.then(() => true);
+  }
   function uebernehmen(neu) {
     if (!neu || !neu.code) return;
     sitz = neu;
@@ -12913,7 +12943,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     poll();
   }
 
-  global.LIVE = { klassencodeZeigen: zeigeQrGross, klasseNeuBinden, klasseSetzen, oeffnen, direktLos, schliessen, starten, lobbyStarten, neuStarten, planSetzen, stoppen, uebernehmen, fallStat, fallWert, stundeWert, topFehler, fehlerSaetze, fehlerSatz, svgStapel, konfetti, hinweis: toast, get sitzung() { return sitz; }, get daten() { return daten; }, get ansicht() { return ansicht; } };
+  global.LIVE = { klassencodeZeigen: zeigeQrGross, klasseNeuBinden, klasseSetzen, oeffnen, direktLos, schliessen, starten, lobbyStarten, neuStarten, planSetzen, stoppen, beenden, uebernehmen, fallStat, fallWert, stundeWert, topFehler, fehlerSaetze, fehlerSatz, svgStapel, konfetti, hinweis: toast, get sitzung() { return sitz; }, get daten() { return daten; }, get ansicht() { return ansicht; } };
   if (typeof lsTabWaechter === "function") try { lsTabWaechter(); } catch (e) {}
 })(window);
 </script>
