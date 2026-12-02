@@ -661,9 +661,16 @@ def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--paket", type=Path, default=None)
     p.add_argument("--angaben", type=Path, default=ANGABEN_PFAD)
+    p.add_argument("--datenschutz-ueberschreiben", action="store_true",
+                   help="sonst bleibt datenschutz.html (Fassung v7 von Recht) unangetastet")
     args = p.parse_args()
     d = json.loads(args.angaben.read_text(encoding="utf-8"))
+    ds = ROOT / "datenschutz.html"
+    ds_vorher = ds.read_text(encoding="utf-8") if ds.exists() else None
     schreibe_seiten(ROOT, d, "app")
+    if ds_vorher is not None and not args.datenschutz_ueberschreiben:
+        ds.write_text(ds_vorher, encoding="utf-8")
+        print("datenschutz.html bleibt die Fassung v7 von Recht (nicht aus diesem Generator). Überschreiben nur mit --datenschutz-ueberschreiben.")
     if args.paket:
         schreibe_paket(args.paket, d)
     print("geschrieben:", ROOT / "impressum.html", ROOT / "datenschutz.html")
