@@ -111,5 +111,7 @@ window.LS_KW = (function () {
   const hueAntwort = j => j.ok ? Object.assign({ ok: true }, j) : { ok: false, fehler: j.fehler === "aktion" ? "nicht_unterstuetzt" : (j.fehler || "nicht_verfuegbar") };
   const hausuebungSetzen = async (id, h) => hueAntwort(await lehrer("hausuebung", { id, hausuebung: h }));
   const hausuebungErgebnisse = async id => hueAntwort(await lehrer("hausuebung_ergebnisse", { id }));
-  return { angemeldet, klassen, anlegen, klassencode, codeNeu, binden, freigeben, hausuebungSetzen, hausuebungErgebnisse };
+  /* Fortschritt je Geräteplatz (Update 12): Sterne, gelöste Belege, geprüft, richtig, %, letztes Üben. Keine Namen. fehler „nicht_unterstuetzt“: Lizenzserver ohne Update 12. */
+  const fortschritt = async id => hueAntwort(await lehrer("fortschritt", { id }));
+  return { angemeldet, klassen, anlegen, klassencode, codeNeu, binden, freigeben, hausuebungSetzen, hausuebungErgebnisse, fortschritt };
 })();

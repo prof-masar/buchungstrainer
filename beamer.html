@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
-<!-- cache-buster ?v=2026120123 -->
+<!-- cache-buster ?v=2026120202 -->
 <title>Buchungstrainer · Präsentationsansicht</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f73'/%3E%3Cpath d='M18 22h28M18 32h20M18 42h24' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -1469,6 +1469,7 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 #lehrerstart .ls-ka-einh-liste{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
 #lehrerstart .ls-ka-einh-liste .btn{min-height:44px}
 #lehrerstart .ls-ka-hue{background:#f3f0fa}
+#lehrerstart .ls-ka-fort{background:#eef7f0}
 #lehrerstart .ls-ka-frei{background:#fff8ec}
 #lehrerstart .ls-ka-solo{background:#fff}
 #lehrerstart .ls-ka-leer{background:#fff;border:2px dashed #1F4E79;border-radius:18px;padding:18px 24px;margin:12px 0}
@@ -1476,6 +1477,17 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 #lehrerstart .ls-ka-leer p{margin:0 0 12px;font-size:18px;color:#3d4757}
 #lehrerstart .ls-ka-leer .btn{min-height:48px;font-size:18px}
 body.ls-hub #lehrerstart:has(#ls-ka){overflow:auto}
+/* ===== Fortschritt der Klasse (Update 12): nur Summen, keine Tabelle je Gerät ===== */
+#lehrerstart .lsf-karte{background:#fff;border-radius:16px;padding:14px 16px;margin:0 0 16px;box-shadow:0 4px 16px rgba(31,46,64,.08)}
+#lehrerstart .lsf-summe{margin:0 0 8px;font-size:18px;font-weight:600;color:#1d2430}
+#lehrerstart .lsf-kacheln{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+#lehrerstart .lsf-kachel{background:#fff;border:1px solid #d8dee6;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+#lehrerstart .lsf-kachel b{font-size:30px;line-height:1.1;color:#1d2430}
+#lehrerstart .lsf-kachel span{font-size:15px;color:#3c4654}
+#lehrerstart .lsf-hinweise p{margin:4px 0 0}
+@media (max-width:500px){
+  #lehrerstart .lsf-karte{padding:12px 10px}
+}
 #lehrerstart.ls-kh{overflow:auto}
 #lehrerstart .ls-kh-themen{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:4px 16px}
 #lehrerstart .ls-kh-stufe h3{margin:8px 0 4px;font-size:16px}
@@ -1852,7 +1864,7 @@ body.bm-kompakt .buchung-kopf .kpnaben{min-height:36px;padding:2px 4px;font-size
 body.bm-kompakt .bm-neben-satz .bm-actions .btn, body.bm-kompakt .bm-unten .bm-actions .btn{min-height:44px;}
 body.bm-kompakt .bm-oben .bm-belegflaeche{max-width:none;padding:4px;}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026120123">
+<link rel="stylesheet" href="bf.css?v=2026120202">
 </head>
 <body class="beamer ls-hub bm-am-start">
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -1882,11 +1894,11 @@ body.bm-kompakt .bm-oben .bm-belegflaeche{max-width:none;padding:4px;}
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="kpview" id="kpview" hidden role="dialog" aria-modal="true" aria-labelledby="kptitel"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026120123"></script>
-<script src="bf.js?v=2026120123"></script>
-<script src="startlektion.js?v=2026120123"></script>
-<script src="lizenz-test.js?v=2026120123"></script>
-<script src="klassenwahl.js?v=2026120123"></script>
+<script src="konfig.js?v=2026120202"></script>
+<script src="bf.js?v=2026120202"></script>
+<script src="startlektion.js?v=2026120202"></script>
+<script src="lizenz-test.js?v=2026120202"></script>
+<script src="klassenwahl.js?v=2026120202"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -1900,7 +1912,7 @@ const CONFIG = {
   kontenAuswahl: 8,                          // Anzahl Konten-Chips pro Aufgabe (Lösung + Ablenker + weitere)
   falschBetraege: 2,                         // Anzahl zusätzlicher plausibler Falschbeträge (1–2)
   kontenplanPdf: "docs/Kontenplan_Buchungstrainer.pdf", // eigener Kontenplan, Link im Footer
-  klassenLive: { aktiv: !!(window.BT_KONFIG && window.BT_KONFIG.liveServer), server: (window.BT_KONFIG && window.BT_KONFIG.liveServer) || "" }, // LIVE-LEHRERANSICHT: Adresse nur in konfig.js (liveServer). Ohne Adresse: kein Knopf, kein Netzwerk
+  klassenLive: { aktiv: !!(window.BT_KONFIG && window.BT_KONFIG.liveServer), live: !!(window.BT_KONFIG && window.BT_KONFIG.liveServer && window.BT_KONFIG.liveKlasse === true), server: (window.BT_KONFIG && window.BT_KONFIG.liveServer) || "" }, // LIVE-LEHRERANSICHT: Adresse nur in konfig.js (liveServer). Ohne Adresse: kein Knopf, kein Netzwerk
   lizenz: { aktiv: false, pflicht: false, server: "", schluessel: "" }, // Beamer: keine Lizenzprüfung (Adressen stehen in konfig.js)
   // v10: selbst gehostete Erklärvideos (Datei im Repo, kein externer Dienst). Kleines Vorschaubild in der Einheitenkarte (vorEinheit), ohne Beschreibungszeile. Neue Aufnahmen mit fiktiven Firmen.
   erklaervideos: [
@@ -5586,7 +5598,7 @@ function lsStarteMitThemen(zahl) {
    kann später an einen Server mit Lehrer-Login per E-Mail auf profmasar.at
    übertragen werden. Kein Netzwerk in dieser Stufe.
    Schüler werden NICHT der Klasse zugeordnet und nicht gespeichert.
-   In der Live-Klasse gehört, wer über Klassencode/QR mit Nickname verbunden ist,
+   In der Live-Klasse gehört, wer über Klassencode/QR (ohne Namen) verbunden ist,
    nur für diese Einheit dazu (bestehender Ablauf). */
 const LS_KLASSEN_KEY = "buchungstrainer:lehrer-klassen";
 const LS_KLASSEN = (() => {
@@ -6279,7 +6291,7 @@ function lsEinstiegQr(code) {
 
 function lsEinstiegSatz() { return "Mit Klassencode oder QR-Code einsteigen."; }
 function lsGeraeteZahl(k) {
-  const live = (window.LIVE && LIVE.daten && Array.isArray(LIVE.daten.teilnehmer)) ? LIVE.daten.teilnehmer.length : 0;
+  const live = (window.LIVE && LIVE.daten) ? (+LIVE.daten.dabei || 0) : 0;
   return Math.max(live, +((k && k.belegt) || 0));
 }
 function lsGeraeteText(k) { const n = lsGeraeteZahl(k); return n === 1 ? "1 Gerät dabei" : n + " Geräte dabei"; }
@@ -6367,7 +6379,11 @@ function lsKaModiHtml(k) {
       </button>
       <button type="button" class="ls-karte ls-modus ls-ka-hue" id="ls-ka-hue">
         <h2>Hausübung</h2>
-        <p class="ls-erkl">Der Klasse geben und die Rückmeldung ansehen: Sterne je Nr., ohne Namen.</p>
+        <p class="ls-erkl">Der Klasse geben und die Rückmeldung der Klasse ansehen: Prozent und Durchschnitt, ab 5 Geräten.</p>
+      </button>
+      <button type="button" class="ls-karte ls-modus ls-ka-fort" id="ls-ka-fort">
+        <h2>Fortschritt</h2>
+        <p class="ls-erkl">Wie viele Geräte üben und wie viele Sterne, gelöste Belege und % richtig es im Schnitt sind, nur als Summen der Klasse ab 5 Geräten.</p>
       </button>
       <button type="button" class="ls-karte ls-modus ls-ka-frei" id="ls-kl-freigeben">
         <h2>Themen freigeben</h2>
@@ -6422,6 +6438,7 @@ function lsModiBinden() {
   if ($m("ls-gemein")) $m("ls-gemein").onclick = () => geheThemen("live");
   if ($m("ls-tempo")) $m("ls-tempo").onclick = () => geheThemen("tempo");
   if ($m("ls-lzk")) $m("ls-lzk").onclick = () => geheThemen("lzk");
+  if ($m("ls-ka-fort")) $m("ls-ka-fort").onclick = () => { const k = lsHubKlasse(); if (k) lsFortschrittOeffnen({ id: k.id, name: k.name, hinweis: k.hinweis || "" }); };
   if ($m("ls-ka-hue")) $m("ls-ka-hue").onclick = () => { const k = lsHubKlasse(); if (k) lsKlasseHueOeffnen({ id: k.id, name: k.name, hinweis: k.hinweis || "" }); };
   if ($m("ls-ka-plus")) $m("ls-ka-plus").onclick = () => { LS_HUB.form = true; LS_HUB.msg = ""; LS_HUB.bad = false; lsHubNeu("#ls-kl-name"); };
   const cn = $m("ls-ka-code-neu");
@@ -6919,7 +6936,7 @@ function renderEinheit() {
   const klHue = !!(window.LS_KW && LS_KW.angemeldet() && se.klasse && Number.isInteger(+se.klasse.id) && se.hueKlasse !== "nicht_unterstuetzt");
   const hue = `<section class="leb-karte leb-hue" id="leb-hue"><h2>Hausübung</h2>
       <p class="ls-mini-hinweis">Die Hausübung erscheint im Buchungstrainer als eigener Auftrag, getrennt vom freien Üben. Sterne wie beim Üben.
-        ${klHue ? `Gibst du sie der Klasse ${esc(se.klasse.name)}, bekommen sie alle Geräte mit dem Klassencode. Du siehst je Nr. Sterne und richtige Belege, keine Namen. Ergebnisse werden nach 30 Tagen gelöscht.` : ""}
+        ${klHue ? `Gibst du sie der Klasse ${esc(se.klasse.name)}, bekommen sie alle Geräte mit dem Klassencode. Du siehst nur, wie viel Prozent der Klasse sie gemacht haben und den Durchschnitt, erst ab 5 Geräten. Am Server werden nur Summen gespeichert, nichts je Gerät. Die Summen werden nach 30 Tagen gelöscht.` : ""}
         Über Link oder QR-Code wird nichts an dich zurückgemeldet.</p>
       <div class="leb-hue-form"><label for="leb-hue-n">Wie viele Belege?</label><input type="number" id="leb-hue-n" min="1" max="10" step="1" value="${h.n}" inputmode="numeric">
         <fieldset class="leb-hue-themen"><legend>Erlaubte Themen</legend>${alleThemen.map(t => `<label><input type="checkbox" name="leb-hue-thema" value="${esc(t)}"${h.themen.indexOf(t) >= 0 ? " checked" : ""}> ${esc(lebTitel(t))}</label>`).join("")}</fieldset>
@@ -7006,7 +7023,7 @@ function lebHueBeobachten(an, se) {
   }, 30000);
 }
 
-/* Hausübung der Klasse (Lehrer-Modus, Update 8): Stand und Rückmeldung je Geräteplatz, ohne Namen */
+/* Hausübung der Klasse (Lehrer-Modus, Update 12): nur Summen der Klasse (Prozent, Durchschnitt), erst ab 5 Abgaben. Nichts je Platz oder Gerät. */
 function lebHueFehler(f) {
   const m = document.getElementById("leb-hue-msg"); if (!m) return;
   if (f === "nicht_unterstuetzt") { const kh = S.lehrerScreen === "klassen-hue" && S.lsKH; if (kh) { kh.hueKlasse = "nicht_unterstuetzt"; renderKlasseHue(); } else { S.lsEinheit && (S.lsEinheit.hueKlasse = "nicht_unterstuetzt"); renderEinheit(); } const m2 = document.getElementById("leb-hue-msg"); if (m2) { m2.hidden = false; m2.textContent = "Der Lizenzserver kann Hausübungen über den Klassencode noch nicht. Nutze Link oder QR-Code."; } return; }
@@ -7018,17 +7035,18 @@ async function lebHueRueck(se, info) {
   const r = await LS_KW.hausuebungErgebnisse(+se.klasse.id);
   if ((S.lsEinheit !== se && S.lsKH !== se) || !document.getElementById("leb-hue-rueck")) return;
   if (!r.ok) { z.innerHTML = ""; return lebHueFehler(r.fehler); }
-  const h = r.hausuebung, erg = Array.isArray(r.ergebnisse) ? r.ergebnisse : [];
-  const datum = d => { const t = String(d || "").split("-"); return t.length === 3 ? `${+t[2]}.${+t[1]}.` : ""; };
-  const sterne = n => `<span class="leb-hue-sterne" aria-hidden="true">${"★".repeat(n)}${"☆".repeat(3 - n)}</span>`;
+  const h = r.hausuebung, sm = r.summe || {}, min = +r.min || 5;
+  const zahl = sm.zu_wenige === false
+    ? `<p id="leb-hue-zahl"><b>${+sm.prozent} % haben die Hausübung gemacht</b> (${+sm.abgaben} von ${r.geraete || 0} ${r.geraete === 1 ? "Gerät" : "Geräten"})</p>
+       <p id="leb-hue-schnitt">Durchschnitt: <b>${String(sm.schnitt).replace(".", ",")} von ${+h.n} Belegen</b> richtig</p>`
+    : `<p id="leb-hue-zahl" class="ls-mini-hinweis">Noch zu wenige Abgaben. Die Zahlen erscheinen, sobald mindestens ${min} Geräte die Hausübung gemacht haben. So bleibt niemand einzeln erkennbar.</p>`;
   z.innerHTML = !h
     ? `<p class="ls-mini-hinweis" id="leb-hue-keine">Die Klasse ${esc(se.klasse.name)} hat gerade keine Hausübung.</p>`
     : `<h3>Hausübung der Klasse ${esc(se.klasse.name)}</h3>
       ${info ? `<p class="leb-hue-info" role="status">${esc(info)}</p>` : ""}
       <p><b>${h.n} ${h.n === 1 ? "Beleg" : "Belege"}</b> aus ${esc((h.themen || []).map(lebTitel).join(", "))}</p>
-      <p id="leb-hue-zahl">${erg.length} von ${r.geraete || 0} ${r.geraete === 1 ? "Gerät" : "Geräten"} erledigt</p>
-      ${erg.length ? `<ul class="leb-hue-liste" id="leb-hue-liste">${erg.map(x => `<li data-platz="${+x.platz}" data-sterne="${+x.sterne}"><b>Nr. ${+x.platz}:</b> ${sterne(+x.sterne)} <span class="ls-visually-hidden">${+x.sterne} von 3 Sternen,</span> ${+x.richtig} von ${+x.n} richtig <span class="ls-mini-hinweis">${datum(x.am)}</span></li>`).join("")}</ul>` : ""}
-      <p class="ls-mini-hinweis">Nr. ist die feste Nummer des Geräts in der Klasse. Keine Namen. Gezählt wird das beste Ergebnis je Gerät.</p>
+      ${zahl}
+      <p class="ls-mini-hinweis">Keine Ergebnisse je Gerät, keine Liste, wer fehlt. Am Server stehen nur Summen. Sterne und Punkte sieht jede Schülerin und jeder Schüler nur auf dem eigenen Gerät.</p>
       <div class="leb-aktionen"><button type="button" class="btn" id="leb-hue-neu">Aktualisieren</button><button type="button" class="linkbtn" id="leb-hue-weg">Hausübung zurückziehen</button></div>`;
   const nu = document.getElementById("leb-hue-neu"); if (nu) nu.onclick = () => lebHueRueck(se, "");
   const weg = document.getElementById("leb-hue-weg");
@@ -7065,7 +7083,7 @@ function renderKlasseHue() {
       ${klHue ? `<div class="leb-hue-rueck" id="leb-hue-rueck" aria-live="polite"><p class="ls-mini-hinweis">Hausübung der Klasse wird geladen …</p></div>` : ""}
       <h2>Neue Hausübung</h2>
       <p class="ls-mini-hinweis">Die Hausübung erscheint im Buchungstrainer als eigener Auftrag, getrennt vom freien Üben. Sterne wie beim Üben.
-        ${klHue ? `Gibst du sie der Klasse ${esc(se.klasse.name)}, bekommen sie alle Geräte der Klasse. Du siehst je Nr. Sterne und richtige Belege, keine Namen. Eine neue Hausübung ersetzt die alte samt Ergebnissen. Ergebnisse werden nach 30 Tagen gelöscht.` : ""}
+        ${klHue ? `Gibst du sie der Klasse ${esc(se.klasse.name)}, bekommen sie alle Geräte der Klasse. Du siehst nur Prozent der Klasse und Durchschnitt, erst ab 5 Geräten, nichts je Gerät. Eine neue Hausübung ersetzt die alte nicht. Die Summen werden nach 30 Tagen gelöscht.` : ""}
         Über Link oder QR-Code wird nichts an dich zurückgemeldet.</p>
       <div class="leb-hue-form">
         <label for="leb-hue-name">Name</label><input id="leb-hue-name" maxlength="40" value="${esc(se.name)}" autocomplete="off" spellcheck="false">
@@ -7118,6 +7136,78 @@ function renderKlasseHue() {
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(f.value).then(ok, () => { f.select(); t.textContent = "Link markiert. Mit Strg+C kopieren."; });
     else { f.select(); t.textContent = "Link markiert. Mit Strg+C kopieren."; }
   };
+  if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
+}
+
+
+/* ---------- Fortschritt der Geräte (Update 12): Sterne, gelöste Belege, % richtig je Nr. Keine Namen, nur für die Lehrkraft dieser Klasse ---------- */
+let lsFortTimer = 0;
+function lsFortschrittOeffnen(klasse) {
+  S.lsFort = { klasse, daten: null, fehler: "" };
+  S.lehrerScreen = "klassen-fort";
+  renderFortschritt();
+}
+function lsFortBeobachten(an, se) {
+  if (lsFortTimer) { clearInterval(lsFortTimer); lsFortTimer = 0; }
+  if (!an) return;
+  lsFortTimer = setInterval(() => {
+    if (S.lsFort !== se || S.lehrerScreen !== "klassen-fort" || !document.getElementById("lsf-karte")) { clearInterval(lsFortTimer); lsFortTimer = 0; return; }
+    lsFortLaden(se);
+  }, 20000);
+}
+async function lsFortLaden(se) {
+  const r = window.LS_KW ? await LS_KW.fortschritt(+se.klasse.id) : { ok: false, fehler: "nicht_verfuegbar" };
+  if (S.lsFort !== se || !document.getElementById("lsf-karte")) return;
+  if (r.ok && r.summe) { se.daten = { geraete: +r.geraete || 0, min: +r.min || 5, summe: r.summe }; se.bis = r.bis || ""; se.fehler = ""; }
+  else if (r.ok) se.fehler = "Der Lizenzserver liefert den Fortschritt noch in der alten Form. Bitte Update 12 am Lizenzserver einspielen."
+  else se.fehler = r.fehler === "nicht_unterstuetzt" ? "Der Lizenzserver kennt den Fortschritt der Klasse nicht. Bitte Update 12 am Lizenzserver einspielen."
+    : r.fehler === "nicht_verfuegbar" ? "Keine Verbindung zum Lizenzserver. Bitte versuch es gleich noch einmal."
+    : r.fehler === "klasse_unbekannt" ? "Diese Klasse gibt es auf dem Lizenzserver nicht mehr." : "Das hat nicht geklappt. Bitte melde dich auf der Lizenzseite neu an.";
+  lsFortZeichnen(se);
+}
+function lsFortZeichnen(se) {
+  const host = document.getElementById("lsf-karte"); if (!host) return;
+  const max = typeof QS_KACHELN !== "undefined" ? 3 * QS_KACHELN.filter(k => k.typ !== "auswahl").length : 0;
+  let inhalt;
+  if (se.fehler) inhalt = `<p class="ls-fehler" id="lsf-fehler" role="alert">${esc(se.fehler)}</p>`;
+  else if (!se.daten) inhalt = `<p class="ls-mini-hinweis" id="lsf-laden">Fortschritt wird geladen …</p>`;
+  else if (!se.daten.geraete) inhalt = `<p class="ls-mini-hinweis" id="lsf-keine">In der Klasse ${esc(se.klasse.name)} ist noch kein Gerät. Die Schülerinnen und Schüler geben den Klassencode ein.</p>`;
+  else {
+    const d = se.daten, m = d.summe;
+    const bisTxt = (() => { if (!se.bis) return "spätestens am 31.8."; const t = String(se.bis).split("-"); return t.length === 3 ? `spätestens am ${+t[2]}.${+t[1]}.${t[0]}` : "spätestens am 31.8."; })();
+    const zahl = (x, d1) => x === null || x === undefined ? "–" : (d1 ? String(x).replace(".", ",") : String(x));
+    inhalt = m.zu_wenige
+      ? `<p class="lsf-summe" id="lsf-summe">${d.geraete} ${d.geraete === 1 ? "Gerät" : "Geräte"} in der Klasse</p>
+         <p class="ls-mini-hinweis" id="lsf-zuwenige">Noch zu wenige Geräte mit Fortschritt. Zahlen zeige ich erst ab ${d.min} Geräten, damit niemand einzeln erkennbar ist.</p>`
+      : `<p class="lsf-summe" id="lsf-summe">${m.uebend} von ${d.geraete} Geräten haben schon geübt (${m.prozent_uebend} %)</p>
+         <div class="lsf-kacheln" id="lsf-kacheln">
+           <div class="lsf-kachel"><b>${zahl(m.sterne_schnitt, true)}</b><span>Sterne im Schnitt</span></div>
+           <div class="lsf-kachel"><b>${zahl(m.belege_schnitt, true)}</b><span>gelöste Belege im Schnitt</span></div>
+           <div class="lsf-kachel"><b>${m.prozent_richtig === null ? "–" : m.prozent_richtig + " %"}</b><span>richtig</span></div>
+         </div>`;
+    inhalt += `<div class="lsf-hinweise"><p class="ls-mini-hinweis">Nur Summen der Klasse, erst ab ${d.min} Geräten. Keine Nummern, keine Namen, kein Stand je Gerät. Sterne: beste Sterne je Thema, zusammengezählt${max ? ` (höchstens ${max})` : ""}. Gelöste Belege: verschiedene Belege, die ein Gerät richtig gebucht hat.</p>
+      <p class="ls-mini-hinweis">Der Stand kommt, sobald ein Gerät den Buchungstrainer öffnet, und nach dem Üben alle 20 Sekunden. Er wird ${bisTxt} gelöscht, oder sobald die Lizenz früher endet. Verlässt ein Gerät die Klasse oder gibst du die Plätze frei, ist sein Stand sofort weg.</p></div>`;
+  }
+  host.innerHTML = `${inhalt}<div class="leb-aktionen"><button type="button" class="btn" id="lsf-neu">Aktualisieren</button></div>`;
+  const nu = document.getElementById("lsf-neu"); if (nu) nu.onclick = () => lsFortLaden(se);
+}
+function renderFortschritt() {
+  const se = S.lsFort; if (!se) { S.lehrerScreen = "hub"; return renderLehrerHub(); }
+  lebHueBeobachten(false);
+  lsSetHubClass(true);
+  if (typeof bmChromeMitteSetzen === "function") bmChromeMitteSetzen("");
+  app().innerHTML = `<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh">
+    ${lsEinstiegKopfHtml(se.klasse)}
+    <div class="ls-kopf"><h1>Fortschritt</h1><p class="ls-lead">Klasse ${esc(se.klasse.name)}</p>
+      <div class="leb-aktionen"><button type="button" class="btn" id="ls-kf-zurueck">Zurück zur Klasse</button></div></div>
+    <section class="lsf-karte" id="lsf-karte" aria-live="polite"></section>
+  </div>`;
+  document.getElementById("ls-kf-zurueck").onclick = () => { lsFortBeobachten(false); S.lsFort = null; S.lehrerScreen = "hub"; renderLehrerHub(); };
+  if (typeof lsModiBinden === "function") lsModiBinden();
+  lsEinstiegBeobachten(true);
+  lsFortZeichnen(se);
+  lsFortLaden(se);
+  lsFortBeobachten(true, se);
   if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
 }
 
@@ -7292,8 +7382,8 @@ function renderKlassenScreen() {
       <button type="button" class="linkbtn" id="ls-anderes-thema">Anderes Thema</button>
     </div>`;
   const erklG = "Ein Beleg für alle, wird am Beamer gemeinsam gelöst. Die Schüler lösen ihn gleichzeitig auf ihren Geräten. Nach jedem Beleg: Vergleich, Rückmeldung und Statistik.";
-  const erklT = "Jeder macht die Belege der Einheit hintereinander in eigener Geschwindigkeit. Du siehst live pro Nickname den Fortschritt und die Fehlerquote und kannst bei Bedarf einen Beleg für alle am Beamer zeigen.";
-  const erklL = "Digitale Wiederholung: 3 Geschäftsfälle mit Beleg zu einem Thema. Je Fall 3 Punkte (max. 9). Tipp und falscher Versuch kosten 1 Punkt. Keine Musterlösung. Du siehst live den Fortschritt und am Ende die Punkte (x/9) je Nickname.";
+  const erklT = "Jeder macht die Belege der Einheit hintereinander in eigener Geschwindigkeit. Du siehst live nur Summen der Klasse (z. B. „12 von 18 haben Beleg 3 gelöst“) und die häufigsten Fehler, ab 5 Geräten, keine Namen. Bei Bedarf zeigst du einen Beleg für alle am Beamer.";
+  const erklL = "Digitale Wiederholung: 3 Geschäftsfälle mit Beleg zu einem Thema. Je Fall 3 Punkte (max. 9). Tipp und falscher Versuch kosten 1 Punkt. Keine Musterlösung. Du siehst live nur Summen der Klasse und die häufigsten Fehler, ab 5 Geräten. Die Punkte sieht jede Schülerin und jeder Schüler nur auf dem eigenen Gerät.";
   let modi = "";
   if (liveOk && info) {
     modi = `<div class="ls-modi" id="ls-modi">
@@ -7334,7 +7424,7 @@ function renderKlassenScreen() {
       <div class="ls-kopf-zeile">
         <div><span class="ls-kicker">Klasse</span>
           <h1>${esc(klasse.name)}</h1>
-          <p class="ls-hinweis">Schüler werden nicht der Klasse zugeordnet. Sie sind über Klassencode oder QR-Code mit Nickname dabei.</p></div>
+          <p class="ls-hinweis">Schüler werden nicht der Klasse zugeordnet. Sie sind über Klassencode oder QR-Code ohne Namen dabei. Du siehst nur Summen, ab 5 Geräten.</p></div>
         <button type="button" class="linkbtn" id="ls-zur-uebersicht">Zur Übersicht</button>
       </div>
     </div>
@@ -7389,6 +7479,7 @@ renderStart = function () {
   if (sc === "einheit") return renderEinheit();
   if (sc === "einheit-bauen") return renderEinheitBauen();
   if (sc === "klassen-hue") return renderKlasseHue();
+  if (sc === "klassen-fort") return renderFortschritt();
   if (sc === "liste") return renderKlassenListe();
   if (sc === "anlegen") return renderKlasseAnlegen();
   return renderLehrerHub();
@@ -12392,17 +12483,15 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
 <script>
 /* ===== LIVE-LEHRERANSICHT v2 (Variante B, Stufe C) =====
    Die Lehrkraft startet die Live-Stunde in ihrer Klasse (sitzung.php legt sie an, der Lizenzserver bindet sie an die Klasse). Geräte der Klasse
-   sehen sie auf der Startseite und machen mit einem Nickname mit. Die Lehrkraft gibt den Fall vor, der Beamer zeigt ihn groß, die Schüler-Apps
+   sehen sie auf der Startseite und machen automatisch mit, ohne Namen. Die Lehrkraft gibt den Fall vor, der Beamer zeigt ihn groß, die Schüler-Apps
    holen ihn per Polling. klasse.php alle 2,5 s mit ETag/304; Schlüssel nur im Header X-Lk-Token. Netzwerk erst, wenn die Lehrkraft einen Modus startet. */
 (function (global) {
-  const C = (typeof CONFIG === "object" && CONFIG.klassenLive && CONFIG.klassenLive.aktiv && CONFIG.klassenLive.server) ? CONFIG.klassenLive : null;
+  const C = (typeof CONFIG === "object" && CONFIG.klassenLive && CONFIG.klassenLive.live && CONFIG.klassenLive.server) ? CONFIG.klassenLive : null;
   if (!C) { if (typeof lsTabWaechter === "function") try { lsTabWaechter(); } catch (e) {} return; }
   const KEY = "buchungstrainer:live-lehrer", POLL_MS = 2500;
   const FEHLER = { seite: "Konto auf der falschen Seite", konto: "Falsches Konto (Betrag passt)", betrag: "Betrag falsch", vertauscht: "Beträge vertauscht",
     doppelt: "Konto doppelt", falsch: "Konto passt nicht", fehlt: "Zeile fehlt", vorzeichen: "Vorzeichen falsch", bestand: "Bestand statt Unterschied",
     rechnung: "Rechnung falsch", art: "Vermehrung/Verminderung verwechselt", sonst: "Anderer Fehler" };
-  const EMO = ["🦊", "🐻", "🦔", "🐬", "🐧", "🐼", "🦉", "🐢", "🐙", "🦁", "🐯", "🐨", "🐸", "🦄", "🐝", "🦋", "🐳", "🦜", "🐺", "🦒", "🐘", "🦩", "🐿️", "🦦"];
-  const emoji = n => { let h = 0; for (const ch of String(n).toLowerCase()) h = (h * 31 + ch.codePointAt(0)) >>> 0; return EMO[h % EMO.length]; };   // gleich wie in der Schüler-App
   const e = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const srv = p => C.server.replace(/\/+$/, "") + "/" + p;
   let sitz = null, daten = null, timer = null, fehlerMsg = "", ansicht = "lobby", wahlFaelle = [], bekannt = null, statFall = "", lobbyStartPromise = null, lobbyStartFehler = "", fehlerNochmal = null, fehlerNochmalFuer = "";
@@ -12505,36 +12594,30 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     return [];
   }
   /* ---------- Auswertung (Client) ---------- */
-  function zellen(d) { const z = {}; (d.zellen || []).forEach(r => { z[r[0] + "|" + r[1]] = { ok: r[2] === 1, f: r[3] || 0, tipps: r[4] || 0 }; }); return z; }
+  const dabeiN = d => Math.max(0, +((d === undefined ? daten : d) || {}).dabei || 0);
+  function summeFall(d, fall) { return ((d && d.summen) || []).find(x => x.fall === fall) || null; }
+  /* Alles aus Summen (Server liefert sie erst ab 5 Geräten): keine Namen, nichts je Gerät */
   function fallStat(d, fall) {
     const x = { erster: 0, spaeter: 0, offen: 0, von: 0 };
-    if (!d || !fall) return x;
-    (d.zellen || []).forEach(r => { if (r[1] === fall && r[2] === 1) { if (r[3] > 0) x.spaeter++; else x.erster++; } });
-    x.von = Math.max((d.teilnehmer || []).length, x.erster + x.spaeter); x.offen = x.von - x.erster - x.spaeter;
+    if (!d || !fall || d.zu_wenige) return x;
+    const s = summeFall(d, fall);
+    x.von = dabeiN(d);
+    if (s) { x.erster = s.erster; x.spaeter = s.spaeter; }
+    x.offen = x.von - x.erster - x.spaeter;
     return x;
   }
   function topFehler(d, fall, n) {
     const m = {};
-    (d && d.fehler || []).forEach(([f, schritt, art, k]) => { if (f !== fall) return; const key = (schritt === "rechnung" ? "Rechenzeile: " : "") + (FEHLER[art] || art); m[key] = (m[key] || 0) + k; });
+    (d && d.fehler || []).forEach(([f, schritt, art, k, detail]) => { if (f !== fall || detail) return; const key = (schritt === "rechnung" ? "Rechenzeile: " : "") + (FEHLER[art] || art); m[key] = (m[key] || 0) + k; });
     return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, n || 3);
   }
   let loesungFall = "";
   function aktuellerLoesungFall() { return loesungFall || (daten && daten.aktuell) || ""; }
   function fallWert(d, fall) {
     const w = { richtig: 0, teilweise: 0, falsch: 0, offen: 0, von: 0 };
-    if (!d || !fall) return w;
-    const z = zellen(d);
-    const namen = (d.teilnehmer || []).slice();
-    Object.keys(z).forEach(k => { const i = k.lastIndexOf("|"); if (i < 0) return; if (k.slice(i + 1) === fall && !namen.includes(k.slice(0, i))) namen.push(k.slice(0, i)); });
-    namen.forEach(n => {
-      const c = z[n + "|" + fall];
-      if (!c) { w.offen++; return; }
-      if (c.ok && !c.f && !c.tipps) w.richtig++;
-      else if (c.ok) w.teilweise++;
-      else if (c.f || c.tipps) w.falsch++;
-      else w.offen++;
-    });
-    w.von = w.richtig + w.teilweise + w.falsch + w.offen;
+    if (!d || !fall || d.zu_wenige) return w;
+    const x = fallStat(d, fall);
+    w.richtig = x.erster; w.teilweise = x.spaeter; w.offen = x.offen; w.von = x.von;
     return w;
   }
   function stundeWert(d) {
@@ -12572,28 +12655,28 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
   }
   function fehlerSatz(x) {
     const n = x.n;
-    const wer = n === 1 ? "1 Person hat" : n + " haben";
+    const wer = n + (n === 1 ? " Fehlversuch" : " Fehlversuche") + ": ";
     const art = x.art, d = (x.detail || "").trim();
-    if (art === "vertauscht") return wer + " Soll und Haben vertauscht";
-    if (art === "seite") return d ? wer + " " + d + " auf der falschen Seite" : wer + " ein Konto auf der falschen Seite";
-    if (art === "konto") return d ? wer + " ein falsches Konto " + d : wer + " ein falsches Konto gewählt";
-    if (art === "betrag") return d ? wer + " einen falschen Betrag (" + d + ")" : wer + " einen falschen Betrag";
-    if (art === "doppelt") return wer + " ein Konto doppelt gebucht";
-    if (art === "fehlt") return wer + " eine Zeile vergessen";
-    if (art === "vorzeichen") return wer + " das Vorzeichen falsch gesetzt";
-    if (art === "bestand") return wer + " den Bestand statt den Unterschied gebucht";
-    if (art === "rechnung" || x.schritt === "rechnung") return "Rechenzeile: " + wer + " falsch gerechnet";
-    if (art === "art") return wer + " Vermehrung und Verminderung verwechselt";
-    if (art === "falsch") return wer + " ein Konto gewählt, das nicht passt";
-    return wer + " denselben Fehler gemacht";
+    if (art === "vertauscht") return wer + "Soll und Haben vertauscht";
+    if (art === "seite") return wer + (d ? d + " auf der falschen Seite" : "Konto auf der falschen Seite");
+    if (art === "konto") return wer + (d ? "falsches Konto " + d : "falsches Konto gewählt");
+    if (art === "betrag") return wer + (d ? "falscher Betrag (" + d + ")" : "falscher Betrag");
+    if (art === "doppelt") return wer + "Konto doppelt gebucht";
+    if (art === "fehlt") return wer + "Zeile vergessen";
+    if (art === "vorzeichen") return wer + "Vorzeichen falsch gesetzt";
+    if (art === "bestand") return wer + "Bestand statt Unterschied gebucht";
+    if (art === "rechnung" || x.schritt === "rechnung") return "Rechenzeile: " + wer + "falsch gerechnet";
+    if (art === "art") return wer + "Vermehrung und Verminderung verwechselt";
+    if (art === "falsch") return wer + "Konto gewählt, das nicht passt";
+    return wer + "derselbe Fehler";
   }
   function fehlerSaetze(d, fall, n) {
+    const rows = ((d && d.fehler) || []).filter(row => row[0] === fall && row[3]);
     const liste = [];
-    (d && d.fehler || []).forEach(row => {
-      const f = row[0], schritt = row[1], art = row[2], k = row[3], detail = row[4] || "";
-      if (f !== fall || !k) return;
-      liste.push({ art, schritt, n: k, detail });
-    });
+    const rest = {};   // Summe je Fehlerart minus die Zeilen mit Detail = Versuche ohne einzeln sichtbares Detail
+    rows.filter(r => !r[4]).forEach(r => { rest[r[1] + "|" + r[2]] = r[3]; });
+    rows.filter(r => r[4]).forEach(r => { liste.push({ art: r[2], schritt: r[1], n: r[3], detail: r[4] }); const k = r[1] + "|" + r[2]; if (k in rest) rest[k] -= r[3]; });
+    Object.keys(rest).forEach(k => { if (rest[k] > 0) { const [schritt, art] = k.split("|"); liste.push({ art, schritt, n: rest[k], detail: "" }); } });
     liste.sort((a, b) => b.n - a.n);
     return liste.slice(0, n || 5).map(x => Object.assign(x, { satz: fehlerSatz(x) }));
   }
@@ -12717,7 +12800,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
       o.querySelector("#lkzurstart").onclick = () => { schliessen(); if (typeof S === "object") { S.lehrerScreen = "hub"; try { S.cur = null; } catch (x) { } } if (typeof renderStart === "function") renderStart(); };
       return;
     }
-    const tn = (daten && daten.teilnehmer) || [];
+    const tn = dabeiN();
     if (sitz.modus === "lzk" || ansicht === "lzk") return renderLzk(o, tn);
     if (sitz.modus === "tempo" || ansicht === "tempo") return renderTempo(o, tn);
     if (ansicht === "tabelle") return renderTabelle(o, tn);
@@ -12725,10 +12808,9 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     if (ansicht === "stundenstatistik" && daten) return renderStundenStatistik(o);
     o.innerHTML = kopf("Gemeinsam üben", daten ? `${(daten.faelle || []).length} von ${plan().length} Fällen` : "verbinde …", { titelZusatz: sitz.titel, keinKopfCode: true }) + `
       <div class="lk-lobby" id="lklobby">${klassenKarte()}
-        <div><div class="lk-dabei" id="lkdabei">${tn.length === 1 ? "1 Gerät dabei" : `${tn.length} Geräte dabei`}</div>
-          <div class="lk-chips" id="lkchips">${tn.map(n => `<span class="lk-chip ${bekannt && !bekannt.has(n) ? "neu" : ""}"><span class="emo" aria-hidden="true">${emoji(n)}</span>${e(n)}</span>`).join("")}</div>
+        <div><div class="lk-dabei" id="lkdabei">${tn === 1 ? "1 Gerät dabei" : `${tn} Geräte dabei`}</div>
+          <p class="lk-klein" id="lknoname">Ohne Namen. Du siehst später nur Summen der Klasse, ab ${(daten && daten.min) || 5} Geräten.</p>
           <div class="lk-weiter">${weiterKnopf(true)}</div><div class="lk-msg" id="lkmsg">${msgHtml()}</div></div></div>`;
-    bekannt = new Set(tn);
     binden(o);
   }
   function balken(cls, label, k, von) {
@@ -12748,7 +12830,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     const erkl = a && a.erklaerung ? `<div class="lk-erkl"><h3>Erklärung</h3><p>${e(a.erklaerung)}</p></div>` : "";
     const fehlerBox = saetze.length
       ? `<div class="lk-karte lk-fehlerbox" id="lkfehler"><h3>Zum Besprechen</h3><ul>${saetze.map(s => `<li>${e(s.satz)}</li>`).join("")}</ul></div>`
-      : `<div class="lk-karte lk-fehlerbox" id="lkfehler"><h3>Zum Besprechen</h3><p>Bei diesem Fall gab es keine typischen Fehler.</p></div>`;
+      : `<div class="lk-karte lk-fehlerbox" id="lkfehler"><h3>Zum Besprechen</h3><p>${daten && daten.zu_wenige ? `Die Zahlen erscheinen ab ${daten.min || 5} Geräten (jetzt ${dabeiN()}).` : "Bei diesem Fall gab es keine typischen Fehler."}</p></div>`;
     o.innerHTML = kopf(`${nrVon(fall)} · ${fall}`, "Lösung zeigen") + `
       <div class="lk-loes-schirm" id="lkstat">
         <div class="lk-karte lk-loes-links">${beleg}</div>
@@ -12778,24 +12860,29 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     const kopfGesamt = teile.length
       ? `<div class="lk-karte lk-gesamt" id="lkgesamt"><h3>Ganze Stunde</h3>${svgStapel(sum, 480, 28)}${wertLegende(sum)}</div>`
       : `<div class="lk-karte lk-gesamt" id="lkgesamt"><h3>Ganze Stunde</h3><p>Noch keine Ergebnisse.</p></div>`;
-    o.innerHTML = kopf("Statistik", `${((daten && daten.teilnehmer) || []).length} dabei`, { code: sitz.code }) + `
+    o.innerHTML = kopf("Statistik", `${dabeiN()} dabei`, { code: sitz.code }) + `
       <div class="lk-stunde" id="lkstundestat">${kopfGesamt}<div class="lk-karte"><h3>Je Fall</h3>${zeilen}</div></div>
       <div class="lk-msg" id="lkmsg">${msgHtml()}</div>`;
     binden(o);
   }
-  function renderTabelle(o, tn) {
-    const z = zellen(daten || {}), faelle = (daten && daten.faelle) || [];
-    let t = `<div class="lk-leer" id="lkleer"><p class="lk-leer-titel">Noch niemand dabei.</p><p class="lk-leer-text">Die Geräte der Klasse sehen die Stunde auf ihrer Startseite und tippen auf „Mitmachen“.</p></div>`;
-    if (tn.length) {
-      t = `<div class="lk-tabwrap"><table class="lk-tab" id="lktab"><thead><tr><th>Name</th>${faelle.map((f, i) => `<th class="${f === daten.aktuell ? "akt" : ""}" title="${e(f)}">${i + 1}. ${e(f)}</th>`).join("")}<th>geschafft</th></tr></thead><tbody>`
-        + tn.map(n => { let sum = 0; const cells = faelle.map(f => { const c = z[n + "|" + f]; if (!c) return `<td></td>`;
-            if (c.ok) { sum++; return `<td class="ok" title="geschafft${c.f ? ", " + c.f + " Fehlversuch" + (c.f > 1 ? "e" : "") : ""}">✓${c.f ? `<small>${c.f}</small>` : ""}</td>`; }
-            return `<td class="offen" title="${c.f} Fehlversuch${c.f > 1 ? "e" : ""}">✗${c.f > 1 ? c.f : ""}</td>`; }).join("");
-          return `<tr><th>${emoji(n)} ${e(n)}</th>${cells}<td class="sum">${sum} von ${faelle.length}</td></tr>`; }).join("")
-        + `</tbody><tfoot><tr><th>geschafft</th>${faelle.map(f => { const x = fallStat(daten, f); return `<td>${x.erster + x.spaeter} von ${x.von}</td>`; }).join("")}<td></td></tr></tfoot></table></div>
-        <div class="lk-legende">✓ geschafft (kleine Zahl = Fehlversuche davor) · ✗ noch nicht geschafft (Zahl = Fehlversuche) · leer = noch nicht bearbeitet</div>`;
-    }
-    o.innerHTML = kopf("Tabelle", `${tn.length} dabei`, { code: sitz.code, hinweis: "nur für dich, nicht für den Beamer" }) + t + `<div class="lk-msg" id="lkmsg" style="margin:0 22px">${msgHtml()}</div>`;
+  /* Summen je Aufgabe und häufigste Fehler (für „Tabelle“, Eigenes Tempo und Lernzielkontrolle). Nur Summen, ab 5 Geräten, keine Namen. */
+  function summenHtml(faelle) {
+    const d = daten || {}, n = dabeiN();
+    if (!n) return `<div class="lk-leer" id="lkleer"><p class="lk-leer-titel">Noch niemand dabei.</p><p class="lk-leer-text">${klasseOk() ? `Die Geräte der Klasse ${e(sitz.klasse.name)} sehen die Stunde auf ihrer Startseite und machen automatisch mit.` : "Die Live-Stunde ist noch nicht für die Klasse offen."}</p></div>`;
+    if (d.zu_wenige) return `<p class="lk-klein" id="lkwenige">${n} ${n === 1 ? "Gerät" : "Geräte"} dabei. Die Zahlen erscheinen ab ${d.min || 5} Geräten, damit niemand einzeln erkennbar ist.</p>`;
+    const sm = {}; (d.summen || []).forEach(x => { sm[x.fall] = x; });
+    const zeilen = faelle.map((f, i) => {
+      const x = sm[f] || { geschafft: 0, erster: 0, spaeter: 0, tipps: 0 };
+      return `<tr class="${f === d.aktuell ? "an" : ""}"><td>${i + 1}. ${e(f)}</td><td style="white-space:nowrap"><b>${x.geschafft} von ${n}</b></td><td>${x.erster}</td><td>${x.spaeter}</td><td>${n - x.geschafft}</td><td>${x.tipps}</td></tr>`;
+    }).join("");
+    const fehler = faelle.map(f => { const s = fehlerSaetze(d, f, 3); return s.length ? `<li><b>${e(f)}</b><ul>${s.map(x => `<li>${e(x.satz)}</li>`).join("")}</ul></li>` : ""; }).join("");
+    return `<div class="lk-tabwrap"><table class="lk-schueler" id="lksummen"><thead><tr><th>Aufgabe</th><th>Gelöst</th><th title="gelöst beim 1. Versuch">1. Vers.</th><th title="gelöst nach Fehlversuchen">nach Fehl.</th><th>offen</th><th>Tipps</th></tr></thead><tbody>${zeilen}</tbody></table></div>
+      <div class="lk-karte" id="lkhaeufig" style="margin-top:10px"><h3 style="margin-top:0">Häufigste Fehler</h3>${fehler ? `<ul>${fehler}</ul>` : `<p class="lk-klein">Noch keine Fehler gemeldet.</p>`}<p class="lk-klein">Gezählt werden Fehlversuche, nicht Personen. Einzelne Beträge erscheinen erst, wenn sie mindestens 3 Mal vorkamen.</p></div>
+      <p class="lk-klein">Nur Summen der Klasse, keine Namen und keine Einzelergebnisse.</p>`;
+  }
+  function renderTabelle(o, n) {
+    const faelle = (daten && daten.faelle) || [];
+    o.innerHTML = kopf("Tabelle", `${n} dabei`, { code: sitz.code, hinweis: "nur für dich, nicht für den Beamer" }) + summenHtml(faelle) + `<div class="lk-msg" id="lkmsg" style="margin:0 22px">${msgHtml()}</div>`;
     binden(o);
   }
   function klassenKarte() {
@@ -12864,7 +12951,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     const tabTaste = tabelleAusFall
       ? `<button type="button" class="lk-b" id="lkzurueck">Zurück</button>`
       : `<button type="button" class="lk-b" id="lklive">Tabelle</button>`;
-    const dabei = ((daten && daten.teilnehmer) || []).length;
+    const dabei = dabeiN();
     b.innerHTML = `${codeLeisteHtml()}<span class="lkz" id="lkdabei">${dabei === 1 ? "1 Gerät dabei" : dabei + " Geräte dabei"}</span><span class="lkz" id="lkzaehler">${x.erster + x.spaeter} von ${x.von} fertig</span>
       <button type="button" class="lk-b prim" id="lkabschl">Lösung zeigen</button>${tabTaste}`;
     b.querySelector("#lkabschl").onclick = abschliessen;
@@ -12929,13 +13016,12 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
   }
   function weg() { fehlerSetzen("Diese Sitzung gibt es nicht mehr (gelöscht oder älter als 30 Tage)."); stopp(); sitz = null; daten = null; merken(); setzeLeisteSichtbar(false); ov().hidden = false; render(); }
   /* Gespielte Fälle der Stunde (für den Schlusstext und das Klassenprotokoll): Gemeinsam üben = die vorgegebenen Fälle,
-     Eigenes Tempo / Lernzielkontrolle = Fälle, zu denen mindestens ein Gerät etwas gemacht hat. Ohne Daten: nichts zählen. */
+     Eigenes Tempo / Lernzielkontrolle = der Plan, wenn mindestens ein Gerät dabei war. Ohne Daten: nichts zählen. */
   function gespielteFaelle() {
     const d = daten, plan0 = (sitz && sitz.plan) || [];
     if (!d) return [];
     if (sitz && (sitz.modus === "tempo" || sitz.modus === "lzk")) {
-      const aktiv = new Set((d.zellen || []).map(r => r[1]));
-      return plan0.filter(f => aktiv.has(f));
+      return dabeiN(d) > 0 ? plan0.slice() : [];   // Es gibt keine Daten je Gerät mehr: war mindestens ein Gerät dabei, zählt der Plan
     }
     return (d.faelle || []).slice();
   }
@@ -12984,235 +13070,37 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
   function stopp() { clearTimeout(timer); timer = null; }
   document.addEventListener("visibilitychange", () => { if (!document.hidden && sitz) poll(); else stopp(); });
 
-  function quoteTxt(q, erledigt) {
-    if (!erledigt) return "—";
-    if (q == null) return "—";
-    return Math.round(q * 100) + " %";
-  }
-  function tempoZeilen() {
-    return (daten && daten.fortschritt) || [];
-  }
-  function lzkFallStatus(c) { return !c ? "offen" : c.ok ? "richtig" : "falsch"; }
-  function lzkFallWertung(c) {
-    if (!c) return { offen: true, ok: false, punkte: 0, tipps: 0, fehl: 0, txt: "offen", cls: "offen" };
-    const tipps = c.tipps || 0, fehl = c.f || 0;
-    if (!c.ok) return { offen: false, ok: false, punkte: 0, tipps, fehl, txt: "0", cls: "falsch" };
-    const punkte = Math.max(0, 3 - tipps - fehl);
-    const cls = punkte >= 3 ? "richtig" : punkte <= 0 ? "falsch" : "teil";
-    const teile = [];
-    if (tipps) teile.push(tipps + " Tipp" + (tipps > 1 ? "s" : ""));
-    if (fehl) teile.push(fehl + " Fehlversuch" + (fehl > 1 ? "e" : ""));
-    return { offen: false, ok: true, punkte, tipps, fehl, txt: String(punkte), cls, hint: teile.join(", ") };
-  }
-  function lzkMax(faelle) { return 3 * (faelle && faelle.length ? faelle.length : 0); }
-  function lzkPunkte(name, faelle, z) {
-    return faelle.reduce((s, f) => s + lzkFallWertung(z[name + "|" + f]).punkte, 0);
-  }
   function lzkFaelle() {
     if (sitz && sitz.plan && sitz.plan.length) return sitz.plan.slice();
     return ((daten && (daten.reihe || daten.faelle)) || plan()).slice();
   }
-  function renderLzk(o, tn) {
-    const url = schuelerUrl(sitz.code);
+  function renderLzk(o, n) {
     const faelle = lzkFaelle();
-    const z = zellen(daten || {});
-    const offen = !(daten && daten.offen === false);
-    const fort = tempoZeilen();
-    const fertigN = tn.filter(n => { const x = fort.find(p => p.name === n); return x && x.fertig; }).length;
-    const maxP = lzkMax(faelle);
-    let schnittTxt = "—";
-    if (tn.length) {
-      const sum = tn.reduce((s, n) => s + lzkPunkte(n, faelle, z), 0);
-      schnittTxt = (Math.round(sum / tn.length * 10) / 10).toFixed(1).replace(".", ",") + " / " + maxP;
-    }
-    let tabelle = `<p class="lk-klein" id="lkleer">Noch niemand dabei. ${klasseOk() ? `Die Geräte der Klasse ${e(sitz.klasse.name)} sehen die Stunde auf ihrer Startseite und geben einen Nickname ein.` : "Die Live-Stunde ist noch nicht für die Klasse offen."} Je Fall 3 Punkte, Tipp und falscher Versuch kosten 1 Punkt. Keine Musterlösung.</p>`;
-    if (tn.length) {
-      tabelle = `<table class="lk-schueler" id="lklzk-tab"><thead><tr><th>Nickname</th><th>Punkte</th>`
-        + faelle.map((f, i) => `<th title="${e(f)}">Fall ${i + 1}<div class="lk-klein">${e(f)}</div></th>`).join("")
-        + `</tr></thead><tbody>`
-        + tn.map(n => {
-          const pkt = lzkPunkte(n, faelle, z);
-          return `<tr><td>${emoji(n)} ${e(n)}</td><td><b>${pkt}/${maxP}</b></td>`
-            + faelle.map(f => {
-              const w = lzkFallWertung(z[n + "|" + f]);
-              return `<td class="lzk-${w.cls}">${w.txt}${w.hint ? `<div class="lk-klein">${e(w.hint)}</div>` : ""}</td>`;
-            }).join("")
-            + `</tr>`;
-        }).join("")
-        + `</tbody></table>
-        <p class="lk-schnitt" id="lkschnitt">Klassen-Schnitt: <b>${schnittTxt}</b>${tn.length ? ` · ${fertigN} von ${tn.length} fertig` : ""}</p>`;
-    }
-    o.innerHTML = kopf("Lernzielkontrolle", daten ? `${tn.length} dabei` : "verbinde …", { titelZusatz: sitz.titel, keinKopfCode: true, ohneNav: true, endeText: "Auswertung beenden", standText: "Auswertung beendet" }) + `
+    o.innerHTML = kopf("Lernzielkontrolle", daten ? `${n} dabei` : "verbinde …", { titelZusatz: sitz.titel, keinKopfCode: true, ohneNav: true, endeText: "Auswertung beenden", standText: "Auswertung beendet" }) + `
       <div class="lk-tempo lk-lzk" id="lklzk">
         <div>${klassenKarte()}
-          <div class="lk-dl">
-            ${tn.length ? `<button type="button" class="lk-b prim" id="lkcsv">Excel (CSV)</button>
-            <button type="button" class="lk-b" id="lkxlsx">Excel (XLSX)</button>` : ""}
-          </div>
-          <p class="lk-klein">3 Fälle, je 3 Punkte (max. 9). Jeder Tipp und jeder falsche Versuch kostet 1 Punkt, mindestens 0. Keine Musterlösung auf den Schülergeräten. Ergebnisse nur bis zum Ende der Einheit.</p>
+          <p class="lk-klein">Je Fall 3 Punkte. Jeder Tipp und jeder falsche Versuch kostet 1 Punkt, mindestens 0. Keine Musterlösung auf den Schülergeräten. Die Punkte sieht jede Schülerin und jeder Schüler nur auf dem eigenen Gerät. Du siehst nur Summen der Klasse, ab 5 Geräten, ohne Namen.</p>
           <div class="lk-msg" id="lkmsg">${msgHtml()}</div>
         </div>
-        <div><div class="lk-karte" id="lkfortschritt">${tabelle}</div></div>
+        <div><div class="lk-karte" id="lkfortschritt">${summenHtml(faelle)}</div></div>
       </div>`;
     binden(o);
-    const c = o.querySelector("#lkcsv"); if (c && tn.length) c.onclick = tempoCsv;
-    const x = o.querySelector("#lkxlsx"); if (x && tn.length) x.onclick = tempoXlsx;
   }
-  function csvZelle(v) {
-    const s = String(v == null ? "" : v);
-    return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
-  }
-  function tempoZeilenDownload() {
-    if (sitz && (sitz.modus === "lzk" || sitz.lzk)) {
-      const z = zellen(daten || {}), faelle = lzkFaelle(), tn = (daten && daten.teilnehmer) || [];
-      const maxP = lzkMax(faelle);
-      const kopf = ["Nickname", "Punkte"].concat(faelle.map((f, i) => "Fall " + (i + 1) + " (" + f + ")"));
-      const rows = [kopf];
-      tn.forEach(n => {
-        rows.push([n, lzkPunkte(n, faelle, z) + "/" + maxP].concat(faelle.map(f => {
-          const w = lzkFallWertung(z[n + "|" + f]);
-          return w.offen ? "offen" : String(w.punkte) + (w.hint ? " (" + w.hint + ")" : "");
-        })));
-      });
-      if (tn.length) {
-        const sum = tn.reduce((s, n) => s + lzkPunkte(n, faelle, z), 0);
-        const schnitt = (Math.round(sum / tn.length * 10) / 10).toFixed(1).replace(".", ",");
-        rows.push(["Klassen-Schnitt", schnitt + " / " + maxP].concat(faelle.map(() => "")));
-      }
-      return rows;
-    }
-    const z = zellen(daten || {}), faelle = (daten && (daten.reihe || daten.faelle)) || plan(), tn = (daten && daten.teilnehmer) || [];
-    const kopf = ["Nickname", "Beleg", "Status", "Fehlversuche", "Erledigt", "Von", "Fehlerquote"];
-    const rows = [kopf];
-    const fort = {};
-    tempoZeilen().forEach(x => { fort[x.name] = x; });
-    tn.forEach(n => {
-      const f = fort[n] || {};
-      faelle.forEach(fall => {
-        const c = z[n + "|" + fall];
-        const status = !c ? "offen" : c.ok ? "geschafft" : "nicht geschafft";
-        rows.push([n, fall, status, c ? c.f : 0, f.erledigt != null ? f.erledigt : "", f.von != null ? f.von : faelle.length, f.fehlerquote == null ? "" : Math.round(f.fehlerquote * 100) + "%"]);
-      });
-    });
-    return rows;
-  }
-  function dateiDownload(name, blob) {
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  }
-  function tempoCsv() {
-    const rows = tempoZeilenDownload();
-    const csv = "\uFEFF" + rows.map(r => r.map(csvZelle).join(";")).join("\r\n");
-    dateiDownload("ergebnisse-" + (sitz && sitz.code || "klasse") + ".csv", new Blob([csv], { type: "text/csv;charset=utf-8" }));
-  }
-  function xlsxRaw(name, data) { // unkomprimierter ZIP-Eintrag (STORED)
-    const enc = new TextEncoder();
-    const payload = typeof data === "string" ? enc.encode(data) : data;
-    const n = enc.encode(name);
-    const crc = crc32(payload);
-    const sz = payload.length;
-    const loc = new Uint8Array(30 + n.length + sz);
-    const dv = new DataView(loc.buffer);
-    dv.setUint32(0, 0x04034b50, true); dv.setUint16(4, 20, true); dv.setUint16(26, n.length, true);
-    dv.setUint32(14, crc, true); dv.setUint32(18, sz, true); dv.setUint32(22, sz, true);
-    loc.set(n, 30); loc.set(payload, 30 + n.length);
-    const cen = new Uint8Array(46 + n.length);
-    const cv = new DataView(cen.buffer);
-    cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
-    cv.setUint16(28, n.length, true); cv.setUint32(16, crc, true); cv.setUint32(20, sz, true); cv.setUint32(24, sz, true);
-    cen.set(n, 46);
-    return { loc, cen, size: loc.length };
-  }
-  function crc32(u8) {
-    let c = ~0;
-    for (let i = 0; i < u8.length; i++) {
-      c ^= u8[i];
-      for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xedb88320 & -(c & 1));
-    }
-    return (~c) >>> 0;
-  }
-  function tempoXlsx() {
-    const rows = tempoZeilenDownload();
-    const cell = (r, c, v) => `<c r="${String.fromCharCode(65 + c)}${r + 1}" t="inlineStr"><is><t>${e(String(v ?? ""))}</t></is></c>`;
-    const sheet = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>`
-      + rows.map((row, r) => `<row r="${r + 1}">` + row.map((v, c) => cell(r, c, v)).join("") + `</row>`).join("") +
-      `</sheetData></worksheet>`;
-    const types = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>`;
-    const rels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
-    const wb = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Ergebnisse" sheetId="1" r:id="rId1"/></sheets></workbook>`;
-    const wbrels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>`;
-    const parts = [
-      xlsxRaw("[Content_Types].xml", types),
-      xlsxRaw("_rels/.rels", rels),
-      xlsxRaw("xl/workbook.xml", wb),
-      xlsxRaw("xl/_rels/workbook.xml.rels", wbrels),
-      xlsxRaw("xl/worksheets/sheet1.xml", sheet)
-    ];
-    let off = 0;
-    const locs = [], cens = [];
-    parts.forEach(p => { const cen = p.cen; new DataView(cen.buffer).setUint32(42, off, true); locs.push(p.loc); cens.push(cen); off += p.loc.length; });
-    const cenSize = cens.reduce((s, x) => s + x.length, 0);
-    const end = new Uint8Array(22);
-    const ev = new DataView(end.buffer);
-    ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, parts.length, true); ev.setUint16(10, parts.length, true);
-    ev.setUint32(12, cenSize, true); ev.setUint32(16, off, true);
-    dateiDownload("ergebnisse-" + (sitz && sitz.code || "klasse") + ".xlsx", new Blob([...locs, ...cens, end], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
-  }
-  function renderTempo(o, tn) {
-    const url = schuelerUrl(sitz.code);
-    const fort = tempoZeilen();
-    const by = {};
-    fort.forEach(x => { by[x.name] = x; });
+  function renderTempo(o, n) {
     const faelle = (daten && (daten.reihe || daten.faelle)) || plan();
-    const offen = !(daten && daten.offen === false);
-    const detail = sitz.detailName ? (by[sitz.detailName] || { name: sitz.detailName }) : null;
-    const z = zellen(daten || {});
-    let tabelle = `<p class="lk-klein" id="lkleer">Noch niemand dabei. ${klasseOk() ? `Die Geräte der Klasse ${e(sitz.klasse.name)} sehen die Stunde auf ihrer Startseite und geben einen Nickname ein.` : "Die Live-Stunde ist noch nicht für die Klasse offen."} Alle beginnen mit demselben ersten Beleg, danach zufällige Reihenfolge.</p>`;
-    if (tn.length) {
-      tabelle = `<table class="lk-schueler" id="lktempo-tab"><thead><tr><th>Nickname</th><th>Erledigt</th><th>Fehlerquote</th><th>Aktueller Beleg</th></tr></thead><tbody>`
-        + tn.map(n => {
-          const x = by[n] || { erledigt: 0, von: faelle.length, fehlerquote: null, aktuell: "" };
-          const cls = sitz.detailName === n ? " class=\"an\"" : "";
-          return `<tr${cls}><td><button type="button" class="lk-name" data-name="${e(n)}">${emoji(n)} ${e(n)}</button></td><td>${x.erledigt || 0} von ${x.von || faelle.length}</td><td>${quoteTxt(x.fehlerquote, x.erledigt)}</td><td>${x.fertig ? "fertig" : e(x.aktuell || "—")}</td></tr>`;
-        }).join("") + `</tbody></table>`;
-    }
-    let det = `<div class="lk-klein">Klick auf einen Namen zeigt die Belege für die Einzelhilfe.</div>`;
-    if (detail) {
-      const pfad = detail.pfad || faelle;
-      det = `<h3>${emoji(detail.name)} ${e(detail.name)}</h3>
-        <p>${detail.erledigt || 0} von ${detail.von || pfad.length} erledigt · Fehlerquote ${quoteTxt(detail.fehlerquote, detail.erledigt)}</p>
-        <ul class="lk-detail-list">${pfad.map(f => {
-          const c = z[detail.name + "|" + f];
-          const stt = !c ? "offen" : c.ok ? ("geschafft" + (c.f ? `, ${c.f} Fehlversuch${c.f > 1 ? "e" : ""}` : "")) : `${c.f || 1} Fehlversuch${(c.f || 1) > 1 ? "e" : ""}`;
-          return `<li><button type="button" class="lk-b" data-zeige="${e(f)}">${e(f)}</button> ${e(stt)}</li>`;
-        }).join("")}</ul>
-        <p class="lk-klein">Ein Klick auf einen Beleg zeigt ihn für alle am Beamer. Die Schüler arbeiten weiter in ihrem Tempo.</p>`;
-    }
-    o.innerHTML = kopf("Im eigenen Tempo", daten ? `${tn.length} dabei` : "verbinde …", { titelZusatz: sitz.titel, keinKopfCode: true, ohneNav: true, endeText: "Einheit beenden", standText: "Einheit beendet" }) + `
+    o.innerHTML = kopf("Im eigenen Tempo", daten ? `${n} dabei` : "verbinde …", { titelZusatz: sitz.titel, keinKopfCode: true, ohneNav: true, endeText: "Einheit beenden", standText: "Einheit beendet" }) + `
       <div class="lk-tempo" id="lktempo">
         <div>${klassenKarte()}
-          <div class="lk-dl">
-            ${tn.length ? `<button type="button" class="lk-b prim" id="lkcsv">Excel (CSV)</button>
-            <button type="button" class="lk-b" id="lkxlsx">Excel (XLSX)</button>` : ""}
-          </div>
-          <p class="lk-klein">Ergebnisse nur bis zum Ende der Einheit. Bitte vor dem Löschen herunterladen. Keine dauerhaften Schülerdaten, nur Nicknames.</p>
+          <p class="lk-klein">Alle beginnen mit demselben ersten Beleg, danach zufällige Reihenfolge auf dem Gerät. Du siehst nur Summen der Klasse, ab 5 Geräten, keine Namen und keinen Stand je Gerät. Am Server wird nichts je Person gespeichert.</p>
           <div class="lk-msg" id="lkmsg">${msgHtml()}</div>
         </div>
-        <div><div class="lk-karte" id="lkfortschritt">${tabelle}
+        <div><div class="lk-karte" id="lkfortschritt">${summenHtml(faelle)}
             <div class="lk-faelle-wahl" style="margin-top:10px"><span class="lk-klein" style="margin-right:8px">Beleg am Beamer:</span>${faelle.map(f => `<button type="button" class="lk-b" data-zeige="${e(f)}">${e(f)}</button>`).join("") || `<span class="lk-klein">Keine Belege.</span>`}</div>
           </div>
-          <div class="lk-karte" id="lkdetail" style="margin-top:12px">${det}</div>
         </div>
       </div>`;
     binden(o);
-    o.querySelectorAll("[data-name]").forEach(b => { b.onclick = () => { sitz.detailName = b.dataset.name; render(); }; });
     o.querySelectorAll("[data-zeige]").forEach(b => { b.onclick = () => { ansicht = "beamer"; zeigeFall(b.dataset.zeige); }; });
-    const c = o.querySelector("#lkcsv"); if (c && tn.length) c.onclick = tempoCsv;
-    const x = o.querySelector("#lkxlsx"); if (x && tn.length) x.onclick = tempoXlsx;
   }
   async function starten(opts) {
     opts = opts || {};

@@ -10,6 +10,9 @@ window.BT_KONFIG = {
   lizenzSchluessel: "hPIe9Y7wg5qx37fb3G+RdsA+BcdGa4Sx/+KOrFzhvjU=",
   // Live-Klasse und anonymes Feedback (Ordner mit sitzung.php, fall.php, versuch.php, feedback.php, konto.php)
   liveServer: "https://profmasar.at/live",
+  // Live-Klasse (Stunde mit Klassencode, Summen für die Lehrkraft) ABGESCHALTET: false = keine Live-Oberfläche in App und Beamer, kein Verbindungsaufbau.
+  // Der Code bleibt vollständig erhalten. Wieder einschalten: true (und am Live-Server live_aktiv in config.php). Anonymes Feedback und Lehrkraft-Konto laufen unabhängig davon.
+  liveKlasse: false,
   // Seiten und Kontakt (Menü oben und Fuß in index.html, beamer.html, lehrkraft.html; gelesen von bf.js).
   // Relative Adressen = Seiten neben der App. Beim Umzug nur hier ändern.
   impressum: "impressum.html",

@@ -474,7 +474,7 @@ body.vidoffen{overflow:hidden}
 }
 
 
-/* ===== KLASSE-LIVE v2: Klassencode + Nickname (nur mit CONFIG.klassenLive.aktiv); Fall kommt von der Lehrkraft ===== */
+/* ===== KLASSE-LIVE: Klassencode, ohne Namen (nur mit CONFIG.klassenLive.aktiv); Fall kommt von der Lehrkraft ===== */
 .kl{border:1px dashed var(--line);background:#fbfcfd}
 .kl.an{border:1px solid #cfe3d6;background:#f3faf5;font-size:1rem;font-style:normal;font-weight:400;color:var(--text)}
 .kl .klkopf{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700}
@@ -502,7 +502,6 @@ body.vidoffen{overflow:hidden}
 .thf .thfwarn{color:#7a5200;font-size:.84rem;font-weight:400;display:block}
 #app.qs-start .thf{padding:8px 12px;margin-bottom:8px}
 .thf .fgknoepfe{display:flex;gap:4px 14px;flex-wrap:wrap;margin:0}
-.fg-name{margin:0 0 4px;font-size:1.45rem;font-weight:700;line-height:1.2;color:var(--text)}
 .fg-unten{margin:8px 16px 24px;text-align:center}
 .fg-freigabe{margin:10px 0 0;font-size:12px;line-height:1.35;font-weight:400;color:#9aa3af}
 .fg-freigabe .thfwarn{margin-top:4px;font-size:12px}
@@ -760,7 +759,7 @@ body.kpoffen{overflow:hidden;overscroll-behavior:none}
 .sogehts-auf{display:block;width:100%;margin:12px 0 2px;padding:10px 12px;border-radius:10px;border:0;background:var(--accent-soft);color:var(--accent);font-weight:700;text-align:left;min-height:44px}
 .sogehts-auf:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026120123">
+<link rel="stylesheet" href="bf.css?v=2026120202">
 </head>
 <body>
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -772,11 +771,11 @@ body.kpoffen{overflow:hidden;overscroll-behavior:none}
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="kpview" id="kpview" hidden role="dialog" aria-modal="true" aria-labelledby="kptitel"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026120123"></script>
-<script src="bf.js?v=2026120123"></script>
-<script src="bema-gen.js?v=2026120123"></script>
-<script src="startlektion.js?v=2026120123"></script>
-<script src="lizenz-test.js?v=2026120123"></script>
+<script src="konfig.js?v=2026120202"></script>
+<script src="bf.js?v=2026120202"></script>
+<script src="bema-gen.js?v=2026120202"></script>
+<script src="startlektion.js?v=2026120202"></script>
+<script src="lizenz-test.js?v=2026120202"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -793,7 +792,7 @@ const CONFIG = {
   // Server-Adressen und Lizenz-Schlüssel stehen NUR in konfig.js (window.BT_KONFIG). testmodus:true = Testumgebung im Browser (lizenz-test.js), kein Server.
   lizenz: (() => { const K = window.BT_KONFIG || {}, T = K.testmodus ? window.BT_TESTSERVER : null; return { aktiv: !!(T || (K.lizenzServer && K.lizenzSchluessel)), pflicht: false, test: !!T, server: T ? "" : (K.lizenzServer || ""), schluessel: T ? T.schluessel : (K.lizenzSchluessel || "") }; })(),
   klassencode: { aktiv: true, pflicht: false },   // Klassencode der Lehrkraft (8 Zeichen) auf der Startseite: Platz in der Klasse + Themenfreigabe, über den Lizenzserver
-  klassenLive: { aktiv: !!(window.BT_KONFIG && window.BT_KONFIG.liveServer), server: (window.BT_KONFIG && window.BT_KONFIG.liveServer) || "" }, // KLASSE-LIVE: Live-Stunde der eigenen Klasse (kommt über den Klassencode). Ohne Klasse: kein einziger Request.
+  klassenLive: { aktiv: !!(window.BT_KONFIG && window.BT_KONFIG.liveServer), live: !!(window.BT_KONFIG && window.BT_KONFIG.liveServer && window.BT_KONFIG.liveKlasse === true), server: (window.BT_KONFIG && window.BT_KONFIG.liveServer) || "" }, // KLASSE-LIVE: Live-Stunde der eigenen Klasse (kommt über den Klassencode). Ohne Klasse: kein einziger Request.
   // v10: selbst gehostete Erklärvideos (Datei im Repo, kein externer Dienst). Kleines Vorschaubild in der Einheitenkarte (vorEinheit), ohne Beschreibungszeile. Neue Aufnahmen mit fiktiven Firmen.
   erklaervideos: [
     { datei: "videos/erklaervideo_wareneinkauf_fiktiv_v2.mp4", vorschaubild: "videos/erklaervideo_wareneinkauf_fiktiv_v2.jpg", titel: "Wareneinkauf", dauer: "3:09", vorEinheit: 1, einheiten: [1] },
@@ -992,6 +991,25 @@ const LZ = (() => {
     zustand.gesperrt = u.zurueck ? "uhr" : (u.t >= zustand.exp ? "frist" : false);
   }
   let laeuft = null;
+  /* Fortschritt der Klasse: Das Gerät merkt sich LOKAL den zuletzt gesendeten Stand (vier Zahlen und die Klasse) und schickt nur die DIFFERENZ.
+     Der Server zählt sie in eine Klassensumme ein und speichert nichts je Gerät. Verlässt das Gerät die Klasse, zieht es seinen Beitrag wieder ab (weg). */
+  const K_FORT = P_ + "fort-stand";
+  const fortUebt = f => (f.n > 0 || f.b > 0 || f.s > 0) ? 1 : 0;
+  function fortBasis() {
+    try { const o = JSON.parse(ls.get(K_FORT) || "null"); if (o && zustand && o.kl === zustand.kl && [o.s, o.b, o.n, o.r].every(Number.isInteger)) return o; } catch (e) { }
+    return null;
+  }
+  function fortDifferenz(f, b) {
+    const x = b || { s: 0, b: 0, n: 0, r: 0 };
+    return { ds: f.s - x.s, db: f.b - x.b, dn: f.n - x.n, dr: f.r - x.r, du: fortUebt(f) - fortUebt(x), v: b ? 1 : 0 };
+  }
+  async function fortRueckzug() {
+    const bs = fortBasis(), t = ls.get(K_TOK);
+    if (bs && t) {
+      try { await post("/api/refresh.php", { token: t, geraet: geraet(), fort: { ds: -bs.s, db: -bs.b, dn: -bs.n, dr: -bs.r, du: -fortUebt(bs), v: 1, weg: 1 } }); } catch (e) { }
+    }
+    ls.del(K_FORT);
+  }
   /** Check-in beim Server (refresh). gezielt = nach Sperre/Knopf: höchstens 1x pro Minute, sonst 1x pro 30 Min. */
   function checkin(gezielt) {
     if (laeuft) return laeuft;
@@ -1000,11 +1018,27 @@ const LZ = (() => {
     if (Math.abs(Date.now() - letzte) < (gezielt ? 60e3 : 30 * 60e3)) return Promise.resolve(false);
     ls.set(K_CHK, String(Date.now()));
     laeuft = (async () => {
-      const j = await post("/api/refresh.php", { token: t, geraet: geraet() });
+      const daten = { token: t, geraet: geraet() };
+      // Schülergerät einer Klasse: Differenz des Fortschritts zum zuletzt gesendeten Stand; die Lehrkraft sieht nur Summen der Klasse ab 5 Geräten (Datenschutzerklärung 2.6b)
+      let fortAktuell = null, fortKl = null;
+      if (zustand && zustand.kl) {
+        try {
+          const f = MOT.kennzahlen();
+          if (f) {
+            const d = fortDifferenz(f, fortBasis());
+            if (d.ds || d.db || d.dn || d.dr || d.du) { daten.fort = d; fortAktuell = f; fortKl = zustand.kl; }
+          }
+        } catch (e) { }
+      }
+      let j = await post("/api/refresh.php", daten);
+      if (j.ok && daten.fort && j.fort === "neu") {   // Server kennt das Gerät nicht (z. B. Plätze freigegeben, Jahreslöschung): einmal den ganzen Stand senden
+        ls.del(K_FORT); daten.fort = fortDifferenz(fortAktuell, null); j = await post("/api/refresh.php", daten);
+      }
+      if (j.ok && daten.fort && (j.fort === "ok" || j.fort === "basis")) { try { ls.set(K_FORT, JSON.stringify({ kl: fortKl, s: fortAktuell.s, b: fortAktuell.b, n: fortAktuell.n, r: fortAktuell.r })); } catch (e) { } }
       if (j.ok && await annehmen(j.token)) { meldung = null; klasseMelden({ klasse: j.klasse || null }); return true; }
       if (["inaktiv", "abgelaufen", "freigegeben", "ungueltig", "token_ungueltig", "voll", "noch_nicht_gueltig", "testbetrieb"].includes(j.fehler)) {
         const warKlasse = !!(zustand && zustand.kl);
-        ls.del(K_TOK); zustand = null; meldung = warKlasse ? null : { art: "err", text: TEXT[j.fehler] };
+        ls.del(K_TOK); ls.del(K_FORT); zustand = null; meldung = warKlasse ? null : { art: "err", text: TEXT[j.fehler] };
         klasseMelden({ weg: j.fehler });
       }   // Server nicht erreichbar: Token behalten, Frist läuft weiter, keine Fehlermeldung
       return false;
@@ -1072,6 +1106,7 @@ const LZ = (() => {
     meldung = j.ok ? { art: "info", text: TEXT.nicht_verfuegbar } : fehlerMeldung(j.fehler);   // ok ohne gültiges Token = falscher öffentlicher Schlüssel
   }
   async function abmelden(still) {
+    if (zustand && zustand.kl) await fortRueckzug();   // Beitrag zur Klassensumme zurückziehen, solange das Token noch gilt
     const t = ls.get(K_TOK);
     const j = t ? await post("/api/release.php", { token: t, geraet: geraet() }) : { ok: true };
     if (j.ok || ["freigegeben", "token_ungueltig", "ungueltig"].includes(j.fehler)) { ls.del(K_TOK); zustand = null; meldung = still ? null : { art: "ok", text: TEXT.abgemeldet }; return true; }
@@ -1079,6 +1114,7 @@ const LZ = (() => {
   }
   /** Klassencode (8 Zeichen) einlösen: Platz in der Klasse der Lehrkraft. War das Gerät mit einer ANDEREN Lizenz freigeschaltet, wird der alte Platz danach freigegeben. */
   async function klasseBeitreten(code) {
+    if (zustand && zustand.kl) await fortRueckzug();   // wer die Klasse wechselt, zieht seinen Beitrag in der alten Klasse zurück
     const altTok = ls.get(K_TOK), alt = zustand;
     const j = await post("/api/klasse.php", { aktion: "beitreten", code, geraet: geraet() });
     if (j.ok && await annehmen(j.token)) {
@@ -1090,6 +1126,17 @@ const LZ = (() => {
   }
   /** Themen der Klasse neu holen (Check-in). null = gerade erst gefragt, true = ok, false = kein Server/keine Freischaltung. */
   let letzteAkt = 0;
+  /** Nach einem geprüften Beleg: spätestens nach 20 s geht der neue Stand beim nächsten Check-in an die Lehrkraft der Klasse (höchstens ein Aufruf je 20 s). */
+  let fortTimer = 0;
+  function fortschrittMelden(sofort) {
+    if (!zustand || !zustand.kl) return;
+    if (sofort) {
+      if (fortTimer) { clearTimeout(fortTimer); fortTimer = 0; }
+      letzteAkt = 0; klasseAktualisieren(0); return;
+    }
+    if (fortTimer) return;
+    fortTimer = setTimeout(() => { fortTimer = 0; if (zustand && zustand.kl) { letzteAkt = 0; klasseAktualisieren(20000); } }, 20000);
+  }
   function klasseAktualisieren(minMs) {
     if (!ls.get(K_TOK)) return Promise.resolve(false);
     if (Date.now() - letzteAkt < (minMs || 20000)) return Promise.resolve(null);
@@ -1188,17 +1235,17 @@ const LZ = (() => {
       neuZeichnen();
     };
   }
-  /* Lehrer-Modus: Ergebnis der Klassen-Hausübung an die Lehrkraft (api/hausuebung.php). Gesendet: Kennung der Hausübung, Belege, richtige Belege.
-     Der Server ordnet es dem Geräteplatz in der Klasse zu, ohne Namen. */
-  function hausuebungMelden(hue, richtig, n) {
+  /* Lehrer-Modus: Ergebnis der Klassen-Hausübung an den Server (api/hausuebung.php). Gesendet: Kennung der Hausübung, Belege, richtige Belege und
+     „vorher“ (das Ergebnis, das dieses Gerät schon gemeldet hat, sonst -1). Der Server zählt daraus nur Summen der Klasse, nichts je Gerät oder Platz. */
+  function hausuebungMelden(hue, richtig, n, vorher) {
     const t = ls.get(K_TOK); if (!t) return Promise.resolve({ ok: false, fehler: "kein_token" });
-    return post("/api/hausuebung.php", { token: t, geraet: geraet(), hue, richtig, n });
+    return post("/api/hausuebung.php", { token: t, geraet: geraet(), hue, richtig, n, vorher: Number.isInteger(vorher) ? vorher : -1 });
   }
   const bereit = pruefen().then(() => { if (meldung || zustand) neuZeichnen(); });
   window.BT_LZ = { bereit, status: () => (bewerten(), zustand), demoGezaehlt: () => demoListe().length, _verifyJS: verifyJS, _tokenLesen: tokenLesen };
   return { aktiv: true, pflicht: !!C.pflicht, test: !!C.test, html, lernHtml, bind, status: () => zustand, darfBuchen, gebucht, hinweis,
     lehrkraft: () => !!(zustand && zustand.rol === "lehrer" && (bewerten(), !zustand.gesperrt)),
-    klasseBeitreten, klasseAktualisieren, abmelden, datumAT, hausuebungMelden };
+    klasseBeitreten, klasseAktualisieren, fortschrittMelden, abmelden, datumAT, hausuebungMelden };
 })();
 const r2 = x => Math.round(x * 100) / 100;
 const cents = x => Math.round(x * 100);
@@ -1786,7 +1833,7 @@ function renderStart(opt) {
     testHinweisBinden();
     return;
   }
-  const fuss = `<footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""}<br><a href="${esc(CONFIG.kontenplanPdf)}" id="kplink">Kontenplan Buchungstrainer (PDF)</a> · Keine Anmeldung, keine Namen, kein Tracking${CONFIG.fortschrittSpeichern ? " – Fortschritt bleibt nur auf diesem Gerät" : ""}.${MOT.hatFortschritt() || Object.keys(progress).length ? ` <button type="button" class="linkbtn" id="reset">Fortschritt löschen</button>` : ""}${typeof FB === "object" ? FB.footerHtml() : ""}</footer>`;
+  const fuss = `<footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""}<br><a href="${esc(CONFIG.kontenplanPdf)}" id="kplink">Kontenplan Buchungstrainer (PDF)</a> · Keine Anmeldung, keine Namen, kein Tracking${CONFIG.fortschrittSpeichern && !(typeof FG === "object" && FG.stand && FG.stand.cid) ? " – Fortschritt bleibt nur auf diesem Gerät" : ""}.${MOT.hatFortschritt() || Object.keys(progress).length ? ` <button type="button" class="linkbtn" id="reset">Fortschritt löschen</button>` : ""}${typeof FB === "object" ? FB.footerHtml() : ""}</footer>`;
   let h = testHinweis() + laufEndeHtml() + (typeof LZ === "object" && LZ.lernHtml ? LZ.lernHtml() : "") + (typeof FG === "object" ? FG.htmlOben() : "") + (typeof KL === "object" ? KL.htmlOben() : "") + HUE.html() + (typeof FG === "object" ? FG.wahlHtml() : "") + `<div class="qs-kopf">
       <div class="qs-kopf-titel">
         <h2>Was möchtest du üben?</h2>
@@ -2627,7 +2674,8 @@ function renderAuswertung() {
    Die App merkt sich den Auftrag nur auf diesem Gerät (höchstens 5 Aufträge) und zeigt ihn getrennt vom freien Üben.
    Gleiche Regeln wie beim Thema: je Beleg 1 Versuch, Sterne nach sterneFuer(). Gespeichert wird nur das beste Ergebnis. Beim Link wird nichts gesendet.
    Über den Klassencode (Lehrer-Modus): Die Lehrkraft gibt die Hausübung in beamer.html an ihre Klasse, das Gerät bekommt sie beim Abgleich (FG → ausKlasse).
-   Das Ergebnis (richtige Belege von n) geht an den Lizenzserver, die Lehrkraft sieht es je Geräteplatz, ohne Namen. */
+   Das Ergebnis (richtige Belege von n) geht nur als Summe an den Lizenzserver: Die Lehrkraft sieht je Klasse „X % haben die Hausübung gemacht“ und den
+   Durchschnitt, erst ab 5 Abgaben. Eigene Sterne, eigene Punkte und der eigene Platz bleiben auf diesem Gerät. */
 const HUE = (() => {
   const KEY = SKEY + ":hausuebung", MAX = 5, NMAX = 10;
   const ok = x => x && typeof x.id === "string" && (!x.klasse || /^[0-9a-f]{10}$/.test(x.hue || "")) && Number.isInteger(x.n) && x.n >= 1 && x.n <= NMAX && Array.isArray(x.themen) && x.themen.length > 0 && x.themen.every(id => qsKachel(id));
@@ -2673,9 +2721,10 @@ const HUE = (() => {
   }
   function senden(a) {
     a.offen = true; speichern();
-    LZ.hausuebungMelden(a.hue, a.r, a.n).then(j => {
+    const gemeldet = a.r;
+    LZ.hausuebungMelden(a.hue, gemeldet, a.n, Number.isInteger(a.gs) ? a.gs : -1).then(j => {
       const b = finde(a.id); if (!b) return;
-      if (j && j.ok) { b.offen = false; b.gesendet = true; }
+      if (j && j.ok) { b.offen = false; b.gesendet = true; b.gs = gemeldet; }
       else if (j && j.fehler !== "nicht_verfuegbar") b.offen = false;   // Hausübung vorbei oder Gerät nicht mehr in der Klasse: nicht wiederholen
       speichern();
       const st = document.querySelector(`[data-hue="${CSS.escape(a.id)}"] .hue-herkunft`);
@@ -2685,7 +2734,7 @@ const HUE = (() => {
   const hinweis = a => {
     if (!a.klasse) return "Dein Ergebnis bleibt auf diesem Gerät.";
     if (a.offen && !a.gesendet) return "Das Ergebnis wird gesendet, sobald du online bist.";
-    return "Deine Lehrkraft sieht nur Sterne und richtige Belege zu deiner Nr., keinen Namen.";
+    return "Deine Lehrkraft sieht nur, wie viele aus der Klasse die Hausübung gemacht haben und den Durchschnitt, nicht dein Ergebnis.";
   };
   const titel = a => a.titel || "Hausübung";
   const themenText = a => a.themen.map(id => qsKachel(id).titel).join(", ");
@@ -2944,14 +2993,13 @@ const FG = (() => {
     demoGezeichnet = demo();
     if (st) {
       const klasse = st.name ? "Klasse " + esc(st.name) : "Deine Klasse";
-      const nick = (typeof KL === "object" && typeof KL.name === "function" && KL.name()) ? `<p class="fg-name" id="fg-name">Willkommen, ${esc(KL.name())}.</p>` : "";
       let sterne = "";
       if (typeof HUE === "object") {
         const a = (HUE.liste || []).find(x => x.klasse && x.s);
         if (a && a.s && typeof MOT === "object" && MOT.sterneKlein) sterne = `<p class="fg-sterne" id="fg-sterne">${MOT.sterneKlein(a.s, 3)}</p>`;
       }
       const platz = st.platz ? `<span class="fg-platz" id="fg-platz">Nr. ${esc(String(st.platz))}</span>` : "";
-      return `<div class="card thf ok" id="fg"><div class="thfzeile"><div class="thftext">${nick}${sterne}<p class="fg-klasse">${klasse}${platz}</p></div></div>${offen ? formHtml() : msg ? `<div class="thfmsg" id="fgmsg" role="status">${esc(msg)}</div>` : ""}</div>`;
+      return `<div class="card thf ok" id="fg"><div class="thfzeile"><div class="thftext">${sterne}<p class="fg-klasse">${klasse}${platz}</p></div></div>${offen ? formHtml() : msg ? `<div class="thfmsg" id="fgmsg" role="status">${esc(msg)}</div>` : ""}</div>`;
     }
     if (status === "laden") return `<div class="card thf" id="fg"><h2>Deine Klasse</h2><p>Der Klassencode wird geprüft.</p></div>`;
     if (lehrkraftOhneKlasse() && !offen) return msg ? `<div class="card thf" id="fg"><div class="thfmsg" id="fgmsg" role="status">${esc(msg)}</div></div>` : "";
@@ -2968,7 +3016,11 @@ const FG = (() => {
     const wechsel = !wechselOffen
       ? `<p class="fg-wechsel" id="fg-wechsel"><button type="button" class="fg-wechsel-link" id="fgwechsel">Klasse wechseln</button></p>`
       : `<p class="fg-wechsel" id="fg-wechsel"><button type="button" class="fg-wechsel-link" id="fgneu">Anderen Klassencode eingeben</button><span class="fg-wechsel-opt"></span><button type="button" class="fg-wechsel-link" id="fgweg">Klasse verlassen</button></p>`;
-    return `<div class="fg-unten" id="fg-unten">${wechsel}<p class="fg-freigabe" id="fg-freigabe">${was}${bis}${offline}</p></div>`;
+    const sichtTxt = CONFIG.fortschrittSpeichern
+      ? `Deine Lehrkraft sieht nur Summen der ganzen Klasse (ab 5 Geräten), nie deinen einzelnen Fortschritt.${st.platz ? " Dein Platz in der Klasse: Nr. " + esc(String(st.platz)) + "." : ""}`
+      : "";
+    const sicht = sichtTxt ? `<p class="fg-freigabe fg-sicht" id="fg-sicht">${sichtTxt}</p>` : "";
+    return `<div class="fg-unten" id="fg-unten">${wechsel}<p class="fg-freigabe" id="fg-freigabe">${was}${bis}${offline}</p>${sicht}</div>`;
   }
   function nameLoeschen() { if (typeof KL === "object" && typeof KL.nameWeg === "function") KL.nameWeg(); }
   /** Wahl „Von deiner Lehrkraft freigegeben“ / „Frei lernen“ (nur wenn die Lehrkraft etwas freigegeben hat) */
@@ -3006,7 +3058,7 @@ const FG = (() => {
     };
     const weg = document.getElementById("fgweg");
     if (weg) weg.onclick = async () => {
-      if (!confirm("Klasse verlassen? Dein Platz wird frei. Dein Nickname wird auf diesem Gerät gelöscht.")) return;
+      if (!confirm("Klasse verlassen? Dein Platz wird frei und dein Fortschritt wird am Server gelöscht.")) return;
       weg.disabled = true;
       const ok = await LZ.abmelden(true);
       if (ok) { st = null; speichern(); nameLoeschen(); status = ""; msg = "Du hast die Klasse verlassen. Dein Platz ist wieder frei."; msgBad = false; offen = false; wechselOffen = false; }
@@ -3027,24 +3079,26 @@ const FG = (() => {
   return { aktiv: () => !!C, begrenzt, hatFreigabe, wahlHtml, nurBox, blockiert, erlaubt, kacheln, htmlOben, htmlUnten, bind, start, nachfragen, nachfragenMs: NACHFRAGEN_MS, demo, gesperrt, zuKlick, DEMO, get status() { return status; }, get stand() { return st; } };
 })();
 
-/* ---------- KLASSE-LIVE v2: Live-Klasse mit Klassencode und Nickname ----------
-   Den Nickname fragt die App gleich beim Einstieg über Klassencode oder QR-Code (ein kurzer Satz, gespeichert nur auf dem Gerät).
-   Läuft bereits eine Live-Stunde, steigt, wer den Nickname hat, automatisch ein; sonst erscheint dasselbe Formular. Die Lehrkraft gibt den Fall vor:
-   die App fragt alle 3 s fall.php (ETag/304) und öffnet den Fall automatisch. Gesendet wird pro Prüfen nur: Code, Nickname,
-   Teilnahme-Schlüssel, Aufgaben-ID, Schritt, Fehlerart, geschafft. Der Nickname liegt im localStorage ab dem Klasseneinstieg und bleibt für alle Stunden dieser Klasse; gelöscht wird er nur beim Verlassen der Klasse. Er geht nicht mit der Hausübung an den Server. Code der Stunde (intern) und Teilnahme-Schlüssel erst mit der Live-Stunde (bis „Verlassen“ oder Stundenende). */
+/* ---------- KLASSE-LIVE: Live-Klasse über den Klassencode, ohne Namen und ohne Spitznamen ----------
+   Läuft eine Live-Stunde der eigenen Klasse, steigt das Gerät automatisch ein (kein Namensfeld). Die Lehrkraft gibt den Fall vor:
+   die App fragt alle 3 s fall.php (ETag/304) und öffnet den Fall automatisch. Gesendet wird pro Prüfen nur: Code, Teilnahme-Schlüssel (nur zum Prüfen, dass das Gerät
+   beigetreten ist), Aufgaben-ID, Schritt, Fehlerart, geschafft, Zahl früherer Fehlversuche. Der Server zählt daraus nur Summen. Die Lehrkraft sieht Summen
+   (z. B. „12 von 18 haben Aufgabe 3 gelöst“, häufigste Fehler), erst ab 5 Geräten. Reihenfolge, Fortschritt und Punkte im eigenen Tempo und in der
+   Lernzielkontrolle bleiben nur auf diesem Gerät. */
 const KL = (() => {
-  const C = (CONFIG.klassenLive && CONFIG.klassenLive.aktiv && CONFIG.klassenLive.server) ? CONFIG.klassenLive : null;
-  const KEY = "buchungstrainer:klasse", NAME_KEY = "buchungstrainer:klasse-name", POLL_MS = 3000;
+  const C = (CONFIG.klassenLive && CONFIG.klassenLive.live && CONFIG.klassenLive.server) ? CONFIG.klassenLive : null;
+  const KEY = "buchungstrainer:klasse", NAME_KEY = "buchungstrainer:klasse-name", AUS_KEY = "buchungstrainer:klasse-aus", POLL_MS = 3000;
   const ALPH = /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/;
-  let st = null, msg = "", msgBad = false, busy = false, timer = null, eingabe = { name: "" };
-  try { const n = localStorage.getItem(NAME_KEY); if (n) eingabe = { name: n }; } catch (e) { }
+  let st = null, msg = "", msgBad = false, busy = false, timer = null, verlassen = "";
+  try { localStorage.removeItem(NAME_KEY); verlassen = localStorage.getItem(AUS_KEY) || ""; } catch (e) { }   // alter Live-Nickname wird nicht mehr gebraucht: lokal löschen
   let angebot = "";   // interner Code der laufenden Live-Stunde der eigenen Klasse (kommt beim Check-in vom Lizenzserver; wird nie gezeigt oder eingetippt)
   try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) { st = null; }
   if (st && st.status) { try { localStorage.removeItem(KEY); } catch (e) { } st = null; }
-  if (!st || !ALPH.test(st.code || "") || !st.name || !st.t) st = null;
-  const speichern = () => { try { st ? localStorage.setItem(KEY, JSON.stringify(st)) : localStorage.removeItem(KEY); if (st && st.name) localStorage.setItem(NAME_KEY, st.name); } catch (e) { } };
-  const merkeName = n => { try { if (n) localStorage.setItem(NAME_KEY, n); } catch (e) { } };
-  const nameWeg = () => { try { localStorage.removeItem(NAME_KEY); } catch (e) { } eingabe = { name: "" }; };
+  if (!st || !ALPH.test(st.code || "") || !st.t) st = null;
+  if (st && "name" in st) delete st.name;   // Stand von früher: ohne Namen weiter
+  const speichern = () => { try { st ? localStorage.setItem(KEY, JSON.stringify(st)) : localStorage.removeItem(KEY); } catch (e) { } };
+  const merkeName = () => { };   // Es gibt keinen Live-Nickname mehr (Aufrufer aus der Klassenkarte bleiben harmlos)
+  const nameWeg = () => { try { localStorage.removeItem(NAME_KEY); } catch (e) { } };
   const srv = p => C.server.replace(/\/+$/, "") + "/" + p;
   const OPT = { mode: "cors", credentials: "omit", referrerPolicy: "no-referrer" };
   const aktiv = () => !!(C && st && !st.status);
@@ -3054,10 +3108,6 @@ const KL = (() => {
   const imLzk = () => !!(aktiv() && st.modus === "lzk");
   const imTempoArt = () => !!(aktiv() && (st.modus === "tempo" || st.modus === "lzk"));
   const imFall = id => !!(aktiv() && st.fall && st.fall === id && (st.phase === "fall" || st.phase === "abschluss" || st.phase === "tempo"));
-  // Emoji automatisch aus dem Nickname (immer gleich für denselben Nickname, nur Anzeige)
-  const EMO = ["🦊", "🐻", "🦔", "🐬", "🐧", "🐼", "🦉", "🐢", "🐙", "🦁", "🐯", "🐨", "🐸", "🦄", "🐝", "🦋", "🐳", "🦜", "🐺", "🦒", "🐘", "🦩", "🐿️", "🦦"];
-  const emoji = n => { let h = 0; for (const ch of String(n).toLowerCase()) h = (h * 31 + ch.codePointAt(0)) >>> 0; return EMO[h % EMO.length]; };
-  const nameNorm = n => String(n || "").replace(/\s+/g, " ").trim();
   function statHtml(x) {
     if (!x || !x.von) return "";
     const w = n => Math.round(n / x.von * 100);
@@ -3075,47 +3125,64 @@ const KL = (() => {
         : st.modus === "tempo" && st.fertig ? "Du hast alle Belege dieser Einheit geschafft."
         : st.modus === "tempo" ? (`Im eigenen Tempo` + (st.von ? `: Beleg ${st.pos || 1} von ${st.von}` : "") + ".")
         : st.phase === "fall" ? "Die Lehrkraft hat einen Fall verteilt." : st.phase === "abschluss" ? "Fall beendet. Warte auf den nächsten Fall." : "Warte auf den ersten Fall der Lehrkraft …";
-      return `<div class="card kl an" id="kl" data-code="${esc(st.code)}"><div class="klkopf"><span class="klemo" aria-hidden="true">${emoji(st.name)}</span><span>${esc(st.name)} · Live-Stunde</span>
+      return `<div class="card kl an" id="kl" data-code="${esc(st.code)}"><div class="klkopf"><span>Live-Stunde</span>
         <button type="button" class="linkbtn" id="klweg" style="margin-left:auto">Verlassen</button></div>
-        <div class="klhinweis" id="klstatus">${t}</div>${aktiv() && st.modus === "lzk" && st.fertig ? lzkSterneHtml() : ""}${aktiv() && st.phase === "abschluss" ? statHtml(st.stat) : ""}
+        <div class="klhinweis" id="klstatus">${t}</div><div class="klhinweis small" id="klanonym">Deine Lehrkraft sieht nur Summen der Klasse (ab 5 Geräten), keinen Namen.</div>${aktiv() && st.modus === "lzk" && st.fertig ? lzkSterneHtml() : ""}${aktiv() && st.phase === "abschluss" ? statHtml(st.stat) : ""}
         ${aktiv() && st.phase === "fall" && hatFall(st.fall) ? `<div class="row-btns" style="margin-top:8px"><button type="button" class="btn primary" id="klzumfall">Zum aktuellen Fall</button></div>` : ""}</div>`;
     }
-    const name = nameNorm(eingabe.name);
-    const inKlasse = !!(typeof FG === "object" && FG.stand);
-    if (name || !(angebot || inKlasse)) return "";
-    return `<div class="card kl an" id="kl"><div class="klkopf">Wie sollen wir dich nennen?</div>
-      <div class="klhinweis">Denk dir einen Nickname aus. Den sieht deine Lehrkraft, wenn ihr gemeinsam übt.</div>
-      <form class="klzeile" id="klform" autocomplete="off">
-        <label>Dein Nickname<input id="klname" maxlength="20" value="${esc(eingabe.name)}" spellcheck="false" placeholder="z. B. Turbo-Tom"></label>
-        <button class="btn primary" id="klok" type="submit" ${busy ? "disabled" : ""}>Weiter</button></form>
-      <div class="klmsg ${msgBad ? "bad" : ""}" id="klmsg" role="status">${esc(msg)}</div></div>`;
+    if (!msg) return "";
+    return `<div class="card kl an" id="kl"><div class="klkopf">Live-Stunde</div><div class="klmsg ${msgBad ? "bad" : ""}" id="klmsg" role="status">${esc(msg)}</div></div>`;
   }
   /* Angebot der Live-Stunde: kommt nur über die Klasse (Check-in beim Lizenzserver). Einen Live-Code zum Eintippen gibt es nicht. */
   function setzeAngebot(code) {
     if (!C) return;
     angebot = ALPH.test(code || "") ? code : "";
-    if (angebot && st && st.code !== angebot) { if (st.name && !eingabe.name) eingabe = { name: st.name }; st = null; clearTimeout(timer); speichern(); }   // neue Stunde: mit bekanntem Nickname automatisch beitreten
+    if (angebot && st && st.code !== angebot) { st = null; clearTimeout(timer); speichern(); }   // neue Stunde: automatisch beitreten (ohne Namen)
     if (!angebot) msg = "";
-    const name = nameNorm(eingabe.name);
-    if (angebot && !st && !busy && name) { merkeName(name); beitreten(angebot, name); }
+    if (angebot && !st && !busy && verlassen !== angebot) beitreten(angebot);
   }
   function htmlUnten() { return ""; }
-  async function beitreten(code, name) {
-    busy = true; msg = "Einen Moment …"; msgBad = false; eingabe = { name }; renderStart();
+  async function beitreten(code) {
+    busy = true; msg = ""; msgBad = false;
     try {
-      const r = await fetch(srv("sitzung.php"), { ...OPT, method: "POST", cache: "no-store", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify({ aktion: "beitreten", code, name }) });
+      const r = await fetch(srv("sitzung.php"), { ...OPT, method: "POST", cache: "no-store", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify({ aktion: "beitreten", code }) });
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.ok) {
-        st = { code, name: j.name, t: j.t, fall: j.fall || "", phase: j.phase || "", stand: -1, status: "", modus: j.modus || "live", pos: j.pos || 0, von: j.von || 0, erledigt: j.erledigt || 0, fertig: !!j.fertig };
+        st = { code, t: j.t, fall: j.fall || "", phase: j.phase || "", stand: -1, status: "", modus: j.modus || "live" };
+        if (st.modus === "tempo" || st.modus === "lzk") { st.versuche = j.versuche === 1 ? 1 : 0; st.reihe = Array.isArray(j.reihe) ? j.reihe.filter(f => typeof f === "string") : []; tempoRechnen(); }
         angebot = ""; msg = ""; speichern(); busy = false;
         if (st.fall && hatFall(st.fall) && (st.phase === "fall" || st.phase === "tempo" || st.modus === "tempo" || st.modus === "lzk")) { renderStart(); starte([st.fall]); poll(); return; }
         renderStart(); poll(); return;
       }
       msgBad = true;
-      msg = r.status === 409 ? `„${name}“ ist in dieser Klasse schon vergeben. Bitte wähle einen anderen Nickname.` : r.status === 404 ? "Diese Live-Stunde gibt es nicht mehr."
-        : r.status === 410 ? "Diese Stunde ist schon beendet." : j.grund === "name_ungueltig" ? "Dieser Nickname geht leider nicht (1 bis 20 Zeichen)." : "Das hat nicht geklappt. Du kannst trotzdem normal üben.";
+      msg = r.status === 404 ? "Diese Live-Stunde gibt es nicht mehr." : r.status === 410 ? "Diese Stunde ist schon beendet." : r.status === 429 ? "Diese Live-Stunde ist voll." : "Das hat nicht geklappt. Du kannst trotzdem normal üben.";
     } catch (e) { msgBad = true; msg = "Keine Verbindung zum Server. Du kannst trotzdem normal üben."; }
     busy = false; renderStart();
+  }
+  /* Eigenes Tempo / Lernzielkontrolle: Reihenfolge (erster Beleg für alle gleich, Rest zufällig), Stand und Fortschritt rechnet das Gerät selbst aus dem, was es erledigt hat.
+     Der Server kennt nur die Reihe der Lehrkraft. */
+  function neuerPfad(reihe) {
+    const rest = reihe.slice(1);
+    const zufall = n => { try { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; } catch (e) { return Math.floor(Math.random() * n); } };
+    for (let i = rest.length - 1; i > 0; i--) { const j = zufall(i + 1); [rest[i], rest[j]] = [rest[j], rest[i]]; }
+    return reihe.length ? [reihe[0], ...rest] : [];
+  }
+  function tempoRechnen() {
+    const reihe = Array.isArray(st.reihe) ? st.reihe : [], key = reihe.join(",");
+    if (!reihe.length) { st.pfad = []; st.pfadKey = ""; st.fall = ""; st.pos = 0; st.von = 0; st.erledigt = 0; st.fertig = false; return; }
+    if (!Array.isArray(st.pfad) || st.pfadKey !== key || st.pfad.length !== reihe.length) { st.pfad = neuerPfad(reihe); st.pfadKey = key; }
+    const ft = st.ft || {}, ein = st.versuche === 1;
+    let erledigt = 0, aktuell = "", fertig = true;
+    for (const f of st.pfad) {
+      const x = ft[f] || {};
+      if (x.ok || (ein && x.b > 0)) { erledigt++; continue; }
+      if (!aktuell) aktuell = f;
+      fertig = false;
+    }
+    const von = st.pfad.length;
+    st.von = von; st.erledigt = erledigt; st.fertig = fertig;
+    st.pos = fertig ? von : st.pfad.indexOf(aktuell) + 1;
+    st.fall = fertig ? "" : aktuell;
   }
   /* Polling: aktueller Fall + Phase. cache:"no-cache" -> Browser fragt mit If-None-Match, Server antwortet 304 */
   async function poll() {
@@ -3142,7 +3209,7 @@ const KL = (() => {
           return;
         }
       }
-      r = await fetch(srv("fall.php"), { ...OPT, method: "POST", cache: "no-store", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify({ c: st.code, n: st.name, t: st.t }) });
+      r = await fetch(srv("fall.php"), { ...OPT, method: "POST", cache: "no-store", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify({ c: st.code, t: st.t }) });
       if (r.status === 404 || r.status === 403) { stundeVorbei(); return; }
       j = await r.json();
       if (j && j.ok) {
@@ -3150,8 +3217,9 @@ const KL = (() => {
         const prev = st.fall, prevPhase = st.phase, prevFertig = st.fertig;
         st.modus = j.modus === "lzk" ? "lzk" : "tempo";
         st.versuche = j.versuche === 1 ? 1 : 0;   // Lehrer-Modus (Server mit Spalte versuche): 1 = ein Versuch je Beleg, danach Lösung und weiter
-        st.fall = j.fall || ""; st.phase = j.phase || "tempo"; st.stand = j.stand;
-        st.pos = j.pos || 0; st.von = j.von || 0; st.erledigt = j.erledigt || 0; st.fertig = !!j.fertig; st.stat = null; speichern();
+        st.reihe = Array.isArray(j.reihe) ? j.reihe.filter(f => typeof f === "string") : []; st.phase = j.phase || "tempo"; st.stand = j.stand;
+        tempoRechnen(); st.stat = null; speichern();   // Stand und nächster Beleg kommen vom Gerät, nicht vom Server
+        j.fall = st.fall;
         const neuerFall = !st.fertig && j.fall && (j.fall !== prev || !($("#aufgabe") && S.cur && S.cur.a.id === j.fall));
         // 1 Versuch je Beleg: nach falscher Buchung bleibt der Beleg stehen (Lösung bzw. Ergebnis ansehen), „Weiter“ holt den nächsten
         const loesungAnsehen = st.versuche === 1 && !st.fertig && j.fall && j.fall !== prev && S.cur && S.cur.a.id === prev && S.cur.geprueft && !S.cur.ok && $("#aufgabe") && hatFall(j.fall);
@@ -3167,20 +3235,7 @@ const KL = (() => {
   document.addEventListener("visibilitychange", () => { if (!document.hidden && aktiv()) poll(); });
   function bind() {
     if (!C) return;
-    const f = $("#klform");
-    if (f) {
-      const nfeld = $("#klname"); if (nfeld && !nameNorm(nfeld.value)) try { nfeld.focus(); } catch (e) { }
-      f.onsubmit = ev => {
-        ev.preventDefault();
-        const name = nameNorm($("#klname").value);
-        const fehler = t => { msg = t; msgBad = true; $("#klmsg").textContent = t; $("#klmsg").className = "klmsg bad"; };
-        if (!name || [...name].length > 20) return fehler("Bitte einen Nickname mit 1 bis 20 Zeichen eingeben.");
-        merkeName(name); eingabe = { name }; msg = ""; msgBad = false;
-        if (angebot) beitreten(angebot, name);
-        else renderStart();
-      };
-    }
-    const w = $("#klweg"); if (w) w.onclick = () => { st = null; clearTimeout(timer); speichern(); renderStart(); };
+    const w = $("#klweg"); if (w) w.onclick = () => { verlassen = st ? st.code : ""; try { verlassen ? localStorage.setItem(AUS_KEY, verlassen) : localStorage.removeItem(AUS_KEY); } catch (e) { } st = null; clearTimeout(timer); speichern(); renderStart(); };
     const zf = $("#klzumfall"); if (zf) zf.onclick = () => { if (hatFall(st.fall)) starte([st.fall]); };
     if (aktiv() && !timer) poll();
   }
@@ -3193,7 +3248,16 @@ const KL = (() => {
       x.v++; if (x.v === 1 && ok) x.ok = true;
       speichern();
     }
-    const body = JSON.stringify({ c: st.code, n: st.name, t: st.t, f: fall, s: schritt, e: schritt === "tipp" ? "" : (ok ? "" : (fehler || "sonst")), g: schritt === "tipp" ? 0 : (ok ? 1 : 0), d: (!ok && schritt === "buchung" && detail) ? String(detail).slice(0, 80) : "" });
+    st.ft = st.ft && typeof st.ft === "object" ? st.ft : {}; st.fe = st.fe && typeof st.fe === "object" ? st.fe : {};
+    const x = st.ft[fall] = st.ft[fall] || { ok: false, f: 0, b: 0 };
+    const frueher = x.f;   // Fehlversuche dieses Geräts in diesem Fall bisher (nur auf dem Gerät, der Server bekommt nur die Zahl für „beim 1. Mal“)
+    const ekey = fall + "|" + (ok ? "" : (fehler || "sonst")) + "|" + ((!ok && schritt === "buchung" && detail) ? String(detail).slice(0, 80) : "");
+    const eigene = schritt === "buchung" && !ok ? (st.fe[ekey] || 0) : 0;
+    if (schritt === "buchung") { x.b++; if (ok) x.ok = true; }
+    if (!ok && schritt !== "tipp") x.f++;
+    if (schritt === "buchung" && !ok) st.fe[ekey] = eigene + 1;
+    speichern();
+    const body = JSON.stringify({ c: st.code, t: st.t, v: ok ? frueher : 0, f: fall, s: schritt, e: schritt === "tipp" ? "" : (ok ? "" : (fehler || "sonst")), g: schritt === "tipp" ? 0 : (ok ? 1 : 0), d: (!ok && schritt === "buchung" && detail) ? String(detail).slice(0, 80) : "" });
     try {
       fetch(srv("versuch.php"), { ...OPT, method: "POST", cache: "no-store", keepalive: true, headers: { "Content-Type": "text/plain;charset=UTF-8" }, body })
         .then(r => {
@@ -3202,7 +3266,7 @@ const KL = (() => {
           else if (r.status === 409) poll();
           else if ((r.status === 204 || r.status === 200) && (st.modus === "tempo" || st.modus === "lzk") && ok && schritt === "buchung") setTimeout(() => poll(), 400);
           if (r.status === 200 && !ok && schritt === "buchung") {
-            return r.json().then(j => { if (j && typeof j.andere === "number" && typeof setzeAndere === "function") setzeAndere(j.andere); }).catch(() => {});
+            return r.json().then(j => { if (j && typeof j.andere === "number" && typeof setzeAndere === "function") setzeAndere(Math.max(0, j.andere - eigene)); }).catch(() => {});
           }
         })
         .catch(() => { });
@@ -3233,7 +3297,7 @@ const KL = (() => {
     try {
       const r = await fetch(srv("fall.php?code=" + encodeURIComponent(st.code) + "&zahl=1"), { ...OPT, method: "GET", cache: "no-store" });
       const j = await r.json();
-      if (j && j.ok && j.fall === c.a.id && S.cur === c) { c.klZahl = { g: j.geschafft, v: j.von }; drawKeepScroll(); }
+      if (j && j.ok && !j.zu_wenige && j.fall === c.a.id && S.cur === c) { c.klZahl = { g: j.geschafft, v: j.von }; drawKeepScroll(); }
     } catch (e) { }
   }
   const zahlHtml = c => c && c.klZahl && imFall(c.a.id) ? `<div class="klzahl" id="klzahl">${c.klZahl.g} von ${c.klZahl.v} ${c.klZahl.v === 1 ? "hat" : "haben"} diesen Fall schon geschafft.</div>` : "";
@@ -3405,7 +3469,7 @@ const KL = (() => {
     return `<div class="klhinweis" id="kl-lzk-hinweis">Lernzielkontrolle: je Fall 3 Punkte. Jeder Tipp und jeder falsche Versuch kostet 1 Punkt (mindestens 0). Keine Musterlösung.</div>`;
   }
   function pillText() { return imLzk() && st.von ? (`Fall ${st.pos || 1} von ${st.von}`) : (imTempo() && st.von ? (`Beleg ${st.pos || 1} von ${st.von}`) : ""); }
-  return { htmlOben, htmlUnten, ruheHtml, lzkErgebnis, bind, versuch, fehlerart, fehlerDetail, tippZahl, zahlHtml, sticky, bindAufgabe, versteckeLoesung, feedbackHtmlLzk, lzkPunkteFall, lzkBanner, endeHtml, imFall, imTempo, imLzk, imTempoArt, pillText, aktiv, emoji, angebot: () => angebot, setzeAngebot, merkeName, nameWeg, name: () => nameNorm(eingabe.name), get stand() { return st; } };
+  return { htmlOben, htmlUnten, ruheHtml, lzkErgebnis, bind, versuch, fehlerart, fehlerDetail, tippZahl, zahlHtml, sticky, bindAufgabe, versteckeLoesung, feedbackHtmlLzk, lzkPunkteFall, lzkBanner, endeHtml, imFall, imTempo, imLzk, imTempoArt, pillText, aktiv, angebot: () => angebot, setzeAngebot, merkeName, nameWeg, name: () => "", get stand() { return st; } };
 })();
 
 /* ---------- Motivation: Sterne, Rang, Abzeichen, Tagesziel, Ergebnis-Karte (nur lokal auf diesem Gerät, kein Tracking) ---------- */
@@ -3415,7 +3479,7 @@ const MOT = (() => {
   const heute = () => tagVon(Date.now());
   const tageZwischen = (a, b) => { const u = s => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); }; return Math.round((u(b) - u(a)) / 864e5); };
   const datumAT = s => { const [y, m, d] = s.split("-"); return `${d}.${m}.${y}`; };
-  const leer = () => ({ v: 1, punkte: {}, einheiten: {}, teil: {}, besteSerie: 0, tag: { datum: "", richtig: 0 }, ziel: { letzter: "", folge: 0, beste: 0 } });
+  const leer = () => ({ v: 1, punkte: {}, einheiten: {}, teil: {}, pruef: { n: 0, r: 0 }, besteSerie: 0, tag: { datum: "", richtig: 0 }, ziel: { letzter: "", folge: 0, beste: 0 } });
   function laden() {
     let m = null;
     try { m = CONFIG.fortschrittSpeichern ? JSON.parse(localStorage.getItem(KEY)) : null; } catch (e) { m = null; }
@@ -3426,11 +3490,13 @@ const MOT = (() => {
       M = m; speichern();
     }
     const d = leer(); Object.keys(d).forEach(k => { if (m[k] == null || typeof m[k] !== typeof d[k]) m[k] = d[k]; });
+    const pn = Number.isInteger(m.pruef.n) && m.pruef.n >= 0 ? m.pruef.n : 0, pr = Number.isInteger(m.pruef.r) && m.pruef.r >= 0 ? Math.min(m.pruef.r, pn) : 0;
+    m.pruef = { n: pn, r: pr };   // geprüfte Belege und davon richtige (für „% richtig“)
     return m;
   }
   // Gespeichert wird nur der Lernstand (Punkte je Aufgabe; Sterne je Thema unter eigenem Schlüssel, siehe unten). Beste Serie, Tagesziel und Ziel-Folge gelten nur bis zum Schließen
   // (§ 165 Abs 3 TKG 2021: im Gerät nur, was für die gewünschte App unbedingt nötig ist).
-  function speichern() { if (!CONFIG.fortschrittSpeichern) return; try { localStorage.setItem(KEY, JSON.stringify({ v: M.v, punkte: M.punkte, einheiten: M.einheiten, teil: M.teil || {} })); } catch (e) { } }
+  function speichern() { if (!CONFIG.fortschrittSpeichern) return; try { localStorage.setItem(KEY, JSON.stringify({ v: M.v, punkte: M.punkte, einheiten: M.einheiten, teil: M.teil || {}, pruef: M.pruef })); } catch (e) { } }
   let M = null; M = laden();
 
   /* ½ Punkt nur wegen Vorratskonto 13xx statt Aufwand zählt nicht als richtig (M.teil). */
@@ -3488,6 +3554,7 @@ const MOT = (() => {
   /* nach jeder geprüften Buchung */
   function buchung(id, ok, tipps, serie, teil) {
     let zielNeu = false;
+    M.pruef.n++; if (ok) M.pruef.r++;
     const schonRichtig = istRichtig(id);
     if (ok) {
       const pk = tipps ? 0.5 : 1;
@@ -3507,7 +3574,14 @@ const MOT = (() => {
     }
     M.besteSerie = Math.max(M.besteSerie || 0, serie || 0);
     speichern();
+    if (typeof LZ === "object" && LZ.fortschrittMelden) LZ.fortschrittMelden();   // Klassengerät: Stand geht bald an die Lehrkraft
     return zielNeu;
+  }
+  /* Kennzahlen für die Lehrkraft der Klasse (nur Klassengeräte, nur Zahlen): s = Sterne (Summe der besten Sterne je Thema), b = richtig gelöste Belege,
+     n = geprüfte Belege, r = davon richtig. Ohne gespeicherten Fortschritt (Einstellung aus): null. */
+  function kennzahlen() {
+    if (!CONFIG.fortschrittSpeichern) return null;
+    return { s: UEBUNG.reduce((a, k) => a + thema(k).sterne, 0), b: stand().richtig, n: M.pruef.n, r: M.pruef.r };
   }
   function schnappschuss() { const s = stand(); return { sterne: UEBUNG.map(k => thema(k).sterne), rang: rangIndex(s), abz: abzeichen(s), ziel: tagHeute() >= ZIEL }; }
 
@@ -3613,7 +3687,7 @@ const MOT = (() => {
   }
   function bind() { document.querySelectorAll("#teilen").forEach(b => b.onclick = karte); }
   function loeschen() { try { localStorage.removeItem(KEY); localStorage.removeItem(KEY_T); } catch (e) { } M = leer(); T = {}; }
-  return { ZIEL, RAENGE, ABZ, SKONTO, heute, stand, rangIndex, abzeichen, tagHeute, folge, buchung, schnappschuss, themaHtml, themaText, thema, themaFertig, hatFortschritt, sterneKlein, sterneGross, istRichtig, istTeil, gesamtPunkte, startHtml, neuHtml, neuZeile, zielFeiern, zielZu, ergebnis, teilbar, karte, bind, loeschen, get M() { return M; }, get T() { return T; } };
+  return { ZIEL, RAENGE, ABZ, SKONTO, kennzahlen, heute, stand, rangIndex, abzeichen, tagHeute, folge, buchung, schnappschuss, themaHtml, themaText, thema, themaFertig, hatFortschritt, sterneKlein, sterneGross, istRichtig, istTeil, gesamtPunkte, startHtml, neuHtml, neuZeile, zielFeiern, zielZu, ergebnis, teilbar, karte, bind, loeschen, get M() { return M; }, get T() { return T; } };
 })();
 
 
