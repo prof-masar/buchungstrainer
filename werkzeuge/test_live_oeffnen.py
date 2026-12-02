@@ -9,8 +9,8 @@ from pathlib import Path
 import pytest
 from playwright.sync_api import sync_playwright
 
-REPO = Path(os.environ.get("BT_REPO", "/workspace/bt_live_oeffnen"))
-SHOTS = Path(os.environ.get("BT_SHOTS", "/workspace/bt_screens/live_oeffnen"))
+REPO = Path(os.environ.get("BT_REPO", str(Path(__file__).resolve().parent.parent)))
+SHOTS = Path(os.environ.get("BT_SHOTS", "/workspace/bt_screens/live_nach_ende"))
 LEHRER = "BT-TEST-ZUGA-NGAA-2222"
 H = {
     "Access-Control-Allow-Origin": "*",
@@ -270,3 +270,351 @@ def test_429_auch_tempo_und_lzk(browser, base, knopf):
     assert len(fake.neu) == 1, len(fake.neu)
     assert js_fehler(pg) == []
     pg.context.close()
+
+
+# ---------------------------------------------------------------------------
+# Nach „Stunde beenden“: alte Stunde verwerfen, neue sauber öffnen (Mock-Server mit Zustand)
+# ---------------------------------------------------------------------------
+MSG_NICHT_OFFEN = "Diese Stunde ist nicht mehr offen. Bitte noch einmal versuchen."
+
+
+class Zustand:
+    """Server wie sitzung.php/klasse.php: beendete Stunde -> reihe/fall/beitreten 410 sitzung_beendet, ende bleibt ok,
+    klasse.php mit falschem Schlüssel 403 nicht_erlaubt, mit richtigem Schlüssel 200 und offen:false."""
+
+    def __init__(self, limit=120):
+        self.s = {}
+        self.n = 0
+        self.log = []
+        self.limit = limit
+
+    def antwort(self, route, body, status=200):
+        return route.fulfill(status=status, headers=H, body=json.dumps(body))
+
+    def sitz(self, code):
+        return self.s.get(code)
+
+    def handler(self, route):
+        u = route.request.url
+        m = route.request.method
+        tok = route.request.headers.get("x-lk-token", "")
+        if "profmasar.at/lizenz" in u:
+            return route.abort()
+        if m == "OPTIONS":
+            return route.fulfill(status=204, headers=H)
+        try:
+            j = json.loads(route.request.post_data or "{}")
+        except Exception:
+            j = {}
+        if "sitzung.php" in u:
+            a = j.get("aktion")
+            code = j.get("code")
+            self.log.append((a, code))
+            if a == "neu":
+                if len(self.s) >= self.limit:
+                    return self.antwort(route, {"ok": False, "grund": "zu_viele"}, 429)
+                self.n += 1
+                c = "NEUA%s%s" % ("23456789"[(self.n // 8) % 8], "23456789"[self.n % 8])
+                tk = ("%02d" % self.n) * 20
+                modus = j.get("modus") or "live"
+                self.s[c] = {"token": tk, "offen": True, "modus": modus, "phase": "tempo" if modus != "live" else "warten",
+                             "faelle": [], "reihe": j.get("faelle") or [], "aktuell": ""}
+                return self.antwort(route, {"ok": True, "code": c, "token": tk, "modus": modus})
+            st = self.sitz(code)
+            if not st or st["token"] != tok:
+                return self.antwort(route, {"ok": False, "grund": "nicht_erlaubt"}, 403)
+            if a == "ende":
+                st["offen"] = False
+                return self.antwort(route, {"ok": True})
+            if not st["offen"]:
+                return self.antwort(route, {"ok": False, "grund": "sitzung_beendet"}, 410)
+            if a == "reihe":
+                st["reihe"] = j.get("faelle") or []
+                return self.antwort(route, {"ok": True, "faelle": st["reihe"], "reihe": st["reihe"]})
+            if a == "fall":
+                st["aktuell"] = j.get("fall")
+                st["phase"] = "fall"
+                st["faelle"] = list(dict.fromkeys(st["faelle"] + [j.get("fall")]))
+                return self.antwort(route, {"ok": True, "fall": j.get("fall"), "phase": "fall", "faelle": st["faelle"]})
+            if a == "abschliessen":
+                st["phase"] = "abschluss"
+                return self.antwort(route, {"ok": True, "phase": "abschluss"})
+            return self.antwort(route, {"ok": True})
+        if "klasse.php" in u:
+            code = re.search(r"code=([A-Z0-9]+)", u)
+            code = code.group(1) if code else ""
+            self.log.append(("klasse", code))
+            st = self.sitz(code)
+            if not st or st["token"] != tok:
+                return self.antwort(route, {"ok": False, "grund": "nicht_erlaubt"}, 403)
+            return self.antwort(route, {"ok": True, "code": code, "offen": st["offen"], "phase": st["phase"], "aktuell": st["aktuell"],
+                                        "faelle": st["faelle"], "modus": st["modus"], "reihe": st["reihe"], "teilnehmer": ["Tester1", "Tester2"],
+                                        "zellen": [], "fehler": [], "fortschritt": []})
+        if "profmasar.at/live" in u:
+            return self.antwort(route, {"ok": True})
+        return route.abort()
+
+    def neu_zahl(self, modus=None):
+        return len([1 for a, _ in self.log if a == "neu"])
+
+    def klasse_codes(self, seit=0):
+        return [c for a, c in self.log[seit:] if a == "klasse"]
+
+
+def zustand_seite(browser, base, limit=120, vw=1280):
+    c = browser.new_context(viewport={"width": vw, "height": 900}, locale="de-AT")
+    z = Zustand(limit)
+    c.zustand = z
+    c.route(re.compile(r"https://profmasar\.at/.*"), z.handler)
+    pg = c.new_page()
+    pg.fehler = []
+    pg.on("pageerror", lambda e: pg.fehler.append(str(e)))
+    pg.goto(base + "/lehrkraft.html")
+    pg.fill("#schluessel", LEHRER)
+    pg.click("#anmok")
+    pg.wait_for_selector("#belegt", timeout=20000)
+    pg.goto(base + "/beamer.html")
+    pg.wait_for_selector("#ls-gemein", timeout=20000)
+    return pg, z
+
+
+def stunde_starten(pg, knopf="#ls-gemein", thema="qs-03"):
+    """Modus wählen, Thema wählen, Starten (Gemeinsam: der erste Fall wird vorgegeben)."""
+    pg.click(knopf)
+    pg.wait_for_selector("#ls-klasse-status", timeout=20000)
+    pg.wait_for_function("() => window.LIVE && LIVE.sitzung && LIVE.sitzung.code", timeout=15000)
+    pg.wait_for_function("() => !document.getElementById('ls-los').disabled", timeout=10000)
+    thema_klick(pg, thema)
+    pg.wait_for_timeout(300)
+    pg.click("#ls-los")
+
+
+def stunde_beenden(pg):
+    pg.wait_for_function("() => document.getElementById('lkbar') && !document.getElementById('lkbar').hidden", timeout=15000)
+    pg.click("#lklive")
+    pg.wait_for_selector("#lkende", timeout=10000)
+    pg.once("dialog", lambda d: d.accept())
+    pg.click("#lkende")
+    pg.wait_for_function("() => !window.LIVE.sitzung || !LIVE.sitzung.code", timeout=10000)
+
+
+def sitz_code(pg):
+    return pg.evaluate("(LIVE.sitzung && LIVE.sitzung.code) || ''")
+
+
+def test_nach_ende_anzeige_zurueckgesetzt(browser, base):
+    """Punkt 3: nach „Stunde beenden“ keine Leiste „x von y fertig“ / „Geräte dabei“, Speicher leer, kein Poll mehr auf den alten Code."""
+    pg, z = zustand_seite(browser, base)
+    stunde_starten(pg)
+    pg.wait_for_function("() => window.LIVE && LIVE.daten && LIVE.daten.phase === 'fall'", timeout=15000)
+    pg.wait_for_selector("#lkbar:not([hidden]) #lkzaehler", timeout=10000)
+    alt = sitz_code(pg)
+    shot(pg, "vorher_nachher_01_stunde_laeuft_leiste.png")
+    stunde_beenden(pg)
+    assert sitz_code(pg) == ""
+    assert pg.evaluate("sessionStorage.getItem('buchungstrainer:live-lehrer')") in (None, "null")
+    n0 = len(z.log)
+    pg.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+    pg.wait_for_timeout(3500)
+    assert alt not in z.klasse_codes(n0), "kein Poll mehr auf den alten Code"
+    assert pg.locator("#lkbar").count() == 0 or pg.locator("#lkbar").is_hidden()
+    body = pg.inner_text("body")
+    assert "von 5 fertig" not in body and " fertig" not in pg.inner_text("#lehrerstart").split("Klasse")[0]
+    assert pg.locator("#lkzaehler").count() == 0 or not pg.locator("#lkzaehler").is_visible()
+    shot(pg, "nachher_03_nach_ende_hub.png")
+    assert js_fehler(pg) == []
+    pg.context.close()
+
+
+def test_nach_ende_schlusstext_zaehlt_gespielte_faelle(browser, base):
+    """Punkt 4: 5 Fälle geplant, 1 gespielt -> „1 Geschäftsfall“."""
+    pg, z = zustand_seite(browser, base)
+    stunde_starten(pg)
+    pg.wait_for_function("() => window.LIVE && LIVE.daten && LIVE.daten.phase === 'fall'", timeout=15000)
+    assert pg.evaluate("LIVE.sitzung.plan.length") > 1
+    stunde_beenden(pg)
+    txt = pg.inner_text("#ls-gratulation")
+    assert "Die Stunde ist zu Ende · 1 Geschäftsfall." in txt, txt
+    shot(pg, "nachher_04_endtext_1_fall.png")
+    pg.context.close()
+
+
+def test_nach_ende_ohne_gespielte_faelle_keine_zahl(browser, base):
+    pg, z = zustand_seite(browser, base)
+    pg.click("#ls-gemein")
+    pg.wait_for_function("() => window.LIVE && LIVE.sitzung && LIVE.sitzung.code", timeout=15000)
+    pg.wait_for_function("() => !document.getElementById('ls-los').disabled", timeout=10000)
+    # Stunde beenden ohne Fall: über LIVE-Ansicht
+    pg.evaluate("LIVE.oeffnen()")
+    pg.wait_for_selector("#lkende", timeout=10000)
+    pg.click("#lkende")
+    pg.wait_for_selector("#ls-gratulation", timeout=10000)
+    assert pg.inner_text("#ls-gratulation").strip().endswith("Die Stunde ist zu Ende.")
+    pg.context.close()
+
+
+@pytest.mark.parametrize("modus,knopf", [("live", "#ls-gemein"), ("tempo", "#ls-tempo"), ("lzk", "#ls-lzk")])
+def test_nach_ende_neue_stunde_gleicher_modus_oeffnet_neu(browser, base, modus, knopf):
+    """Punkt 2: nach „Stunde beenden“ wird der alte Code verworfen; derselbe Modus legt eine neue Stunde an und ist offen."""
+    pg, z = zustand_seite(browser, base)
+    pg.click(knopf)
+    pg.wait_for_selector("#ls-klasse-status", timeout=20000)
+    pg.wait_for_function("() => window.LIVE && LIVE.sitzung && LIVE.sitzung.code", timeout=15000)
+    alt = sitz_code(pg)
+    pg.wait_for_function("() => LIVE.sitzung.klasse && LIVE.sitzung.klasse.status === 'gebunden'", timeout=15000)
+    pg.evaluate("LIVE.oeffnen()")
+    pg.wait_for_selector("#lkende", timeout=10000)
+    pg.click("#lkende")
+    pg.wait_for_selector("#ls-gratulation", timeout=10000)
+    assert sitz_code(pg) == ""
+    n0 = z.neu_zahl()
+    pg.click(knopf)
+    pg.wait_for_selector("#ls-klasse-status", timeout=20000)
+    pg.wait_for_function("(alt) => LIVE.sitzung && LIVE.sitzung.code && LIVE.sitzung.code !== alt", arg=alt, timeout=15000)
+    pg.wait_for_function("() => LIVE.sitzung.klasse && LIVE.sitzung.klasse.status === 'gebunden'", timeout=15000)
+    assert z.neu_zahl() == n0 + 1
+    assert pg.inner_text("#ls-klasse-status") == "Die Klasse ist offen."
+    assert pg.locator("#ls-klasse-nochmal").count() == 0
+    assert not pg.locator("#ls-los").is_disabled()
+    shot(pg, "nachher_02_%s_nach_ende_neu_offen.png" % modus)
+    assert js_fehler(pg) == []
+    pg.context.close()
+
+
+def test_nach_ende_anderer_modus_ein_neu(browser, base):
+    pg, z = zustand_seite(browser, base)
+    stunde_starten(pg)
+    pg.wait_for_function("() => window.LIVE && LIVE.daten && LIVE.daten.phase === 'fall'", timeout=15000)
+    stunde_beenden(pg)
+    n0 = z.neu_zahl()
+    pg.click("#ls-tempo")
+    pg.wait_for_function("() => LIVE.sitzung && LIVE.sitzung.code && LIVE.sitzung.modus === 'tempo'", timeout=15000)
+    assert z.neu_zahl() == n0 + 1
+    pg.context.close()
+
+
+def test_toter_code_bei_starten_meldung_und_nochmal_neue_stunde(browser, base):
+    """Punkt 2: gespeicherter, am Server längst beendeter Code (z. B. alter Tab / alter Stand): „Starten“ meldet klar,
+    „Nochmal versuchen“ öffnet eine neue Stunde; kein stilles Dauer-„wird geöffnet“."""
+    pg, z = zustand_seite(browser, base)
+    pg.click("#ls-gemein")
+    pg.wait_for_function("() => window.LIVE && LIVE.sitzung && LIVE.sitzung.code", timeout=15000)
+    pg.wait_for_function("() => !document.getElementById('ls-los').disabled", timeout=10000)
+    alt = sitz_code(pg)
+    z.s[alt]["offen"] = False                       # Server hat die Stunde beendet (anderes Gerät, Ablauf, alter Tab)
+    thema_klick(pg, "qs-03")
+    pg.wait_for_timeout(300)
+    n0 = z.neu_zahl()
+    pg.click("#ls-los")
+    pg.wait_for_selector("#ls-klasse-nochmal", timeout=10000)
+    assert pg.inner_text("#ls-klasse-status") == MSG_NICHT_OFFEN
+    assert pg.locator("#ls-klasse-nochmal").inner_text().strip() == "Nochmal versuchen"
+    assert sitz_code(pg) == ""
+    assert z.neu_zahl() == n0
+    shot(pg, "nachher_05_toter_code_meldung.png")
+    pg.click("#ls-klasse-nochmal")
+    pg.wait_for_function("(alt) => LIVE.sitzung && LIVE.sitzung.code && LIVE.sitzung.code !== alt", arg=alt, timeout=15000)
+    pg.wait_for_function("() => LIVE.sitzung.klasse && LIVE.sitzung.klasse.status === 'gebunden'", timeout=15000)
+    assert z.neu_zahl() == n0 + 1
+    assert pg.inner_text("#ls-klasse-status") == "Die Klasse ist offen."
+    assert js_fehler(pg) == []
+    pg.context.close()
+
+
+def test_beendete_stunde_beim_poll_verworfen(browser, base):
+    """Stunde läuft, Server beendet sie (anderes Gerät): Leiste weg, alter Code verworfen, nächste Stunde neu."""
+    pg, z = zustand_seite(browser, base)
+    stunde_starten(pg)
+    pg.wait_for_function("() => window.LIVE && LIVE.daten && LIVE.daten.phase === 'fall'", timeout=15000)
+    alt = sitz_code(pg)
+    z.s[alt]["offen"] = False
+    pg.wait_for_function("() => !LIVE.sitzung || !LIVE.sitzung.code", timeout=10000)
+    assert pg.locator("#lkbar").is_hidden() or pg.locator("#lkbar").count() == 0
+    pg.context.close()
+
+
+def test_punkte_pille_im_live_modus_weg(browser, base):
+    """Punkt 6: „0 P.“ im Kopf sind die Punkte des Lehrgeräts, in einer Live-Stunde nur verwirrend -> dort ausgeblendet."""
+    pg, z = zustand_seite(browser, base)
+    stunde_starten(pg)
+    pg.wait_for_function("() => window.LIVE && LIVE.daten && LIVE.daten.phase === 'fall'", timeout=15000)
+    pg.wait_for_selector("#aufgabe", timeout=10000)
+    assert pg.locator("#punkte").count() == 0
+    shot(pg, "nachher_06_kopf_ohne_punkte_live.png")
+    pg.context.close()
+
+
+def test_punkte_pille_solo_bleibt(browser, base):
+    c = browser.new_context(viewport={"width": 1280, "height": 900}, locale="de-AT")
+    z = Zustand()
+    c.route(re.compile(r"https://profmasar\.at/.*"), z.handler)
+    pg = c.new_page()
+    pg.goto(base + "/lehrkraft.html")
+    pg.fill("#schluessel", LEHRER)
+    pg.click("#anmok")
+    pg.wait_for_selector("#belegt", timeout=20000)
+    pg.goto(base + "/beamer.html")
+    pg.wait_for_selector("#ls-quick", timeout=20000)
+    pg.click("#ls-quick")
+    pg.wait_for_selector("#ls-los", timeout=10000)
+    thema_klick(pg, "qs-03")
+    pg.wait_for_timeout(300)
+    pg.click("#ls-los")
+    pg.wait_for_selector("#punkte", timeout=10000)
+    assert pg.inner_text("#punkte").strip() == "0 P."
+    assert z.neu_zahl() == 0
+    c.close()
+
+
+def test_fehler_beim_beenden_meldung_und_nochmal(browser, base):
+    """Ende scheitert (Server 500): Stunde bleibt, klare Meldung + „Nochmal versuchen“; zweiter Versuch klappt."""
+    pg, z = zustand_seite(browser, base)
+    stunde_starten(pg)
+    pg.wait_for_function("() => window.LIVE && LIVE.daten && LIVE.daten.phase === 'fall'", timeout=15000)
+    pg.click("#lklive")
+    pg.wait_for_selector("#lkende", timeout=10000)
+    orig = z.handler
+    state = {"n": 0}
+
+    def kaputt(route):
+        j = {}
+        try:
+            j = json.loads(route.request.post_data or "{}")
+        except Exception:
+            pass
+        if "sitzung.php" in route.request.url and j.get("aktion") == "ende" and state["n"] == 0:
+            state["n"] += 1
+            return route.fulfill(status=500, headers=H, body=json.dumps({"ok": False, "grund": "serverfehler"}))
+        return orig(route)
+
+    pg.context.unroute(re.compile(r"https://profmasar\.at/.*"))
+    pg.context.route(re.compile(r"https://profmasar\.at/.*"), kaputt)
+    pg.click("#lkende")
+    pg.wait_for_selector("#lknochmal", timeout=10000)
+    assert "Das hat nicht geklappt. Bitte noch einmal versuchen." in pg.inner_text("#lkmsg")
+    assert sitz_code(pg) != ""
+    shot(pg, "nachher_07_fehler_nochmal_versuchen.png")
+    pg.click("#lknochmal")
+    pg.wait_for_selector("#ls-gratulation", timeout=10000)
+    assert sitz_code(pg) == ""
+    pg.context.close()
+
+
+def test_schueler_fragt_auf_startseite_alle_10_s_nach(browser, base):
+    """Punkt 5: Schülergerät in der Klasse ohne laufende Live-Stunde fragt den Lizenzserver höchstens alle 10 s (vorher 30 s)
+    nach der offenen Stunde; mit laufender Stunde (fall.php-Polling) bleibt es bei 30 s."""
+    c = browser.new_context(viewport={"width": 420, "height": 800}, locale="de-AT")
+    c.route(re.compile(r"https://profmasar\.at/.*"), Zustand().handler)
+    pg = c.new_page()
+    pg.fehler = []
+    pg.on("pageerror", lambda e: pg.fehler.append(str(e)))
+    pg.clock.install()
+    pg.goto(base + "/index.html?klasse=SCHU2AKA")
+    pg.wait_for_selector("#fg", timeout=20000)
+    pg.evaluate("""() => { window.__refr = 0; const p = BT_TESTSERVER.post.bind(BT_TESTSERVER);
+        BT_TESTSERVER.post = (pfad, d) => { if (String(pfad).indexOf('refresh.php') >= 0) window.__refr++; return p(pfad, d); }; }""")
+    pg.clock.run_for(61000)
+    n = pg.evaluate("window.__refr")
+    assert 5 <= n <= 7, "in 60 s etwa 6 Nachfragen (alle 10 s), waren %s" % n
+    assert [e for e in pg.fehler if "access control" not in e.lower()] == []
+    c.close()

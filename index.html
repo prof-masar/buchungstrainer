@@ -1090,9 +1090,9 @@ const LZ = (() => {
   }
   /** Themen der Klasse neu holen (Check-in). null = gerade erst gefragt, true = ok, false = kein Server/keine Freischaltung. */
   let letzteAkt = 0;
-  function klasseAktualisieren() {
+  function klasseAktualisieren(minMs) {
     if (!ls.get(K_TOK)) return Promise.resolve(false);
-    if (Date.now() - letzteAkt < 20000) return Promise.resolve(null);
+    if (Date.now() - letzteAkt < (minMs || 20000)) return Promise.resolve(null);
     letzteAkt = Date.now(); ls.del(K_CHK); return checkin(false);
   }
   // Beim Start: vorhandenes Token lokal prüfen (offline, Signatur + Frist). Online Check-in, wenn der letzte
@@ -2814,7 +2814,7 @@ function init() {
    Live-Stunden laufen nur über die Klasse: Der Lizenzserver liefert die laufende Stunde beim Check-in (siehe KL). Ohne Code: kein einziger Request. */
 const FG = (() => {
   const C = (CONFIG.klassencode && CONFIG.klassencode.aktiv && typeof LZ === "object" && LZ.aktiv) ? CONFIG.klassencode : null;
-  const KEY = "buchungstrainer:klassencode", NACHFRAGEN_MS = 30000;
+  const KEY = "buchungstrainer:klassencode", NACHFRAGEN_MS = 30000, NACHFRAGEN_WARTEN_MS = 10000;   // auf der Startseite ohne laufende Live-Stunde alle 10 s (die Stunde erscheint nach höchstens 10 s), sonst alle 30 s
   const ZEICHEN = /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]+$/;
   const norm = c => String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
   const istKlasse = c => c.length === 8 && ZEICHEN.test(c);
@@ -2915,10 +2915,12 @@ const FG = (() => {
     }
     neuZeichnen(vorher);
   }
+  // true: Gerät ist in einer Klasse, sitzt auf der Startseite und hat noch keine Live-Stunde (wartet auf die Lehrkraft)
+  const wartet = () => { try { return !!(typeof KL === "object" && KL.aktiv && !KL.aktiv()); } catch (e) { return false; } };
   function nachfragen() {
     if (!C || !st || document.hidden || holt || !document.getElementById("fg")) return;
     const vorher = zustand();
-    LZ.klasseAktualisieren().then(ok => { if (ok === null || !st) return; status = ok ? "ok" : "offline"; neuZeichnen(vorher); });
+    LZ.klasseAktualisieren(wartet() ? 8000 : 20000).then(ok => { if (ok === null || !st) return; status = ok ? "ok" : "offline"; neuZeichnen(vorher); });
   }
   function start() {
     if (!C) return;
@@ -2931,7 +2933,8 @@ const FG = (() => {
       else if (st) nachfragen();
     })();
     document.addEventListener("visibilitychange", () => { if (!document.hidden) nachfragen(); });
-    setInterval(nachfragen, NACHFRAGEN_MS);
+    const takt = () => { setTimeout(() => { nachfragen(); takt(); }, wartet() ? NACHFRAGEN_WARTEN_MS : NACHFRAGEN_MS); };
+    takt();
   }
   const formHtml = () => `<form id="fgform" autocomplete="off" novalidate><label>Klassencode<input id="fgcode" maxlength="11" value="${esc(eingabe)}" placeholder="ABCD-EFGH" autocapitalize="characters" spellcheck="false" inputmode="text" aria-describedby="fgmsg"></label>
       <button class="btn primary" id="fgok" type="submit"${busy ? " disabled" : ""}>Weiter</button></form>

@@ -5562,7 +5562,10 @@ function lsStarteMitThemen(zahl) {
     lsLiveStundeAbgleichen(S.lsKlasse, S.lehrerModus);   // nie in eine Stunde einer anderen Klasse oder eines anderen Modus hinein starten
     const weiter = () => {
       if (window.LIVE && typeof LIVE.planSetzen === "function") {
-        LIVE.planSetzen(plan).then(function () { if (LIVE.direktLos) LIVE.direktLos(); else if (LIVE.oeffnen) LIVE.oeffnen(); });
+        LIVE.planSetzen(plan).then(function (ok) {
+          if (ok === false && LIVE.lobbyFehler) { if (S.lehrerScreen === "themen") renderThemenwahl(); return; }   // Meldung + „Nochmal versuchen“ statt in eine tote Stunde zu starten
+          if (LIVE.direktLos) LIVE.direktLos(); else if (LIVE.oeffnen) LIVE.oeffnen();
+        });
       } else if (window.LIVE && LIVE.starten) {
         LIVE.starten({ modus: S.lehrerModus === "live" ? "live" : S.lehrerModus, plan, titel: lsThemenTitel() });
       }
@@ -7132,7 +7135,7 @@ function lsKlassenKarteHtml(kl) {
   const qr = code ? lsEinstiegQr(code) : "";
   const bindFehler = kl.status === "nicht_unterstuetzt" || kl.status === "fehler";
   const lobbyMsg = (window.LIVE && LIVE.lobbyFehler) ? String(LIVE.lobbyFehler) : "";
-  const lobbyKaputt = !!(lobbyMsg && !(window.LIVE && LIVE.sitzung && LIVE.sitzung.code));
+  const lobbyKaputt = !!lobbyMsg;   // jede Meldung der Live-Stunde (auch bei offener Stunde, z. B. Netzfehler beim Starten) mit „Nochmal versuchen“
   const kaputt = bindFehler || lobbyKaputt;
   const voll = (LS_HUB.klassen || []).find(x => x.id === kl.id) || k;
   const statusTxt = lobbyKaputt ? lobbyMsg : (kl.status === "gebunden" ? "Die Klasse ist offen." : bindFehler ? "Die Live-Stunde konnte nicht für die Klasse geöffnet werden." : "Die Klasse wird geöffnet …");
@@ -7742,7 +7745,7 @@ drawAufgabe = function () {
   if (typeof bmChromeMitteSetzen === "function") bmChromeMitteSetzen(`
       <span class="bm-titel" title="${esc(bmThemaTitel(a))}">${esc(bmThemaTitel(a))}</span>
       <span class="pill"><span class="lang">Aufgabe ${S.idx + 1} von ${S.queue.length} · ${esc(a.id)}</span><span class="kurz">${S.idx + 1}/${S.queue.length} · ${esc(a.id)}</span></span>
-      <span class="pill" id="punkte">${punkteTxt(punkte)} P.</span>
+      ${(window.LIVE && LIVE.sitzung && LIVE.sitzung.code && S.lehrerModus && S.lehrerModus !== "solo") ? "" : `<span class="pill" id="punkte">${punkteTxt(punkte)} P.</span>`}
       <span class="serie ${S.serie ? "" : "leer"}" id="serie" data-serie="${S.serie}">${S.serie ? `${FLAMME}<span>${S.serie} richtig in Folge</span>` : ""}</span>
       ${videoBtns}
       ${mit && !kompakt ? `<div class="bm-satzlage" role="radiogroup" aria-label="Buchungssatz rechts oder darunter">
@@ -12402,7 +12405,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
   const emoji = n => { let h = 0; for (const ch of String(n).toLowerCase()) h = (h * 31 + ch.codePointAt(0)) >>> 0; return EMO[h % EMO.length]; };   // gleich wie in der Schüler-App
   const e = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const srv = p => C.server.replace(/\/+$/, "") + "/" + p;
-  let sitz = null, daten = null, timer = null, fehlerMsg = "", ansicht = "lobby", wahlFaelle = [], bekannt = null, statFall = "", lobbyStartPromise = null, lobbyStartFehler = "";
+  let sitz = null, daten = null, timer = null, fehlerMsg = "", ansicht = "lobby", wahlFaelle = [], bekannt = null, statFall = "", lobbyStartPromise = null, lobbyStartFehler = "", fehlerNochmal = null, fehlerNochmalFuer = "";
   try { sitz = JSON.parse(sessionStorage.getItem(KEY)); } catch (x) { sitz = null; }
   const merkenRoh = () => { try { sitz ? sessionStorage.setItem(KEY, JSON.stringify(sitz)) : sessionStorage.removeItem(KEY); } catch (x) { } };
   const merken = () => { merkenRoh(); klasseBinden(); };
@@ -12460,6 +12463,29 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     try { if (typeof bmChromeHoehe === "function") bmChromeHoehe(); } catch (x) {}
     return b;
   }
+  /* Fehlermeldung mit „Nochmal versuchen“: der Knopf erscheint nur bei der Meldung, zu der er gehört */
+  const MSG_NETZ = "Keine Verbindung. Bitte die Verbindung prüfen und noch einmal versuchen.";
+  const MSG_NICHT_OFFEN = "Diese Stunde ist nicht mehr offen. Bitte noch einmal versuchen.";
+  const MSG_VORBEI = "Diese Stunde ist schon beendet. Bitte starte auf der Startseite eine neue Stunde.";
+  const MSG_ZU_VIELE = "Gerade geht das nicht. Bitte in ein paar Minuten noch einmal versuchen.";
+  const MSG_SONST = "Das hat nicht geklappt. Bitte noch einmal versuchen.";
+  const nichtMehrDa = st => st === 403 || st === 404 || st === 410;
+  function stundeFehlerText(x) {
+    const st = x && x.status;
+    if (st == null) return MSG_NETZ;
+    if (st === 429) return MSG_ZU_VIELE;
+    if (nichtMehrDa(st)) return MSG_NICHT_OFFEN;
+    return MSG_SONST;
+  }
+  function fehlerSetzen(text, nochmal) { fehlerMsg = text; fehlerNochmal = nochmal || null; fehlerNochmalFuer = nochmal ? text : ""; }
+  function msgHtml() {
+    return e(fehlerMsg) + (fehlerMsg && fehlerNochmal && fehlerNochmalFuer === fehlerMsg ? ` <button type="button" class="lk-b" id="lknochmal">Nochmal versuchen</button>` : "");
+  }
+  function nochmalBinden(o) {
+    const b = o.querySelector("#lknochmal");
+    if (b) b.onclick = () => { const f = fehlerNochmal; fehlerSetzen(""); render(); if (f) f(); };
+  }
+  function http(r, j) { const x = new Error((j && j.grund) || r.status); x.status = r.status; return x; }
   function schuelerUrl(code) { const u = new URL("index.html", location.href); u.search = ""; u.hash = ""; u.searchParams.set("klasse", code); return u.href; }
   function qrBild(text) {
     const V = global.BEMA_VENDOR;
@@ -12667,6 +12693,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     o.querySelectorAll("[data-loesung]").forEach(b => { b.onclick = () => { loesungFall = b.dataset.loesung; ansicht = "statistik"; render(); }; });
     k("#lkzurueck", () => { if (daten && daten.phase === "fall") { ansicht = "fall"; schliessen(); } else { ansicht = daten && daten.phase === "abschluss" ? "statistik" : "lobby"; render(); } });
     k("#lkende", () => aktion("ende"));
+    nochmalBinden(o);
     k("#lkloesch", () => { if (confirm("Alle Ergebnisse dieser Stunde jetzt löschen?")) aktion("loeschen"); });
     o.querySelectorAll("[data-verteilen]").forEach(b => { b.onclick = () => verteilen(b.dataset.verteilen); });
   }
@@ -12684,8 +12711,9 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
         <div class="lk-setup lk-karte" id="lksetup"><h3 style="margin-top:0">Live-Stunden starten in der Klasse</h3>
           <p class="lk-klein">Tippe auf der Startseite oben auf deine Klasse und wähle dort „Gemeinsam üben“, „Im eigenen Tempo üben“ oder „Lernzielkontrolle“.</p>
           <button type="button" class="lk-b prim" id="lkzurstart">Zur Startseite</button>
-          <div class="lk-msg" id="lkmsg">${e(fehlerMsg)}</div></div>`;
+          <div class="lk-msg" id="lkmsg">${msgHtml()}</div></div>`;
       o.querySelector("#lkzu").onclick = schliessen;
+      nochmalBinden(o);
       o.querySelector("#lkzurstart").onclick = () => { schliessen(); if (typeof S === "object") { S.lehrerScreen = "hub"; try { S.cur = null; } catch (x) { } } if (typeof renderStart === "function") renderStart(); };
       return;
     }
@@ -12699,7 +12727,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
       <div class="lk-lobby" id="lklobby">${klassenKarte()}
         <div><div class="lk-dabei" id="lkdabei">${tn.length === 1 ? "1 Gerät dabei" : `${tn.length} Geräte dabei`}</div>
           <div class="lk-chips" id="lkchips">${tn.map(n => `<span class="lk-chip ${bekannt && !bekannt.has(n) ? "neu" : ""}"><span class="emo" aria-hidden="true">${emoji(n)}</span>${e(n)}</span>`).join("")}</div>
-          <div class="lk-weiter">${weiterKnopf(true)}</div><div class="lk-msg" id="lkmsg">${e(fehlerMsg)}</div></div></div>`;
+          <div class="lk-weiter">${weiterKnopf(true)}</div><div class="lk-msg" id="lkmsg">${msgHtml()}</div></div></div>`;
     bekannt = new Set(tn);
     binden(o);
   }
@@ -12727,7 +12755,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
         <div class="lk-karte lk-loesung" id="lkloesung"><h3>Musterlösung</h3>${loes}${erkl}${fehlerBox}</div>
       </div>
       <div class="lk-aktionen lk-loes-akt">${weiterKnopf(true)}</div>
-      <div class="lk-msg" id="lkmsg">${e(fehlerMsg)}</div>`;
+      <div class="lk-msg" id="lkmsg">${msgHtml()}</div>`;
     binden(o);
     requestAnimationFrame(() => requestAnimationFrame(() => passeLkBelegAn(o)));
     const x = fallStat(daten, fall), k = x.erster + x.spaeter;
@@ -12752,7 +12780,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
       : `<div class="lk-karte lk-gesamt" id="lkgesamt"><h3>Ganze Stunde</h3><p>Noch keine Ergebnisse.</p></div>`;
     o.innerHTML = kopf("Statistik", `${((daten && daten.teilnehmer) || []).length} dabei`, { code: sitz.code }) + `
       <div class="lk-stunde" id="lkstundestat">${kopfGesamt}<div class="lk-karte"><h3>Je Fall</h3>${zeilen}</div></div>
-      <div class="lk-msg" id="lkmsg">${e(fehlerMsg)}</div>`;
+      <div class="lk-msg" id="lkmsg">${msgHtml()}</div>`;
     binden(o);
   }
   function renderTabelle(o, tn) {
@@ -12767,7 +12795,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
         + `</tbody><tfoot><tr><th>geschafft</th>${faelle.map(f => { const x = fallStat(daten, f); return `<td>${x.erster + x.spaeter} von ${x.von}</td>`; }).join("")}<td></td></tr></tfoot></table></div>
         <div class="lk-legende">✓ geschafft (kleine Zahl = Fehlversuche davor) · ✗ noch nicht geschafft (Zahl = Fehlversuche) · leer = noch nicht bearbeitet</div>`;
     }
-    o.innerHTML = kopf("Tabelle", `${tn.length} dabei`, { code: sitz.code, hinweis: "nur für dich, nicht für den Beamer" }) + t + `<div class="lk-msg" id="lkmsg" style="margin:0 22px">${e(fehlerMsg)}</div>`;
+    o.innerHTML = kopf("Tabelle", `${tn.length} dabei`, { code: sitz.code, hinweis: "nur für dich, nicht für den Beamer" }) + t + `<div class="lk-msg" id="lkmsg" style="margin:0 22px">${msgHtml()}</div>`;
     binden(o);
   }
   function klassenKarte() {
@@ -12860,22 +12888,22 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     fehlerMsg = "";
     try {
       const { r, j } = await post({ aktion: "neu" }, false);
-      if (!r.ok || !j.ok) throw new Error(j.grund || r.status);
+      if (!r.ok || !j.ok) throw http(r, j);
       sitz = { code: j.code, token: j.token, plan: wahlFaelle.slice(), qr: "" };
       sitz.qr = "";
       if (typeof lsStundeMerken === "function" && typeof LS_KLASSEN === "object" && LS_KLASSEN.aktive()) lsStundeMerken(sitz.plan, "live");
       merken(); daten = null; ansicht = "lobby"; bekannt = null; render(); poll();
-    } catch (x) { fehlerMsg = "Server nicht erreichbar oder Fehler (" + (x.message || x) + ")."; render(); }
+    } catch (x) { fehlerSetzen(stundeFehlerText(x), anlegen); render(); }
   }
   async function verteilen(fall) {
     try {
       const { r, j } = await post({ aktion: "fall", code: sitz.code, fall }, true);
-      if (r.status === 403) return weg();
-      if (!j.ok) throw new Error(j.grund || r.status);
-      ansicht = "fall"; fehlerMsg = "";
+      if (nichtMehrDa(r.status)) return stundeVorbei();
+      if (!j.ok) throw http(r, j);
+      ansicht = "fall"; fehlerSetzen("");
       if (daten) { daten.phase = "fall"; daten.aktuell = fall; daten.faelle = j.faelle || daten.faelle; }
       zeigeFall(fall); poll();
-    } catch (x) { fehlerMsg = "Das hat nicht geklappt (" + (x.message || x) + ")."; render(); }
+    } catch (x) { fehlerSetzen(stundeFehlerText(x), () => verteilen(fall)); render(); }
   }
   function zeigeFall(fall) {
     ov().hidden = true;
@@ -12885,33 +12913,54 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
   async function abschliessen() {
     try {
       const { r, j } = await post({ aktion: "abschliessen", code: sitz.code }, true);
-      if (r.status === 403) return weg();
-      if (!j.ok && j.grund !== "kein_offener_fall") throw new Error(j.grund || r.status);
+      if (nichtMehrDa(r.status)) return stundeVorbei();
+      if (!j.ok && j.grund !== "kein_offener_fall") throw http(r, j);
       ansicht = "statistik"; loesungFall = (daten && daten.aktuell) || ""; setzeLeisteSichtbar(false); ov().hidden = false;
       await poll(true);
       if (daten) daten.phase = "abschluss";
       render();
-    } catch (x) { fehlerMsg = "Das hat nicht geklappt (" + (x.message || x) + ")."; ov().hidden = false; render(); }
+    } catch (x) { fehlerSetzen(stundeFehlerText(x), abschliessen); ov().hidden = false; render(); }
   }
-  function weg() { fehlerMsg = "Diese Sitzung gibt es nicht mehr (gelöscht oder älter als 30 Tage)."; stopp(); sitz = null; daten = null; merken(); setzeLeisteSichtbar(false); ov().hidden = false; render(); }
+  /* Die Stunde gibt es am Server nicht mehr oder sie ist beendet: alten Code und Schlüssel sofort verwerfen, damit die nächste Stunde neu angelegt wird */
+  function stundeVorbei() {
+    stopp(); sitz = null; daten = null; bekannt = null; ansicht = "lobby"; merken(); setzeLeisteSichtbar(false);
+    try { if (typeof S === "object") S.stundeOffen = false; } catch (x) { }
+    fehlerSetzen(MSG_VORBEI); ov().hidden = false; render();
+  }
+  function weg() { fehlerSetzen("Diese Sitzung gibt es nicht mehr (gelöscht oder älter als 30 Tage)."); stopp(); sitz = null; daten = null; merken(); setzeLeisteSichtbar(false); ov().hidden = false; render(); }
+  /* Gespielte Fälle der Stunde (für den Schlusstext und das Klassenprotokoll): Gemeinsam üben = die vorgegebenen Fälle,
+     Eigenes Tempo / Lernzielkontrolle = Fälle, zu denen mindestens ein Gerät etwas gemacht hat. Ohne Daten: nichts zählen. */
+  function gespielteFaelle() {
+    const d = daten, plan0 = (sitz && sitz.plan) || [];
+    if (!d) return [];
+    if (sitz && (sitz.modus === "tempo" || sitz.modus === "lzk")) {
+      const aktiv = new Set((d.zellen || []).map(r => r[1]));
+      return plan0.filter(f => aktiv.has(f));
+    }
+    return (d.faelle || []).slice();
+  }
   async function aktion(was) {
     try {
       const { r, j } = await post({ aktion: was, code: sitz.code }, true);
-      if (was === "ende" && typeof lsStundeBeenden === "function") {
-        try { lsStundeBeenden(sitz && sitz.plan); } catch (x) { }
-      }
       if (was === "ende") {
-        if (gebunden && window.LS_KW) { LS_KW.binden(gebunden.id, null); gebunden = null; if (sitz && sitz.klasse) { sitz.klasse.status = "geloest"; merkenRoh(); } }
-        try { lsMerkeLetzteStunde({ ids: (sitz && sitz.plan) || [], modus: (sitz && (sitz.lzk ? "lzk" : sitz.modus)) || "live", titel: sitz && sitz.titel }); } catch (x) {}
+        if (!(r.ok && j.ok) && !nichtMehrDa(r.status)) throw http(r, j);   // Ende nur, wenn der Server es angenommen hat (403/404/410: gibt es schon nicht mehr)
+        const gespielt = gespielteFaelle();
+        if (typeof lsStundeBeenden === "function") {
+          try { if (gespielt.length) lsStundeBeenden(gespielt); else if (typeof S === "object") S.lehrerStundeProtokolliert = true; } catch (x) { }
+        }
+        if (gebunden && window.LS_KW) { LS_KW.binden(gebunden.id, null); gebunden = null; }
+        try { lsMerkeLetzteStunde({ ids: gespielt, modus: (sitz && (sitz.lzk ? "lzk" : sitz.modus)) || "live", titel: sitz && sitz.titel }); } catch (x) {}
         S.stundeOffen = false;
-        stopp(); ov().hidden = true; setzeLeisteSichtbar(false);
+        // Alten Code und Schlüssel verwerfen: die nächste Stunde (auch im selben Modus) wird neu angelegt, die Leiste „x von y fertig“ bleibt weg
+        stopp(); sitz = null; daten = null; bekannt = null; fehlerSetzen(""); ansicht = "lobby";
+        merken(); ov().hidden = true; setzeLeisteSichtbar(false);
         if (typeof renderGratulation === "function") renderGratulation();
         return;
       }
-      if (was === "loeschen" || r.status === 403) { stopp(); sitz = null; daten = null; fehlerMsg = ""; merken(); setzeLeisteSichtbar(false); render(); return; }
-      if (!j.ok) throw new Error(j.grund || r.status);
+      if (was === "loeschen" || r.status === 403) { stopp(); sitz = null; daten = null; fehlerSetzen(""); merken(); setzeLeisteSichtbar(false); render(); return; }
+      if (!j.ok) throw http(r, j);
       poll();
-    } catch (x) { fehlerMsg = "Das hat nicht geklappt (" + (x.message || x) + ")."; render(); }
+    } catch (x) { fehlerSetzen(stundeFehlerText(x), () => aktion(was)); render(); }
   }
   async function poll(einmal) {
     if (!sitz) return;
@@ -12923,12 +12972,13 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
       const j = await r.json();
       if (j && j.ok) {
         const neu = JSON.stringify(j) !== JSON.stringify(daten);
-        daten = j; if (fehlerMsg.startsWith("Keine Verbindung")) fehlerMsg = "";
+        if (j.offen === false && ov().hidden) { stopp(); sitz = null; daten = null; bekannt = null; ansicht = "lobby"; merken(); setzeLeisteSichtbar(false); try { S.stundeOffen = false; } catch (x) { } return; }   // am Server beendet (anderes Gerät, Ablauf) und gerade nicht angezeigt: alten Code verwerfen
+        daten = j; if (fehlerMsg.startsWith("Keine Verbindung")) fehlerSetzen("");
         if (j.phase === "fall" && ansicht !== "tabelle" && ov().hidden) ansicht = "fall";
         if (neu && !einmal && !ov().hidden && (ansicht === "lobby" || ansicht === "tabelle" || ansicht === "tempo" || ansicht === "lzk")) render();
         renderBar();
       }
-    } catch (x) { fehlerMsg = "Keine Verbindung, versuche es weiter …"; const m = document.getElementById("lkmsg"); if (m) m.textContent = fehlerMsg; }
+    } catch (x) { fehlerSetzen("Keine Verbindung, versuche es weiter …"); const m = document.getElementById("lkmsg"); if (m) m.textContent = fehlerMsg; }
     if (sitz && !document.hidden && !timer) timer = setTimeout(poll, POLL_MS);
   }
   function stopp() { clearTimeout(timer); timer = null; }
@@ -13000,7 +13050,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
             <button type="button" class="lk-b" id="lkxlsx">Excel (XLSX)</button>` : ""}
           </div>
           <p class="lk-klein">3 Fälle, je 3 Punkte (max. 9). Jeder Tipp und jeder falsche Versuch kostet 1 Punkt, mindestens 0. Keine Musterlösung auf den Schülergeräten. Ergebnisse nur bis zum Ende der Einheit.</p>
-          <div class="lk-msg" id="lkmsg">${e(fehlerMsg)}</div>
+          <div class="lk-msg" id="lkmsg">${msgHtml()}</div>
         </div>
         <div><div class="lk-karte" id="lkfortschritt">${tabelle}</div></div>
       </div>`;
@@ -13150,7 +13200,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
             <button type="button" class="lk-b" id="lkxlsx">Excel (XLSX)</button>` : ""}
           </div>
           <p class="lk-klein">Ergebnisse nur bis zum Ende der Einheit. Bitte vor dem Löschen herunterladen. Keine dauerhaften Schülerdaten, nur Nicknames.</p>
-          <div class="lk-msg" id="lkmsg">${e(fehlerMsg)}</div>
+          <div class="lk-msg" id="lkmsg">${msgHtml()}</div>
         </div>
         <div><div class="lk-karte" id="lkfortschritt">${tabelle}
             <div class="lk-faelle-wahl" style="margin-top:10px"><span class="lk-klein" style="margin-right:8px">Beleg am Beamer:</span>${faelle.map(f => `<button type="button" class="lk-b" data-zeige="${e(f)}">${e(f)}</button>`).join("") || `<span class="lk-klein">Keine Belege.</span>`}</div>
@@ -13167,11 +13217,11 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
   async function starten(opts) {
     opts = opts || {};
     const liste = (opts.plan && opts.plan.length ? opts.plan : aktuelleAuswahl()).slice(0, 40);
-    if (!liste.length) { fehlerMsg = "Keine Aufgabe in diesem Thema gefunden."; ov().hidden = false; render(); return false; }
+    if (!liste.length) { fehlerSetzen("Keine Aufgabe in diesem Thema gefunden."); ov().hidden = false; render(); return false; }
     const istLzk = opts.modus === "lzk";
     if (typeof lsStundeMerken === "function") lsStundeMerken(liste, istLzk ? "lzk" : "live");
     wahlFaelle = liste.slice();
-    fehlerMsg = "";
+    fehlerSetzen("");
     try {
       const body = { aktion: "neu" };
       if (opts.modus === "tempo" || istLzk) { body.modus = istLzk ? "lzk" : "tempo"; body.faelle = liste; body.versuche = 1; }   // versuche: 1 Versuch je Beleg (ältere Server ignorieren das Feld)
@@ -13180,14 +13230,14 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
         body.modus = "tempo";
         ({ r, j } = await post(body, false));
       }
-      if (!r.ok || !j.ok) throw new Error(j.grund || r.status);
+      if (!r.ok || !j.ok) throw http(r, j);
       sitz = { code: j.code, token: j.token, plan: liste.slice(), qr: "", modus: istLzk ? "lzk" : (opts.modus === "tempo" ? "tempo" : "live"), titel: opts.titel || "", detailName: "", lzk: istLzk };
       sitz.qr = "";
       merken(); daten = null; bekannt = null;
       ansicht = istLzk ? "lzk" : (sitz.modus === "tempo" ? "tempo" : "lobby");
       ov().hidden = false; render(); poll();
       return true;
-    } catch (x) { fehlerMsg = "Server nicht erreichbar oder Fehler (" + (x.message || x) + ")."; ov().hidden = false; render(); return false; }
+    } catch (x) { fehlerSetzen(stundeFehlerText(x), () => starten(opts)); ov().hidden = false; render(); return false; }
   }
   async function direktLos() {
     if (!sitz) return oeffnen();
@@ -13230,6 +13280,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
   async function lobbyStarten(opts) {
     opts = opts || {};
     const modus = opts.modus === "tempo" || opts.modus === "lzk" ? opts.modus : "live";
+    if (sitz && sitz.code && daten && daten.offen === false) { stopp(); sitz = null; daten = null; bekannt = null; merken(); }   // beendete Stunde nie wiederverwenden
     if (sitz && sitz.code && sitz.modus === modus) return sitz;
     if (lobbyStartPromise) return lobbyStartPromise;
     lobbyStartPromise = lobbyStartenJetzt(opts, modus).finally(function () { lobbyStartPromise = null; });
@@ -13273,8 +13324,11 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     sitz.plan = liste; wahlFaelle = liste.slice(); sitz.begonnen = true; merken();
     try {
       const { r, j } = await post({ aktion: "reihe", code: sitz.code, faelle: liste }, true);
-      return !!(r && r.ok && j && j.ok);
-    } catch (x) { return false; }
+      if (r && r.ok && j && j.ok) return true;
+      if (r && nichtMehrDa(r.status)) { stopp(); sitz = null; daten = null; bekannt = null; merken(); setzeLeisteSichtbar(false); lobbyStartFehler = MSG_NICHT_OFFEN; }   // alter Code ist tot: weg damit, „Nochmal versuchen“ öffnet eine neue Stunde
+      else lobbyStartFehler = (r && r.status === 429) ? MSG_ZU_VIELE : MSG_SONST;
+      return false;
+    } catch (x) { lobbyStartFehler = MSG_NETZ; return false; }
   }
   function stoppen() { stopp(); ov().hidden = true; }
   /* Lehrer-Modus (Einheit): laufende Stunde beenden und eine neue im gewünschten Modus anlegen (Eigenes Tempo und LZK brauchen eine frische Reihe) */
@@ -13288,7 +13342,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     const alt = sitz;
     if (!alt) return Promise.resolve(false);
     const fertig = post({ aktion: "ende", code: alt.code }, true).catch(() => { });   // Token wird beim Aufruf gelesen, noch vor dem Leeren von sitz
-    stopp(); sitz = null; daten = null; bekannt = null; fehlerMsg = ""; ansicht = "lobby";
+    stopp(); sitz = null; daten = null; bekannt = null; fehlerSetzen(""); ansicht = "lobby";
     ov().hidden = true; setzeLeisteSichtbar(false); merken();
     return fertig.then(() => true);
   }
