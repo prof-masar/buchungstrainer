@@ -1780,6 +1780,77 @@ body.kpoffen{overflow:hidden;overscroll-behavior:none}
 
 .buchung-kopf .bm-satz-h{margin:0;}
 .bm-klapp .kpblatt{margin:0 0 10px}
+
+/* ===== Kompakt (Handy, kleines Tablet, kleines Fenster): ruhige Leiste, Bühne in echter Größe, dichte Kontoliste =====
+   Beamer/Laptop ab 900 × 520 bleiben unverändert (Mindestschrift 18 px gilt dort weiter). */
+.bm-klapp-list .bm-kitem.bm-kneu:not(:first-child){margin-top:3px;border-top:1px solid var(--line);border-radius:0 0 8px 8px;padding-top:9px;}
+.bm-klapp-list .bm-kitem{padding:5px 10px;}
+.bm-klapp-lab{position:absolute !important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+#bmklapp-filter{margin-bottom:4px;padding:6px 10px;}
+.bm-klapp .kpblatt{min-height:40px;padding:6px 12px;margin:0 0 6px;}
+@media (max-width:899px), (max-height:519px){
+  body.beamer #bmchrome{gap:5px;min-height:0;}
+  body.beamer #bmhome, body.beamer #bmzklapp{padding:2px 10px;font-size:15px;gap:5px;border-radius:10px;justify-content:center;}
+  body.beamer #bmhome svg, body.beamer #bmzklapp svg{width:18px;height:18px;}
+  body.beamer #bmchrome-mitte{gap:5px;}
+  body.beamer #bmchrome-mitte .btn, body.beamer #bmchrome-mitte .linkbtn, body.beamer #bmchrome-mitte .bm-nav,
+  body.beamer #bmchrome-mitte #ende, body.beamer #bmchrome-mitte #start{padding:2px 9px;font-size:15px !important;}
+  body.beamer #bmchrome-mitte .pill{font-size:14px !important;padding:2px 8px;}
+  body.beamer #bmchrome-mitte .serie{font-size:14px;}
+  body.beamer #bmchrome-mitte .bm-titel{font-size:16px !important;}
+  body.beamer #bmchrome-mitte .bm-navbox{gap:4px;}
+}
+/* Querformat Handy / mittlere Breite (761–899 px oder niedrig): eine Zeile; der Titel bekommt Platz für zwei Zeilen statt Buchstaben-Umbruch */
+@media (min-width:761px) and (max-width:899px), (min-width:761px) and (max-height:519px){
+  body.beamer #bmchrome{flex-wrap:nowrap;align-items:center;}
+  body.beamer #bmchrome-mitte{flex-wrap:nowrap;overflow:hidden;}
+  body.beamer #bmchrome-mitte .bm-titel{flex:1 1 130px !important;min-width:96px !important;}
+}
+/* Bühne in echter Größe: Inhalt kleiner setzen, damit Beleg und Eingabe den Platz nutzen */
+body.bm-kompakt #bmstage{background:#e8eaee;}
+body.bm-kompakt .bm-einspalt .bm-flow{padding:6px 8px 8px;gap:6px;}
+body.bm-kompakt .bm-flow-neben{padding:6px 8px 8px;gap:10px;}
+body.bm-kompakt .bm-neben-satz{flex:1 1 340px;min-width:300px;gap:6px;}
+body.bm-kompakt .bm-wirzeile, body.bm-kompakt .bm-erklaer-leiste .btn, body.bm-kompakt .bm-erklaer-leiste .bm-hint,
+body.bm-kompakt .bm-meta .wir, body.bm-kompakt .bm-meta .fall, body.bm-kompakt #buchung .bm-satz-h,
+body.bm-kompakt .bm-fallmini, body.bm-kompakt .bm-angabe{font-size:14px !important;}
+body.bm-kompakt .bm-wirzeile{padding:0 2px 4px;}
+body.bm-kompakt .bm-fallmini{margin-left:4px;}
+body.bm-kompakt .bm-angabe{padding:8px 4px;}
+body.bm-kompakt.beamer .slot, body.bm-kompakt.beamer .slot .nm, body.bm-kompakt.beamer .add,
+body.bm-kompakt.beamer #aufgabe .btn, body.bm-kompakt.beamer .msg, body.bm-kompakt.beamer .loesung, body.bm-kompakt.beamer .erkl,
+body.bm-kompakt.beamer .kchip, body.bm-kompakt.beamer .bchip{font-size:15px !important;}
+body.bm-kompakt.beamer #aufgabe .btn{min-height:44px;padding:6px 12px;}
+body.bm-kompakt.beamer .bm-actions{gap:8px;}
+body.bm-kompakt.beamer .bm-klapp, body.bm-kompakt .bm-klapp-list .bm-kitem, body.bm-kompakt .bm-kleer{font-size:15px;}
+body.bm-kompakt .bm-kitem .nr{min-width:48px;font-size:15px;}
+body.bm-kompakt .bm-klapp-list .bm-kitem{padding:4px 8px;min-height:36px;align-items:center;}
+body.bm-kompakt #bmklapp-filter{font-size:16px;}
+body.bm-kompakt #bmstage{display:flex;flex-direction:column;}
+body.bm-kompakt #bmstage main.wrap{flex:1 1 auto;height:auto;min-height:0;}
+body.bm-kompakt #bema-dock{position:static;flex:0 0 auto;max-height:60%;}
+body.bm-kompakt .bema-tabstrip{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:2px 8px;background:#e8eaee;-webkit-overflow-scrolling:touch;}
+body.bm-kompakt .bema-tabstrip button{flex:0 0 auto;white-space:nowrap;font-size:13px;min-height:34px;padding:1px 9px;border-radius:8px;}
+body.bm-kompakt .bm-neben-satz .bm-actions{position:sticky;bottom:0;z-index:5;background:#e8eaee;padding:6px 0 2px;box-shadow:0 -6px 8px -6px rgba(20,30,50,.25);}
+body.bm-kompakt .bm-neben-satz .bm-tipps{margin:0;}
+body.bm-kompakt .bm-neben-satz .tippmore{padding:6px 10px;}
+body.bm-kompakt .bm-neben-satz .bm-wirzeile{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;}
+@media (max-height:519px){
+  #bmklapp{display:grid;grid-template-columns:auto 1fr;gap:6px;align-items:center;}
+  #bmklapp .bm-klapp-list{grid-column:1 / -1;}
+  #bmklapp .kpblatt{width:auto;margin:0;white-space:nowrap;}
+  #bmklapp #bmklapp-filter{margin:0;}
+}
+body.bm-kompakt .bm-oben.mit{flex:0 0 auto;height:44vh;min-height:220px;}
+body.bm-kompakt .bm-neben-satz .card, body.bm-kompakt .bm-unten .card{padding:8px 10px;margin:4px 0;}
+body.bm-kompakt .brow{margin-top:4px;padding:4px;}
+body.bm-kompakt .slot{min-height:44px;padding:4px 8px;}
+body.bm-kompakt .add{min-height:40px;margin-top:4px;}
+body.bm-kompakt .bm-erklaer-leiste{padding:2px 0;gap:4px;}
+body.bm-kompakt .bm-erklaer-leiste .btn{min-height:36px;padding:2px 10px;}
+body.bm-kompakt .buchung-kopf .kpnaben{min-height:36px;padding:2px 4px;font-size:15px;}
+body.bm-kompakt .bm-neben-satz .bm-actions .btn, body.bm-kompakt .bm-unten .bm-actions .btn{min-height:44px;}
+body.bm-kompakt .bm-oben .bm-belegflaeche{max-width:none;padding:4px;}
 </style>
 <link rel="stylesheet" href="bf.css?v=2026120122">
 </head>
@@ -4113,9 +4184,14 @@ function ladeZoom() {
 function speichereZoom(z) {
   try { localStorage.setItem(BM_LS_ZOOM, JSON.stringify(z.mode === "fit" ? { mode: "fit" } : { mode: "pct", pct: z.pct })); } catch (e) {}
 }
+/* Kompakt = Handy, kleines Tablet, kleines Fenster: die Bühne füllt den Bildschirm in echter Größe
+   (statt 1920×1080 auf ~30 % zu verkleinern). Beamer und Laptop (ab 900 × 520) bleiben unverändert. */
+function bmKompakt() { return window.innerWidth < 900 || window.innerHeight < 520; }
+function bmSchmal() { return window.innerWidth < 720; }
 function fitScale() {
   const port = document.getElementById("bmport");
   if (!port) return 1;
+  if (bmKompakt()) return 1;
   const w = port.clientWidth, h = port.clientHeight;
   if (!w || !h) return 1;
   let s = Math.min(w / BM_DESIGN_W, h / BM_DESIGN_H);
@@ -4133,11 +4209,15 @@ function applyZoom() {
   if (!stage || !port) return aktuelleSkala();
   S.zoom = S.zoom || ladeZoom();
   const scale = aktuelleSkala();
-  const sw = BM_DESIGN_W * scale, sh = BM_DESIGN_H * scale;
+  const kompakt = bmKompakt();
+  const dw = kompakt ? Math.max(1, Math.round(port.clientWidth / scale)) : BM_DESIGN_W;
+  const dh = kompakt ? Math.max(1, Math.round(port.clientHeight / scale)) : BM_DESIGN_H;
+  document.body.classList.toggle("bm-kompakt", kompakt);
+  const sw = dw * scale, sh = dh * scale;
   const left = Math.max(0, Math.floor((port.clientWidth - sw) / 2));
   const top = 0; // bündig an die Chrome-Leiste, kein Letterbox-Streifen oben
-  stage.style.width = BM_DESIGN_W + "px";
-  stage.style.height = BM_DESIGN_H + "px";
+  stage.style.width = dw + "px";
+  stage.style.height = dh + "px";
   stage.style.transform = "scale(" + scale + ")";
   stage.style.left = left + "px";
   stage.style.top = top + "px";
@@ -4339,7 +4419,13 @@ function setupZoom() {
   const home = document.getElementById("bmhome");
   if (home) home.onclick = () => bmZurStartansicht();
   bmSetzeZoombar(ladeZoombar(), false);
-  window.addEventListener("resize", () => { applyZoom(); if (typeof bmChromeHoehe === "function") bmChromeHoehe(); });
+  window.addEventListener("resize", () => {
+    applyZoom(); if (typeof bmChromeHoehe === "function") bmChromeHoehe();
+    const sch = bmSchmal();
+    if (window._bmSchmalZuletzt !== undefined && window._bmSchmalZuletzt !== sch && S.cur && document.getElementById("aufgabe") && typeof drawAufgabe === "function") drawAufgabe();
+    window._bmSchmalZuletzt = sch;
+  });
+  window._bmSchmalZuletzt = bmSchmal();
   window.addEventListener("keydown", ev => {
     if (!(ev.ctrlKey || ev.metaKey)) return;
     const k = ev.key;
@@ -7373,8 +7459,8 @@ function kontoListenHtml(konten, filter) {
   const teile = klassen.map(k => {
     const liste = k.konten.filter(nr => !q || String(nr).startsWith(q) || (KONTO[nr] || "").toLowerCase().includes(q.toLowerCase()));
     if (!liste.length) return "";
-    return `<h4>${esc(k.kurz)} · ${esc(k.titel)}</h4>` +
-      liste.map(nr => `<button type="button" class="bm-kitem" data-konto="${esc(nr)}"><span class="nr">${esc(nr)}</span> <span class="nm">${esc(KONTO[nr])}</span></button>`).join("");
+    // keine Überschrift „Klasse 2 · …“ (fraß Platz): nur Nummer + Name; ein feiner Strich trennt die Kontenklassen
+    return liste.map((nr, i) => `<button type="button" class="bm-kitem${i === 0 ? " bm-kneu" : ""}" data-konto="${esc(nr)}" data-klasse="${esc(k.id)}"><span class="nr">${esc(nr)}</span> <span class="nm">${esc(KONTO[nr])}</span></button>`).join("");
   }).filter(Boolean);
   return teile.join("") || `<p class="bm-kleer">Kein Konto passt zu „${esc(filter)}“.</p>`;
 }
@@ -7422,6 +7508,16 @@ function positioniereKontoListe() {
   host.style.position = "absolute";
   host.style.margin = "0";
   host.style.zIndex = "80";
+  /* Querformat Handy: die Liste füllt die Eingabespalte (sonst bleiben ~1,5 Zeilen sichtbar) */
+  const spalte = bmKompakt() && !bmSchmal() ? document.querySelector(".bm-neben-satz") : null;
+  if (spalte) {
+    const m = klappMass(spalte, rel);
+    host.style.left = m.left + "px"; host.style.top = m.top + "px";
+    host.style.width = m.width + "px"; host.style.maxHeight = m.height + "px"; host.style.height = m.height + "px";
+    host.style.overflow = "auto"; host.dataset.lage = "spalte"; host.classList.remove("oben");
+    return;
+  }
+  host.style.height = "";
   const clip = klappClip(anchor, rel);
   const a = klappMass(anchor, rel);
   const box = document.getElementById("buchung");
@@ -7468,7 +7564,7 @@ function oeffneKontoListe() {
   host.hidden = false;
   host.innerHTML = `<button type="button" class="kpblatt" id="sheetkp">Kontenplan anzeigen</button>
     <label class="bm-klapp-lab" for="bmklapp-filter">Kontonummer tippen</label>
-    <input type="search" id="bmklapp-filter" inputmode="numeric" autocomplete="off" placeholder="z. B. 2500">
+    <input type="search" id="bmklapp-filter" inputmode="numeric" autocomplete="off" placeholder="Kontonummer, z. B. 2500">
     <div class="bm-klapp-list" id="bmklapp-list">${kontoListenHtml(c.konten, "")}</div>`;
   const rel = document.getElementById("bmstage") || document.getElementById("app") || document.body;
   if (host.parentNode !== rel) rel.appendChild(host);
@@ -7578,7 +7674,7 @@ function layoutBelegNeben() {
     fr.style.height = "auto";
   });
   const gap = 16;
-  const minRight = 480;
+  const minRight = bmKompakt() ? 340 : 480;
   const availH = Math.max(0, left.clientHeight || flow.clientHeight);
   const maxW = Math.max(160, (flow.clientWidth || 0) - minRight - 20);
   if (!availH) return false;
@@ -7640,14 +7736,16 @@ drawAufgabe = function () {
   const bmK = bmThemaVon(a), bmV = bmK && typeof qsVideo === "function" ? qsVideo(bmK) : null;   // Erklärvideo des Themas (wie in der Schülerversion)
   const videoBtns = bmV ? `<button type="button" class="btn btn-video" data-qs-video="${esc(bmK.id)}" aria-label="Video: Erklärvideo ${esc(bmV.titel || bmK.titel)}${bmV.dauer ? " (" + esc(bmV.dauer) + ")" : ""}" title="Erklärvideo: ${esc(bmV.titel || bmK.titel)}">Video</button>` : "";
 
-  const neben = !!(mit && satzLage() === "rechts");
+  /* Handy/kleines Fenster: keine Wahl „Satz rechts/darunter“ (spart Platz in der Leiste). Ab 720 px Breite Beleg links + Eingabe rechts, darunter Beleg oben + Eingabe unten. */
+  const kompakt = bmKompakt();
+  const neben = !!(mit && (kompakt ? !bmSchmal() : satzLage() === "rechts"));
   if (typeof bmChromeMitteSetzen === "function") bmChromeMitteSetzen(`
-      <span class="bm-titel">${esc(bmThemaTitel(a))}</span>
+      <span class="bm-titel" title="${esc(bmThemaTitel(a))}">${esc(bmThemaTitel(a))}</span>
       <span class="pill"><span class="lang">Aufgabe ${S.idx + 1} von ${S.queue.length} · ${esc(a.id)}</span><span class="kurz">${S.idx + 1}/${S.queue.length} · ${esc(a.id)}</span></span>
       <span class="pill" id="punkte">${punkteTxt(punkte)} P.</span>
       <span class="serie ${S.serie ? "" : "leer"}" id="serie" data-serie="${S.serie}">${S.serie ? `${FLAMME}<span>${S.serie} richtig in Folge</span>` : ""}</span>
       ${videoBtns}
-      ${mit ? `<div class="bm-satzlage" role="radiogroup" aria-label="Buchungssatz rechts oder darunter">
+      ${mit && !kompakt ? `<div class="bm-satzlage" role="radiogroup" aria-label="Buchungssatz rechts oder darunter">
         <span class="bm-satzlage-lab"><span class="lang">Buchungssatz</span><span class="kurz">Satz</span></span>
         <button type="button" role="radio" data-satz="rechts" aria-checked="${satzLage() === "rechts"}" class="${satzLage() === "rechts" ? "an" : ""}">rechts</button>
         <button type="button" role="radio" data-satz="darunter" aria-checked="${satzLage() === "darunter"}" class="${satzLage() === "darunter" ? "an" : ""}">darunter</button>
@@ -7662,7 +7760,7 @@ drawAufgabe = function () {
       ? `<div class="bm-flow bm-flow-neben">
       <div class="bm-neben-beleg">${belegTeil}</div>
       <div class="bm-neben-satz">
-        <div class="bm-wirzeile">Wir sind: <b>${esc(a.wir)}</b> <span class="bm-fallmini">${fall}</span></div>
+        <div class="bm-wirzeile" title="${esc(a.text)}">Wir sind: <b>${esc(a.wir)}</b> <span class="bm-fallmini">${fall}</span></div>
         ${leisteHtml(a)}
         ${c.rz ? rechenzeileHtml() : ""}
         ${c.rz && !c.rz.fertig ? "" : `<div class="card" id="buchung">
