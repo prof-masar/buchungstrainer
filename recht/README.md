@@ -1,6 +1,6 @@
 # Rechtstexte der Vorschau
 
-**Datenschutzerklärung ab 2.12.2026:** `datenschutz.html` ist die von Recht gelieferte Fassung **v7** (Entwurf, einzige Quelle für App und Homepage). Sie wird nicht mehr aus `angaben.json` erzeugt. `python3 recht/bauen.py` lässt `datenschutz.html` unverändert, außer mit `--datenschutz-ueberschreiben`.
+**Datenschutzerklärung ab 2.12.2026:** Der Textkörper kommt wortgleich aus der Recht-Fassung **v7** (Entwurf). Die App-DSE steht im App-Rahmen (bf.js, Fuß-Links zu Barrierefreiheit und Bedingungen, „Zurück zur App“), erzeugt mit `umzug_eu/lib/dse_rahmen.py`. `python3 recht/bauen.py` lässt `datenschutz.html` unverändert, außer mit `--datenschutz-ueberschreiben`.
 
 Impressum wird weiter aus `angaben.json` gebaut. Pflichtfelder (Anschrift, Rechtsform, Gewerbe, Unternehmensgegenstand, UID bzw. Kleinunternehmer, Telefon) werden nicht erfunden.
 
