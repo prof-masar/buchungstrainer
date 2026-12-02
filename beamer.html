@@ -1969,7 +1969,7 @@ function kiStimmeHtml() {
    - aktiv:true   -> Feld „Schlüssel eingeben“ auf der Startseite. Netzwerk nur beim Einlösen, beim Erneuern
                      (höchstens 1x pro Tag, ab Tag 7 bzw. kurz vor Ablauf) und beim Abmelden.
    - pflicht:true -> ohne gültige Freischaltung kann nicht gebucht (geprüft) werden.
-   Gesendet werden nur der Schlüssel und eine zufällige Gerätekennung (in diesem Browser erzeugt). Keine Namen, kein Tracking.
+   Gesendet werden nur der Schlüssel und eine zufällige Gerätekennung (in diesem Browser erzeugt). Keine Anmeldung, keine Namen, keine Werbe- oder Analyse-Tracker.
    Das Token ist mit Ed25519 signiert; die App prüft es lokal mit dem öffentlichen Schlüssel und läuft damit offline.
    Demo: Das Token enthält lim (z. B. 10). Gezählt wird jeder gebuchte (geprüfte) Beleg einmal, nur lokal in diesem Browser.
    Haken für die App: LZ.html(), LZ.bind(), LZ.darfBuchen(id), LZ.gebucht(id), LZ.hinweis(). */
@@ -2254,7 +2254,7 @@ const kontoSort = (x, y) => (KONTO_POS[x] ?? 1e9) - (KONTO_POS[y] ?? 1e9) || Num
 const AUFG = {}; DATA.aufgaben.forEach(a => AUFG[a.id] = a);
 const EINHEITEN = DATA.einheiten.slice().sort((a, b) => a.nr - b.nr);
 
-/* ---------- Speicher (nur lokal, kein Tracking) ---------- */
+/* ---------- Speicher (nur lokal, keine Werbe- oder Analyse-Tracker) ---------- */
 const SKEY = "buchungstrainer:" + (CONFIG.titel + "|" + CONFIG.klasse).toLowerCase();
 const store = {
   load() { if (!CONFIG.fortschrittSpeichern) return {}; try { return JSON.parse(localStorage.getItem(SKEY)) || {}; } catch (e) { return {}; } },
@@ -3185,7 +3185,7 @@ function init() {
   renderStart();
   if (typeof qsVideosLaden === "function") qsVideosLaden();
 }
-/* ---------- Motivation: Sterne, Rang, Abzeichen, Tagesziel, Ergebnis-Karte (nur lokal auf diesem Gerät, kein Tracking) ---------- */
+/* ---------- Motivation: Sterne, Rang, Abzeichen, Tagesziel, Ergebnis-Karte (nur lokal auf diesem Gerät, keine Werbe- oder Analyse-Tracker) ---------- */
 /* MOT 1:1 aus index.html (Themen-Sterne, Ränge und Abzeichen nach Themen). Der Beamer führt keinen Themen-Durchlauf: er liest dieselben Sterne, vergibt aber selbst keine. */
 const MOT = (() => {
   const KEY = SKEY + ":motivation", TZ = "Europe/Vienna", ZIEL = 10;
@@ -3390,7 +3390,7 @@ const MOT = (() => {
 /* ---------- Feedback (einmal pro Browser für die ganze App; sendet nur beim Klick auf „Senden“) ---------- */
 /* =====================================================================
    FEEDBACK-KONFIG – anonymes Feedback an Stefans Server (profmasar.at/live).
-   Fragen in Wortlaut und Reihenfolge wie bisher. Kein Google-Formular, kein Tracking.
+   Fragen in Wortlaut und Reihenfolge wie bisher. Kein Google-Formular, keine Werbe- oder Analyse-Tracker.
    Der Endpoint ist derselbe Ordner wie die Live-Klasse (CONFIG.klassenLive.server).
    ===================================================================== */
 const FEEDBACK_CONFIG = {
@@ -3442,7 +3442,7 @@ const FB = (() => {
       <button type="button" class="fbx" id="fbx" aria-label="Schließen, jetzt kein Feedback">✕</button>
       <div id="fbform">${C.fragen.map(frageHtml).join("")}
       <input type="text" id="fbhp" class="fbhp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <p class="fbdsgvo">Dein Feedback ist anonym. Es wird nur auf dem Server von Stefan gespeichert, ohne Namen und ohne Tracking.</p>
+      <p class="fbdsgvo">Dein Feedback ist anonym. Es wird nur auf dem Server von Stefan gespeichert, ohne Namen und ohne Werbe- oder Analyse-Tracker.</p>
       <div class="fbbtns"><button type="button" class="btn ghost" id="fbspaeter">Jetzt nicht</button><button type="button" class="btn primary" id="fbsenden" disabled>Senden</button></div>
       </div></div>`;
     document.body.appendChild(bg); document.body.classList.add("fb-offen");
@@ -6177,7 +6177,7 @@ window.LS_KONTO = (() => {
    Die gewählte Klasse gilt für „Gemeinsam üben“, „Im eigenen Tempo üben“ und „Lernzielkontrolle“ (keine eigene Klassenwahl mehr nötig).
    Mit gewählter Klasse: „Themen freigeben“ (Themen qs-NN wie in der Schülerversion). Gespeichert wird am Lizenzserver (lehrer.php, aktion „themen“),
    die Schülergeräte der Klasse sehen die Freigabe beim nächsten Abgleich unter „Von deiner Lehrkraft freigegeben“. Frei lernen bleibt immer möglich.
-   Gemerkt wird auf diesem Gerät nur die ID der gewählten Klasse. Keine Namen, kein Tracking. */
+   Gemerkt wird auf diesem Gerät nur die ID der gewählten Klasse. Keine Anmeldung, keine Namen, keine Werbe- oder Analyse-Tracker. */
 const LS_HUB_KEY = "buchungstrainer:lehrkraft:hubklasse";
 const LS_HUB = { status: "", klassen: [], lizenz: {}, t: 0, wahl: null, form: false, name: "", msg: "", bad: false, laeuft: false };
 try { const w = parseInt(localStorage.getItem(LS_HUB_KEY) || "", 10); if (w > 0) LS_HUB.wahl = w; } catch (e) { }
@@ -6584,7 +6584,7 @@ function renderLehrerHub() {
     ${grat}
     ${typeof window !== "undefined" && window.LS_KONTO && LS_KONTO.html ? LS_KONTO.html() : ""}
     <div class="ls-hub-inhalt" id="ls-hub-inhalt">${lsHubInhaltHtml()}</div>
-    <footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""}<br><a href="${esc(CONFIG.kontenplanPdf)}" id="kplink">Kontenplan Buchungstrainer (PDF)</a> · Keine Namen, kein Tracking.</footer>
+    <footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""}<br><a href="${esc(CONFIG.kontenplanPdf)}" id="kplink">Kontenplan Buchungstrainer (PDF)</a> · Keine Anmeldung, keine Namen, keine Werbe- oder Analyse-Tracker.</footer>
   </div>`;
   lsHubBinden();
   kpBinden();
@@ -7038,8 +7038,9 @@ async function lebHueRueck(se, info) {
   const h = r.hausuebung, sm = r.summe || {}, min = +r.min || 5;
   const zahl = sm.zu_wenige === false
     ? `<p id="leb-hue-zahl"><b>${+sm.prozent} % haben die Hausübung gemacht</b> (${+sm.abgaben} von ${r.geraete || 0} ${r.geraete === 1 ? "Gerät" : "Geräten"})</p>
-       <p id="leb-hue-schnitt">Durchschnitt: <b>${String(sm.schnitt).replace(".", ",")} von ${+h.n} Belegen</b> richtig</p>`
-    : `<p id="leb-hue-zahl" class="ls-mini-hinweis">Noch zu wenige Abgaben. Die Zahlen erscheinen, sobald mindestens ${min} Geräte die Hausübung gemacht haben. So bleibt niemand einzeln erkennbar.</p>`;
+       <p id="leb-hue-schnitt">Durchschnitt: <b>${String(sm.schnitt).replace(".", ",")} von ${+h.n} Belegen</b> richtig</p>
+       <p class="ls-mini-hinweis" id="leb-hue-extrem">Achtung: Bei 0 % oder 100 % kannst du auf alle in der Klasse schließen. Nutze solche Werte nicht, um einzelne Personen anzusprechen.</p>`
+    : `<p id="leb-hue-zahl" class="ls-mini-hinweis">Noch zu wenige Abgaben. Zahlen zeige ich erst ab ${min} Abgaben, egal wie viele Geräte in der Klasse sind. So bleibt niemand einzeln erkennbar.</p>`;
   z.innerHTML = !h
     ? `<p class="ls-mini-hinweis" id="leb-hue-keine">Die Klasse ${esc(se.klasse.name)} hat gerade keine Hausübung.</p>`
     : `<h3>Hausübung der Klasse ${esc(se.klasse.name)}</h3>
@@ -7184,9 +7185,10 @@ function lsFortZeichnen(se) {
            <div class="lsf-kachel"><b>${zahl(m.sterne_schnitt, true)}</b><span>Sterne im Schnitt</span></div>
            <div class="lsf-kachel"><b>${zahl(m.belege_schnitt, true)}</b><span>gelöste Belege im Schnitt</span></div>
            <div class="lsf-kachel"><b>${m.prozent_richtig === null ? "–" : m.prozent_richtig + " %"}</b><span>richtig</span></div>
-         </div>`;
+         </div>
+         <p class="ls-mini-hinweis" id="lsf-extrem">Achtung: Bei 0 % oder 100 % kannst du auf alle in der Klasse schließen. Nutze solche Werte nicht, um einzelne Personen anzusprechen.</p>`;
     inhalt += `<div class="lsf-hinweise"><p class="ls-mini-hinweis">Nur Summen der Klasse, erst ab ${d.min} Geräten. Keine Nummern, keine Namen, kein Stand je Gerät. Sterne: beste Sterne je Thema, zusammengezählt${max ? ` (höchstens ${max})` : ""}. Gelöste Belege: verschiedene Belege, die ein Gerät richtig gebucht hat.</p>
-      <p class="ls-mini-hinweis">Der Stand kommt, sobald ein Gerät den Buchungstrainer öffnet, und nach dem Üben alle 20 Sekunden. Er wird ${bisTxt} gelöscht, oder sobald die Lizenz früher endet. Verlässt ein Gerät die Klasse oder gibst du die Plätze frei, ist sein Stand sofort weg.</p></div>`;
+      <p class="ls-mini-hinweis">Der Stand kommt, sobald ein Gerät den Buchungstrainer öffnet, und nach dem Üben alle 20 Sekunden. Er wird ${bisTxt} gelöscht, oder sobald die Lizenz früher endet. Verlässt ein Gerät die Klasse, zieht es seinen Beitrag wieder ab (wenn es online ist). Gibst du die Plätze frei, ist die Summe sofort weg.</p></div>`;
   }
   host.innerHTML = `${inhalt}<div class="leb-aktionen"><button type="button" class="btn" id="lsf-neu">Aktualisieren</button></div>`;
   const nu = document.getElementById("lsf-neu"); if (nu) nu.onclick = () => lsFortLaden(se);

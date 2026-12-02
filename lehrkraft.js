@@ -182,7 +182,7 @@
         <p class="small muted">Dein Zugang hat keine Namen und keine E-Mail-Adresse, nur eine Nummer. Du siehst nur deine eigenen Klassen. Die Plätze teilt sich die ganze Schule.</p>
         ${schulSchluessel.offen ? `<div class="knoepfe"><button type="button" class="btn primary" id="zugangneu">Eigenen Zugang anlegen</button><button type="button" class="linkbtn" id="zurueck">Ich habe schon einen persönlichen Code</button></div>`
           : `<p><strong>${esc(TEXTE.zugang_zu)}</strong></p><div class="knoepfe"><button type="button" class="linkbtn" id="zurueck">Ich habe schon einen persönlichen Code</button></div>`}${m}</section>
-        <footer class="foot"><a href="index.html">Zum Buchungstrainer</a>${schulLink} · Keine Namen, kein Tracking.</footer>`;
+        <footer class="foot"><a href="index.html">Zum Buchungstrainer</a>${schulLink} · Keine Anmeldung, keine Namen, keine Werbe- oder Analyse-Tracker.</footer>`;
       if (T) T.bannerBinden();
       const zn = document.getElementById("zugangneu");
       if (zn) zn.onclick = async () => { if (laeuft) return; laeuft = true; zn.textContent = "Lege an …"; zn.setAttribute("aria-busy", "true"); try { await zugangAnlegen(); } finally { laeuft = false; } };
@@ -195,7 +195,7 @@
         <form id="anmform" novalidate><div class="zeile"><label class="feld">Lizenzschlüssel oder persönlicher Code<input id="schluessel" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" placeholder="BT-XXXX-XXXX-XXXX-XXXX" value="${esc(eingabe || "")}"></label>
         <button class="btn primary" id="anmok" type="submit">Anmelden</button></div>${m}</form>
         <div class="knoepfe"><button type="button" class="linkbtn" id="lokalweg" aria-describedby="lokalhinweis">Lokale Daten löschen</button></div>${LOKAL_HINWEIS}</section>
-        <footer class="foot"><a href="index.html">Zum Buchungstrainer</a>${schulLink} · Keine Namen, kein Tracking.</footer>`;
+        <footer class="foot"><a href="index.html">Zum Buchungstrainer</a>${schulLink} · Keine Anmeldung, keine Namen, keine Werbe- oder Analyse-Tracker.</footer>`;
       if (T) T.bannerBinden();
       lokalBinden();
       document.getElementById("anmform").onsubmit = async ev => { ev.preventDefault(); if (laeuft) return; laeuft = true; const b = document.getElementById("anmok"); b.textContent = "Prüfe …"; b.setAttribute("aria-busy", "true"); try { await anmelden(document.getElementById("schluessel").value); } finally { laeuft = false; } };
@@ -218,7 +218,7 @@
         ${kAnz >= L.max_klassen ? `<p>${S ? `Die Schule hat schon ${L.max_klassen} Klassen (Höchstzahl). Lösche zuerst eine Klasse oder frag die Administration.` : `Du hast ${L.max_klassen} Klassen. Lösche zuerst eine Klasse.`}</p>` : `<form id="neuform" novalidate><div class="zeile"><label class="feld">Name der Klasse<input id="kname" maxlength="40" placeholder="z. B. 2AK" autocomplete="off"></label>
         <button class="btn primary" type="submit" id="neuok">Klasse anlegen</button></div></form>
         <p class="small muted">Nur den Klassennamen, keine Namen von Schülerinnen und Schülern.</p>`}</section>
-      <footer class="foot">Ein Gerät belegt einen Platz, sobald es den Klassencode eingibt. Lizenzen gelten bis 31. August.${S ? " Im neuen Schuljahr übernimmt die Administration deinen Zugang und deine Klassen (ohne Geräte); du erzeugst dann neue Klassencodes." : ""} Keine Namen, kein Tracking.</footer>`;
+      <footer class="foot">Ein Gerät belegt einen Platz, sobald es den Klassencode eingibt. Lizenzen gelten bis 31. August.${S ? " Im neuen Schuljahr übernimmt die Administration deinen Zugang und deine Klassen (ohne Geräte); du erzeugst dann neue Klassencodes." : ""} Keine Anmeldung, keine Namen, keine Werbe- oder Analyse-Tracker.</footer>`;
     if (T) T.bannerBinden();
     binden();
   }

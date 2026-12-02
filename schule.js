@@ -3,7 +3,7 @@
    Zugänge sperren und freigeben, Plätze eines Zugangs freigeben, Geräte einer Lehrkraft abmelden, neue Zugänge erlauben oder sperren,
    Schuljahreswechsel (Zugänge und Klassen aus der Lizenz des Vorjahres übernehmen).
    Der Admin-Code bleibt nur in diesem Browser-Tab (sessionStorage) und wird bei jeder Anfrage mitgeschickt; der Server kennt ihn nur als Hash.
-   Hat der Server Update 7 noch nicht, sagt die Seite das ehrlich und verweist auf die Lizenzseite. Kein Tracking. */
+   Hat der Server Update 7 noch nicht, sagt die Seite das ehrlich und verweist auf die Lizenzseite. Keine Werbe- oder Analyse-Tracker. */
 (function () {
   "use strict";
   const K = window.BT_KONFIG || {}, T = K.testmodus ? window.BT_TESTSERVER : null;
@@ -69,7 +69,7 @@
   function zeichnen() {
     const banner = T ? T.bannerHtml("schule") : "";
     const m = meldung ? `<p class="msg ${meldung.art}" id="msg" role="status">${esc(meldung.text)}</p>` : `<p class="msg" id="msg" role="status"></p>`;
-    const fuss = `<footer class="foot"><a href="lehrkraft.html">Lizenzseite für Lehrkräfte</a> · <a href="index.html">Zum Buchungstrainer</a> · Keine Namen, kein Tracking.</footer>`;
+    const fuss = `<footer class="foot"><a href="lehrkraft.html">Lizenzseite für Lehrkräfte</a> · <a href="index.html">Zum Buchungstrainer</a> · Keine Anmeldung, keine Namen, keine Werbe- oder Analyse-Tracker.</footer>`;
     if (verfuegbar === false) {
       app.innerHTML = banner + `<section class="card" aria-labelledby="nv"><h2 id="nv">Noch nicht verfügbar</h2>
         <p>Die Schul-Übersicht braucht ein Update des Lizenzservers, das noch nicht eingespielt ist. Bis dahin verwaltet jede Lehrkraft ihre Klassen und Plätze auf der Lizenzseite für Lehrkräfte.</p>

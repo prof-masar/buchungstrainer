@@ -3,7 +3,7 @@
    (lehrkraft.html, gleiche Anmeldung auf diesem Gerät). Die Live-Stunde wird dann am Lizenzserver an genau diese Klasse gebunden
    (lehrer.php, aktion „live“): Nur Schülergeräte dieser Klasse bekommen die Stunde angeboten. Einen eigenen Code für die Live-Stunde gibt es nicht:
    Neue Geräte steigen mit dem Klassencode (8 Zeichen) in die Klasse ein und sehen dann die laufende Stunde.
-   Gelesen werden nur Token und Gerätekennung der Lizenzseite (localStorage, gleiche Website). Keine Namen, kein Tracking. */
+   Gelesen werden nur Token und Gerätekennung der Lizenzseite (localStorage, gleiche Website). Keine Anmeldung, keine Namen, keine Werbe- oder Analyse-Tracker. */
 window.LS_KW = (function () {
   "use strict";
   const K = window.BT_KONFIG || {}, T = K.testmodus ? window.BT_TESTSERVER : null;

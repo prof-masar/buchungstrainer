@@ -8,7 +8,7 @@
      der Erklärvideos wird dabei nur automatisch aufgeklappt.
    - Immer: Untertitelspur (WebVTT, standardmäßig aus) und Knopf „Transkript“,
      Hinweis „Sprecherstimme computergeneriert“ im Text der Seite.
-   Keine Cookies, kein Tracking, keine Audioausgabe. Alle Pfade relativ,
+   Keine Cookies, keine Werbe- oder Analyse-Tracker, keine Audioausgabe. Alle Pfade relativ,
    damit ein Umzug auf einen anderen Webspace nur ein Kopiervorgang ist.
    ===================================================================== */
 (function () {

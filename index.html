@@ -848,7 +848,7 @@ function kiStimmeHtml() {
    - aktiv:true   -> Feld „Schlüssel eingeben“ auf der Startseite. Netzwerk nur beim Einlösen, beim Erneuern
                      (höchstens 1x pro Tag, ab Tag 7 bzw. kurz vor Ablauf) und beim Abmelden.
    - pflicht:true -> ohne gültige Freischaltung kann nicht gebucht (geprüft) werden.
-   Gesendet werden nur der Schlüssel und eine zufällige Gerätekennung (in diesem Browser erzeugt). Keine Namen, kein Tracking.
+   Gesendet werden nur der Schlüssel und eine zufällige Gerätekennung (in diesem Browser erzeugt). Keine Anmeldung, keine Namen, keine Werbe- oder Analyse-Tracker.
    Das Token ist mit Ed25519 signiert; die App prüft es lokal mit dem öffentlichen Schlüssel und läuft damit offline.
    Demo: Das Token enthält lim (z. B. 10). Gezählt wird jeder gebuchte (geprüfte) Beleg einmal, nur lokal in diesem Browser.
    Haken für die App: LZ.html(), LZ.bind(), LZ.darfBuchen(id), LZ.gebucht(id), LZ.hinweis(). */
@@ -991,24 +991,45 @@ const LZ = (() => {
     zustand.gesperrt = u.zurueck ? "uhr" : (u.t >= zustand.exp ? "frist" : false);
   }
   let laeuft = null;
-  /* Fortschritt der Klasse: Das Gerät merkt sich LOKAL den zuletzt gesendeten Stand (vier Zahlen und die Klasse) und schickt nur die DIFFERENZ.
-     Der Server zählt sie in eine Klassensumme ein und speichert nichts je Gerät. Verlässt das Gerät die Klasse, zieht es seinen Beitrag wieder ab (weg). */
-  const K_FORT = P_ + "fort-stand";
+  /* Fortschritt der Klasse: Das Gerät merkt sich LOKAL den zuletzt gesendeten Stand (vier Zahlen und die Klasse; das ist zugleich das Flag „schon gezählt“) und schickt nur die
+     DIFFERENZ. Der Request geht an /api/fortschritt.php und enthält NUR den Klassen-Summenschlüssel (für alle Geräte der Klasse gleich) und die Differenz, kein Lizenzplatz-Token,
+     keine Geräte-Kennung, keine Platznummer. Der Server zählt in eine Klassensumme ein und speichert nichts je Gerät. Verlässt das Gerät die Klasse, zieht es seinen Beitrag wieder ab. */
+  const K_FORT = P_ + "fort-stand", K_KS = P_ + "klassen-ks";
   const fortUebt = f => (f.n > 0 || f.b > 0 || f.s > 0) ? 1 : 0;
   function fortBasis() {
     try { const o = JSON.parse(ls.get(K_FORT) || "null"); if (o && zustand && o.kl === zustand.kl && [o.s, o.b, o.n, o.r].every(Number.isInteger)) return o; } catch (e) { }
     return null;
   }
+  function ksMerken(kl, ks) { if (kl && typeof ks === "string" && /^[0-9]{1,10}\.[A-Za-z0-9_-]{22}$/.test(ks)) ls.set(K_KS, JSON.stringify({ kl, ks })); }
+  function ksLesen(kl) {
+    try { const o = JSON.parse(ls.get(K_KS) || "null"); if (o && o.kl === kl && typeof o.ks === "string") return o.ks; } catch (e) { }
+    return null;
+  }
   function fortDifferenz(f, b) {
     const x = b || { s: 0, b: 0, n: 0, r: 0 };
-    return { ds: f.s - x.s, db: f.b - x.b, dn: f.n - x.n, dr: f.r - x.r, du: fortUebt(f) - fortUebt(x), v: b ? 1 : 0 };
+    return { ds: f.s - x.s, db: f.b - x.b, dn: f.n - x.n, dr: f.r - x.r, du: fortUebt(f) - fortUebt(x) };
+  }
+  let fortLaeuft = false;
+  /** Differenz zum zuletzt gesendeten Stand an die Klassensumme melden (ohne Token, ohne Geräte-Kennung). Nur bei Erfolg wird der Stand als „gezählt“ gemerkt. */
+  async function fortSenden() {
+    if (fortLaeuft || !zustand || !zustand.kl || zustand.rol === "lehrer") return;
+    const ks = ksLesen(zustand.kl); if (!ks) return;
+    let f = null; try { f = MOT.kennzahlen(); } catch (e) { }
+    if (!f) return;
+    const d = fortDifferenz(f, fortBasis());
+    if (!(d.ds || d.db || d.dn || d.dr || d.du)) return;
+    const kl = zustand.kl;
+    fortLaeuft = true;
+    try {
+      const j = await post("/api/fortschritt.php", { ks, fort: d });
+      if (j && j.ok) { try { ls.set(K_FORT, JSON.stringify({ kl, s: f.s, b: f.b, n: f.n, r: f.r })); } catch (e) { } }
+      else if (j && j.fehler === "klasse_unbekannt") ls.del(K_KS);   // Klasse gelöscht oder Schlüssel veraltet: beim nächsten Check-in neu holen
+    } catch (e) { } finally { fortLaeuft = false; }
   }
   async function fortRueckzug() {
-    const bs = fortBasis(), t = ls.get(K_TOK);
-    if (bs && t) {
-      try { await post("/api/refresh.php", { token: t, geraet: geraet(), fort: { ds: -bs.s, db: -bs.b, dn: -bs.n, dr: -bs.r, du: -fortUebt(bs), v: 1, weg: 1 } }); } catch (e) { }
-    }
-    ls.del(K_FORT);
+    const bs = fortBasis(), kl = zustand && zustand.kl, ks = kl ? ksLesen(kl) : null;
+    if (bs && ks) { try { await post("/api/fortschritt.php", { ks, fort: { ds: -bs.s, db: -bs.b, dn: -bs.n, dr: -bs.r, du: -fortUebt(bs) } }); } catch (e) { } }
+    ls.del(K_FORT); ls.del(K_KS);
   }
   /** Check-in beim Server (refresh). gezielt = nach Sperre/Knopf: höchstens 1x pro Minute, sonst 1x pro 30 Min. */
   function checkin(gezielt) {
@@ -1019,26 +1040,11 @@ const LZ = (() => {
     ls.set(K_CHK, String(Date.now()));
     laeuft = (async () => {
       const daten = { token: t, geraet: geraet() };
-      // Schülergerät einer Klasse: Differenz des Fortschritts zum zuletzt gesendeten Stand; die Lehrkraft sieht nur Summen der Klasse ab 5 Geräten (Datenschutzerklärung 2.6b)
-      let fortAktuell = null, fortKl = null;
-      if (zustand && zustand.kl) {
-        try {
-          const f = MOT.kennzahlen();
-          if (f) {
-            const d = fortDifferenz(f, fortBasis());
-            if (d.ds || d.db || d.dn || d.dr || d.du) { daten.fort = d; fortAktuell = f; fortKl = zustand.kl; }
-          }
-        } catch (e) { }
-      }
-      let j = await post("/api/refresh.php", daten);
-      if (j.ok && daten.fort && j.fort === "neu") {   // Server kennt das Gerät nicht (z. B. Plätze freigegeben, Jahreslöschung): einmal den ganzen Stand senden
-        ls.del(K_FORT); daten.fort = fortDifferenz(fortAktuell, null); j = await post("/api/refresh.php", daten);
-      }
-      if (j.ok && daten.fort && (j.fort === "ok" || j.fort === "basis")) { try { ls.set(K_FORT, JSON.stringify({ kl: fortKl, s: fortAktuell.s, b: fortAktuell.b, n: fortAktuell.n, r: fortAktuell.r })); } catch (e) { } }
-      if (j.ok && await annehmen(j.token)) { meldung = null; klasseMelden({ klasse: j.klasse || null }); return true; }
+      const j = await post("/api/refresh.php", daten);
+      if (j.ok && await annehmen(j.token)) { if (j.klasse && zustand && zustand.kl) { ksMerken(zustand.kl, j.klasse.ks); fortSenden(); } meldung = null; klasseMelden({ klasse: j.klasse || null }); return true; }
       if (["inaktiv", "abgelaufen", "freigegeben", "ungueltig", "token_ungueltig", "voll", "noch_nicht_gueltig", "testbetrieb"].includes(j.fehler)) {
         const warKlasse = !!(zustand && zustand.kl);
-        ls.del(K_TOK); ls.del(K_FORT); zustand = null; meldung = warKlasse ? null : { art: "err", text: TEXT[j.fehler] };
+        ls.del(K_TOK); ls.del(K_FORT); ls.del(K_KS); zustand = null; meldung = warKlasse ? null : { art: "err", text: TEXT[j.fehler] };
         klasseMelden({ weg: j.fehler });
       }   // Server nicht erreichbar: Token behalten, Frist läuft weiter, keine Fehlermeldung
       return false;
@@ -1119,6 +1125,7 @@ const LZ = (() => {
     const j = await post("/api/klasse.php", { aktion: "beitreten", code, geraet: geraet() });
     if (j.ok && await annehmen(j.token)) {
       if (altTok && alt && alt.cid !== zustand.cid && alt.rol !== "lehrer") post("/api/release.php", { token: altTok, geraet: geraet() });
+      if (j.klasse && zustand.kl) ksMerken(zustand.kl, j.klasse.ks);
       meldung = null; zaehleAufruf();
       return { ok: true, klasse: j.klasse || { name: "", themen: null, stand: 0 }, rolle: zustand.rol, bis: zustand.bis };
     }
@@ -1126,16 +1133,13 @@ const LZ = (() => {
   }
   /** Themen der Klasse neu holen (Check-in). null = gerade erst gefragt, true = ok, false = kein Server/keine Freischaltung. */
   let letzteAkt = 0;
-  /** Nach einem geprüften Beleg: spätestens nach 20 s geht der neue Stand beim nächsten Check-in an die Lehrkraft der Klasse (höchstens ein Aufruf je 20 s). */
+  /** Nach einem geprüften Beleg: spätestens nach 20 s geht die Differenz an die Klassensumme (höchstens ein Aufruf je 20 s). */
   let fortTimer = 0;
   function fortschrittMelden(sofort) {
     if (!zustand || !zustand.kl) return;
-    if (sofort) {
-      if (fortTimer) { clearTimeout(fortTimer); fortTimer = 0; }
-      letzteAkt = 0; klasseAktualisieren(0); return;
-    }
+    if (sofort) { if (fortTimer) { clearTimeout(fortTimer); fortTimer = 0; } fortSenden(); return; }
     if (fortTimer) return;
-    fortTimer = setTimeout(() => { fortTimer = 0; if (zustand && zustand.kl) { letzteAkt = 0; klasseAktualisieren(20000); } }, 20000);
+    fortTimer = setTimeout(() => { fortTimer = 0; fortSenden(); }, 20000);
   }
   function klasseAktualisieren(minMs) {
     if (!ls.get(K_TOK)) return Promise.resolve(false);
@@ -1235,11 +1239,14 @@ const LZ = (() => {
       neuZeichnen();
     };
   }
-  /* Lehrer-Modus: Ergebnis der Klassen-Hausübung an den Server (api/hausuebung.php). Gesendet: Kennung der Hausübung, Belege, richtige Belege und
-     „vorher“ (das Ergebnis, das dieses Gerät schon gemeldet hat, sonst -1). Der Server zählt daraus nur Summen der Klasse, nichts je Gerät oder Platz. */
+  /* Lehrer-Modus: Ergebnis der Klassen-Hausübung an den Server (api/hausuebung.php). Gesendet: Klassen-Summenschlüssel, Kennung der Hausübung, Belege und die DIFFERENZ zum zuletzt
+     gemeldeten Ergebnis (richtige Belege dr, neue Abgabe da). Das zuletzt gemeldete Ergebnis merkt sich die App lokal („vorher“, sonst -1). Kein Token, keine Geräte-Kennung, keine Platznummer. */
   function hausuebungMelden(hue, richtig, n, vorher) {
-    const t = ls.get(K_TOK); if (!t) return Promise.resolve({ ok: false, fehler: "kein_token" });
-    return post("/api/hausuebung.php", { token: t, geraet: geraet(), hue, richtig, n, vorher: Number.isInteger(vorher) ? vorher : -1 });
+    const ks = zustand && zustand.kl ? ksLesen(zustand.kl) : null;
+    if (!ks) return Promise.resolve({ ok: false, fehler: "nicht_verfuegbar" });
+    const v = Number.isInteger(vorher) ? vorher : -1, da = v < 0 ? 1 : 0, dr = richtig - Math.max(0, v);
+    if (dr <= 0 && da === 0) return Promise.resolve({ ok: true });   // nicht besser als das schon gemeldete Ergebnis: nichts zu senden
+    return post("/api/hausuebung.php", { ks, hue, n, dr: Math.max(0, dr), da });
   }
   const bereit = pruefen().then(() => { if (meldung || zustand) neuZeichnen(); });
   window.BT_LZ = { bereit, status: () => (bewerten(), zustand), demoGezaehlt: () => demoListe().length, _verifyJS: verifyJS, _tokenLesen: tokenLesen };
@@ -1265,7 +1272,7 @@ const kontoSort = (x, y) => (KONTO_POS[x] ?? 1e9) - (KONTO_POS[y] ?? 1e9) || Num
 const AUFG = {}; DATA.aufgaben.forEach(a => AUFG[a.id] = a);
 const EINHEITEN = DATA.einheiten.slice().sort((a, b) => a.nr - b.nr);
 
-/* ---------- Speicher (nur lokal, kein Tracking) ---------- */
+/* ---------- Speicher (nur lokal, keine Werbe- oder Analyse-Tracker) ---------- */
 const SKEY = "buchungstrainer:" + (CONFIG.titel + "|" + CONFIG.klasse).toLowerCase();
 const store = {
   load() { if (!CONFIG.fortschrittSpeichern) return {}; try { return JSON.parse(localStorage.getItem(SKEY)) || {}; } catch (e) { return {}; } },
@@ -1816,7 +1823,7 @@ function renderStart(opt) {
     let h = KL.htmlOben() + `<div class="card" id="kltempo-start"><h2>Im eigenen Tempo</h2>
       <p>${st.fertig ? "Du hast alle Belege dieser Einheit geschafft. Du kannst die Klasse verlassen oder auf die Lehrkraft warten." : (!st.fall ? "Bitte kurz warten. Die Lehrkraft legt gerade die Aufgaben fest." : "Alle starten mit demselben ersten Beleg. Danach kommt die Reihe innerhalb des Themas automatisch – du wählst nicht selbst.")}</p>
       ${!st.fertig && st.fall && hatFall(st.fall) ? `<div class="row-btns" style="margin-top:8px"><button type="button" class="btn primary" id="klzumfall">Zum aktuellen Beleg</button></div>` : ""}</div>
-      <footer class="foot">${esc(CONFIG.titel)} · Keine Anmeldung, keine Namen, kein Tracking.<br>Alle Firmen auf den Belegen sind erfunden: Fiktive Firma, Stammdaten sind Musterwerte.</footer>`
+      <footer class="foot">${esc(CONFIG.titel)} · Keine Anmeldung, keine Namen, keine Werbe- oder Analyse-Tracker.<br>Alle Firmen auf den Belegen sind erfunden: Fiktive Firma, Stammdaten sind Musterwerte.</footer>`
       + (typeof FG === "object" && FG.htmlUnten ? FG.htmlUnten() : "");
     app().innerHTML = h;
     if (typeof KL === "object") KL.bind();
@@ -1825,7 +1832,7 @@ function renderStart(opt) {
   if (typeof FG === "object" && FG.nurBox()) {   // ohne Freigabe: nur Code-Eingabe bzw. Hinweis
     qsStartLeisteWeg();
     app().innerHTML = testHinweis() + FG.htmlOben() + (typeof KL === "object" ? KL.htmlOben() : "")
-      + `<footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""}<br>Keine Anmeldung, keine Namen, kein Tracking.</footer>`
+      + `<footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""}<br>Keine Anmeldung, keine Namen, keine Werbe- oder Analyse-Tracker.</footer>`
       + LZ.html() + FG.htmlUnten();
     FG.bind();
     if (typeof LZ === "object") LZ.bind();
@@ -1833,7 +1840,7 @@ function renderStart(opt) {
     testHinweisBinden();
     return;
   }
-  const fuss = `<footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""}<br><a href="${esc(CONFIG.kontenplanPdf)}" id="kplink">Kontenplan Buchungstrainer (PDF)</a> · Keine Anmeldung, keine Namen, kein Tracking${CONFIG.fortschrittSpeichern && !(typeof FG === "object" && FG.stand && FG.stand.cid) ? " – Fortschritt bleibt nur auf diesem Gerät" : ""}.${MOT.hatFortschritt() || Object.keys(progress).length ? ` <button type="button" class="linkbtn" id="reset">Fortschritt löschen</button>` : ""}${typeof FB === "object" ? FB.footerHtml() : ""}</footer>`;
+  const fuss = `<footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""}<br><a href="${esc(CONFIG.kontenplanPdf)}" id="kplink">Kontenplan Buchungstrainer (PDF)</a> · Keine Anmeldung, keine Namen, keine Werbe- oder Analyse-Tracker${CONFIG.fortschrittSpeichern && !(typeof FG === "object" && FG.stand && FG.stand.cid) ? " – Fortschritt bleibt nur auf diesem Gerät" : ""}.${MOT.hatFortschritt() || Object.keys(progress).length ? ` <button type="button" class="linkbtn" id="reset">Fortschritt löschen</button>` : ""}${typeof FB === "object" ? FB.footerHtml() : ""}</footer>`;
   let h = testHinweis() + laufEndeHtml() + (typeof LZ === "object" && LZ.lernHtml ? LZ.lernHtml() : "") + (typeof FG === "object" ? FG.htmlOben() : "") + (typeof KL === "object" ? KL.htmlOben() : "") + HUE.html() + (typeof FG === "object" ? FG.wahlHtml() : "") + `<div class="qs-kopf">
       <div class="qs-kopf-titel">
         <h2>Was möchtest du üben?</h2>
@@ -3472,7 +3479,7 @@ const KL = (() => {
   return { htmlOben, htmlUnten, ruheHtml, lzkErgebnis, bind, versuch, fehlerart, fehlerDetail, tippZahl, zahlHtml, sticky, bindAufgabe, versteckeLoesung, feedbackHtmlLzk, lzkPunkteFall, lzkBanner, endeHtml, imFall, imTempo, imLzk, imTempoArt, pillText, aktiv, angebot: () => angebot, setzeAngebot, merkeName, nameWeg, name: () => "", get stand() { return st; } };
 })();
 
-/* ---------- Motivation: Sterne, Rang, Abzeichen, Tagesziel, Ergebnis-Karte (nur lokal auf diesem Gerät, kein Tracking) ---------- */
+/* ---------- Motivation: Sterne, Rang, Abzeichen, Tagesziel, Ergebnis-Karte (nur lokal auf diesem Gerät, keine Werbe- oder Analyse-Tracker) ---------- */
 const MOT = (() => {
   const KEY = SKEY + ":motivation", TZ = "Europe/Vienna", ZIEL = 10;
   const tagVon = t => new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(t);   // "2026-11-09"
@@ -3694,7 +3701,7 @@ const MOT = (() => {
 /* ---------- Feedback (einmal pro Browser für die ganze App; sendet nur beim Klick auf „Senden“) ---------- */
 /* =====================================================================
    FEEDBACK-KONFIG – anonymes Feedback an Stefans Server (profmasar.at/live).
-   Fragen in Wortlaut und Reihenfolge wie bisher. Kein Google-Formular, kein Tracking.
+   Fragen in Wortlaut und Reihenfolge wie bisher. Kein Google-Formular, keine Werbe- oder Analyse-Tracker.
    Der Endpoint ist derselbe Ordner wie die Live-Klasse (CONFIG.klassenLive.server).
    ===================================================================== */
 const FEEDBACK_CONFIG = {
@@ -3745,7 +3752,7 @@ const FB = (() => {
       <button type="button" class="fbx" id="fbx" aria-label="Schließen, jetzt kein Feedback">✕</button>
       <div id="fbform">${C.fragen.map(frageHtml).join("")}
       <input type="text" id="fbhp" class="fbhp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <p class="fbdsgvo">Dein Feedback ist anonym. Es wird nur auf dem Server von Stefan gespeichert, ohne Namen und ohne Tracking.</p>
+      <p class="fbdsgvo">Dein Feedback ist anonym. Es wird nur auf dem Server von Stefan gespeichert, ohne Namen und ohne Werbe- oder Analyse-Tracker.</p>
       <div class="fbbtns"><button type="button" class="btn ghost" id="fbspaeter">Jetzt nicht</button><button type="button" class="btn primary" id="fbsenden" disabled>Senden</button></div>
       </div></div>`;
     document.body.appendChild(bg); document.body.classList.add("fb-offen");

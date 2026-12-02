@@ -146,7 +146,8 @@
   /* Platz bleibt fix (Lücke statt Nachrücken), sobald ein Gerät der Klasse beigetreten ist. */
   const platzNeu = cid => { let m = 0; Z.geraete.forEach(x => { if (x.klasse === cid && x.platz > m) m = x.platz; }); return m + 1; };
   const platzSichern = (d, cid) => { if (!d) return 0; if (d.klasse === cid && d.platz > 0) return d.platz; d.platz = platzNeu(cid); return d.platz; };
-  const klasseFuerApp = (c, d) => Object.assign({ name: c.name, themen: c.themen, stand: c.stand }, liveVon(c) ? { live: liveVon(c) } : {}, c.hue ? { hausuebung: c.hue } : {}, (d && platzSichern(d, c.id)) ? { platz: d.platz } : {});
+  const ksVon = c => c.id + "." + ("TestSumme" + c.id).padEnd(22, "x");   // Klassen-Summenschlüssel: für alle Geräte der Klasse gleich (im PHP-Server ein HMAC, hier nur Test)
+  const klasseFuerApp = (c, d) => Object.assign({ name: c.name, themen: c.themen, stand: c.stand, ks: ksVon(c) }, liveVon(c) ? { live: liveVon(c) } : {}, c.hue ? { hausuebung: c.hue } : {}, (d && platzSichern(d, c.id)) ? { platz: d.platz } : {});
   /* Lehrer-Modus: Hausübung je Klasse, Rückmeldung je Geräteplatz (wie src/lehrermodus.php) */
   const hueSterne = (n, r) => !(n > 0) || !(r > 0) ? 0 : r >= n ? 3 : Math.max(1, Math.min(2, Math.floor(3 * r / n)));
   const hueNorm = h => {
@@ -270,26 +271,9 @@
         ex = { za: z.id };
       }
       d.zuletzt = heute();
-      // Update 12: Fortschritt des Klassengeräts als DIFFERENZ zum zuletzt gesendeten Stand (wie fortschritt_melden im PHP-Server): nur eine Klassensumme, je Gerät nur ein Hash ohne Werte
-      let fortStatus = null;
-      const ft = j.fort, ZI = (q, mx) => Number.isInteger(q) && q >= -mx && q <= mx;
-      if (c && ft && typeof ft === "object" && ZI(ft.ds, 500) && ZI(ft.db, 5000) && ZI(ft.dn, 100000) && ZI(ft.dr, 100000) && [-1, 0, 1].includes(ft.du === undefined ? 0 : ft.du)) {
-        Z.fortSumme = Z.fortSumme || {}; Z.fortDabei = Z.fortDabei || {};
-        const sm = Z.fortSumme[c.id] = Z.fortSumme[c.id] || { n: 0, s: 0, b: 0, g: 0, r: 0, am: heute() }, dab = Z.fortDabei[c.id] = Z.fortDabei[c.id] || [];
-        const h = "h:" + g, bekannt = dab.includes(h);
-        if (ft.weg) { if (!bekannt) fortStatus = "neu"; else dab.splice(dab.indexOf(h), 1); }
-        else if (ft.v && !bekannt) fortStatus = "neu";
-        else if (!ft.v && bekannt) fortStatus = "basis";
-        else if (!bekannt) dab.push(h);
-        if (fortStatus === null) {
-          const N = dab.length, kl = (x, mx) => Math.min(mx, Math.max(0, x));
-          sm.s = kl(sm.s + ft.ds, 500 * N); sm.b = kl(sm.b + ft.db, 5000 * N); sm.g = kl(sm.g + ft.dn, 100000 * N); sm.r = kl(sm.r + ft.dr, 100000 * N); sm.n = kl(sm.n + (ft.du || 0), N);
-          sm.r = Math.min(sm.r, sm.g); sm.am = heute(); fortStatus = "ok";
-        }
-      }
       speichern();
       const [t, p] = await token(k, g, ex);
-      return antwort(200, { ok: true, token: t, typ: k.typ, gueltig_bis: k.bis, token_bis: p.exp, demo_eintraege: null, rolle: p.rol, test: true, klasse: c ? klasseFuerApp(c, d) : null, fort: fortStatus });
+      return antwort(200, { ok: true, token: t, typ: k.typ, gueltig_bis: k.bis, token_bis: p.exp, demo_eintraege: null, rolle: p.rol, test: true, klasse: c ? klasseFuerApp(c, d) : null });
     },
     async "/api/release.php"(j) {
       const [k, g, f] = await tokenUndGeraet(j); if (f) return f;
@@ -414,7 +398,7 @@
         c.themen = t === null ? null : [...new Set(t)]; c.stand = Math.floor(Date.now() / 1000); speichern();
         return antwort(200, uebersicht());
       }
-      if (a === "plaetze_frei") { const vor = Z.geraete.length; Z.geraete = Z.geraete.filter(x => x.klasse !== c.id); Z.hueSumme = (Z.hueSumme || []).filter(x => x.klasse !== c.id); if (Z.fortSumme) delete Z.fortSumme[c.id]; if (Z.fortDabei) delete Z.fortDabei[c.id]; speichern(); return antwort(200, Object.assign(uebersicht(), { frei: vor - Z.geraete.length })); }
+      if (a === "plaetze_frei") { const vor = Z.geraete.length; Z.geraete = Z.geraete.filter(x => x.klasse !== c.id); Z.hueSumme = (Z.hueSumme || []).filter(x => x.klasse !== c.id); if (Z.fortSumme) delete Z.fortSumme[c.id]; speichern(); return antwort(200, Object.assign(uebersicht(), { frei: vor - Z.geraete.length })); }
       if (a === "klasse_loeschen") { Z.geraete = Z.geraete.filter(x => x.klasse !== c.id); Z.klassen = Z.klassen.filter(x => x !== c); speichern(); return antwort(200, uebersicht()); }
       if (a === "testgeraet") {   // nur Testumgebung: ein weiteres Schülergerät nachstellen (wie ein Handy in der Klasse)
         if (belegt(k.id) >= plaetzeVon(k)) return fehler(409, "voll", { plaetze: plaetzeVon(k) });
@@ -431,25 +415,33 @@
       if (a === "zugang_code_neu" && z) { z.code = zugangCodeNeu(); speichern(); return antwort(200, Object.assign(uebersicht(), { zugang_code: z.code })); }
       return fehler(400, "aktion");
     },
-    async "/api/hausuebung.php"(j) {   // Lehrer-Modus: Ergebnis der Klassen-Hausübung (wie public/api/hausuebung.php)
-      const [k, g, f] = await tokenUndGeraet(j); if (f) return f;
-      const s = status(k); if (s !== "aktiv") return fehler(STATUS_CODE[s], s);
-      const d = Z.geraete.find(x => x.sid === k.id && x.gh === g && x.klasse != null);
-      const c = d ? Z.klassen.find(x => x.id === d.klasse) : null;
-      if (!c) return fehler(404, "keine_klasse");
+    // Summen-Endpunkte (wie public/api/fortschritt.php und hausuebung.php): nur Klassen-Summenschlüssel + Differenz, kein Token, kein Gerät, keine Platznummer
+    async "/api/fortschritt.php"(j) {
+      Z.mitschnitt = Z.mitschnitt || []; Z.mitschnitt.push({ pfad: "fortschritt", felder: Object.keys(j).sort(), fort: j.fort && typeof j.fort === "object" ? Object.keys(j.fort).sort() : null });
+      const c = typeof j.ks === "string" ? Z.klassen.find(x => ksVon(x) === j.ks) : null;
+      if (!c) return fehler(404, "klasse_unbekannt");
+      const k = Z.schluessel.find(x => x.id === c.sid), s = status(k); if (s !== "aktiv") return fehler(STATUS_CODE[s], s);
+      const ft = j.fort, ZI = (q, mx) => Number.isInteger(q) && q >= -mx && q <= mx;
+      if (!(ft && typeof ft === "object" && ZI(ft.ds, 500) && ZI(ft.db, 5000) && ZI(ft.dn, 100000) && ZI(ft.dr, 100000) && [-1, 0, 1].includes(ft.du === undefined ? 0 : ft.du))) return fehler(400, "anfrage");
+      Z.fortSumme = Z.fortSumme || {};
+      const sm = Z.fortSumme[c.id] = Z.fortSumme[c.id] || { n: 0, s: 0, b: 0, g: 0, r: 0, am: heute() }, N = plaetzeVon(k), kl = (x, mx) => Math.min(mx, Math.max(0, x));
+      sm.s = kl(sm.s + ft.ds, 500 * N); sm.b = kl(sm.b + ft.db, 5000 * N); sm.g = kl(sm.g + ft.dn, 100000 * N); sm.r = kl(sm.r + ft.dr, 100000 * N); sm.n = kl(sm.n + (ft.du || 0), N);
+      sm.r = Math.min(sm.r, sm.g); sm.am = heute(); speichern();
+      return antwort(200, { ok: true });
+    },
+    async "/api/hausuebung.php"(j) {   // Lehrer-Modus: Ergebnis der Klassen-Hausübung als Differenz (wie public/api/hausuebung.php)
+      Z.mitschnitt = Z.mitschnitt || []; Z.mitschnitt.push({ pfad: "hausuebung", felder: Object.keys(j).sort() });
+      const c = typeof j.ks === "string" ? Z.klassen.find(x => ksVon(x) === j.ks) : null;
+      if (!c) return fehler(404, "klasse_unbekannt");
+      const k = Z.schluessel.find(x => x.id === c.sid), s = status(k); if (s !== "aktiv") return fehler(STATUS_CODE[s], s);
       if (!c.hue || j.hue !== c.hue.id) return fehler(409, "hausuebung_vorbei");
-      if (!Number.isInteger(j.n) || j.n !== c.hue.n || !Number.isInteger(j.richtig) || j.richtig < 0 || j.richtig > j.n) return fehler(400, "anfrage");
-      const vor = j.vorher === undefined ? -1 : j.vorher;
-      if (!Number.isInteger(vor) || vor < -1 || vor > j.n) return fehler(400, "anfrage");
+      if (!Number.isInteger(j.n) || j.n !== c.hue.n || !Number.isInteger(j.dr) || j.dr < -j.n || j.dr > j.n || ![-1, 0, 1].includes(j.da)) return fehler(400, "anfrage");
       Z.hueSumme = Z.hueSumme || [];
-      if (vor < j.richtig) {   // nur Summen: Abgabe zählt einmal, Verbesserung nur als Differenz. Nichts je Gerät.
-        let e = Z.hueSumme.find(x => x.klasse === c.id && x.hue === c.hue.id);
-        if (!e) { e = { klasse: c.id, hue: c.hue.id, n: j.n, abgaben: 0, summe: 0 }; Z.hueSumme.push(e); }
-        if (vor < 0) e.abgaben++;
-        e.summe += j.richtig - Math.max(0, vor);
-        speichern();
-      }
-      return antwort(200, { ok: true, sterne: hueSterne(j.n, j.richtig) });
+      let e = Z.hueSumme.find(x => x.klasse === c.id && x.hue === c.hue.id);
+      if (!e) { e = { klasse: c.id, hue: c.hue.id, n: j.n, abgaben: 0, summe: 0 }; Z.hueSumme.push(e); }
+      e.abgaben = Math.min(plaetzeVon(k), Math.max(0, e.abgaben + j.da)); e.summe = Math.min(e.abgaben * j.n, Math.max(0, e.summe + j.dr));
+      speichern();
+      return antwort(200, { ok: true });
     },
     async "/api/schule.php"(j) {
       const a = String(j.aktion || "");
