@@ -694,6 +694,18 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 @media (max-width:900px){.qs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:480px){.qs-grid{grid-template-columns:1fr}.qs-stufe-titel{font-size:1.2rem}}
 .qs-stufe-titel{font-size:1.2rem}}
+/* Belegwahl im freien Üben */
+.bw-wahl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:6px 0 2px;flex:1 1 100%}
+.bw-label{font-weight:650;font-size:.92rem}
+.bw-opts{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto}
+.bw-opt{position:relative;display:inline-flex;margin:0}
+.bw-opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.bw-opt span{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 14px;border:2px solid #dfe4ea;border-radius:999px;background:#fff;font-weight:600;font-size:.95rem;line-height:1.2;white-space:nowrap}
+.bw-opt input:checked + span{border-color:var(--accent);background:var(--accent-soft);color:#1d4f52}
+.bw-opt input:focus-visible + span{outline:3px solid #1b5fbf;outline-offset:2px}
+.bw-info{flex:1 1 100%;margin:2px 0 0;color:var(--muted);font-size:.9rem;line-height:1.35}
+.bw-ersatz{margin:8px 0 0;padding:8px 10px;border-radius:8px;background:var(--tipp-soft);border:1px solid #ecd28a;font-size:.92rem;line-height:1.35}
+@media (max-width:480px){.bw-opts{flex:1 1 100%}.bw-opt span{padding:6px 11px;font-size:.92rem}}
 /* Themen-Durchlauf (30.11.2026): 3 Belege, je 1 Versuch, Sterne je Thema */
 .qs-regel{margin:2px 0 10px;color:var(--muted);font-size:.92rem;line-height:1.35}
 .qs-fort.leer{color:var(--muted)}
@@ -2017,10 +2029,13 @@ function qsMischPlan(ids, n) {
   }
   return qsMischPlanKarten(ids, n);
 }
-function qsMischPlanKarten(ids, n, zufall) {
+function qsMischPlanKarten(ids, n, zufall, belegArt) {
   n = qsClampZahl(n);
   const seedBasis = zufall ? 10007 + Math.floor(Math.random() * 1000003) : 10007;   // zufall: bei jedem Start neu gewürfelte ähnliche Fälle
-  const quellen = qsVorrat(ids);
+  // belegArt (nur freies Üben): "mit" = nur Aufgaben mit Beleg, "ohne" = nur Aufgaben ohne Beleg, sonst wie bisher gemischt
+  const nurMit = belegArt === "mit", nurOhne = belegArt === "ohne";
+  const quellenAlle = qsVorrat(ids);
+  const quellen = nurMit ? quellenAlle.filter(qsHatBeleg) : nurOhne ? quellenAlle.filter(a => !qsHatBeleg(a)) : quellenAlle;
   const idsOut = [], used = new Set();
   const typenreinQ = [], beideQ = [];
   quellen.forEach(a => { (qsMahnungArtDerAufgabe(a) === "beide" ? beideQ : typenreinQ).push(a); });
@@ -2032,8 +2047,8 @@ function qsMischPlanKarten(ids, n, zufall) {
     used.add(a.id); idsOut.push(a.id);
   }
   const beidePool = hatBeide ? qsShuffle(beideQ.slice()) : [];
-  const typListe = qsTypenDerQuellen(quellen);
-  const artListe = qsMahnungArten(quellen);
+  const typListe = qsTypenDerQuellen(quellenAlle);   // ähnliche Fälle richten sich nach allen Fällen des Themas
+  const artListe = qsMahnungArten(quellenAlle);
   const artOhneBeide = artListe.filter(a => a !== "beide");
   function erzeuge(arten, ziel) {
     if (typeof BEMA !== "object" || typeof BEMA.generate !== "function" || !typListe.length) return;
@@ -2051,9 +2066,11 @@ function qsMischPlanKarten(ids, n, zufall) {
         if (errs && errs.length) continue;
       }
       const aufg = g.aufgabe;
-      const vid = "QV-" + typId + "-" + seed + (opts.art && g.fall && g.fall.mahnung_art ? "-" + g.fall.mahnung_art : "");
+      const vid = "QV-" + typId + "-" + seed + (opts.art && g.fall && g.fall.mahnung_art ? "-" + g.fall.mahnung_art : "") + (nurOhne ? "-ob" : "");
       aufg.id = vid;
       if (!qsVariantePasstZumTyp(aufg, typListe, arten && arten.length ? arten : artListe) || used.has(vid)) continue;
+      if (nurOhne) { const ot = qsOhneBelegText(aufg); if (!ot) continue; aufg.text = ot; aufg.beleg = null; aufg.zusatzbeleg = null; }
+      else if (nurMit && !qsHatBeleg(aufg)) continue;
       if (!DATA.aufgaben.some(x => x.id === vid)) DATA.aufgaben.push(aufg);
       if (typeof AUFG === "object") AUFG[vid] = aufg;
       used.add(vid); idsOut.push(vid);
@@ -2075,6 +2092,99 @@ function qsMischPlanKarten(ids, n, zufall) {
     }
   }
   return hatBeide ? qsIdsBeideAnsEnde(idsOut) : qsShuffle(idsOut);
+}
+/* ---------- Belegwahl im freien Üben (Schülerversion): mit Belegen / ohne Belege / gemischt ----------
+   Standard: mit Belegen. Gemerkt wird die Wahl nur für die Sitzung dieses Browser-Tabs (sessionStorage), nicht dauerhaft und nie am Server. */
+const BELEGART_KEY = SKEY + ":belegart";
+let belegArtMerk = "mit";
+function belegArtLesen() {
+  let w = null;
+  try { w = sessionStorage.getItem(BELEGART_KEY); } catch (e) { w = null; }
+  if (w !== "mit" && w !== "ohne" && w !== "gemischt") w = belegArtMerk;
+  return w;
+}
+function belegArtSetzen(w) {
+  if (w !== "mit" && w !== "ohne" && w !== "gemischt") return;
+  belegArtMerk = w;
+  try { sessionStorage.setItem(BELEGART_KEY, w); } catch (e) { }
+}
+function qsHatBeleg(a) { return !!(a && (a.beleg || a.zusatzbeleg)); }
+/* Ähnliche Fälle ohne Beleg: nur, wenn die Angabe allein reicht (kein „… € (Kontoauszug)“, keine Hälfte/Beleggruppe, keine Rechenzeile, keine Inventurliste).
+   Gibt den Text ohne Beleg zurück, sonst null. */
+function qsOhneBelegText(aufg) {
+  if (!aufg || !aufg.text || aufg.rechenzeile) return null;
+  const typ = aufg.bema && aufg.bema.geschaeftstyp_id;
+  const betrag = aufg.loesung && aufg.loesung[0] && aufg.loesung[0].betrag;
+  if (typ === "E13_einkommensteuer" && betrag) return "Wir zahlen die Einkommensteuer-Vorauszahlung des Inhabers vom Betriebskonto: " + eur(betrag) + ".";
+  if (typ === "E13_ust_zahllast" && betrag) return "Die Zahllast beträgt " + eur(betrag) + ". Wir überweisen die Zahllast an das Finanzamt.";
+  const t = String(aufg.text);
+  if (/[\d.]+,\d\d\s*€\s*\([^()]*\)\.\s*Buche\.?$/.test(t)) return null;   // nur Belegart und Betrag
+  if (/^Hälfte\s+[KB]\b|Beleggruppe|Inventurliste/.test(t)) return null;
+  return t
+    .replace(/, (kreditkarte|debitkarte)\. Buche\.$/, (m, k) => ", Zahlung mit " + (k === "kreditkarte" ? "Kreditkarte" : "Debitkarte") + ". Buche.")
+    .replace(/, bank\. Buche\.$/, ", Zahlung per Bank. Buche.")
+    .replace(/, bar\. Buche\.$/, ", bar bezahlt. Buche.");
+}
+/* Durchlauf für ein Thema in der gewählten Art: immer möglichst 3 Aufgaben.
+   Zu wenige eigene Fälle: ähnliche Fälle aus dem Generator (mit bzw. ohne Beleg). Geht auch das nicht, kommen Aufgaben der anderen Art dazu
+   und werden in ersatz gemeldet (die App zeigt dazu einen Hinweis). */
+function laufPlanArt(id, n, art) {
+  if (!qsKachel(id)) return { ids: [], ersatz: [] };
+  const want = n || LAUF_BELEGE;
+  const pool = a => {
+    const eigene = qsVorrat([id]).filter(x => qsHatBeleg(x) === (a === "mit")).length;
+    return qsShuffle(qsMischPlanKarten([id], eigene >= 2 * want ? want : Math.max(6, 2 * want), true, a));
+  };
+  if (art === "gemischt") {
+    const m = pool("mit"), o = pool("ohne");
+    let nm = Math.floor(want / 2) + (want % 2 && Math.random() < 0.5 ? 1 : 0);
+    let no = want - nm;
+    if (m.length < nm) { no += nm - m.length; nm = m.length; }
+    if (o.length < no) { nm = Math.min(m.length, nm + no - o.length); no = o.length; }
+    return { ids: qsShuffle(m.slice(0, nm).concat(o.slice(0, no))), ersatz: [] };
+  }
+  art = art === "ohne" ? "ohne" : "mit";
+  const ids = pool(art).slice(0, want), ersatz = [];
+  if (ids.length < want) {
+    const rest = pool(art === "mit" ? "ohne" : "mit").filter(x => ids.indexOf(x) < 0);
+    while (ids.length < want && rest.length) { const x = rest.shift(); ids.push(x); ersatz.push(x); }
+  }
+  return { ids: qsShuffle(ids), ersatz };
+}
+function belegWahlInfo(w) {
+  return w === "ohne" ? "Du buchst nach einer kurzen Beschreibung, ohne Beleg."
+    : w === "gemischt" ? "Die Aufgaben kommen mit und ohne Beleg."
+    : "Du buchst nach einem Beleg.";
+}
+function belegWahlRegel(w) {
+  return w === "mit"
+    ? `Je Thema ${LAUF_BELEGE} Belege. Für jeden richtigen Beleg gibt es einen Stern.`
+    : `Je Thema ${LAUF_BELEGE} Aufgaben. Für jede richtige Aufgabe gibt es einen Stern.`;
+}
+function belegWahlHtml() {
+  const w = belegArtLesen();
+  const opt = (v, t) => `<label class="bw-opt"><input type="radio" name="belegart" value="${v}"${w === v ? " checked" : ""}><span>${t}</span></label>`;
+  return `<div class="bw-wahl" id="bw-wahl" role="radiogroup" aria-labelledby="bw-label"><span class="bw-label" id="bw-label">So übst du:</span><div class="bw-opts">${opt("mit", "Mit Belegen")}${opt("ohne", "Ohne Belege")}${opt("gemischt", "Gemischt")}</div></div>
+      <p class="bw-info" id="bw-info" aria-live="polite">${belegWahlInfo(w)}</p>`;
+}
+function belegWahlBinden() {
+  app().querySelectorAll('input[name="belegart"]').forEach(r => {
+    r.onchange = () => {
+      if (!r.checked) return;
+      belegArtSetzen(r.value);
+      const i = document.getElementById("bw-info"); if (i) i.textContent = belegWahlInfo(r.value);
+      const g = document.getElementById("qs-regel"); if (g) g.textContent = belegWahlRegel(r.value);
+      const wn = document.querySelector("#weiter-mit .sd-weiter-n"); if (wn) wn.textContent = `${LAUF_BELEGE} ${r.value === "mit" ? "Belege" : "Aufgaben"}`;
+    };
+  });
+}
+/* Wörter im Durchlauf: „Beleg“ nur, wenn alle Aufgaben des Durchlaufs einen Beleg haben sollen */
+const lw = L => (L && L.wort === "Aufgabe") ? { e: "Aufgabe", m: "Aufgaben", d: "Aufgaben" } : { e: "Beleg", m: "Belege", d: "Belegen" };
+function belegErsatzHinweis(L, a) {
+  if (!L || !L.ersatz || L.ersatz.indexOf(a.id) < 0) return "";
+  return qsHatBeleg(a)
+    ? "Zu diesem Thema gibt es nicht genug Aufgaben ohne Beleg. Diese Aufgabe hat deshalb einen Beleg."
+    : "Zu diesem Thema gibt es nicht genug Aufgaben mit Beleg. Diese Aufgabe hat deshalb keinen Beleg.";
 }
 function qsStufenHtml() {
   const zahlInfo = k => (k.uebungen || 5) + " Übungen";
@@ -2198,7 +2308,7 @@ const SD = (() => {
         <span class="sd-weiter-pf">${PFEIL}</span></button></div>${akt ? themaLeiste(akt) : ""}${extra || ""}`;
     return `<div class="sd-weiter-zeile"><button type="button" class="sd-weiter-btn" id="weiter-mit" data-qs="${esc(akt.id)}" aria-label="${los ? "Starte mit" : "Weiter mit"}: ${esc(akt.titel)}, ${MOT.themaText(akt)}">
         <span class="sd-weiter-ic">${symbol(akt.id)}</span>
-        <span class="sd-weiter-tx"><small>${los ? "Starte mit" : "Weiter mit"}</small><b>${esc(akt.titel)}</b><span class="sd-weiter-st">${MOT.sterneKlein(x.sterne, 3)}<span>${x.geuebt ? `${x.sterne} von 3 Sternen` : `${LAUF_BELEGE} Belege`}</span></span></span>
+        <span class="sd-weiter-tx"><small>${los ? "Starte mit" : "Weiter mit"}</small><b>${esc(akt.titel)}</b><span class="sd-weiter-st">${MOT.sterneKlein(x.sterne, 3)}<span>${x.geuebt ? `${x.sterne} von 3 Sternen` : `<span class="sd-weiter-n">${LAUF_BELEGE} ${belegArtLesen() === "mit" ? "Belege" : "Aufgaben"}</span>`}</span></span></span>
         <span class="sd-weiter-pf">${PFEIL}</span></button></div>${videoLeiste(akt)}${extra || ""}`;
   }
   const HEFT = SVG('<path d="M6 3h12a1 1 0 0 1 1 1v17H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M5 17h14M9 7h6"/>');
@@ -2210,7 +2320,7 @@ const SD = (() => {
     return `<details class="sd-mehr" id="sd-mehr"${auf ? " open" : ""}><summary>Klasse, Schlüssel und Kontenplan</summary><div class="sd-mehr-in">
       ${lern}${fgOben}<div class="row-btns"><button type="button" class="btn" id="sd-kp">Kontenplan ansehen</button></div></div></details>`;
   }
-  const regelHtml = () => `<p class="qs-regel" id="qs-regel">Je Thema ${LAUF_BELEGE} Belege. Für jeden richtigen Beleg gibt es einen Stern.</p>`;
+  const regelHtml = () => `<p class="qs-regel" id="qs-regel">${belegWahlRegel(belegArtLesen())}</p>`;
   function bindGemeinsam() {
     const m = document.getElementById("sd-mehr"); if (m) m.ontoggle = () => { mehrAuf = m.open; };
     const kp = document.getElementById("sd-kp"); if (kp) kp.onclick = () => { kpVonLink = kp; oeffneKontenplan(); };
@@ -2250,7 +2360,7 @@ const SDV = (() => {
         h += `<div class="${SD.klassen(z, k, akt, neu)} sd-stn" style="--x:${x}" data-thema="${esc(k.id)}">${SD.knopf(k, z, innen)}${z.art === "offen" ? SD.videoBtn(k) : ""}</div>`;
       });
     });
-    return `<section class="sd-karte" id="qs-themen" aria-label="Themen als Lernweg"><h2 class="sd-h2">Dein Lernweg</h2>${SD.regelHtml()}<div class="sd-weg-box"><svg class="sd-weg" aria-hidden="true" focusable="false"><path class="sd-weg-zu"/><path class="sd-weg-auf"/></svg>${h}</div></section>`;
+    return `<section class="sd-karte" id="qs-themen" aria-label="Themen als Lernweg"><h2 class="sd-h2">Dein Lernweg</h2>${SD.regelHtml()}${belegWahlHtml()}<div class="sd-weg-box"><svg class="sd-weg" aria-hidden="true" focusable="false"><path class="sd-weg-zu"/><path class="sd-weg-auf"/></svg>${h}</div></section>`;
   }
   /* Weg zeichnen: geschwungene Linie durch die Mitte der Stationen; bis zur letzten offenen Station farbig, danach gestrichelt */
   function weg() {
@@ -2316,6 +2426,7 @@ function renderStart(opt) {
   app().querySelectorAll("[data-qs]").forEach(b => { b.onclick = () => starteThema(b.dataset.qs); });
   app().querySelectorAll("[data-qs-zu]").forEach(b => { b.onclick = () => FG.zuKlick(); });
   app().querySelectorAll("[data-qs-kette]").forEach(b => { b.onclick = () => { const t = b.closest(".qs-kachel"); if (!t) return; t.classList.remove("hinweis"); void t.offsetWidth; t.classList.add("hinweis"); }; });
+  belegWahlBinden();
   qsVideoKnoepfeBinden(app());
   const nochmal = document.getElementById("lauf-nochmal");
   if (nochmal && nochmal.dataset.thema) nochmal.onclick = () => starteThema(nochmal.dataset.thema);
@@ -2499,17 +2610,18 @@ function laufEndeHtml() {
   const e = S.laufEnde; if (!e) return "";
   if (e.hue) return HUE.endeHtml(e);
   const k = qsKachel(e.thema); if (!k) return "";
-  const satz = e.richtig === e.n ? "Alle Belege richtig. Ausgezeichnet!" : e.richtig === 0 ? "Diesmal kein Beleg richtig. Probier es gleich noch einmal mit neuen Belegen." : "Gut gemacht! Mit neuen Belegen kannst du dir noch mehr Sterne holen.";
+  const W = lw(e);
+  const satz = e.richtig === e.n ? `Alle ${W.m} richtig. Ausgezeichnet!` : e.richtig === 0 ? `Diesmal ${W.e === "Beleg" ? "kein Beleg" : "keine Aufgabe"} richtig. Probier es gleich noch einmal mit neuen ${W.d}.` : `Gut gemacht! Mit neuen ${W.d} kannst du dir noch mehr Sterne holen.`;
   const auf = typeof FG === "object" && FG.neuOffen ? FG.neuOffen(e.thema, e.vor, e.beste) : "";
   return `<div class="card lauf-ende" id="lauf-ende" role="status" data-thema="${esc(k.id)}" data-sterne="${e.sterne}" data-beste="${e.beste}">
     <button type="button" class="fbx" id="lauf-zu" aria-label="Ergebnis schließen">✕</button>
     <div class="muted">Thema fertig: ${esc(k.titel)}</div>
     <div class="lauf-sterne">${MOT.sterneGross(e.sterne)}</div>
-    <div class="big">${e.richtig} von ${e.n} Belegen richtig</div>
+    <div class="big">${e.richtig} von ${e.n} ${W.d} richtig</div>
     <p class="small muted">${esc(satz)}${e.beste > e.sterne ? ` Dein bester Durchlauf: ${e.beste} ${e.beste === 1 ? "Stern" : "Sterne"}.` : ""}</p>
     ${auf ? `<p class="lauf-auf"><b>Neues Thema offen:</b> ${esc(auf)}</p>` : ""}
     ${e.neu || ""}
-    <div class="row-btns" style="justify-content:center;margin-top:8px"><button type="button" class="btn primary" id="lauf-nochmal" data-thema="${esc(k.id)}">Nochmal mit neuen Belegen</button></div>
+    <div class="row-btns" style="justify-content:center;margin-top:8px"><button type="button" class="btn primary" id="lauf-nochmal" data-thema="${esc(k.id)}">Nochmal mit neuen ${W.d}</button></div>
   </div>`;
 }
 /* Ein Thema starten: genau 3 Belege, zufällig aus der Sammlung des Themas (bei jedem Start neu gezogen).
@@ -2527,9 +2639,9 @@ function starteThema(id) {
   if (typeof FG === "object" && FG.kette(id)) return;   // durch die Sterne-Regel noch zu: der Hinweis steht an der Kachel
   S.laufEnde = null;
   if (k.typ === "auswahl") { const plan = qsMischPlan([id], k.uebungen || 5); if (plan.length) starte(plan, true); return; }   // Startlektion: eigene Übungen, keine Sterne
-  const plan = laufPlan(id);
+  const art = belegArtLesen(), r = laufPlanArt(id, null, art), plan = r.ids;
   if (!plan.length) return;
-  starte(plan, true, { thema: id, n: plan.length, richtig: 0, ohneTipp: true, vor: MOT.thema(k).sterne });
+  starte(plan, true, { thema: id, n: plan.length, richtig: 0, ohneTipp: true, vor: MOT.thema(k).sterne, belegart: art, ersatz: r.ersatz, wort: (art === "mit" && !r.ersatz.length) ? "Beleg" : "Aufgabe" });
 }
 let lastY = 0;
 function restoreScroll() { window.scrollTo(0, lastY); }
@@ -2581,7 +2693,7 @@ function drawAufgabe() {
   const c = S.cur, a = c.a, e = EINHEITEN.find(x => x.nr === a.einheit), L = S.lauf, LK = L ? qsKachel(laufThema(L, a.id)) : null;
   const punkte = S.ergebnisse.reduce((s, r) => s + r.punkte, 0);
   let h = `<div class="bar" style="margin-top:4px"><button class="linkbtn" id="ende"><span aria-hidden="true">✕</span> Beenden</button>
-      ${L ? `<span class="pill" id="belegpill">Beleg ${S.idx + 1} von ${L.n}</span>${L.n === LAUF_BELEGE ? `<span class="pill laufpill" id="laufsterne" data-sterne="${L.richtig}" title="Sterne in diesem Durchlauf">${MOT.sterneKlein(L.richtig, L.n)}</span>` : `<span class="pill laufpill" id="laufsterne" data-richtig="${L.richtig}">${L.richtig} richtig</span>`}`
+      ${L ? `<span class="pill" id="belegpill">${lw(L).e} ${S.idx + 1} von ${L.n}</span>${L.n === LAUF_BELEGE ? `<span class="pill laufpill" id="laufsterne" data-sterne="${L.richtig}" title="Sterne in diesem Durchlauf">${MOT.sterneKlein(L.richtig, L.n)}</span>` : `<span class="pill laufpill" id="laufsterne" data-richtig="${L.richtig}">${L.richtig} richtig</span>`}`
         : `<span class="pill">${typeof KL === "object" && KL.pillText && KL.pillText() ? KL.pillText() : `Aufgabe ${S.idx + 1} von ${S.queue.length}`}</span><span class="pill" id="punkte" title="Punkte">${punkteTxt(punkte)} P.</span>`}${zielPillHtml()}</div>
     <div class="progress"><i style="width:${(S.idx / S.queue.length) * 100}%"></i></div>${typeof KL === "object" && KL.lzkBanner ? KL.lzkBanner() : ""}${typeof KL === "object" ? KL.endeHtml(c) : ""}
     <div class="serie ${S.serie ? "" : "leer"}" id="serie" data-serie="${S.serie}">${S.serie ? `${FLAMME}<span>${S.serie} richtig in Folge</span>` : ""}</div>
@@ -2589,6 +2701,7 @@ function drawAufgabe() {
     <div class="card" id="aufgabe" data-id="${esc(a.id)}"><div class="ul-angabe">
       <div class="einheit-tag">${L && L.hue ? "Hausübung · " : ""}${LK ? esc(LK.titel) : esc(fallThemaTitel(a))}</div>
       ${hilfeObenHtml(c)}
+      ${belegErsatzHinweis(L, a) ? `<p class="bw-ersatz" id="bw-ersatz">${esc(belegErsatzHinweis(L, a))}</p>` : ""}
       <div class="wir" style="margin-top:8px">Wir sind: <b>${esc(a.wir)}</b></div>
       <div class="fall">${nbsp(esc(a.text)).replace(/\(([A-Z]{1,2}) (\d+)\)/g, "($1\u00a0$2)")}</div>
       ${typeof LZ === "object" && LZ.lehrkraft() ? `<details class="lklsg" id="lklsg"><summary>Lösung anzeigen (Lehrkraft)</summary><div class="loesung">${loesungHtml(a)}</div>${a.erklaerung ? `<div class="erkl"><b>Erklärung:</b> ${esc(a.erklaerung)}</div>` : ""}</details>` : ""}
@@ -2796,9 +2909,14 @@ function tippListeHtml() {
   for (let i = 0; i < n; i++) h += `<details class="tipp" data-stufe="${i + 1}" ${c.tippZu[i + 1] ? "" : "open"}><summary>${BULB}${st[i][0]}</summary><div class="tbody">${st[i][1]}</div></details>`;
   return h;
 }
+function soGehtsText() {
+  const c = S.cur;
+  const ohne = S.lauf && S.lauf.wort === "Aufgabe" && c && !qsHatBeleg(c.a);
+  return (ohne ? "Lies zuerst die Aufgabe" : "Lies zuerst den Beleg") + SOGEHTS_TEXT.slice("Lies zuerst den Beleg".length);
+}
 function hilfeObenHtml(c) {
   const knoepfe = soGehtsKnopfHtml(c) + tippKnopfHtml();
-  const sg = soGehtsSichtbar(c) && soGehtsOffen ? `<div class="sogehts" id="sogehts"><p>${SOGEHTS_TEXT}</p></div>` : "";
+  const sg = soGehtsSichtbar(c) && soGehtsOffen ? `<div class="sogehts" id="sogehts"><p>${soGehtsText()}</p></div>` : "";
   const tipps = tippListeHtml();
   return `${knoepfe ? `<div class="hilfzeile" id="hilfzeile">${knoepfe}</div>` : ""}${sg}${tipps ? `<div id="tipps">${tipps}</div>` : ""}`;
 }
@@ -3088,9 +3206,9 @@ function feedbackLaufHtml(c) {
   const hinweise = konkreterHinweis(c, false).map(tx => `<p class="hinweis">${esc(tx)}</p>`).join("");
   const video = v ? `<div class="card lauf-video" id="lauf-video"><b>Unsicher? Schau dir das Erklärvideo an, bevor es weitergeht.</b><p class="small muted">Es erklärt das Thema ${esc(k.titel)} von Anfang an.</p>
       <button type="button" class="btn" data-qs-video="${esc(k.id)}" id="lauf-video-btn">Erklärvideo ansehen${v.dauer ? ` (${esc(v.dauer)})` : ""}</button></div>` : "";
-  const hilfe = qsErstesThema() === k.id && typeof QS0 === "object" ? `<div class="card lauf-video lauf-hilfe" id="lauf-hilfe"><b>Neu beim Buchen? Die kurze Startlektion zeigt dir Schritt für Schritt, wie Buchen funktioniert.</b><p class="small muted">Freiwillig. Danach geht es mit dem nächsten Beleg weiter.</p>
+  const hilfe = qsErstesThema() === k.id && typeof QS0 === "object" ? `<div class="card lauf-video lauf-hilfe" id="lauf-hilfe"><b>Neu beim Buchen? Die kurze Startlektion zeigt dir Schritt für Schritt, wie Buchen funktioniert.</b><p class="small muted">Freiwillig. Danach geht es mit ${S.lauf && S.lauf.wort === "Aufgabe" ? "der nächsten Aufgabe" : "dem nächsten Beleg"} weiter.</p>
       <button type="button" class="btn" id="lauf-hilfe-btn">So funktioniert Buchen</button></div>` : "";
-  return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(c.res && c.res.art || "")}" data-versuch="${c.versuch}" data-fertig="true"><b>Leider nicht richtig.</b>${hinweise}${vorrat}<p class="mut">Dieser Beleg zählt nicht. Schau dir die Lösung genau an.</p></div>
+  return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(c.res && c.res.art || "")}" data-versuch="${c.versuch}" data-fertig="true"><b>Leider nicht richtig.</b>${hinweise}${vorrat}<p class="mut">${S.lauf && S.lauf.wort === "Aufgabe" ? "Diese Aufgabe" : "Dieser Beleg"} zählt nicht. Schau dir die Lösung genau an.</p></div>
     ${hilfe}${video}${loesung}`;
 }
 /* Erstes Thema der Liste (ohne die Startlektion qs-00): nur dort wird nach einem Fehler „So funktioniert Buchen“ angeboten */
@@ -3126,7 +3244,7 @@ function laufAbschluss() {
   const falsch = [];
   if (L.hue) (S.ergebnisse || []).forEach(e => { if (!e.ok) { const th = laufThema(L, e.id); if (th && falsch.indexOf(th) < 0) falsch.push(th); } });
   const r = L.ergebnis || (L.hue ? HUE.fertig(L.hue, laufSterne(L), L.richtig, L.n, falsch) : MOT.themaFertig(L.thema, laufSterne(L), false));
-  S.laufEnde = { thema: L.thema, hue: L.hue || "", n: L.n, richtig: L.richtig, sterne: laufSterne(L), beste: r.beste, vor: L.vor, neu: MOT.neuHtml(S.vorher), neuZeile: MOT.neuZeile(S.vorher) };
+  S.laufEnde = { thema: L.thema, hue: L.hue || "", wort: L.wort || "", n: L.n, richtig: L.richtig, sterne: laufSterne(L), beste: r.beste, vor: L.vor, neu: MOT.neuHtml(S.vorher), neuZeile: MOT.neuZeile(S.vorher) };
   S.lauf = null; S.cur = null;
   renderStart({ oben: true });
 }
