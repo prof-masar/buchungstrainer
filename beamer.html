@@ -1491,7 +1491,13 @@ body.ls-hub #lehrerstart:has(#ls-ka){overflow:auto}
 #lehrerstart.ls-kh{overflow:auto}
 #lehrerstart .leb-hue-block{margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line,#e4e7ec)}
 #lehrerstart .leb-hue-block:last-of-type{border-bottom:0}
-#lehrerstart .leb-hue-frueher-h{margin:20px 0 8px;font-size:18px}
+#lehrerstart .leb-hue-frueher{margin:20px 0 8px;border-top:1px solid var(--line,#e4e7ec)}
+#lehrerstart .leb-hue-frueher>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;font-size:18px;font-weight:700;cursor:pointer}
+#lehrerstart .leb-hue-frueher>summary::-webkit-details-marker{display:none}
+#lehrerstart .leb-hue-frueher>summary::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s;flex:none}
+#lehrerstart .leb-hue-frueher[open]>summary::before{transform:rotate(45deg)}
+#lehrerstart .leb-hue-frueher>summary:focus-visible{outline:3px solid #2f6f73;outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){#lehrerstart .leb-hue-frueher>summary::before{transition:none}}
 #bmstage #lehrerstart button.linkbtn.leb-hue-weg-klein{font-size:14px !important;font-weight:500;color:#5d6778;padding:6px 4px;min-height:32px}
 #lehrerstart .leb-hue-selten{margin-top:8px;align-items:center}
 /* Freigabe und Einheit-Bauen: ganze Seite scrollbar, Kopfkarte (Klassencode+QR) bleibt sticky. */
@@ -7038,6 +7044,7 @@ function lebHueFehler(f) {
   m.hidden = false;
   m.textContent = f === "nicht_verfuegbar" ? "Keine Verbindung zum Lizenzserver. Bitte versuch es gleich noch einmal." : f === "klasse_unbekannt" ? "Diese Klasse gibt es auf dem Lizenzserver nicht mehr." : f === "hue_voll" ? "Diese Klasse hat schon zu viele Hausübungen (höchstens 10 offene, 20 insgesamt)." : "Das hat nicht geklappt. Bitte melde dich auf der Lizenzseite neu an.";
 }
+let lebFruehAuf = false;   // „Frühere Hausübungen“ standardmäßig zugeklappt; aufgeklappt bleibt es nur, bis die Seite neu geladen wird
 async function lebHueRueck(se, info) {
   const z = document.getElementById("leb-hue-rueck"); if (!z) return;
   const r = await LS_KW.hausuebungErgebnisse(+se.klasse.id);
@@ -7078,8 +7085,9 @@ async function lebHueRueck(se, info) {
   if (alle.some(h => h.zu_wenige === false)) html += `<p class="ls-mini-hinweis" id="leb-hue-extrem">Achtung: Bei 0 % oder 100 % kannst du auf alle in der Klasse schließen. Nutze solche Werte nicht, um einzelne Personen anzusprechen.</p>`;
   html += `<p class="ls-mini-hinweis">Keine Ergebnisse je Gerät, keine Liste, wer fehlt. Am Server stehen nur Summen. Sterne und Punkte sieht jede Schülerin und jeder Schüler nur auf dem eigenen Gerät.</p>
     <div class="leb-aktionen"><button type="button" class="btn" id="leb-hue-neu">Aktualisieren</button></div>`;
-  if (frueher.length) html += `<h3 class="leb-hue-frueher-h" id="leb-hue-frueher">Frühere Hausübungen</h3>` + frueher.map(h => block(h, false, false)).join("");
+  if (frueher.length) html += `<details class="leb-hue-frueher" id="leb-hue-frueher"${lebFruehAuf ? " open" : ""}><summary>Frühere Hausübungen (${frueher.length})</summary>` + frueher.map(h => block(h, false, false)).join("") + `</details>`;
   z.innerHTML = html;
+  const fr = document.getElementById("leb-hue-frueher"); if (fr) fr.ontoggle = () => { lebFruehAuf = fr.open; };
   const nu = document.getElementById("leb-hue-neu"); if (nu) nu.onclick = () => lebHueRueck(se, "");
   z.querySelectorAll("[data-hue-abschluss]").forEach(b => {
     b.onclick = async () => {

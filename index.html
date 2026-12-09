@@ -505,13 +505,34 @@ body.vidoffen{overflow:hidden}
 .fg-unten{margin:8px 16px 24px;text-align:center}
 .fg-freigabe{margin:10px 0 0;font-size:12px;line-height:1.35;font-weight:400;color:#9aa3af}
 .fg-freigabe .thfwarn{margin-top:4px;font-size:12px}
-.hue-lernen{margin:10px 0 8px}
-.hue-lernen-k{margin:0 0 4px;font-size:1.02rem}
+.hue-lernen{margin:6px 0 4px}
+.hue-lernen summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:.98rem;color:var(--accent);cursor:pointer}
+.hue-lernen summary::-webkit-details-marker{display:none}
+.hue-lernen summary::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s;flex:none}
+.hue-lernen[open] summary::before{transform:rotate(45deg)}
+.hue-lernen summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
 .hue-lernen p.small{margin:0 0 6px}
+@media (prefers-reduced-motion:reduce){.hue-lernen summary::before{transition:none}}
+/* Hausübung fertig: kleiner Toast oben, verschwindet nach 3 bis 4 Sekunden */
+.hue-toast{position:fixed;top:10px;left:0;right:0;z-index:70;display:flex;justify-content:center;padding:0 12px;pointer-events:none}
+.hue-toast-box{display:flex;align-items:center;gap:10px;max-width:min(92vw,340px);padding:8px 14px;border-radius:12px;background:#1d4a4d;color:#fff;box-shadow:0 6px 20px rgba(15,30,40,.3);font-size:.92rem;line-height:1.3;animation:huetoast .25s ease-out both}
+.hue-toast-st .sterne{color:#f5c542;gap:2px;margin:0}
+.hue-toast-st .stern:not(.an){color:#9fb4b5}
+.hue-toast-neu{font-size:.85rem;opacity:.92}
+@keyframes huetoast{0%{transform:translateY(-12px);opacity:0}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.hue-toast-box{animation:none}}
+html.bf-ruhig .hue-toast-box{animation:none}
+html.bf-kontrast .hue-toast-box{background:#000;border:2px solid #fff}
 .fg-sterne{margin:0 0 6px;font-size:1.2rem;letter-spacing:.04em;line-height:1.2}
 .fg-klasse{margin:0 0 2px;font-weight:600}
 .fg-platz{display:inline;margin:0 0 0 .45em;font-size:13px;font-weight:500;color:#5d6778}
-.hue-frueher-h{margin:18px 0 8px;font-size:16px;font-weight:700}
+.hue-frueher{margin:10px 0 0;border-top:1px solid #dfe5ec}
+.hue-frueher>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:1rem;cursor:pointer}
+.hue-frueher>summary::-webkit-details-marker{display:none}
+.hue-frueher>summary::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s;flex:none}
+.hue-frueher[open]>summary::before{transform:rotate(45deg)}
+.hue-frueher>summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){.hue-frueher>summary::before{transition:none}}
 .hue-auftrag .hue-stand[data-sterne]{margin:8px 0 6px;font-size:18px;font-weight:700;color:#1d2430}
 .hue-auftrag .hue-stand[data-sterne] .sterne{margin:0 8px 0 0;display:inline-flex;vertical-align:middle;transform:scale(1.15);transform-origin:left center}
 .fg-wechsel{margin:4px 16px 0;text-align:center}
@@ -709,7 +730,7 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 .hue-auftrag{border-top:1px solid #dfe5ec;padding:10px 0 4px}
 .hue-auftrag.neu{background:#f2f8f8;border-radius:10px;padding:10px 10px 4px}
 .hue-kopf{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.hue-auftrag p{margin:4px 0}
+.hue-auftrag p{margin:3px 0}
 .hue-stand{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .lw{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 10px}
 .lw-knopf{appearance:none;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:56px;padding:8px 12px;border:2px solid #c9d1db;border-radius:12px;background:#fff;color:inherit;font:inherit;cursor:pointer}
@@ -1860,6 +1881,7 @@ function renderStart(opt) {
   HUE.bind();
   const lzu = document.getElementById("lauf-zu");
   if (lzu) lzu.onclick = () => { S.laufEnde = null; renderStart(); };
+  if (S.laufEnde && S.laufEnde.hue) { HUE.toast(S.laufEnde); S.laufEnde = null; }   // Hausübung fertig: kurzes Aufpoppen, kein großes Ergebnis
   const rs = document.getElementById("reset");
   if (rs) rs.onclick = () => { if (confirm("Gespeicherten Fortschritt auf diesem Gerät löschen?")) { store.clear(); MOT.loeschen(); HUE.loeschen(); try { localStorage.removeItem(SKEY + ":erklaert"); } catch (e) { } progress = {}; S.laufEnde = null; renderStart(); } };
   if (typeof FB === "object") FB.bindFooter();
@@ -2750,13 +2772,13 @@ const HUE = (() => {
       else if (j && j.fehler !== "nicht_verfuegbar") b.offen = false;   // Hausübung vorbei oder Gerät nicht mehr in der Klasse: nicht wiederholen
       speichern();
       const st = document.querySelector(`[data-hue="${CSS.escape(a.id)}"] .hue-herkunft`);
-      if (st) st.textContent = hinweis(b);
+      if (st) { st.textContent = hinweis(b); st.hidden = !st.textContent; }
     });
   }
   const hinweis = a => {
     if (!a.klasse) return "Dein Ergebnis bleibt auf diesem Gerät.";
     if (a.offen && !a.gesendet) return "Das Ergebnis wird gesendet, sobald du online bist.";
-    return "Deine Lehrkraft sieht nur, wie viele aus der Klasse die Hausübung gemacht haben und den Durchschnitt, nicht dein Ergebnis.";
+    return "";
   };
   const titel = a => a.titel || "Hausübung";
   const themenText = a => a.themen.map(id => qsKachel(id).titel).join(", ");
@@ -2798,6 +2820,8 @@ const HUE = (() => {
     if (/^HÜ\b/i.test(t)) return t;
     return "HÜ " + t;
   };
+  let frueherAuf = false;   // „Frühere Hausübungen“ sind zugeklappt, aufgeklappt bleibt es nur in dieser Sitzung
+  const lernAuf = new Set();   // nur in dieser Sitzung: aufgeklappt bleibt beim Neuzeichnen aufgeklappt
   function lernHtml(a) {
     const ids = Array.isArray(a.fehler) ? a.fehler : [];
     if (!ids.length || a.r >= a.n) return "";
@@ -2808,21 +2832,19 @@ const HUE = (() => {
       zeilen.push(g ? `Nächstes Mal achte besonders auf ${k.titel}. ${g}` : `Nächstes Mal achte besonders auf ${k.titel}.`);
     });
     if (!zeilen.length) return "";
-    return `<div class="hue-lernen" id="hue-lernen"><p class="hue-lernen-k"><b>Aus Fehlern lernen</b></p>${zeilen.map(z => `<p class="small">${esc(z)}</p>`).join("")}</div>`;
+    return `<details class="hue-lernen" id="hue-lernen" data-hue-lernen="${esc(a.id)}"${lernAuf.has(a.id) ? " open" : ""}><summary>Aus Fehlern lernen</summary>${zeilen.map(z => `<p class="small">${esc(z)}</p>`).join("")}</details>`;
   }
   function karte(a) {
     const erledigt = a.s !== null;
-    const endeOffen = !!(S.laufEnde && S.laufEnde.hue === a.id);
     const abgeschlossen = a.klasse && a.status === "abgeschlossen";
-    const startBtn = abgeschlossen ? "" : (!erledigt ? `<button type="button" class="btn primary" data-hue-start="${esc(a.id)}">Hausübung starten</button>` : (a.s !== 3 && !endeOffen ? `<button type="button" class="btn" data-hue-start="${esc(a.id)}">Nochmal mit neuen Belegen</button>` : ""));
+    const startBtn = abgeschlossen ? "" : (!erledigt ? `<button type="button" class="btn primary" data-hue-start="${esc(a.id)}">Hausübung starten</button>` : (a.s !== 3 ? `<button type="button" class="btn" data-hue-start="${esc(a.id)}">Nochmal mit neuen Belegen</button>` : ""));
     const wegBtn = a.klasse ? "" : `<button type="button" class="linkbtn" data-hue-weg="${esc(a.id)}">Entfernen</button>`;
     const knoepfe = (startBtn || wegBtn) ? `<div class="row-btns">${startBtn}${wegBtn}</div>` : "";
-    const zuHinweis = abgeschlossen ? `<p class="small muted">Diese Hausübung ist abgeschlossen. Neue Ergebnisse werden nicht mehr angenommen.</p>` : "";
+    const zuPill = abgeschlossen ? ` <span class="pill">Abgeschlossen</span>` : "";
     if (erledigt) {
       return `<div class="hue-auftrag${a.id === neuId ? " neu" : ""}" data-hue="${esc(a.id)}" data-erledigt="true"${abgeschlossen ? ' data-status="abgeschlossen"' : ""}>
-      <p class="hue-stand" id="hue-ergebnis" data-sterne="${a.s}">${MOT.sterneKlein(a.s, 3)} <b>${esc(kurzTitel(a))} erledigt, fleißig!</b> ${a.r} von ${a.n} richtig</p>
+      <p class="hue-stand" id="hue-ergebnis" data-sterne="${a.s}">${MOT.sterneKlein(a.s, 3)} <b>${esc(kurzTitel(a))} erledigt, fleißig!</b> ${a.r} von ${a.n} richtig${zuPill}</p>
       ${lernHtml(a)}
-      ${zuHinweis}
       ${knoepfe}</div>`;
     }
     if (abgeschlossen) {
@@ -2830,40 +2852,51 @@ const HUE = (() => {
       <div class="hue-kopf"><b>${esc(titel(a))}</b><span class="pill">${a.n} ${a.n === 1 ? "Beleg" : "Belege"}</span></div>
       <p class="small">Themen: ${esc(themenText(a))}</p>
       <p class="hue-stand small muted">Abgeschlossen. Du hast sie nicht gemacht.</p>
-      <p class="small muted hue-herkunft">${esc(hinweis(a))}</p></div>`;
+      ${hinweis(a) ? `<p class="small muted hue-herkunft">${esc(hinweis(a))}</p>` : ""}</div>`;
     }
     return `<div class="hue-auftrag${a.id === neuId ? " neu" : ""}" data-hue="${esc(a.id)}" data-erledigt="false">
       <div class="hue-kopf"><b>${esc(titel(a))}</b><span class="pill">${a.n} ${a.n === 1 ? "Beleg" : "Belege"}</span></div>
       <p class="small">Themen: ${esc(themenText(a))}</p>
       <p class="hue-stand small muted">Noch offen</p>
-      <p class="small muted hue-herkunft">${esc(hinweis(a))}</p>
+      ${hinweis(a) ? `<p class="small muted hue-herkunft">${esc(hinweis(a))}</p>` : ""}
       ${knoepfe}</div>`;
   }
   function html() {
     if (!L.length && !msg) return "";
     const offen = L.filter(a => a.status !== "abgeschlossen");
     const frueher = L.filter(a => a.status === "abgeschlossen");
-    const intro = offen.some(a => a.s === null) ? `<p class="small muted">Auftrag deiner Lehrkraft, getrennt vom freien Üben. Je Beleg hast du einen Versuch.</p>` : "";
+    const intro = offen.some(a => a.s === null) ? `<p class="small muted">Je Beleg hast du einen Versuch.</p>` : "";
     return `<section class="card hue" id="hue" aria-labelledby="hue-h"><h2 id="hue-h">Hausübung</h2>
       ${intro}
       ${msg ? `<p class="klmsg bad" id="hue-msg" role="alert">${esc(msg)}</p>` : ""}${offen.map(karte).join("")}
-      ${frueher.length ? `<h3 class="hue-frueher-h">Frühere Hausübungen</h3>${frueher.map(karte).join("")}` : ""}</section>`;
+      ${frueher.length ? `<details class="hue-frueher" id="hue-frueher"${frueherAuf ? " open" : ""}><summary>Frühere Hausübungen <span class="pill">${frueher.length}</span></summary>${frueher.map(karte).join("")}</details>` : ""}</section>`;
   }
-  function endeHtml(e) {
-    const a = finde(e.hue); if (!a) return "";
-    const satz = e.richtig === e.n ? "Alle Belege richtig. Ausgezeichnet!" : e.richtig === 0 ? "Diesmal kein Beleg richtig. Schau dir die Erklärvideos an und probier es noch einmal." : "Gut gemacht! Mit neuen Belegen kannst du dir noch mehr Sterne holen.";
-    return `<div class="card lauf-ende" id="lauf-ende" role="status" data-hue="${esc(a.id)}" data-sterne="${e.sterne}" data-beste="${e.beste}">
-      <button type="button" class="fbx" id="lauf-zu" aria-label="Ergebnis schließen">✕</button>
-      <div class="muted">Hausübung fertig: ${esc(titel(a))}</div>
-      <div class="lauf-sterne">${MOT.sterneGross(e.sterne)}</div>
-      <div class="big">${e.richtig} von ${e.n} Belegen richtig</div>
-      <p class="small muted">${esc(satz)}${e.beste > e.sterne ? ` Dein bestes Ergebnis: ${e.beste} ${e.beste === 1 ? "Stern" : "Sterne"}.` : ""}</p>
-      ${e.neuZeile || ""}
-      ${e.sterne === 3 ? "" : `<div class="row-btns" style="justify-content:center;margin-top:8px"><button type="button" class="btn primary" id="lauf-nochmal" data-hue-start="${esc(a.id)}">Nochmal mit neuen Belegen</button></div>`}
-    </div>`;
+  /* Die Erfolgsmeldung ist nur ein kleines Aufpoppen (Toast) und verschwindet von selbst. Das Ergebnis bleibt klein auf der Hausübungs-Karte. */
+  function endeHtml() { return ""; }
+  let toastTimer = null;
+  function toastZu() {
+    const el = document.getElementById("hue-toast"); if (el) el.remove();
+    if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+    document.removeEventListener("keydown", toastEsc);
+  }
+  function toastEsc(ev) { if (ev.key === "Escape") toastZu(); }
+  function toast(e) {
+    const a = finde(e.hue); if (!a) return;
+    const satz = e.richtig === e.n ? "Ausgezeichnet!" : e.richtig === 0 ? "Diesmal keiner. Probier es noch einmal." : "Gut gemacht!";
+    const neu = String(e.neuZeile || "").replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").trim();
+    toastZu();
+    const el = document.createElement("div"); el.id = "hue-toast"; el.className = "hue-toast";
+    el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite");
+    el.dataset.sterne = String(e.sterne);
+    el.innerHTML = `<div class="hue-toast-box"><span class="hue-toast-st">${MOT.sterneKlein(e.sterne, 3)}</span><span class="hue-toast-tx"><b>${e.richtig} von ${e.n} richtig</b> · ${esc(satz)}${neu ? `<br><span class="hue-toast-neu">${esc(neu)}</span>` : ""}</span></div>`;
+    document.body.appendChild(el);
+    document.addEventListener("keydown", toastEsc);
+    toastTimer = setTimeout(toastZu, neu ? 4500 : 3500);
   }
   function bind() {
     document.querySelectorAll("[data-hue-start]").forEach(b => { b.onclick = () => starten(b.dataset.hueStart); });
+    const fr = document.getElementById("hue-frueher"); if (fr) fr.ontoggle = () => { frueherAuf = fr.open; };
+    document.querySelectorAll("details[data-hue-lernen]").forEach(d => { d.ontoggle = () => { d.open ? lernAuf.add(d.dataset.hueLernen) : lernAuf.delete(d.dataset.hueLernen); }; });
     document.querySelectorAll("[data-hue-weg]").forEach(b => {
       b.onclick = () => {
         if (!confirm("Diese Hausübung von diesem Gerät entfernen?")) return;
@@ -2875,7 +2908,7 @@ const HUE = (() => {
     msg = "";
   }
   function loeschen() { L = []; speichern(); }
-  return { html, bind, starten, fertig, endeHtml, plan, lesen, loeschen, ausKlasse, get liste() { return L.slice(); } };
+  return { html, bind, starten, fertig, endeHtml, toast, plan, lesen, loeschen, ausKlasse, get liste() { return L.slice(); } };
 })();
 
 /* ---------- Start ---------- */
