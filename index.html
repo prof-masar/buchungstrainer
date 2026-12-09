@@ -785,6 +785,92 @@ body.kpoffen{overflow:hidden;overscroll-behavior:none}
 .sogehts p{margin:6px 0 0;font-size:.95rem;line-height:1.45}
 .sogehts-auf{display:block;width:100%;margin:12px 0 2px;padding:10px 12px;border-radius:10px;border:0;background:var(--accent-soft);color:var(--accent);font-weight:700;text-align:left;min-height:44px}
 .sogehts-auf:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* Startdesign (Vorschau 9.12.2026): gemeinsame Teile */
+#app.qs-start .card.hue{border:2px solid var(--hue);background:var(--hue-soft);padding:14px 16px;margin:6px 0 14px;border-radius:18px;box-shadow:0 6px 18px rgba(91,47,184,.12)}
+.hue h2{color:var(--hue)}
+.hue .btn.primary{background:var(--hue);border-color:var(--hue)}
+.hue .pill{background:#ebe2ff;color:#4b2596}
+.hue-auftrag{border-top-color:#dccff7}
+.hue-auftrag.neu{background:#efe7ff}
+.hue-lernen summary{color:var(--hue)}
+.sd-svg{width:24px;height:24px;display:block}
+.sd-weiter-zeile{display:flex;gap:8px;align-items:stretch;margin:8px 0 6px}
+.sd-weiter-btn{flex:1;min-width:0;display:flex;align-items:center;gap:14px;min-height:80px;padding:14px 16px;border:0;border-radius:20px;background:var(--sd);color:#fff;text-align:left;box-shadow:0 10px 26px var(--sd-schatten)}
+.sd-weiter-btn:focus-visible{outline:3px solid var(--sd-gold);outline-offset:3px}
+.sd-weiter-ic{flex:none;width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.18);display:grid;place-items:center}
+.sd-weiter-ic .sd-svg{width:30px;height:30px}
+.sd-weiter-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sd-weiter-tx small{font-size:.82rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+.sd-weiter-tx b{font-size:1.25rem;line-height:1.2}
+.sd-weiter-st{display:flex;align-items:center;gap:8px;font-size:.88rem;opacity:.95}
+.sd-weiter-st .sterne{margin:0;color:var(--sd-gold)}
+.sd-weiter-st .stern:not(.an){color:rgba(255,255,255,.55)}
+.sd-weiter-pf{flex:none;opacity:.9}
+.sd-vid{flex:none;appearance:none;width:48px;min-height:48px;border-radius:14px;border:2px solid var(--sd-line);background:#fff;color:var(--sd);display:grid;place-items:center;padding:0}
+.sd-vid .sd-svg{width:20px;height:20px}
+.sd-vid:focus-visible{outline:3px solid var(--sd);outline-offset:2px}
+.sd-weiter-zeile .sd-vid{width:56px;border-radius:20px}
+.sd-st{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px}
+.sd-st .sterne{margin:0;gap:1px;color:var(--sd-gold)}
+.sd-st .sterne .stern{width:16px;height:16px}
+.sd-st .sterne .stern:not(.an){color:#cdd3db}
+.sd-noch{font-size:.8rem;color:var(--muted)}
+.qs-regel{margin:4px 0 12px}
+#app .qs-kachel .qs-zu{display:flex;align-items:flex-start;gap:6px;color:#6b4a12;font-weight:600;font-size:.82rem;line-height:1.3;margin:4px 0 0}
+#app .qs-kachel .qs-zu svg{flex:none;width:13px;height:13px;margin-top:2px}
+.sd-mehr{margin:22px 0 8px;border-top:1px solid var(--line)}
+.sd-mehr>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:52px;font-weight:700;cursor:pointer;color:#2a3340}
+.sd-mehr>summary::-webkit-details-marker{display:none}
+.sd-mehr>summary::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s;flex:none}
+.sd-mehr[open]>summary::before{transform:rotate(45deg)}
+.sd-mehr>summary:focus-visible{outline:3px solid var(--sd);outline-offset:2px;border-radius:6px}
+.sd-mehr-in{padding:0 0 6px}
+#app.qs-start .sd-mehr .card{padding:12px 14px;margin:6px 0}
+@keyframes sdauf{0%{transform:scale(.92);box-shadow:0 0 0 0 var(--sd-glow)}45%{transform:scale(1.04);box-shadow:0 0 0 14px rgba(0,0,0,0)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.sd-mehr>summary::before{transition:none}}
+#app .qs-kachel.kette:not(.sd-tor):not(.hinweis) .qs-zu{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#app .qs-kachel.kette.hinweis .qs-zu{color:#7a4300}
+.sd-vidzeile{margin:0 0 4px}
+.sd-vidlink{appearance:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 10px;border:0;border-radius:99px;background:transparent;color:var(--sd);font-weight:700;font-size:.92rem}
+.sd-vidlink .sd-svg{width:18px;height:18px}
+.sd-vidlink small{font-weight:500;color:var(--muted)}
+.sd-vidlink:focus-visible{outline:3px solid var(--sd);outline-offset:2px}
+@media (hover:hover){.sd-vidlink:hover{background:var(--sd-soft)}}
+#app .sd-st .stern.an,#app .sd-weiter-st .stern.an{color:var(--sd-gold)}
+/* Variante Lernkarte */
+:root{--sd:#0b7a6f;--sd-soft:#e3f4f1;--sd-line:#cfe7e3;--sd-gold:#f5b000;--sd-glow:rgba(242,165,22,.55);--sd-schatten:rgba(11,122,111,.28);--hue:#6b3fd0;--hue-soft:#f6f1ff}
+.sd-h2{margin:18px 0 0;font-size:1.25rem;letter-spacing:-.01em}
+.sd-weg-box{position:relative;padding:4px 0 8px}
+.sd-weg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.sd-weg path{fill:none;stroke-linecap:round}
+.sd-weg-zu{stroke:#d6dce3;stroke-width:4;stroke-dasharray:2 10}
+.sd-weg-auf{stroke:var(--sd);stroke-width:6;opacity:.85}
+.sd-etappe{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;margin:18px 0 8px}
+.sd-etappe:first-child{margin-top:6px}
+.sd-etappe-t{margin:0;padding:4px 14px;border-radius:99px;background:#1f2a37;color:#fff;font-size:.95rem;font-weight:800;letter-spacing:.02em}
+.sd-etappe-u{margin:4px 0 0 4px;padding:0 6px;background:var(--bg);font-size:.82rem;color:var(--muted)}
+#app .sd-stn.qs-kachel{position:relative;z-index:1;display:flex;align-items:center;gap:6px;border:0;background:transparent;padding:4px 0 4px calc(var(--x) * min(30vw, 260px));border-radius:0;box-shadow:none}
+#app .sd-stn .qs-kachel-wahl{display:flex;align-items:center;gap:12px;min-height:64px;flex:0 1 auto;min-width:0;border-radius:16px;padding:4px 8px 4px 0}
+#app .sd-stn h3{font-size:1rem;line-height:1.25;font-weight:800;margin:0}
+.sd-dot{position:relative;flex:none;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#fff;border:3px solid var(--sd);color:var(--sd);box-shadow:0 0 0 6px var(--bg),0 6px 16px rgba(11,122,111,.22)}
+.sd-dot .sd-svg{width:26px;height:26px}
+.sd-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;background:var(--bg);border-radius:10px;padding:2px 6px}
+.sd-hier{align-self:flex-start;font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#7a4a00;background:#fff1cf;border-radius:99px;padding:1px 8px}
+#app .sd-stn.voll .sd-dot{background:var(--sd);color:#fff}
+#app .sd-stn.aktuell .sd-dot{width:66px;height:66px;margin:0 -5px;border-width:4px;box-shadow:0 0 0 6px var(--bg),0 0 0 10px #ffe2a3,0 8px 20px rgba(11,122,111,.3)}
+#app .sd-stn.zu .sd-dot{border:2px dashed #b8c1cc;color:#9aa4b1;background:#f1f3f6;box-shadow:0 0 0 6px var(--bg)}
+.sd-dot-zu{position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:#fff;border:1px solid #d3d9e1;color:#6b7686;display:grid;place-items:center}
+.sd-dot-zu svg{width:12px;height:12px}
+#app .sd-stn.zu h3{color:#5b6574;font-weight:700}
+#app .sd-stn.kette.hinweis{animation:none}
+#app .sd-stn.kette.hinweis .qs-zu{color:#8a4d00;background:#fff1cf;border-radius:8px}
+#app .sd-stn .sd-vid{width:44px;min-height:44px;border-radius:50%}
+#app .sd-stn.sd-neu .sd-dot{animation:sdauf 1.1s ease-out 1}
+#app .sd-stn .qs-kachel-wahl:focus-visible{outline:3px solid var(--sd);outline-offset:2px}
+@media (hover:hover){#app .sd-stn.offen .qs-kachel-wahl:hover .sd-dot{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){#app .sd-stn.sd-neu .sd-dot{animation:none}}
+html.bf-ruhig #app .sd-stn.sd-neu .sd-dot{animation:none}
+@media (min-width:900px){.sd-weiter-btn{min-height:92px}.sd-weiter-tx b{font-size:1.4rem}}
 </style>
 <link rel="stylesheet" href="bf.css?v=2026120910">
 </head>
@@ -1843,6 +1929,145 @@ function qsStufenHtml() {
   return `<section class="qs-stufe" id="qs-themen" aria-label="Themen"><div class="qs-grid">${kacheln}</div></section>`;
 }
 
+/* Startdesign (Vorschau 9.12.2026): oben genau eine Hauptaktion „Weiter mit“, darüber die Hausübung (violett), darunter die Themen.
+   Nur Darstellung: Freigabe-Regeln (FG.gesperrt, FG.kette), Demo und Übungslogik bleiben unverändert. Symbole sind eigene Inline-SVGs, nichts wird nachgeladen. */
+const SD = (() => {
+  const SVG = d => `<svg class="sd-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const P = {
+    kiste: '<path d="M3 8l9-4 9 4v9l-9 4-9-4z"/><path d="M3 8l9 4 9-4M12 12v9"/>',
+    rueck: '<path d="M4 10h11a5 5 0 0 1 0 10h-4"/><path d="M8 6l-4 4 4 4"/>',
+    tasche: '<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+    person: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/>',
+    lkw: '<path d="M2 6h11v10H2zM13 9h4l3 3v4h-7z"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+    paket: '<path d="M4 8h16v12H4z"/><path d="M4 8l2-4h12l2 4M10 12h4"/>',
+    prozent: '<path d="M19 5L5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
+    geld: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9.5v.01M18 14.5v.01"/>',
+    karte: '<rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/>',
+    brief: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+    uhr: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/>',
+    kassa: '<rect x="3" y="11" width="18" height="9" rx="1.5"/><path d="M6 11V5h8v6M8 8h4M7 15h2M11 15h2M15 15h2"/>',
+    bank: '<path d="M3 9l9-5 9 5zM5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',
+    dokument: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+    haus: '<path d="M3 20h18M6 20V10l6-5 6 5v10M10 20v-5h4v5"/>',
+    auto: '<path d="M3 15l2-5a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 5v3H3zM3 15h18"/><circle cx="7.5" cy="18" r="1.5"/><circle cx="16.5" cy="18" r="1.5"/>',
+    lager: '<path d="M3 21V9l9-5 9 5v12"/><path d="M7 21v-7h10v7M7 17.5h10"/>',
+    liste: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 12l2 2 4-4M8.5 17h7"/>'
+  };
+  const ZU = { "qs-01": "kiste", "qs-02": "rueck", "qs-03": "tasche", "qs-04": "rueck", "qs-05": "person", "qs-06": "lkw", "qs-07": "lkw", "qs-08": "paket",
+    "qs-09": "prozent", "qs-10": "prozent", "qs-11": "prozent", "qs-12": "geld", "qs-13": "geld", "qs-14": "karte", "qs-15": "karte", "qs-16": "karte",
+    "qs-17": "prozent", "qs-18": "prozent", "qs-19": "brief", "qs-20": "uhr", "qs-22": "kassa", "qs-23": "kassa", "qs-24": "bank", "qs-25": "bank",
+    "qs-26": "dokument", "qs-27": "dokument", "qs-28": "dokument", "qs-29": "haus", "qs-30": "auto", "qs-31": "lkw", "qs-32": "lkw", "qs-33": "lager", "qs-34": "liste" };
+  const symbol = id => SVG(P[ZU[id]] || P.kiste);
+  const SCHLOSS = `<svg class="sd-schloss" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5 7V5a3 3 0 0 1 6 0v2h.5A1.5 1.5 0 0 1 13 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 13.5v-5A1.5 1.5 0 0 1 4.5 7H5Zm1.5 0h3V5a1.5 1.5 0 0 0-3 0v2Z"/></svg>`;
+  const PFEIL = SVG('<path d="M5 12h14M13 6l6 6-6 6"/>');
+  const PLAY = `<svg class="sd-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z"/></svg>`;
+  const KURZ = { kern: "Einkauf, Verkauf und Zahlung", aufbau: "Karten, Skonto, Mahnung und Bar", vertiefung: "Bank, Steuern, Anlagen und Lager" };
+  const fg = () => (typeof FG === "object" ? FG : null);
+  const mt = k => (typeof MOT === "object" && MOT.thema) ? MOT.thema(k) : { sterne: 0, geuebt: false };
+  /** Zustand eines Themas: offen, kette (2 Sterne im vorigen fehlen) oder zu (Demo ohne Klassencode) */
+  function zustand(k) {
+    const f = fg(), x = mt(k);
+    if (f && f.gesperrt(k.id)) return { art: "zu", sterne: x.sterne, geuebt: x.geuebt };
+    const v = f ? f.kette(k.id) : null;
+    return { art: v ? "kette" : "offen", vor: v, sterne: x.sterne, geuebt: x.geuebt };
+  }
+  /** Gruppen: bei Freigabe der Lehrkraft nur diese Themen ohne Stufen, sonst Kern, Aufbau, Vertiefung */
+  function gruppen() {
+    const f = fg();
+    if (f && f.begrenzt()) return [{ id: "lehrkraft", titel: "Von deiner Lehrkraft freigegeben", kurz: "", themen: f.kacheln().filter(k => k.typ !== "auswahl") }];
+    return QS_STUFEN.slice().sort((a, b) => a.reihenfolge - b.reihenfolge)
+      .map(s => ({ id: s.id, titel: s.titel, kurz: KURZ[s.id] || "", themen: QS_KACHELN.filter(k => k.stufe === s.id && k.typ !== "auswahl") }))
+      .filter(g => g.themen.length);
+  }
+  /** Nächstes offenes Thema: zuerst eines mit weniger als 2 Sternen, dann eines mit weniger als 3 */
+  function naechstes(gr) {
+    const alle = gr.reduce((r, g) => r.concat(g.themen), []).filter(k => zustand(k).art === "offen");
+    return alle.find(k => mt(k).sterne < 2) || alle.find(k => mt(k).sterne < 3) || alle[0] || null;
+  }
+  /** Nach einem Durchlauf: Thema, das gerade aufgegangen ist (bekommt die einzige Animation) */
+  function neuOffenId() {
+    const e = S.laufEnde, f = fg();
+    if (!e || e.hue || !e.thema || !f || !f.neuOffen) return "";
+    const t = f.neuOffen(e.thema, e.vor, e.beste);
+    const k = t ? QS_KACHELN.find(x => x.titel === t) : null;
+    return k ? k.id : "";
+  }
+  const sterneSumme = gr => gr.reduce((r, g) => r.concat(g.themen), []).reduce((s, k) => s + mt(k).sterne, 0);
+  const videoBtn = k => qsVideoBtnHtml(k, "sd-vid").replace(">Video</button>", `>${PLAY}<span class="nur-sr">Video</span></button>`);
+  /** Knopf eines Themas. Datenattribute wie bisher: data-qs startet, data-qs-kette zeigt den Hinweis, data-qs-zu führt zur Code-Eingabe. */
+  const mitHinweis = (innen, h) => innen.indexOf("<!--H-->") >= 0 ? innen.replace("<!--H-->", h) : innen + h;
+  function knopf(k, z, innen) {
+    const f = fg();
+    if (z.art === "zu") return `<button type="button" class="qs-kachel-wahl" data-qs-zu="${esc(k.id)}">${mitHinweis(innen, `<span class="qs-zu">${SCHLOSS}<span>Gesperrt · Klassencode deiner Lehrkraft eingeben</span></span>`)}</button>`;
+    if (z.art === "kette") return `<button type="button" class="qs-kachel-wahl" data-qs-kette="${esc(k.id)}" aria-disabled="true" aria-describedby="kh-${esc(k.id)}">${mitHinweis(innen, `<span class="qs-zu" id="kh-${esc(k.id)}">${SCHLOSS}<span>Schaffe ${f.KETTE_STERNE} Sterne in „${esc(z.vor.titel)}“, dann geht dieses Thema auf.</span></span>`)}</button>`;
+    innen = innen.replace("<!--H-->", "");
+    return `<button type="button" class="qs-kachel-wahl" data-qs="${esc(k.id)}" title="${esc(k.gedanke || k.titel)}" aria-label="${esc(k.titel)}: ${MOT.themaText(k)}. Starten">${innen}</button>`;
+  }
+  /* Den vollen Hinweis zeigt nur das nächste Schloss (direkt nach einem offenen Thema); die anderen zeigen ihn beim Antippen. Für Screenreader steht er immer da. */
+  const tor = z => z.art === "kette" && z.vor && zustand(z.vor).art === "offen";
+  const klassen = (z, k, akt, neu) => ["qs-kachel", z.art === "offen" ? "offen" : "zu", z.art === "kette" ? "kette" : "", tor(z) ? "sd-tor" : "", akt && akt.id === k.id ? "aktuell" : "", neu === k.id ? "sd-neu" : "", z.art === "offen" && z.sterne >= 3 ? "voll" : ""].filter(Boolean).join(" ");
+  const sterneZeile = z => `<span class="sd-st">${MOT.sterneKlein(z.sterne, 3)}${z.geuebt ? "" : `<span class="sd-noch">Noch nicht geübt</span>`}</span>`;
+  const videoLeiste = k => { const b = qsVideoBtnHtml(k, "sd-vidlink"); if (!b) return ""; const v = qsVideo(k) || {};
+    return `<div class="sd-vidzeile">${b.replace(">Video</button>", `>${PLAY}<span>Erklärvideo ansehen${v.dauer ? ` <small>(${esc(v.dauer)})</small>` : ""}</span></button>`)}</div>`; };
+  function weiterKnopf(akt, extra) {
+    const x = mt(akt), los = !(typeof MOT === "object" && MOT.hatFortschritt());
+    return `<div class="sd-weiter-zeile"><button type="button" class="sd-weiter-btn" id="weiter-mit" data-qs="${esc(akt.id)}" aria-label="${los ? "Starte mit" : "Weiter mit"}: ${esc(akt.titel)}, ${MOT.themaText(akt)}">
+        <span class="sd-weiter-ic">${symbol(akt.id)}</span>
+        <span class="sd-weiter-tx"><small>${los ? "Starte mit" : "Weiter mit"}</small><b>${esc(akt.titel)}</b><span class="sd-weiter-st">${MOT.sterneKlein(x.sterne, 3)}<span>${x.geuebt ? `${x.sterne} von 3 Sternen` : `${LAUF_BELEGE} Belege`}</span></span></span>
+        <span class="sd-weiter-pf">${PFEIL}</span></button></div>${videoLeiste(akt)}${extra || ""}`;
+  }
+  let mehrAuf = false;
+  function mehrHtml(fgOben, lern) {
+    const f = fg();
+    const auf = mehrAuf || (f && f.demo()) || /id="fgmsg"/.test(fgOben) || (/class="card thf ok"/.test(fgOben) && /id="fgform"/.test(fgOben));   // Code-Eingabe gerade nötig: aufgeklappt
+    return `<details class="sd-mehr" id="sd-mehr"${auf ? " open" : ""}><summary>Klasse, Schlüssel und Kontenplan</summary><div class="sd-mehr-in">
+      ${lern}${fgOben}<div class="row-btns"><button type="button" class="btn" id="sd-kp">Kontenplan ansehen</button></div></div></details>`;
+  }
+  const regelHtml = () => `<p class="qs-regel" id="qs-regel">Je Thema ${LAUF_BELEGE} Belege. Für jeden richtigen Beleg gibt es einen Stern.</p>`;
+  function bindGemeinsam() {
+    const m = document.getElementById("sd-mehr"); if (m) m.ontoggle = () => { mehrAuf = m.open; };
+    const kp = document.getElementById("sd-kp"); if (kp) kp.onclick = () => { kpVonLink = kp; oeffneKontenplan(); };
+    const n = document.querySelector("#qs-themen .sd-neu"); if (n) setTimeout(() => n.classList.remove("sd-neu"), 2400);
+  }
+  return { P, SVG, symbol, SCHLOSS, PFEIL, zustand, gruppen, naechstes, neuOffenId, sterneSumme, videoBtn, knopf, klassen, sterneZeile, weiterKnopf, mehrHtml, regelHtml, bindGemeinsam, mt };
+})();
+/* Variante Lernkarte: Themen als Stationen auf einem geschwungenen Weg (Kern → Aufbau → Vertiefung) */
+const SDV = (() => {
+  const kopfHtml = (akt) => akt ? `<section class="sd-weiter" aria-label="Weiterlernen">${SD.weiterKnopf(akt)}</section>` : "";
+  function themenHtml(gr, akt, neu) {
+    let i = 0, h = "";
+    gr.forEach(g => {
+      const st = g.themen.reduce((s, k) => s + SD.mt(k).sterne, 0);
+      h += `<div class="sd-etappe" data-stufe="${esc(g.id)}"><h3 class="sd-etappe-t">${esc(g.titel)}</h3><span class="sd-etappe-u">${g.kurz ? esc(g.kurz) + " · " : ""}${st} von ${g.themen.length * 3} Sternen</span></div>`;
+      g.themen.forEach(k => {
+        const z = SD.zustand(k), x = ((1 - Math.cos(i * Math.PI / 2.6)) / 2).toFixed(3); i++;
+        const innen = `<span class="sd-dot">${SD.symbol(k.id)}${z.art !== "offen" ? `<span class="sd-dot-zu">${SD.SCHLOSS}</span>` : ""}</span>
+          <span class="sd-txt">${akt && akt.id === k.id ? `<span class="sd-hier">Hier geht es weiter</span>` : ""}<h3>${esc(k.titel)}</h3>${z.art === "offen" ? SD.sterneZeile(z) : "<!--H-->"}</span>`;
+        h += `<div class="${SD.klassen(z, k, akt, neu)} sd-stn" style="--x:${x}" data-thema="${esc(k.id)}">${SD.knopf(k, z, innen)}${z.art === "offen" ? SD.videoBtn(k) : ""}</div>`;
+      });
+    });
+    return `<section class="sd-karte" id="qs-themen" aria-label="Themen als Lernweg"><h2 class="sd-h2">Dein Lernweg</h2>${SD.regelHtml()}<div class="sd-weg-box"><svg class="sd-weg" aria-hidden="true" focusable="false"><path class="sd-weg-zu"/><path class="sd-weg-auf"/></svg>${h}</div></section>`;
+  }
+  /* Weg zeichnen: geschwungene Linie durch die Mitte der Stationen; bis zur letzten offenen Station farbig, danach gestrichelt */
+  function weg() {
+    const box = document.querySelector(".sd-weg-box"); if (!box) return;
+    const svg = box.querySelector(".sd-weg"), b = box.getBoundingClientRect();
+    const pkt = [...box.querySelectorAll(".sd-stn .sd-dot")].map(d => { const r = d.getBoundingClientRect(); return { x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2, auf: !d.closest(".zu") }; });
+    svg.setAttribute("width", b.width); svg.setAttribute("height", b.height); svg.setAttribute("viewBox", `0 0 ${b.width} ${b.height}`);
+    const pfad = l => l.map((p, j) => { if (!j) return `M${p.x.toFixed(1)} ${p.y.toFixed(1)}`; const q = l[j - 1], dy = (p.y - q.y) / 2; return `C${q.x.toFixed(1)} ${(q.y + dy).toFixed(1)} ${p.x.toFixed(1)} ${(p.y - dy).toFixed(1)} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`; }).join(" ");
+    let letzte = -1; pkt.forEach((p, j) => { if (p.auf) letzte = j; });
+    svg.querySelector(".sd-weg-zu").setAttribute("d", pfad(pkt));
+    svg.querySelector(".sd-weg-auf").setAttribute("d", letzte > 0 ? pfad(pkt.slice(0, letzte + 1)) : "");
+  }
+  let ro = null;
+  function nachRender() {
+    weg();
+    const box = document.querySelector(".sd-weg-box");
+    if (ro) ro.disconnect();
+    if (box && typeof ResizeObserver === "function") { ro = new ResizeObserver(() => weg()); ro.observe(box); }
+  }
+  return { kopfHtml, themenHtml, nachRender, breit: false };
+})();
 /* Testumgebung (konfig.js testmodus:true): klar beschrifteter Hinweis mit Testcodes oben auf der Startseite */
 const testHinweis = () => (typeof LZ === "object" && LZ.test && window.BT_TESTSERVER) ? window.BT_TESTSERVER.bannerHtml(true) : "";
 const testHinweisBinden = () => { if (typeof LZ === "object" && LZ.test && window.BT_TESTSERVER) window.BT_TESTSERVER.bannerBinden(); };
@@ -1875,13 +2100,12 @@ function renderStart(opt) {
     return;
   }
   const fuss = `<footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""}<br><a href="${esc(CONFIG.kontenplanPdf)}" id="kplink">Kontenplan Buchungstrainer (PDF)</a> · Keine Anmeldung, keine Namen, keine Werbe- oder Analyse-Tracker${CONFIG.fortschrittSpeichern && !(typeof FG === "object" && FG.stand && FG.stand.cid) ? " – Fortschritt bleibt nur auf diesem Gerät" : ""}.${MOT.hatFortschritt() || Object.keys(progress).length ? ` <button type="button" class="linkbtn" id="reset">Fortschritt löschen</button>` : ""}${typeof FB === "object" ? FB.footerHtml() : ""}</footer>`;
-  let h = testHinweis() + laufEndeHtml() + (typeof LZ === "object" && LZ.lernHtml ? LZ.lernHtml() : "") + (typeof FG === "object" ? FG.htmlOben() : "") + (typeof KL === "object" ? KL.htmlOben() : "") + HUE.html() + (typeof FG === "object" ? FG.wahlHtml() : "") + `<div class="qs-kopf">
-      <div class="qs-kopf-titel">
-        <h2>Was möchtest du üben?</h2>
-      </div>
-      <p class="qs-regel" id="qs-regel">Tippe auf ein Thema. Du bekommst ${LAUF_BELEGE} Belege. Für jeden Beleg, den du richtig buchst, gibt es einen Stern.</p>
-    </div>
-      ${qsStufenHtml()}`;
+  // Startdesign: Hausübung (violett) und genau eine Hauptaktion oben, Themen darunter, Klasse/Schlüssel/Kontenplan eine Ebene tiefer
+  const fgOben = typeof FG === "object" ? FG.htmlOben() : "";
+  const lernOben = typeof LZ === "object" && LZ.lernHtml ? LZ.lernHtml() : "";
+  const sdGr = SD.gruppen(), sdAkt = SD.naechstes(sdGr), sdNeu = SD.neuOffenId();
+  let h = testHinweis() + laufEndeHtml() + (typeof KL === "object" ? KL.htmlOben() : "") + HUE.html() + SDV.kopfHtml(sdAkt, sdGr)
+    + (typeof FG === "object" ? FG.wahlHtml() : "") + SDV.themenHtml(sdGr, sdAkt, sdNeu) + SD.mehrHtml(fgOben, lernOben);
   h += fuss + (typeof LZ === "object" ? LZ.html() : "") + (typeof FG === "object" && FG.htmlUnten ? FG.htmlUnten() : "");
   qsStartLeisteWeg();
   app().innerHTML = h;
@@ -1905,6 +2129,8 @@ function renderStart(opt) {
   testHinweisBinden();
   qsStartLeisteSetzen();
   kpBinden();
+  SD.bindGemeinsam();
+  if (SDV.nachRender) SDV.nachRender();
 }
 /* Kontenplan: in der App öffnen (iOS-Safari: target=_blank + PDF erzeugt einen Tab ohne history.back). Texte wie im PDF. */
 const KP_PLAN = {
