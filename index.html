@@ -511,6 +511,7 @@ body.vidoffen{overflow:hidden}
 .fg-sterne{margin:0 0 6px;font-size:1.2rem;letter-spacing:.04em;line-height:1.2}
 .fg-klasse{margin:0 0 2px;font-weight:600}
 .fg-platz{display:inline;margin:0 0 0 .45em;font-size:13px;font-weight:500;color:#5d6778}
+.hue-frueher-h{margin:18px 0 8px;font-size:16px;font-weight:700}
 .hue-auftrag .hue-stand[data-sterne]{margin:8px 0 6px;font-size:18px;font-weight:700;color:#1d2430}
 .hue-auftrag .hue-stand[data-sterne] .sterne{margin:0 8px 0 0;display:inline-flex;vertical-align:middle;transform:scale(1.15);transform-origin:left center}
 .fg-wechsel{margin:4px 16px 0;text-align:center}
@@ -759,7 +760,7 @@ body.kpoffen{overflow:hidden;overscroll-behavior:none}
 .sogehts-auf{display:block;width:100%;margin:12px 0 2px;padding:10px 12px;border-radius:10px;border:0;background:var(--accent-soft);color:var(--accent);font-weight:700;text-align:left;min-height:44px}
 .sogehts-auf:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026120202">
+<link rel="stylesheet" href="bf.css?v=2026120910">
 </head>
 <body>
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -771,11 +772,11 @@ body.kpoffen{overflow:hidden;overscroll-behavior:none}
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="kpview" id="kpview" hidden role="dialog" aria-modal="true" aria-labelledby="kptitel"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026120901"></script>
-<script src="bf.js?v=2026120202"></script>
-<script src="bema-gen.js?v=2026120202"></script>
-<script src="startlektion.js?v=2026120202"></script>
-<script src="lizenz-test.js?v=2026120202"></script>
+<script src="konfig.js?v=2026120910"></script>
+<script src="bf.js?v=2026120910"></script>
+<script src="bema-gen.js?v=2026120910"></script>
+<script src="startlektion.js?v=2026120910"></script>
+<script src="lizenz-test.js?v=2026120910"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -2684,9 +2685,14 @@ function renderAuswertung() {
    Das Ergebnis (richtige Belege von n) geht nur als Summe an den Lizenzserver: Die Lehrkraft sieht je Klasse „X % haben die Hausübung gemacht“ und den
    Durchschnitt, erst ab 5 Abgaben. Eigene Sterne, eigene Punkte und der eigene Platz bleiben auf diesem Gerät. */
 const HUE = (() => {
-  const KEY = SKEY + ":hausuebung", MAX = 5, NMAX = 10;
+  const KEY = SKEY + ":hausuebung", MAX_LINK = 5, MAX_KLASSE = 20, NMAX = 10;
   const ok = x => x && typeof x.id === "string" && (!x.klasse || /^[0-9a-f]{10}$/.test(x.hue || "")) && Number.isInteger(x.n) && x.n >= 1 && x.n <= NMAX && Array.isArray(x.themen) && x.themen.length > 0 && x.themen.every(id => qsKachel(id));
-  function laden() { let l = null; try { l = JSON.parse(localStorage.getItem(KEY)); } catch (e) { l = null; } return Array.isArray(l) ? l.filter(ok).slice(0, MAX) : []; }
+  function kappen(l) {
+    const kl = l.filter(x => x.klasse).slice(0, MAX_KLASSE);
+    const li = l.filter(x => !x.klasse).slice(0, MAX_LINK);
+    return kl.concat(li);
+  }
+  function laden() { let l = null; try { l = JSON.parse(localStorage.getItem(KEY)); } catch (e) { l = null; } return Array.isArray(l) ? kappen(l.filter(ok)) : []; }
   let L = laden(), neuId = "", msg = "";
   function speichern() { try { L.length ? localStorage.setItem(KEY, JSON.stringify(L)) : localStorage.removeItem(KEY); } catch (e) { } }
   function lesen(roh, titel) {
@@ -2705,25 +2711,34 @@ const HUE = (() => {
     try { history.replaceState(null, "", u.pathname + u.search + u.hash); } catch (e) { }
     if (!a) { msg = "Dieser Hausübungs-Link ist unvollständig. Bitte frag deine Lehrkraft nach dem Link."; return; }
     const alt = L.find(x => x.id === a.id);
-    if (!alt) { L.unshift(a); L = L.slice(0, MAX); speichern(); }
+    if (!alt) { L.unshift(a); L = kappen(L); speichern(); }
     neuId = a.id;
   })();
   const finde = id => L.find(x => x.id === id) || null;
-  /* Hausübung der Klasse (vom Lizenzserver, h = { id, n, themen, titel } oder null). Neue ersetzt die alte, zurückgezogene verschwindet. */
-  function ausKlasse(h) {
+  /* Hausübungen der Klasse (Liste oder einzelnes Objekt vom Lizenzserver, oder null). Offene bleiben, wenn eine neue dazu kommt. Zurückgezogene verschwinden. Abgeschlossene bleiben in der Übersicht, ohne neue Ergebnisse. */
+  function hueAusServer(h) {
     const gut = h && typeof h.id === "string" && /^[0-9a-f]{10}$/.test(h.id) && Number.isInteger(h.n) && h.n >= 1 && h.n <= NMAX && Array.isArray(h.themen);
     const themen = gut ? [...new Set(h.themen)].filter(id => { const k = qsKachel(id); return k && k.typ !== "auswahl"; }) : [];
-    const id = gut && themen.length ? "k:" + h.id : "";
-    const vor = L.length;
-    L = L.filter(x => !x.klasse || x.id === id);
-    let neu = L.length !== vor;
-    if (id && !finde(id)) {
-      L.unshift({ id, klasse: true, hue: h.id, n: h.n, themen, titel: String(h.titel || "").replace(/\s+/g, " ").trim().slice(0, 60), s: null, r: 0, am: new Date().toISOString().slice(0, 10), offen: false, gesendet: false });
-      L = L.slice(0, MAX); neu = true;
-    }
+    if (!(gut && themen.length)) return null;
+    const status = h.status === "abgeschlossen" ? "abgeschlossen" : "offen";
+    return { id: "k:" + h.id, klasse: true, hue: h.id, n: h.n, themen, titel: String(h.titel || "").replace(/\s+/g, " ").trim().slice(0, 60), status };
+  }
+  function ausKlasse(eingabe) {
+    const roh = Array.isArray(eingabe) ? eingabe : (eingabe && typeof eingabe === "object" ? [eingabe] : []);
+    const liste = roh.map(hueAusServer).filter(Boolean);
+    const ids = new Set(liste.map(x => x.id));
+    const merker = a => [a.id, a.status || "offen", a.titel, a.n].join("|");
+    const vor = L.map(merker).join(";");
+    L = L.filter(x => !x.klasse || ids.has(x.id));
+    liste.forEach(h => {
+      const alt = finde(h.id);
+      if (!alt) L.unshift({ id: h.id, klasse: true, hue: h.hue, n: h.n, themen: h.themen, titel: h.titel, status: h.status, s: null, r: 0, am: new Date().toISOString().slice(0, 10), offen: false, gesendet: false });
+      else { alt.status = h.status; alt.titel = h.titel; alt.n = h.n; alt.themen = h.themen; }
+    });
+    L = kappen(L);
+    const neu = vor !== L.map(merker).join(";");
     if (neu) speichern();
-    const a = id ? finde(id) : null;
-    if (a && a.offen) senden(a);
+    L.forEach(a => { if (a.klasse && a.offen && a.status !== "abgeschlossen") senden(a); });
     return neu;
   }
   function senden(a) {
@@ -2761,6 +2776,7 @@ const HUE = (() => {
   }
   function starten(id) {
     const a = finde(id); if (!a) return;
+    if (a.status === "abgeschlossen") return;
     const p = plan(a);
     if (!p) { if (typeof FG === "object") FG.zuKlick(); return; }
     S.laufEnde = null; neuId = "";
@@ -2797,14 +2813,24 @@ const HUE = (() => {
   function karte(a) {
     const erledigt = a.s !== null;
     const endeOffen = !!(S.laufEnde && S.laufEnde.hue === a.id);
-    const startBtn = !erledigt ? `<button type="button" class="btn primary" data-hue-start="${esc(a.id)}">Hausübung starten</button>` : (a.s !== 3 && !endeOffen ? `<button type="button" class="btn" data-hue-start="${esc(a.id)}">Nochmal mit neuen Belegen</button>` : "");
+    const abgeschlossen = a.klasse && a.status === "abgeschlossen";
+    const startBtn = abgeschlossen ? "" : (!erledigt ? `<button type="button" class="btn primary" data-hue-start="${esc(a.id)}">Hausübung starten</button>` : (a.s !== 3 && !endeOffen ? `<button type="button" class="btn" data-hue-start="${esc(a.id)}">Nochmal mit neuen Belegen</button>` : ""));
     const wegBtn = a.klasse ? "" : `<button type="button" class="linkbtn" data-hue-weg="${esc(a.id)}">Entfernen</button>`;
     const knoepfe = (startBtn || wegBtn) ? `<div class="row-btns">${startBtn}${wegBtn}</div>` : "";
+    const zuHinweis = abgeschlossen ? `<p class="small muted">Diese Hausübung ist abgeschlossen. Neue Ergebnisse werden nicht mehr angenommen.</p>` : "";
     if (erledigt) {
-      return `<div class="hue-auftrag${a.id === neuId ? " neu" : ""}" data-hue="${esc(a.id)}" data-erledigt="true">
+      return `<div class="hue-auftrag${a.id === neuId ? " neu" : ""}" data-hue="${esc(a.id)}" data-erledigt="true"${abgeschlossen ? ' data-status="abgeschlossen"' : ""}>
       <p class="hue-stand" id="hue-ergebnis" data-sterne="${a.s}">${MOT.sterneKlein(a.s, 3)} <b>${esc(kurzTitel(a))} erledigt, fleißig!</b> ${a.r} von ${a.n} richtig</p>
       ${lernHtml(a)}
+      ${zuHinweis}
       ${knoepfe}</div>`;
+    }
+    if (abgeschlossen) {
+      return `<div class="hue-auftrag" data-hue="${esc(a.id)}" data-erledigt="false" data-status="abgeschlossen">
+      <div class="hue-kopf"><b>${esc(titel(a))}</b><span class="pill">${a.n} ${a.n === 1 ? "Beleg" : "Belege"}</span></div>
+      <p class="small">Themen: ${esc(themenText(a))}</p>
+      <p class="hue-stand small muted">Abgeschlossen. Du hast sie nicht gemacht.</p>
+      <p class="small muted hue-herkunft">${esc(hinweis(a))}</p></div>`;
     }
     return `<div class="hue-auftrag${a.id === neuId ? " neu" : ""}" data-hue="${esc(a.id)}" data-erledigt="false">
       <div class="hue-kopf"><b>${esc(titel(a))}</b><span class="pill">${a.n} ${a.n === 1 ? "Beleg" : "Belege"}</span></div>
@@ -2815,10 +2841,13 @@ const HUE = (() => {
   }
   function html() {
     if (!L.length && !msg) return "";
-    const intro = L.some(a => a.s === null) ? `<p class="small muted">Auftrag deiner Lehrkraft, getrennt vom freien Üben. Je Beleg hast du einen Versuch.</p>` : "";
+    const offen = L.filter(a => a.status !== "abgeschlossen");
+    const frueher = L.filter(a => a.status === "abgeschlossen");
+    const intro = offen.some(a => a.s === null) ? `<p class="small muted">Auftrag deiner Lehrkraft, getrennt vom freien Üben. Je Beleg hast du einen Versuch.</p>` : "";
     return `<section class="card hue" id="hue" aria-labelledby="hue-h"><h2 id="hue-h">Hausübung</h2>
       ${intro}
-      ${msg ? `<p class="klmsg bad" id="hue-msg" role="alert">${esc(msg)}</p>` : ""}${L.map(karte).join("")}</section>`;
+      ${msg ? `<p class="klmsg bad" id="hue-msg" role="alert">${esc(msg)}</p>` : ""}${offen.map(karte).join("")}
+      ${frueher.length ? `<h3 class="hue-frueher-h">Frühere Hausübungen</h3>${frueher.map(karte).join("")}` : ""}</section>`;
   }
   function endeHtml(e) {
     const a = finde(e.hue); if (!a) return "";
@@ -2885,8 +2914,8 @@ const FG = (() => {
     if (st) status = "ok";
     else if (urlCode) { status = "laden"; eingabe = urlCode; }
   }
-  // Hausübung der Klasse an HUE weitergeben (neu, ersetzt oder zurückgezogen). Ohne Klasse: Klassen-Hausübungen verschwinden.
-  const hueMelden = () => { if (typeof HUE === "object") HUE.ausKlasse(st ? st.hausuebung : null); };
+  // Hausübungen der Klasse an HUE weitergeben (Liste: offen und abgeschlossen). Zurückgezogene fehlen in der Liste und verschwinden. Ohne Klasse: Klassen-Hausübungen verschwinden.
+  const hueMelden = () => { if (typeof HUE === "object") HUE.ausKlasse(st ? (st.hausuebungen && st.hausuebungen.length ? st.hausuebungen : (st.hausuebung || null)) : null); };
   const speichern = () => { try { st ? localStorage.setItem(KEY, JSON.stringify(st)) : localStorage.removeItem(KEY); } catch (e) { } hueMelden(); };
   /* Lernwahl (Entwurf 29.11.2026): Hat die Lehrkraft Lektionen freigegeben, wählen Schüler „Von deiner Lehrkraft freigegeben“ oder „Frei lernen“.
      Gemerkt wird nur die Wahl und der Stand der Freigabe (gibt die Lehrkraft neu frei, steht die Wahl wieder auf „freigegeben“). */
@@ -2916,9 +2945,11 @@ const FG = (() => {
     if (vorher !== undefined && vorher === zustand()) return;
     renderStart();
   }
+  const hueEin = h => h && typeof h === "object" ? { id: String(h.id || ""), n: h.n, themen: Array.isArray(h.themen) ? h.themen : [], titel: String(h.titel || ""), status: h.status === "abgeschlossen" ? "abgeschlossen" : "offen" } : null;
   const klasseAus = k => ({ name: String((k && k.name) || "").slice(0, 40), themen: k && Array.isArray(k.themen) ? k.themen.filter(x => typeof x === "string") : null, stand: +(k && k.stand) || 0,
     platz: (k && Number.isInteger(+k.platz) && +k.platz > 0) ? (+k.platz) : ((st && st.platz) || 0),
-    hausuebung: k && k.hausuebung && typeof k.hausuebung === "object" ? { id: String(k.hausuebung.id || ""), n: k.hausuebung.n, themen: Array.isArray(k.hausuebung.themen) ? k.hausuebung.themen : [], titel: String(k.hausuebung.titel || "") } : null });
+    hausuebung: hueEin(k && k.hausuebung),
+    hausuebungen: (Array.isArray(k && k.hausuebungen) ? k.hausuebungen : (k && k.hausuebung ? [k.hausuebung] : [])).map(hueEin).filter(h => h && h.id) });
   /* Live-Stunde der eigenen Klasse (Update 7): Die Lehrkraft bindet die Stunde in beamer.html an genau eine Klasse. Der Server liefert den Code
      nur an Geräte dieser Klasse (Check-in/Beitritt). Die App bietet ihn als „Eine Live-Stunde läuft“ an, Schüler tippen keinen Code. */
   const liveMelden = k => { if (typeof KL === "object") KL.setzeAngebot(k && typeof k.live === "string" ? k.live : ""); };

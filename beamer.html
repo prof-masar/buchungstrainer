@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
-<!-- cache-buster ?v=2026120202 -->
+<!-- cache-buster ?v=2026120910 -->
 <title>Buchungstrainer · Präsentationsansicht</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f73'/%3E%3Cpath d='M18 22h28M18 32h20M18 42h24' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -1489,6 +1489,11 @@ body.ls-hub #lehrerstart:has(#ls-ka){overflow:auto}
   #lehrerstart .lsf-karte{padding:12px 10px}
 }
 #lehrerstart.ls-kh{overflow:auto}
+#lehrerstart .leb-hue-block{margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line,#e4e7ec)}
+#lehrerstart .leb-hue-block:last-of-type{border-bottom:0}
+#lehrerstart .leb-hue-frueher-h{margin:20px 0 8px;font-size:18px}
+#bmstage #lehrerstart button.linkbtn.leb-hue-weg-klein{font-size:14px !important;font-weight:500;color:#5d6778;padding:6px 4px;min-height:32px}
+#lehrerstart .leb-hue-selten{margin-top:8px;align-items:center}
 /* Freigabe und Einheit-Bauen: ganze Seite scrollbar, Kopfkarte (Klassencode+QR) bleibt sticky. */
 body.ls-hub #lehrerstart.ls-fg-schirm,
 body.ls-hub #lehrerstart.leb-schirm{overflow:auto}
@@ -1867,7 +1872,7 @@ body.bm-kompakt .buchung-kopf .kpnaben{min-height:36px;padding:2px 4px;font-size
 body.bm-kompakt .bm-neben-satz .bm-actions .btn, body.bm-kompakt .bm-unten .bm-actions .btn{min-height:44px;}
 body.bm-kompakt .bm-oben .bm-belegflaeche{max-width:none;padding:4px;}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026120202">
+<link rel="stylesheet" href="bf.css?v=2026120910">
 </head>
 <body class="beamer ls-hub bm-am-start">
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -1897,11 +1902,11 @@ body.bm-kompakt .bm-oben .bm-belegflaeche{max-width:none;padding:4px;}
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="kpview" id="kpview" hidden role="dialog" aria-modal="true" aria-labelledby="kptitel"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026120901"></script>
-<script src="bf.js?v=2026120202"></script>
-<script src="startlektion.js?v=2026120202"></script>
-<script src="lizenz-test.js?v=2026120202"></script>
-<script src="klassenwahl.js?v=2026120202"></script>
+<script src="konfig.js?v=2026120910"></script>
+<script src="bf.js?v=2026120910"></script>
+<script src="startlektion.js?v=2026120910"></script>
+<script src="lizenz-test.js?v=2026120910"></script>
+<script src="klassenwahl.js?v=2026120910"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -6382,7 +6387,7 @@ function lsKaModiHtml(k) {
       </button>
       <button type="button" class="ls-karte ls-modus ls-ka-hue" id="ls-ka-hue">
         <h2>Hausübung</h2>
-        <p class="ls-erkl">Der Klasse geben und die Rückmeldung der Klasse ansehen: Prozent und Durchschnitt, ab 5 Geräten.</p>
+        <p class="ls-erkl">Der Klasse geben und die Rückmeldung der Klasse ansehen: Prozent und Durchschnitt, ab 5 Abgaben. Mehrere Hausübungen, Abschließen und frühere Hausübungen.</p>
       </button>
       <button type="button" class="ls-karte ls-modus ls-ka-fort" id="ls-ka-fort">
         <h2>Fortschritt</h2>
@@ -6939,7 +6944,7 @@ function renderEinheit() {
   const klHue = !!(window.LS_KW && LS_KW.angemeldet() && se.klasse && Number.isInteger(+se.klasse.id) && se.hueKlasse !== "nicht_unterstuetzt");
   const hue = `<section class="leb-karte leb-hue" id="leb-hue"><h2>Hausübung</h2>
       <p class="ls-mini-hinweis">Die Hausübung erscheint im Buchungstrainer als eigener Auftrag, getrennt vom freien Üben. Sterne wie beim Üben.
-        ${klHue ? `Gibst du sie der Klasse ${esc(se.klasse.name)}, bekommen sie alle Geräte mit dem Klassencode. Du siehst nur, wie viel Prozent der Klasse sie gemacht haben und den Durchschnitt, erst ab 5 Geräten. Am Server werden nur Summen gespeichert, nichts je Gerät. Die Summen werden nach 30 Tagen gelöscht.` : ""}
+        ${klHue ? `Gibst du sie der Klasse ${esc(se.klasse.name)}, bekommen sie alle Geräte mit dem Klassencode. Du siehst nur, wie viel Prozent der Klasse sie gemacht haben und den Durchschnitt, erst ab 5 Abgaben. Am Server werden nur Summen gespeichert, nichts je Gerät. Eine neue Hausübung kommt dazu, offene bleiben sichtbar, abschließen kannst du jede einzeln. Die Summen werden 30 Tage nach der letzten Abgabe gelöscht.` : ""}
         Über Link oder QR-Code wird nichts an dich zurückgemeldet.</p>
       <div class="leb-hue-form"><label for="leb-hue-n">Wie viele Belege?</label><input type="number" id="leb-hue-n" min="1" max="10" step="1" value="${h.n}" inputmode="numeric">
         <fieldset class="leb-hue-themen"><legend>Erlaubte Themen</legend>${alleThemen.map(t => `<label><input type="checkbox" name="leb-hue-thema" value="${esc(t)}"${h.themen.indexOf(t) >= 0 ? " checked" : ""}> ${esc(lebTitel(t))}</label>`).join("")}</fieldset>
@@ -7026,43 +7031,75 @@ function lebHueBeobachten(an, se) {
   }, 30000);
 }
 
-/* Hausübung der Klasse (Lehrer-Modus, Update 12): nur Summen der Klasse (Prozent, Durchschnitt), erst ab 5 Abgaben. Nichts je Platz oder Gerät. */
+/* Hausübung der Klasse (Lehrer-Modus, Update 12): mehrere je Klasse, Abschließen, Historie. Nur Summen der Klasse (Prozent, Durchschnitt), erst ab 5 Abgaben. Nichts je Platz oder Gerät. */
 function lebHueFehler(f) {
   const m = document.getElementById("leb-hue-msg"); if (!m) return;
   if (f === "nicht_unterstuetzt") { const kh = S.lehrerScreen === "klassen-hue" && S.lsKH; if (kh) { kh.hueKlasse = "nicht_unterstuetzt"; renderKlasseHue(); } else { S.lsEinheit && (S.lsEinheit.hueKlasse = "nicht_unterstuetzt"); renderEinheit(); } const m2 = document.getElementById("leb-hue-msg"); if (m2) { m2.hidden = false; m2.textContent = "Der Lizenzserver kann Hausübungen über den Klassencode noch nicht. Nutze Link oder QR-Code."; } return; }
   m.hidden = false;
-  m.textContent = f === "nicht_verfuegbar" ? "Keine Verbindung zum Lizenzserver. Bitte versuch es gleich noch einmal." : f === "klasse_unbekannt" ? "Diese Klasse gibt es auf dem Lizenzserver nicht mehr." : "Das hat nicht geklappt. Bitte melde dich auf der Lizenzseite neu an.";
+  m.textContent = f === "nicht_verfuegbar" ? "Keine Verbindung zum Lizenzserver. Bitte versuch es gleich noch einmal." : f === "klasse_unbekannt" ? "Diese Klasse gibt es auf dem Lizenzserver nicht mehr." : f === "hue_voll" ? "Diese Klasse hat schon zu viele Hausübungen (höchstens 10 offene, 20 insgesamt)." : "Das hat nicht geklappt. Bitte melde dich auf der Lizenzseite neu an.";
 }
 async function lebHueRueck(se, info) {
   const z = document.getElementById("leb-hue-rueck"); if (!z) return;
   const r = await LS_KW.hausuebungErgebnisse(+se.klasse.id);
   if ((S.lsEinheit !== se && S.lsKH !== se) || !document.getElementById("leb-hue-rueck")) return;
   if (!r.ok) { z.innerHTML = ""; return lebHueFehler(r.fehler); }
-  const h = r.hausuebung, sm = r.summe || {}, min = +r.min || 5;
-  const zahl = sm.zu_wenige === false
-    ? `<p id="leb-hue-zahl"><b>${+sm.prozent} % haben die Hausübung gemacht</b> (${+sm.abgaben} von ${r.geraete || 0} ${r.geraete === 1 ? "Gerät" : "Geräten"})</p>
-       <p id="leb-hue-schnitt">Durchschnitt: <b>${String(sm.schnitt).replace(".", ",")} von ${+h.n} Belegen</b> richtig</p>
-       <p class="ls-mini-hinweis" id="leb-hue-extrem">Achtung: Bei 0 % oder 100 % kannst du auf alle in der Klasse schließen. Nutze solche Werte nicht, um einzelne Personen anzusprechen.</p>`
-    : `<p id="leb-hue-zahl" class="ls-mini-hinweis">Noch zu wenige Abgaben. Zahlen zeige ich erst ab ${min} Abgaben, egal wie viele Geräte in der Klasse sind. So bleibt niemand einzeln erkennbar.</p>`;
-  z.innerHTML = !h
-    ? `<p class="ls-mini-hinweis" id="leb-hue-keine">Die Klasse ${esc(se.klasse.name)} hat gerade keine Hausübung.</p>`
-    : `<h3>Hausübung der Klasse ${esc(se.klasse.name)}</h3>
-      ${info ? `<p class="leb-hue-info" role="status">${esc(info)}</p>` : ""}
-      <p><b>${h.n} ${h.n === 1 ? "Beleg" : "Belege"}</b> aus ${esc((h.themen || []).map(lebTitel).join(", "))}</p>
-      ${zahl}
-      <p class="ls-mini-hinweis">Keine Ergebnisse je Gerät, keine Liste, wer fehlt. Am Server stehen nur Summen. Sterne und Punkte sieht jede Schülerin und jeder Schüler nur auf dem eigenen Gerät.</p>
-      <div class="leb-aktionen"><button type="button" class="btn" id="leb-hue-neu">Aktualisieren</button><button type="button" class="linkbtn" id="leb-hue-weg">Hausübung zurückziehen</button></div>`;
-  const nu = document.getElementById("leb-hue-neu"); if (nu) nu.onclick = () => lebHueRueck(se, "");
-  const weg = document.getElementById("leb-hue-weg");
-  if (weg) weg.onclick = async () => {
-    if (!confirm("Hausübung zurückziehen? Sie verschwindet von den Geräten, die Ergebnisse werden gelöscht.")) return;
-    const x = await LS_KW.hausuebungSetzen(+se.klasse.id, null);
-    if (!x.ok) return lebHueFehler(x.fehler);
-    lebHueRueck(se, "");
+  const min = +r.min || 5;
+  /* Mehrere Hausübungen je Klasse (offen, abgeschlossen, zurückgezogen). Je Hausübung nur Summen der Klasse, erst ab 5 Abgaben. Älterer Server: ein Feld hausuebung + summe. */
+  const alle = Array.isArray(r.hausuebungen) && r.hausuebungen.length
+    ? r.hausuebungen
+    : (r.hausuebung ? [Object.assign({ status: "offen" }, r.hausuebung, r.summe || { zu_wenige: true })] : []);
+  const offen = alle.filter(h => (h.status || "offen") === "offen");
+  const frueher = alle.filter(h => (h.status || "offen") !== "offen");
+  const zahlHtml = (h, mitId) => {
+    const id = n => mitId ? ` id="${n}"` : "";
+    if (h.zu_wenige === false) return `<p${id("leb-hue-zahl")}><b>${+h.prozent} % haben die Hausübung gemacht</b> (${+h.abgaben} von ${r.geraete || 0} ${r.geraete === 1 ? "Gerät" : "Geräten"})</p>
+       <p${id("leb-hue-schnitt")}>Durchschnitt: <b>${String(h.schnitt).replace(".", ",")} von ${+h.n} Belegen</b> richtig</p>`;
+    if (h.status === "abgeschlossen") return `<p class="ls-mini-hinweis">Keine Zahlen: weniger als ${min} Abgaben, oder die Summen sind nach 30 Tagen schon gelöscht.</p>`;
+    return `<p${id("leb-hue-zahl")} class="ls-mini-hinweis">Noch zu wenige Abgaben. Zahlen zeige ich erst ab ${min} Abgaben, egal wie viele Geräte in der Klasse sind. So bleibt niemand einzeln erkennbar.</p>`;
   };
+  const block = (h, istOffen, erstes) => {
+    const titel = String(h.titel || "Hausübung");
+    const kopf = istOffen && erstes ? `Hausübung der Klasse ${esc(se.klasse.name)}` : esc(titel);
+    const themen = esc((h.themen || []).map(lebTitel).join(", "));
+    let stand = "";
+    if (h.status === "abgeschlossen") stand = `<p class="ls-mini-hinweis">Abgeschlossen. Neue Ergebnisse werden nicht mehr angenommen.</p>`;
+    if (h.status === "zurueckgezogen") stand = `<p class="ls-mini-hinweis">Zurückgezogen. Die Summen dieser Hausübung wurden gelöscht.</p>`;
+    const wegId = istOffen && erstes ? ` id="leb-hue-weg"` : "";
+    const aktionen = istOffen ? `<div class="leb-aktionen leb-hue-selten"><button type="button" class="btn" data-hue-abschluss="${esc(h.id)}">Hausübung abschließen</button><button type="button" class="linkbtn leb-hue-weg-klein"${wegId} data-hue-weg="${esc(h.id)}">Hausübung zurückziehen</button></div>` : "";
+    return `<article class="leb-hue-block" data-hue-id="${esc(h.id)}" data-status="${esc(h.status || "offen")}">
+      <h3>${kopf}</h3>
+      <p><b>${+h.n} ${+h.n === 1 ? "Beleg" : "Belege"}</b> aus ${themen}${istOffen && erstes && titel !== "Hausübung" ? ` — ${esc(titel)}` : ""}</p>
+      ${h.status !== "zurueckgezogen" ? zahlHtml(h, istOffen && erstes) : ""}
+      ${stand}${aktionen}</article>`;
+  };
+  let html = info ? `<p class="leb-hue-info" role="status">${esc(info)}</p>` : "";
+  if (!offen.length) html += `<p class="ls-mini-hinweis" id="leb-hue-keine">Die Klasse ${esc(se.klasse.name)} hat gerade keine offene Hausübung.</p>`;
+  else html += offen.map((h, i) => block(h, true, i === 0)).join("");
+  if (alle.some(h => h.zu_wenige === false)) html += `<p class="ls-mini-hinweis" id="leb-hue-extrem">Achtung: Bei 0 % oder 100 % kannst du auf alle in der Klasse schließen. Nutze solche Werte nicht, um einzelne Personen anzusprechen.</p>`;
+  html += `<p class="ls-mini-hinweis">Keine Ergebnisse je Gerät, keine Liste, wer fehlt. Am Server stehen nur Summen. Sterne und Punkte sieht jede Schülerin und jeder Schüler nur auf dem eigenen Gerät.</p>
+    <div class="leb-aktionen"><button type="button" class="btn" id="leb-hue-neu">Aktualisieren</button></div>`;
+  if (frueher.length) html += `<h3 class="leb-hue-frueher-h" id="leb-hue-frueher">Frühere Hausübungen</h3>` + frueher.map(h => block(h, false, false)).join("");
+  z.innerHTML = html;
+  const nu = document.getElementById("leb-hue-neu"); if (nu) nu.onclick = () => lebHueRueck(se, "");
+  z.querySelectorAll("[data-hue-abschluss]").forEach(b => {
+    b.onclick = async () => {
+      if (!confirm("Hausübung abschließen? Danach werden keine neuen Ergebnisse mehr angenommen. Die Übersicht bleibt.")) return;
+      const x = await LS_KW.hausuebungAbschliessen(+se.klasse.id, b.getAttribute("data-hue-abschluss"));
+      if (!x.ok) return lebHueFehler(x.fehler);
+      lebHueRueck(se, "Die Hausübung ist abgeschlossen. Neue Ergebnisse werden nicht mehr angenommen.");
+    };
+  });
+  z.querySelectorAll("[data-hue-weg]").forEach(b => {
+    b.onclick = async () => {
+      if (!confirm("Hausübung zurückziehen? Sie verschwindet bei den Geräten, die Summen dieser Hausübung werden gelöscht.")) return;
+      const x = await LS_KW.hausuebungSetzen(+se.klasse.id, null, b.getAttribute("data-hue-weg"));
+      if (!x.ok) return lebHueFehler(x.fehler);
+      lebHueRueck(se, "");
+    };
+  });
 }
 
-/* ---------- Hausübung der Klasse (Klassenansicht): beliebige Themen, Rückmeldung je Platz ohne Namen (Update 8), sonst Link und QR-Code ---------- */
+/* ---------- Hausübung der Klasse (Klassenansicht): beliebige Themen, Rückmeldung nur als Klassensumme (ab 5 Abgaben), sonst Link und QR-Code ---------- */
 function lsKlasseHueOeffnen(klasse) {
   S.lsKH = { klasse, hue: null, name: "Hausübung", themen: [], n: 3 };
   S.lehrerScreen = "klassen-hue";
@@ -7087,7 +7124,7 @@ function renderKlasseHue() {
       ${klHue ? `<div class="leb-hue-rueck" id="leb-hue-rueck" aria-live="polite"><p class="ls-mini-hinweis">Hausübung der Klasse wird geladen …</p></div>` : ""}
       <h2>Neue Hausübung</h2>
       <p class="ls-mini-hinweis">Die Hausübung erscheint im Buchungstrainer als eigener Auftrag, getrennt vom freien Üben. Sterne wie beim Üben.
-        ${klHue ? `Gibst du sie der Klasse ${esc(se.klasse.name)}, bekommen sie alle Geräte der Klasse. Du siehst nur Prozent der Klasse und Durchschnitt, erst ab 5 Geräten, nichts je Gerät. Eine neue Hausübung ersetzt die alte nicht. Die Summen werden nach 30 Tagen gelöscht.` : ""}
+        ${klHue ? `Gibst du sie der Klasse ${esc(se.klasse.name)}, bekommen sie alle Geräte der Klasse. Du siehst nur Prozent der Klasse und Durchschnitt, erst ab 5 Abgaben, nichts je Gerät. Eine neue Hausübung kommt dazu, offene bleiben sichtbar. Nach dem Abschließen werden keine neuen Ergebnisse mehr angenommen. Zurückziehen macht man selten: Sie verschwindet bei den Geräten, ihre Summen werden gelöscht. Die Summen werden 30 Tage nach der letzten Abgabe gelöscht; die Übersicht (Name, Themen, Status) bleibt an der Klasse, bis die Klasse gelöscht wird.` : ""}
         Über Link oder QR-Code wird nichts an dich zurückgemeldet.</p>
       <div class="leb-hue-form">
         <label for="leb-hue-name">Name</label><input id="leb-hue-name" maxlength="40" value="${esc(se.name)}" autocomplete="off" spellcheck="false">

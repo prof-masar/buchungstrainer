@@ -147,8 +147,18 @@
   const platzNeu = cid => { let m = 0; Z.geraete.forEach(x => { if (x.klasse === cid && x.platz > m) m = x.platz; }); return m + 1; };
   const platzSichern = (d, cid) => { if (!d) return 0; if (d.klasse === cid && d.platz > 0) return d.platz; d.platz = platzNeu(cid); return d.platz; };
   const ksVon = c => c.id + "." + ("TestSumme" + c.id).padEnd(22, "x");   // Klassen-Summenschlüssel: für alle Geräte der Klasse gleich (im PHP-Server ein HMAC, hier nur Test)
-  const klasseFuerApp = (c, d) => Object.assign({ name: c.name, themen: c.themen, stand: c.stand, ks: ksVon(c) }, liveVon(c) ? { live: liveVon(c) } : {}, c.hue ? { hausuebung: c.hue } : {}, (d && platzSichern(d, c.id)) ? { platz: d.platz } : {});
-  /* Lehrer-Modus: Hausübung je Klasse, Rückmeldung je Geräteplatz (wie src/lehrermodus.php) */
+  const klasseFuerApp = (c, d) => Object.assign({ name: c.name, themen: c.themen, stand: c.stand, ks: ksVon(c) }, liveVon(c) ? { live: liveVon(c) } : {}, hueListe(c, false).length ? { hausuebungen: hueListe(c, false) } : {}, hueAktuell(c) ? { hausuebung: hueAktuell(c) } : {}, (d && platzSichern(d, c.id)) ? { platz: d.platz } : {});
+  /* Lehrer-Modus: mehrere Hausübungen je Klasse (offen, abgeschlossen, zurückgezogen), Rückmeldung nur als Summen (wie src/lehrermodus.php, Update 11+12) */
+  const HUE_MAX_OFFEN = 10, HUE_MAX_KLASSE = 20;
+  function hueSichern(c) {   // Altbestand im Test-Browser: einzelnes c.hue wird als offene übernommen (wie Migration 008)
+    if (!Array.isArray(c.hues)) { c.hues = c.hue ? [Object.assign({ status: "offen", erstellt: heute() }, c.hue)] : []; }
+    delete c.hue;
+    return c.hues;
+  }
+  const hueRang = { offen: 0, abgeschlossen: 1, zurueckgezogen: 2 };
+  const hueListe = (c, alle) => hueSichern(c).filter(h => alle || h.status !== "zurueckgezogen").slice()
+    .sort((a, b) => (hueRang[a.status] - hueRang[b.status]) || (b.stand - a.stand) || (b.nr || 0) - (a.nr || 0)).map(h => Object.assign({}, h));
+  const hueAktuell = c => hueListe(c, false).find(h => h.status === "offen") || null;
   const hueSterne = (n, r) => !(n > 0) || !(r > 0) ? 0 : r >= n ? 3 : Math.max(1, Math.min(2, Math.floor(3 * r / n)));
   const hueNorm = h => {
     if (h === null) return null;
@@ -323,7 +333,7 @@
       const eigene = () => Z.klassen.filter(c => c.sid === k.id && (c.za || 0) === zid);
       const anz = s => s.slice(0, 4) + "-" + s.slice(4);
       const klasseZeile = c => {
-        const o = { id: c.id, name: c.name, hinweis: c.hinweis, themen: c.themen, stand: c.stand, live: !!liveVon(c), belegt: Z.geraete.filter(x => x.klasse === c.id).length, hausuebung: c.hue || null };
+        const o = { id: c.id, name: c.name, hinweis: c.hinweis, themen: c.themen, stand: c.stand, live: !!liveVon(c), belegt: Z.geraete.filter(x => x.klasse === c.id).length, hausuebung: hueAktuell(c) };
         if (c.code) o.code = anz(c.code);
         return o;
       };
@@ -361,23 +371,54 @@
         return antwort(200, Object.assign(uebersicht(), { neu: { id, code: anz(s) } }));
       }
       const c = laden(j.id);
-      if (["code_neu", "themen", "plaetze_frei", "klasse_loeschen", "testgeraet", "live", "hausuebung", "hausuebung_ergebnisse", "fortschritt", "einheiten"].includes(a) && !c) return fehler(404, "klasse_unbekannt");
-      if (a === "hausuebung") {
+      if (["code_neu", "themen", "plaetze_frei", "klasse_loeschen", "testgeraet", "live", "hausuebung", "hausuebung_abschliessen", "hausuebung_ergebnisse", "fortschritt", "einheiten"].includes(a) && !c) return fehler(404, "klasse_unbekannt");
+      if (a === "hausuebung") {   // neue Hausübung (bestehende bleiben) oder null = zurückziehen (hue, sonst die einzige offene)
         const h = hueNorm(j.hausuebung === undefined ? false : j.hausuebung);
         if (h === false) return fehler(400, "hausuebung");
-        Z.hueSumme = (Z.hueSumme || []).filter(x => x.klasse !== c.id);
+        const L = hueSichern(c), jetzt = Math.floor(Date.now() / 1000);
+        if (h === null) {
+          let hid = typeof j.hue === "string" ? j.hue : "";
+          if (!hid) {
+            const of = L.filter(x => x.status === "offen");
+            if (of.length > 1) return fehler(400, "hue_noetig");
+            hid = of.length ? of[0].id : "";
+          }
+          if (hid) {
+            const z = L.find(x => x.id === hid); if (!z) return fehler(404, "hausuebung_unbekannt");
+            if (z.status !== "zurueckgezogen") { z.status = "zurueckgezogen"; z.stand = jetzt; z.geschlossen = heute(); }
+            Z.hueSumme = (Z.hueSumme || []).filter(x => !(x.klasse === c.id && x.hue === hid));
+          }
+          speichern();
+          return antwort(200, Object.assign(uebersicht(), { hausuebung: hueAktuell(c), hausuebungen: hueListe(c, true) }));
+        }
+        const offen = L.filter(x => x.status === "offen").length;
+        if (offen >= HUE_MAX_OFFEN || L.length >= HUE_MAX_KLASSE) return antwort(409, { ok: false, fehler: "hue_voll", offen, anzahl: L.length });
         let id = ""; for (const b of crypto.getRandomValues(new Uint8Array(5))) id += b.toString(16).padStart(2, "0");
-        c.hue = h ? Object.assign({ id }, h, { stand: Math.floor(Date.now() / 1000) }) : null; speichern();
-        return antwort(200, Object.assign(uebersicht(), { hausuebung: c.hue }));
+        const neu = Object.assign({ id }, h, { stand: jetzt, status: "offen", erstellt: heute(), nr: L.reduce((m, x) => Math.max(m, x.nr || 0), 0) + 1 });
+        L.push(neu); speichern();
+        return antwort(200, Object.assign(uebersicht(), { hausuebung: Object.assign({}, neu), hausuebungen: hueListe(c, true) }));
+      }
+      if (a === "hausuebung_abschliessen") {   // keine neuen Ergebnisse, Übersicht und Summen bleiben
+        const hid = typeof j.hue === "string" ? j.hue : "";
+        if (!hid) return fehler(400, "hue");
+        const z = hueSichern(c).find(x => x.id === hid);
+        if (!z) return fehler(404, "hausuebung_unbekannt");
+        if (z.status === "zurueckgezogen") return fehler(409, "hausuebung_nicht_offen");
+        if (z.status !== "abgeschlossen") { z.status = "abgeschlossen"; z.stand = Math.floor(Date.now() / 1000); z.geschlossen = heute(); }
+        speichern();
+        return antwort(200, Object.assign(uebersicht(), { hausuebung: hueAktuell(c), geschlossen: Object.assign({}, z), hausuebungen: hueListe(c, true) }));
       }
       if (a === "hausuebung_ergebnisse") {   // Update 12: nur Summen je Hausübung, erst ab 5 Abgaben, nichts je Platz
         const geraete = Z.geraete.filter(x => x.klasse === c.id && x.platz > 0).length || Z.geraete.filter(x => x.klasse === c.id).length;
         const sum = h => {
+          if (h.status === "zurueckgezogen") return { abgaben: null, prozent: null, schnitt: null, zu_wenige: true };
           const r = (Z.hueSumme || []).find(x => x.klasse === c.id && x.hue === h.id), ab = r ? Math.min(r.abgaben, geraete) : 0;
           return (r && ab >= 5) ? { abgaben: ab, prozent: geraete > 0 ? Math.round(100 * ab / geraete) : null, schnitt: Math.round(10 * r.summe / Math.max(1, r.abgaben)) / 10, zu_wenige: false }
             : { abgaben: null, prozent: null, schnitt: null, zu_wenige: true };
         };
-        return antwort(200, { ok: true, id: c.id, hausuebung: c.hue || null, geraete, min: 5, ergebnisse: [], summe: c.hue ? sum(c.hue) : null });
+        const alle = hueListe(c, true).map(h => Object.assign(h, sum(h))), akt = hueAktuell(c);
+        const a1 = akt ? alle.find(x => x.id === akt.id) : null;
+        return antwort(200, { ok: true, id: c.id, hausuebung: akt, geraete, min: 5, ergebnisse: [], summe: a1 ? { abgaben: a1.abgaben, prozent: a1.prozent, schnitt: a1.schnitt, zu_wenige: a1.zu_wenige } : null, hausuebungen: alle });
       }
       if (a === "fortschritt") {   // Update 12: nur Summen der Klasse, erst ab 5 übenden Geräten, nichts je Platz
         const geraete = Z.geraete.filter(x => x.klasse === c.id && x.platz > 0).length, sm = (Z.fortSumme || {})[c.id] || { n: 0, s: 0, b: 0, g: 0, r: 0 };
@@ -434,11 +475,12 @@
       const c = typeof j.ks === "string" ? Z.klassen.find(x => ksVon(x) === j.ks) : null;
       if (!c) return fehler(404, "klasse_unbekannt");
       const k = Z.schluessel.find(x => x.id === c.sid), s = status(k); if (s !== "aktiv") return fehler(STATUS_CODE[s], s);
-      if (!c.hue || j.hue !== c.hue.id) return fehler(409, "hausuebung_vorbei");
-      if (!Number.isInteger(j.n) || j.n !== c.hue.n || !Number.isInteger(j.dr) || j.dr < -j.n || j.dr > j.n || ![-1, 0, 1].includes(j.da)) return fehler(400, "anfrage");
+      const hz = hueSichern(c).find(x => x.id === j.hue);
+      if (!hz || hz.status !== "offen") return fehler(409, "hausuebung_vorbei");
+      if (!Number.isInteger(j.n) || j.n !== hz.n || !Number.isInteger(j.dr) || j.dr < -j.n || j.dr > j.n || ![-1, 0, 1].includes(j.da)) return fehler(400, "anfrage");
       Z.hueSumme = Z.hueSumme || [];
-      let e = Z.hueSumme.find(x => x.klasse === c.id && x.hue === c.hue.id);
-      if (!e) { e = { klasse: c.id, hue: c.hue.id, n: j.n, abgaben: 0, summe: 0 }; Z.hueSumme.push(e); }
+      let e = Z.hueSumme.find(x => x.klasse === c.id && x.hue === hz.id);
+      if (!e) { e = { klasse: c.id, hue: hz.id, n: j.n, abgaben: 0, summe: 0 }; Z.hueSumme.push(e); }
       e.abgaben = Math.min(plaetzeVon(k), Math.max(0, e.abgaben + j.da)); e.summe = Math.min(e.abgaben * j.n, Math.max(0, e.summe + j.dr));
       speichern();
       return antwort(200, { ok: true });

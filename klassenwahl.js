@@ -106,12 +106,13 @@ window.LS_KW = (function () {
     if (j.ok) return { ok: true, klassen: (j.klassen || []).map(klasseAus), lizenz: j.lizenz || {} };
     return { ok: false, fehler: j.fehler || "nicht_verfuegbar" };
   }
-  /* Lehrer-Modus (Update 8): Hausübung über den Klassencode. h = { n, themen, titel } setzt eine neue (alte Ergebnisse werden gelöscht), null zieht sie zurück.
-     Rückmeldung je Geräteplatz (Platz 1, 2, …), ohne Namen. fehler „nicht_unterstuetzt“: Lizenzserver ohne Update 8, dann bleibt der Link. */
+  /* Lehrer-Modus: Hausübung über den Klassencode. h = { n, themen, titel } legt eine neue an (bestehende bleiben), null zieht sie zurück (hue, sonst die einzige offene).
+     Abschließen: keine neuen Ergebnisse, Übersicht bleibt. Rückmeldung nur als Klassensumme (ab 5 Abgaben), nichts je Gerät, ohne Namen. fehler „nicht_unterstuetzt“: älterer Lizenzserver, dann bleibt der Link. */
   const hueAntwort = j => j.ok ? Object.assign({ ok: true }, j) : { ok: false, fehler: j.fehler === "aktion" ? "nicht_unterstuetzt" : (j.fehler || "nicht_verfuegbar") };
-  const hausuebungSetzen = async (id, h) => hueAntwort(await lehrer("hausuebung", { id, hausuebung: h }));
+  const hausuebungSetzen = async (id, h, hue) => hueAntwort(await lehrer("hausuebung", Object.assign({ id, hausuebung: h }, hue ? { hue } : {})));
+  const hausuebungAbschliessen = async (id, hue) => hueAntwort(await lehrer("hausuebung_abschliessen", { id, hue }));
   const hausuebungErgebnisse = async id => hueAntwort(await lehrer("hausuebung_ergebnisse", { id }));
   /* Fortschritt je Geräteplatz (Update 12): Sterne, gelöste Belege, geprüft, richtig, %, letztes Üben. Keine Namen. fehler „nicht_unterstuetzt“: Lizenzserver ohne Update 12. */
   const fortschritt = async id => hueAntwort(await lehrer("fortschritt", { id }));
-  return { angemeldet, klassen, anlegen, klassencode, codeNeu, binden, freigeben, hausuebungSetzen, hausuebungErgebnisse, fortschritt };
+  return { angemeldet, klassen, anlegen, klassencode, codeNeu, binden, freigeben, hausuebungSetzen, hausuebungAbschliessen, hausuebungErgebnisse, fortschritt };
 })();
