@@ -642,6 +642,11 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 .qs-kachel.zu{border-style:dashed;border-color:#b9c0c9;background:#f4f5f7}
 .qs-kachel.zu h3{color:#3d4552}
 .qs-kachel.zu .qs-zu{display:flex;align-items:center;gap:5px;color:#6b3a00;font-weight:700}
+.qs-kachel.kette .qs-kachel-wahl{cursor:default}
+.qs-kachel.kette.hinweis{animation:kettehin .9s ease-out}
+@keyframes kettehin{0%,100%{border-color:#b9c0c9;background:#f4f5f7}25%{border-color:#d59a12;background:#fff4d6}}
+@media (prefers-reduced-motion:reduce){.qs-kachel.kette.hinweis{animation:none;border-color:#d59a12;background:#fff4d6}}
+.lauf-auf{margin:6px 0 0;text-align:center;color:#1d5a35}
 .qs-kachel.zu .qs-zu svg{flex:none;width:14px;height:14px}
 .thf .fgdemo{margin:0 0 8px}
 .qs-kachel p{margin:4px 0 0;font-size:13px;color:#5d6778}
@@ -1825,9 +1830,16 @@ function qsStufenHtml() {
           <p class="qs-zu">${schloss}<span>Gesperrt · Klassencode deiner Lehrkraft eingeben</span></p>
         </button>
       </div>`;
+  // Gesperrt durch die Sterne-Regel: sichtbar, mit Schloss und kurzem Hinweis; Tippen hebt den Hinweis hervor
+  const ketteHtml = (k, v) => `<div class="qs-kachel zu kette" data-kette="${esc(k.id)}">
+        <button type="button" class="qs-kachel-wahl" data-qs-kette="${esc(k.id)}" aria-disabled="true" aria-describedby="kh-${esc(k.id)}">
+          <h3>${esc(k.titel)}</h3>
+          <p class="qs-zu" id="kh-${esc(k.id)}">${schloss}<span>Schaffe ${FG.KETTE_STERNE} Sterne in „${esc(v.titel)}“, dann geht dieses Thema auf.</span></p>
+        </button>
+      </div>`;
   // Nur die Überschrift „Was möchtest du üben?“: keine Gruppen-Überschriften und -Texte, alle Themen in einem Raster (Reihenfolge wie bisher)
   const kacheln = QS_STUFEN.slice().sort((a, b) => a.reihenfolge - b.reihenfolge).map(s =>
-    QS_KACHELN.filter(k => k.stufe === s.id && k.typ !== "auswahl").map(k => (typeof FG === "object" && FG.gesperrt(k.id)) ? zuHtml(k) : kachelHtml(k)).join("")).join("");
+    QS_KACHELN.filter(k => k.stufe === s.id && k.typ !== "auswahl").map(k => { if (typeof FG !== "object") return kachelHtml(k); if (FG.gesperrt(k.id)) return zuHtml(k); const v = FG.kette(k.id); return v ? ketteHtml(k, v) : kachelHtml(k); }).join("")).join("");
   return `<section class="qs-stufe" id="qs-themen" aria-label="Themen"><div class="qs-grid">${kacheln}</div></section>`;
 }
 
@@ -1875,6 +1887,7 @@ function renderStart(opt) {
   app().innerHTML = h;
   app().querySelectorAll("[data-qs]").forEach(b => { b.onclick = () => starteThema(b.dataset.qs); });
   app().querySelectorAll("[data-qs-zu]").forEach(b => { b.onclick = () => FG.zuKlick(); });
+  app().querySelectorAll("[data-qs-kette]").forEach(b => { b.onclick = () => { const t = b.closest(".qs-kachel"); if (!t) return; t.classList.remove("hinweis"); void t.offsetWidth; t.classList.add("hinweis"); }; });
   qsVideoKnoepfeBinden(app());
   const nochmal = document.getElementById("lauf-nochmal");
   if (nochmal && nochmal.dataset.thema) nochmal.onclick = () => starteThema(nochmal.dataset.thema);
@@ -2057,12 +2070,14 @@ function laufEndeHtml() {
   if (e.hue) return HUE.endeHtml(e);
   const k = qsKachel(e.thema); if (!k) return "";
   const satz = e.richtig === e.n ? "Alle Belege richtig. Ausgezeichnet!" : e.richtig === 0 ? "Diesmal kein Beleg richtig. Probier es gleich noch einmal mit neuen Belegen." : "Gut gemacht! Mit neuen Belegen kannst du dir noch mehr Sterne holen.";
+  const auf = typeof FG === "object" && FG.neuOffen ? FG.neuOffen(e.thema, e.vor, e.beste) : "";
   return `<div class="card lauf-ende" id="lauf-ende" role="status" data-thema="${esc(k.id)}" data-sterne="${e.sterne}" data-beste="${e.beste}">
     <button type="button" class="fbx" id="lauf-zu" aria-label="Ergebnis schließen">✕</button>
     <div class="muted">Thema fertig: ${esc(k.titel)}</div>
     <div class="lauf-sterne">${MOT.sterneGross(e.sterne)}</div>
     <div class="big">${e.richtig} von ${e.n} Belegen richtig</div>
     <p class="small muted">${esc(satz)}${e.beste > e.sterne ? ` Dein bester Durchlauf: ${e.beste} ${e.beste === 1 ? "Stern" : "Sterne"}.` : ""}</p>
+    ${auf ? `<p class="lauf-auf"><b>Neues Thema offen:</b> ${esc(auf)}</p>` : ""}
     ${e.neu || ""}
     <div class="row-btns" style="justify-content:center;margin-top:8px"><button type="button" class="btn primary" id="lauf-nochmal" data-thema="${esc(k.id)}">Nochmal mit neuen Belegen</button></div>
   </div>`;
@@ -2079,11 +2094,12 @@ function laufPlan(id, n) {
 function starteThema(id) {
   const k = qsKachel(id); if (!k) return;
   if (typeof FG === "object" && FG.gesperrt(id)) { FG.zuKlick(); return; }
+  if (typeof FG === "object" && FG.kette(id)) return;   // durch die Sterne-Regel noch zu: der Hinweis steht an der Kachel
   S.laufEnde = null;
   if (k.typ === "auswahl") { const plan = qsMischPlan([id], k.uebungen || 5); if (plan.length) starte(plan, true); return; }   // Startlektion: eigene Übungen, keine Sterne
   const plan = laufPlan(id);
   if (!plan.length) return;
-  starte(plan, true, { thema: id, n: plan.length, richtig: 0, ohneTipp: true });
+  starte(plan, true, { thema: id, n: plan.length, richtig: 0, ohneTipp: true, vor: MOT.thema(k).sterne });
 }
 let lastY = 0;
 function restoreScroll() { window.scrollTo(0, lastY); }
@@ -2668,7 +2684,7 @@ function laufAbschluss() {
   const falsch = [];
   if (L.hue) (S.ergebnisse || []).forEach(e => { if (!e.ok) { const th = laufThema(L, e.id); if (th && falsch.indexOf(th) < 0) falsch.push(th); } });
   const r = L.ergebnis || (L.hue ? HUE.fertig(L.hue, laufSterne(L), L.richtig, L.n, falsch) : MOT.themaFertig(L.thema, laufSterne(L), false));
-  S.laufEnde = { thema: L.thema, hue: L.hue || "", n: L.n, richtig: L.richtig, sterne: laufSterne(L), beste: r.beste, neu: MOT.neuHtml(S.vorher), neuZeile: MOT.neuZeile(S.vorher) };
+  S.laufEnde = { thema: L.thema, hue: L.hue || "", n: L.n, richtig: L.richtig, sterne: laufSterne(L), beste: r.beste, vor: L.vor, neu: MOT.neuHtml(S.vorher), neuZeile: MOT.neuZeile(S.vorher) };
   S.lauf = null; S.cur = null;
   renderStart({ oben: true });
 }
@@ -2970,6 +2986,28 @@ const FG = (() => {
   const nurBox = () => !!(C && (blockiert() || (!st && status === "laden")));
   const erlaubt = id => !gesperrt(id) && (!begrenzt() || st.themen.indexOf(id) >= 0);
   const kacheln = () => QS_KACHELN.filter(k => erlaubt(k.id));
+  /* Themenfreigabe durch Sterne (Entwurf 9.12.2026): Beim freien Lernen ist Thema 1 offen; das nächste Thema geht auf, sobald das vorige mindestens 2 Sterne hat.
+     Immer offen: Themen, die die Lehrkraft freigegeben hat (auch bei „Frei lernen“), alle Themen bei „Alle Themen freigegeben“, Themen mit eigenem Fortschritt, und alles auf dem Lehrkraft-Gerät.
+     Schule und Jahrgang spielen keine Rolle. Gerechnet wird nur aus den Sternen auf diesem Gerät, nichts wird gesendet. */
+  const KETTE_STERNE = 2;
+  const reihe = () => QS_STUFEN.slice().sort((a, b) => a.reihenfolge - b.reihenfolge).reduce((r, s) => r.concat(QS_KACHELN.filter(k => k.stufe === s.id && k.typ !== "auswahl")), []);
+  const mt = id => (typeof MOT === "object" && MOT.thema) ? MOT.thema(qsKachel(id)) : { sterne: 0, geuebt: false };
+  /** Das Thema, dessen 2 Sterne noch fehlen (oder null, wenn das Thema offen ist) */
+  const kette = id => {
+    if (gesperrt(id) || (demo() && DEMO.indexOf(id) >= 0)) return null;   // Demo ohne Zugang bleibt wie bisher: die ersten 4 Themen offen, der Rest mit Klassencode gesperrt
+    if (typeof LZ === "object" && LZ.lehrkraft && LZ.lehrkraft()) return null;
+    if (C && st && (st.themen === null || (Array.isArray(st.themen) && st.themen.indexOf(id) >= 0))) return null;   // von der Lehrkraft freigegeben
+    if (mt(id).geuebt) return null;                                       // schon geübt: bleibt offen
+    const r = reihe(), i = r.findIndex(k => k.id === id);
+    if (i <= 0) return null;
+    return mt(r[i - 1].id).sterne >= KETTE_STERNE ? null : r[i - 1];
+  };
+  /** Nach einem Durchlauf: Titel des Themas, das dadurch aufgegangen ist (sonst "") */
+  const neuOffen = (id, vorher, beste) => {
+    if (!(beste >= KETTE_STERNE && (vorher || 0) < KETTE_STERNE)) return "";
+    const r = reihe(), i = r.findIndex(k => k.id === id), n = i >= 0 ? r[i + 1] : null;
+    return n && !gesperrt(n.id) && !mt(n.id).geuebt && !kette(n.id) ? n.titel : "";
+  };
   const zustand = () => JSON.stringify([st, status, msg, offen, typeof KL === "object" ? KL.angebot() : "", typeof HUE === "object" ? HUE.liste.map(a => a.id) : []]);
   const lehrkraftOhneKlasse = () => !st && LZ.lehrkraft();
 
@@ -3097,7 +3135,7 @@ const FG = (() => {
     const knopf = (wert, titel, unter) => `<button type="button" class="lw-knopf" data-lernwahl="${wert}" aria-pressed="${w === wert ? "true" : "false"}"><b>${titel}</b><small>${unter}</small></button>`;
     return `<div class="lw" id="lernwahl" role="group" aria-label="Was möchtest du lernen?">
       ${knopf("lehrkraft", "Von deiner Lehrkraft freigegeben", n === 1 ? "1 Thema" : n + " Themen")}
-      ${knopf("frei", "Frei lernen", "Alle Themen")}</div>`;
+      ${knopf("frei", "Frei lernen", "Mit Sternen weiter")}</div>`;
   }
   /** Klick auf ein gesperrtes Thema: direkt zur Code-Eingabe */
   function zuKlick() {
@@ -3142,7 +3180,7 @@ const FG = (() => {
       };
     }
   }
-  return { aktiv: () => !!C, begrenzt, hatFreigabe, wahlHtml, nurBox, blockiert, erlaubt, kacheln, htmlOben, htmlUnten, bind, start, nachfragen, nachfragenMs: NACHFRAGEN_MS, demo, gesperrt, zuKlick, DEMO, get status() { return status; }, get stand() { return st; } };
+  return { aktiv: () => !!C, begrenzt, hatFreigabe, wahlHtml, nurBox, blockiert, erlaubt, kacheln, htmlOben, htmlUnten, bind, start, nachfragen, nachfragenMs: NACHFRAGEN_MS, demo, gesperrt, zuKlick, DEMO, kette, neuOffen, KETTE_STERNE, get status() { return status; }, get stand() { return st; } };
 })();
 
 /* ---------- KLASSE-LIVE: Live-Klasse über den Klassencode, ohne Namen und ohne Spitznamen ----------
