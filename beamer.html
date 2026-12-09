@@ -1489,6 +1489,9 @@ body.ls-hub #lehrerstart:has(#ls-ka){overflow:auto}
   #lehrerstart .lsf-karte{padding:12px 10px}
 }
 #lehrerstart.ls-kh{overflow:auto}
+/* Freigabe und Einheit-Bauen: ganze Seite scrollbar, Kopfkarte (Klassencode+QR) bleibt sticky. */
+body.ls-hub #lehrerstart.ls-fg-schirm,
+body.ls-hub #lehrerstart.leb-schirm{overflow:auto}
 #lehrerstart .ls-kh-themen{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:4px 16px}
 #lehrerstart .ls-kh-stufe h3{margin:8px 0 4px;font-size:16px}
 #lehrerstart .ls-kh-stufe label{display:flex;align-items:center;gap:8px;min-height:36px;font-size:16px}
