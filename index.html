@@ -893,6 +893,18 @@ html.bf-ruhig #app .sd-stn.sd-neu .sd-dot{animation:none}
 .sd-rang-sum{font-weight:800;color:#9a5b00;margin-right:4px}
 .sd-spieler .sd-weiter-zeile{margin:4px 0 2px}
 @media (min-width:860px){.sd-spieler{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:center;padding:18px 20px}.sd-rang{margin:0}.sd-spieler .sd-weiter-zeile{margin:0}.sd-spieler .sd-vidzeile{grid-column:2;margin:-10px 0 -6px}}
+/* Hausübung schlank B */
+#app.qs-start .card.hue.hs-b,.hue.hs-b{padding:0 6px;margin:8px 0 4px;border:0;background:transparent;box-shadow:none}
+.sd-weiter-btn.hb-hue{background:var(--hue);box-shadow:0 10px 26px rgba(91,47,184,.3)}
+.sd-weiter-btn.hb-hue:focus-visible{outline-color:#f5b000}
+.hb-det>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;font-size:.92rem;font-weight:700;color:var(--hue);cursor:pointer}
+.hb-det>summary::-webkit-details-marker{display:none}
+.hb-det>summary::before{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);flex:none}
+.hb-det[open]>summary::before{transform:rotate(45deg)}
+.hb-auf{border-top:1px solid var(--line);padding:6px 0}
+.hb-auf .hue-stand{margin:2px 0}
+.hb-auf .hue-stand .sterne{display:inline-flex;vertical-align:middle}
+.hs-pill{font-size:.78rem;padding:2px 8px;background:#ebe2ff;color:#4b2596}
 </style>
 <link rel="stylesheet" href="bf.css?v=2026120910">
 </head>
@@ -2033,11 +2045,18 @@ const SD = (() => {
     return `<div class="sd-vidzeile">${b.replace(">Video</button>", `>${PLAY}<span>Erklärvideo ansehen${v.dauer ? ` <small>(${esc(v.dauer)})</small>` : ""}</span></button>`)}</div>`; };
   function weiterKnopf(akt, extra) {
     const x = mt(akt), los = !(typeof MOT === "object" && MOT.hatFortschritt());
+    const hue = typeof HUE === "object" && HUE.naechste ? HUE.naechste() : null;
+    if (hue) return `<div class="sd-weiter-zeile"><button type="button" class="sd-weiter-btn hb-hue" id="weiter-mit" data-hue-start="${esc(hue.id)}" aria-label="Hausübung: ${esc(HUE.gezeigt(hue))}, ${hue.n} ${hue.n === 1 ? "Beleg" : "Belege"}, noch offen">
+        <span class="sd-weiter-ic">${HEFT}</span>
+        <span class="sd-weiter-tx"><small>Hausübung</small><b>${esc(HUE.gezeigt(hue))}</b><span class="sd-weiter-st"><span>0 von ${hue.n} Belegen</span></span></span>
+        <span class="sd-weiter-pf">${PFEIL}</span></button></div>${akt ? themaLeiste(akt) : ""}${extra || ""}`;
     return `<div class="sd-weiter-zeile"><button type="button" class="sd-weiter-btn" id="weiter-mit" data-qs="${esc(akt.id)}" aria-label="${los ? "Starte mit" : "Weiter mit"}: ${esc(akt.titel)}, ${MOT.themaText(akt)}">
         <span class="sd-weiter-ic">${symbol(akt.id)}</span>
         <span class="sd-weiter-tx"><small>${los ? "Starte mit" : "Weiter mit"}</small><b>${esc(akt.titel)}</b><span class="sd-weiter-st">${MOT.sterneKlein(x.sterne, 3)}<span>${x.geuebt ? `${x.sterne} von 3 Sternen` : `${LAUF_BELEGE} Belege`}</span></span></span>
         <span class="sd-weiter-pf">${PFEIL}</span></button></div>${videoLeiste(akt)}${extra || ""}`;
   }
+  const HEFT = SVG('<path d="M6 3h12a1 1 0 0 1 1 1v17H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M5 17h14M9 7h6"/>');
+  const themaLeiste = k => videoLeiste(k);
   let mehrAuf = false;
   function mehrHtml(fgOben, lern) {
     const f = fg();
@@ -2143,7 +2162,7 @@ function renderStart(opt) {
   const fgOben = typeof FG === "object" ? FG.htmlOben() : "";
   const lernOben = typeof LZ === "object" && LZ.lernHtml ? LZ.lernHtml() : "";
   const sdGr = SD.gruppen(), sdAkt = SD.naechstes(sdGr), sdNeu = SD.neuOffenId();
-  let h = testHinweis() + laufEndeHtml() + (typeof KL === "object" ? KL.htmlOben() : "") + HUE.html() + SDV.kopfHtml(sdAkt, sdGr)
+  let h = testHinweis() + laufEndeHtml() + (typeof KL === "object" ? KL.htmlOben() : "") + SDV.kopfHtml(sdAkt, sdGr) + HUE.html()
     + (typeof FG === "object" ? FG.wahlHtml() : "") + SDV.themenHtml(sdGr, sdAkt, sdNeu) + SD.mehrHtml(fgOben, lernOben);
   h += fuss + (typeof LZ === "object" ? LZ.html() : "") + (typeof FG === "object" && FG.htmlUnten ? FG.htmlUnten() : "");
   qsStartLeisteWeg();
@@ -3142,15 +3161,36 @@ const HUE = (() => {
       ${hinweis(a) ? `<p class="small muted hue-herkunft">${esc(hinweis(a))}</p>` : ""}
       ${knoepfe}</div>`;
   }
+  /* Hausübung schlank B: keine eigene Karte. Ist eine Hausübung offen, wird der „Weiter mit“-Knopf violett und heißt „Hausübung: <Titel>“.
+     Details (Versuch-Hinweis, Aus Fehlern lernen, Frühere Hausübungen) stehen eingeklappt unter dem Knopf. */
+  const gezeigtB = a => (a.titel && !/^Hausübung$/i.test(a.titel)) ? a.titel.replace(/^Hausübung\s+/i, "") : themenText(a);
+  const naechsteB = () => L.find(a => a.status !== "abgeschlossen" && a.s === null) || null;
+  let detAuf = false;   // eingeklappt, nur in dieser Sitzung
+  function detailB(a) {
+    const erledigt = a.s !== null, abgeschlossen = a.klasse && a.status === "abgeschlossen";
+    const knopf = abgeschlossen ? "" : !erledigt ? `<button type="button" class="btn primary" data-hue-start="${esc(a.id)}">${esc(gezeigtB(a))} starten</button>`
+      : a.s !== 3 ? `<button type="button" class="btn" data-hue-start="${esc(a.id)}">Nochmal: ${esc(gezeigtB(a))}</button>` : "";
+    const stand = erledigt ? `${MOT.sterneKlein(a.s, 3)} <b>${esc(gezeigtB(a))}</b> · ${a.r} von ${a.n} Belegen richtig` : abgeschlossen ? `<b>${esc(gezeigtB(a))}</b> · abgeschlossen, nicht gemacht` : `<b>${esc(gezeigtB(a))}</b> · noch offen · ${a.n} ${a.n === 1 ? "Beleg" : "Belege"}`;
+    const hin = [a.themen.length > 1 ? `Themen: ${themenText(a)}` : "", !erledigt && !abgeschlossen ? "Je Beleg hast du einen Versuch." : "", hinweis(a)].filter(Boolean);
+    return `<div class="hue-auftrag hb-auf" data-hue="${esc(a.id)}" data-erledigt="${erledigt}"${abgeschlossen ? ' data-status="abgeschlossen"' : ""}>
+      <p class="hue-stand small">${stand}${abgeschlossen ? ` <span class="pill hs-pill">Abgeschlossen</span>` : ""}</p>
+      ${hin.map(x => `<p class="small muted">${esc(x)}</p>`).join("")}${lernHtml(a)}
+      ${(knopf && knopf.indexOf("starten") < 0) || !a.klasse ? `<div class="row-btns">${knopf && knopf.indexOf("starten") < 0 ? knopf : ""}${!a.klasse ? `<button type="button" class="linkbtn" data-hue-weg="${esc(a.id)}">Entfernen</button>` : ""}</div>` : ""}</div>`;
+  }
   function html() {
     if (!L.length && !msg) return "";
-    const offen = L.filter(a => a.status !== "abgeschlossen");
-    const frueher = L.filter(a => a.status === "abgeschlossen");
-    const intro = offen.some(a => a.s === null) ? `<p class="small muted">Je Beleg hast du einen Versuch.</p>` : "";
-    return `<section class="card hue" id="hue" aria-labelledby="hue-h"><h2 id="hue-h">Hausübung</h2>
-      ${intro}
-      ${msg ? `<p class="klmsg bad" id="hue-msg" role="alert">${esc(msg)}</p>` : ""}${offen.map(karte).join("")}
-      ${frueher.length ? `<details class="hue-frueher" id="hue-frueher"${frueherAuf ? " open" : ""}><summary>Frühere Hausübungen <span class="pill">${frueher.length}</span></summary>${frueher.map(karte).join("")}</details>` : ""}</section>`;
+    const offen = L.filter(a => a.status !== "abgeschlossen"), frueher = L.filter(a => a.status === "abgeschlossen"), n = naechsteB();
+    const rest = offen.filter(a => a !== n);
+    if (!msg && !rest.length && !frueher.length && !n) return "";
+    if (!msg && !offen.length && !frueher.length) return "";
+    if (!msg && !offen.length) return `<section class="hue hs hs-b" id="hue" aria-label="Hausübung">
+      <details class="hue-frueher" id="hue-frueher"${frueherAuf ? " open" : ""}><summary>Frühere Hausübungen <span class="pill">${frueher.length}</span></summary>${frueher.map(detailB).join("")}</details></section>`;
+    const sum = n ? `Zur Hausübung: ${esc(gezeigtB(n))}` : `Hausübungen (${rest.length})`;
+    return `<section class="hue hs hs-b" id="hue" aria-label="Hausübung">
+      ${msg ? `<p class="klmsg bad" id="hue-msg" role="alert">${esc(msg)}</p>` : ""}
+      <details class="hb-det" id="hb-det"${detAuf ? " open" : ""}><summary>${sum}${(rest.length + frueher.length) && n ? ` <span class="pill">${rest.length + frueher.length} weitere</span>` : ""}</summary>
+        ${n ? detailB(n) : ""}${rest.map(detailB).join("")}
+        ${frueher.length ? `<details class="hue-frueher" id="hue-frueher"${frueherAuf ? " open" : ""}><summary>Frühere Hausübungen <span class="pill">${frueher.length}</span></summary>${frueher.map(detailB).join("")}</details>` : ""}</details></section>`;
   }
   /* Die Erfolgsmeldung ist nur ein kleines Aufpoppen (Toast) und verschwindet von selbst. Das Ergebnis bleibt klein auf der Hausübungs-Karte. */
   function endeHtml() { return ""; }
@@ -3178,6 +3218,7 @@ const HUE = (() => {
     document.querySelectorAll("[data-hue-start]").forEach(b => { b.onclick = () => starten(b.dataset.hueStart); });
     const fr = document.getElementById("hue-frueher"); if (fr) fr.ontoggle = () => { frueherAuf = fr.open; };
     document.querySelectorAll("details[data-hue-lernen]").forEach(d => { d.ontoggle = () => { d.open ? lernAuf.add(d.dataset.hueLernen) : lernAuf.delete(d.dataset.hueLernen); }; });
+    const hd = document.getElementById("hb-det"); if (hd) hd.ontoggle = () => { detAuf = hd.open; };
     document.querySelectorAll("[data-hue-weg]").forEach(b => {
       b.onclick = () => {
         if (!confirm("Diese Hausübung von diesem Gerät entfernen?")) return;
@@ -3189,7 +3230,7 @@ const HUE = (() => {
     msg = "";
   }
   function loeschen() { L = []; speichern(); }
-  return { html, bind, starten, fertig, endeHtml, toast, plan, lesen, loeschen, ausKlasse, get liste() { return L.slice(); } };
+  return { naechste: naechsteB, gezeigt: gezeigtB, html, bind, starten, fertig, endeHtml, toast, plan, lesen, loeschen, ausKlasse, get liste() { return L.slice(); } };
 })();
 
 /* ---------- Start ---------- */
