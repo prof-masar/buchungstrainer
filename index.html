@@ -824,6 +824,20 @@ body.kpoffen{overflow:hidden;overscroll-behavior:none}
   .ul-layout.mit-beleg{padding-bottom:calc(var(--ul-sticky-h,71px) + 6px)}
   body.ul-an .sticky.ul-rechts{left:var(--ul-st-left,0);right:var(--ul-st-right,0);padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
 }
+/* Beleg-Zoom (Laptop-Zweispaltenansicht, 10.12.2026) */
+.bz{display:none}
+@media (min-width:1000px){
+  body.ul-an .ul-layout.mit-beleg .bz{display:flex;position:sticky;top:6px;align-self:flex-end;z-index:5;gap:4px;margin:0 2px 0 0;flex:0 0 auto;padding:4px;border-radius:12px;background:rgba(255,255,255,.94);border:1px solid var(--line);box-shadow:0 2px 8px rgba(15,20,30,.12)}
+  body.ul-an .ul-layout.mit-beleg .bz[hidden]{display:none}
+  .bz-btn{min-width:40px;height:36px;padding:0 10px;border-radius:9px;border:1px solid #c9d0da;background:#fff;color:#1f2a37;font-weight:700;font-size:1.1rem;line-height:1}
+  .bz-btn.bz-ganz{font-size:.85rem}
+  .bz-btn:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+  .bz-btn[hidden]{display:none}
+  /* Kontenauswahl und Kontenplan in der rechten Spalte */
+  body.ul-an .sheet{left:var(--ul-r-left,0);right:var(--ul-r-right,0);max-width:none;margin:0;border-radius:14px 14px 0 0;box-shadow:-6px 0 24px rgba(15,20,30,.18);border-left:1px solid var(--line)}
+  body.ul-an .sheet-bg{background:transparent;left:var(--ul-r-left,0)}
+  body.ul-an .kpview{left:var(--ul-r-left,0);border-left:1px solid var(--line);box-shadow:-6px 0 24px rgba(15,20,30,.18)}
+}
 /* Startdesign (Vorschau 9.12.2026): gemeinsame Teile */
 #app.qs-start .card.hue{border:2px solid var(--hue);background:var(--hue-soft);padding:14px 16px;margin:6px 0 14px;border-radius:18px;box-shadow:0 6px 18px rgba(91,47,184,.12)}
 .hue h2{color:var(--hue)}
@@ -1671,6 +1685,26 @@ function kontoauszugHtml(b) {
 </div>`;
 }
 function ulLaptop() { return window.innerWidth >= 1000 && !!document.querySelector(".ul-layout.mit-beleg"); }
+/* Beleg-Zoom (nur Laptop-Zweispaltenansicht): Anteil zwischen „Ganz zeigen“ und Spaltenbreite, lokal in sessionStorage. */
+let bzStand = { z: 1, zMin: 1 };
+function bzLesen() { try { const v = parseFloat(sessionStorage.getItem("btBelegZoom")); return isFinite(v) && v > 0 ? v : 1; } catch (e) { return 1; } }
+function bzSchreiben(z) { try { sessionStorage.setItem("btBelegZoom", String(Math.round(z * 1000) / 1000)); } catch (e) { } }
+function bzSetzen(z) { bzSchreiben(Math.max(bzStand.zMin, Math.min(1, z))); fitBelege(); }
+function bzKnoepfe() {
+  const box = $("#belegzoom"); if (!box) return;
+  const bzEl_warVersteckt = box.hidden || !box.offsetHeight;
+  const { z, zMin } = bzStand, eps = 0.005;
+  const kannRaus = z > zMin + eps, kannRein = z < 1 - eps;
+  $("#bz-minus").hidden = !kannRaus;
+  $("#bz-ganz").hidden = !kannRaus;
+  $("#bz-plus").hidden = !kannRein;
+  box.hidden = !(kannRaus || kannRein);
+  $("#bz-minus").onclick = () => bzSetzen(z - Math.max(0.1, (1 - zMin) / 4));
+  $("#bz-plus").onclick = () => bzSetzen(z + Math.max(0.1, (1 - zMin) / 4));
+  $("#bz-ganz").onclick = () => bzSetzen(zMin);
+  // Leiste war vorher ausgeblendet: Höhe neu berechnen, damit „Ganz zeigen“ wirklich ganz zeigt
+  if (bzEl_warVersteckt) fitBelege();
+}
 function ulLaptopAnpassen() {
   const lay = document.querySelector(".ul-layout.mit-beleg");
   const sichtbar = !!lay && lay.getClientRects().length > 0;
@@ -1689,6 +1723,8 @@ function ulLaptopAnpassen() {
     const unten = st.getBoundingClientRect().height;
     lay.style.setProperty("--ul-sticky-h", unten + "px");
     const seite = lay.querySelector(".ul-angabe").getBoundingClientRect();
+    document.body.style.setProperty("--ul-r-left", Math.round(seite.left - 8) + "px");
+    document.body.style.setProperty("--ul-r-right", "0px");
     st.classList.add("ul-rechts");
     st.style.setProperty("--ul-st-left", Math.round(seite.left) + "px");
     st.style.setProperty("--ul-st-right", Math.round(window.innerWidth - seite.right) + "px");
@@ -1699,18 +1735,30 @@ function fitBelege() {
   const lp = ulLaptopAnpassen();
   const frames = [...document.querySelectorAll(".beleg-frame")];
   if (lp) {
-    // Laptop mit Beleg: Beleg füllt die linke Spalte in der Breite (HTML-Belege bleiben scharf), Höhe darf scrollen
+    // Laptop mit Beleg: Beleg füllt die linke Spalte in der Breite (HTML-Belege bleiben scharf), Höhe darf scrollen.
+    // Zoom: 1 = Spaltenbreite, kleiner bis „Ganz zeigen“ (alles in der Höhe sichtbar).
     lp.bl.classList.remove("ul-reihe");
     const nat = frames.map(fr => { const sc = fr.querySelector(".scaler"); sc.style.transform = "none"; fr.style.width = ""; return { fr, sc, w: sc.scrollWidth, h: sc.scrollHeight }; });
     const breiteInnen = lp.bl.clientWidth;
-    nat.forEach(x => {
-      let s = breiteInnen / x.w;
-      s = Math.min(s, 1.5);   // Obergrenze gegen absurd große Schrift (schmale Bons, sehr breite Bildschirme)
+    const basis = nat.map(x => Math.min(breiteInnen / x.w, 1.5));
+    const n = nat.length, gap = 12 * Math.max(0, n - 1);
+    const hoeheBeiBreite = nat.reduce((t, x, i) => t + x.h * basis[i], 0) + gap;
+    const bzEl = $("#belegzoom");
+    const bzH = bzEl && !bzEl.hidden ? bzEl.offsetHeight + 12 : 0;
+    const sichtbarH = lp.bl.clientHeight - 8 - bzH;
+    const zMin = hoeheBeiBreite > 0 ? Math.min(1, sichtbarH / hoeheBeiBreite) : 1;
+    let z = bzLesen();
+    if (!(z >= zMin)) z = Math.max(zMin, Math.min(1, z || 1));
+    if (z > 1) z = 1;
+    bzStand = { z, zMin };
+    nat.forEach((x, i) => {
+      const s = basis[i] * z;
       x.sc.style.transform = `scale(${s})`;
       x.sc.style.margin = "0";
       x.fr.style.width = Math.floor(x.w * s) + "px";
       x.fr.style.height = Math.ceil(x.h * s) + "px";
     });
+    bzKnoepfe();
     return;
   }
   frames.forEach(fr => {
@@ -2531,6 +2579,7 @@ function drawAufgabe() {
       ${typeof LZ === "object" && LZ.lehrkraft() ? `<details class="lklsg" id="lklsg"><summary>Lösung anzeigen (Lehrkraft)</summary><div class="loesung">${loesungHtml(a)}</div>${a.erklaerung ? `<div class="erkl"><b>Erklärung:</b> ${esc(a.erklaerung)}</div>` : ""}</details>` : ""}
     </div>
       <div class="ul-belege">
+      <div class="bz" id="belegzoom" role="group" aria-label="Beleg-Zoom"><button type="button" class="bz-btn" id="bz-minus" aria-label="Beleg verkleinern">−</button><button type="button" class="bz-btn bz-ganz" id="bz-ganz" aria-label="Ganzen Beleg zeigen">Ganz zeigen</button><button type="button" class="bz-btn" id="bz-plus" aria-label="Beleg vergrößern">+</button></div>
       ${a.zusatzbeleg ? `<div class="beleg-frame zusatz" id="zusatzframe"><div class="scaler">${belegHtml(a.zusatzbeleg, zusatzSymbol(a.zusatzbeleg, a.text))}</div></div>` : ""}
       ${a.beleg ? `<div class="beleg-frame" id="belegframe"><div class="scaler">${belegHtml(a.beleg, belegSymbol(a.text))}</div></div>` : ""}
       </div>
