@@ -3256,23 +3256,25 @@ const MOT = (() => {
   const skonto = () => uebung().filter(k => /skonto/i.test(k.titel)).map(k => k.id);
   function stand() {
     const E = uebung().map(k => thema(k));
-    return { richtig: Object.keys(M.punkte).filter(istRichtig).length, e1: E.filter(x => x.sterne >= 1).length, e2: E.filter(x => x.sterne >= 2).length, e3: E.filter(x => x.sterne >= 3).length, alle: E.length,
+    return { richtig: Object.keys(M.punkte).filter(istRichtig).length, e1: E.filter(x => x.sterne >= 1).length, e2: E.filter(x => x.sterne >= 2).length, e3: E.filter(x => x.sterne >= 3).length, alle: E.length, summe: E.reduce((t, x) => t + x.sterne, 0),
              voll: E.filter(x => x.ohneTipp).length, skonto: skonto().length > 0 && skonto().every(id => thema(qsKachel(id)).sterne >= 3), serie: M.besteSerie };
   }
   const mehr = (n, eins, viele) => n === 1 ? eins : viele;
   const RAENGE = [
-    { id: "einsteiger", name: "Einsteiger", bed: "1 richtige Buchung", ok: s => s.richtig >= 1, fehlt: s => "Buche eine Aufgabe richtig." },
-    { id: "buchungsprofi", name: "Buchungsprofi", bed: "1 Thema mit mindestens 1 Stern", ok: s => s.e1 >= 1, fehlt: s => "Hol dir in einem Thema mindestens 1 Stern." },
-    { id: "belegprofi", name: "Belegprofi", bed: "5 Themen mit mindestens 1 Stern", ok: s => s.e1 >= 5, fehlt: s => `Noch ${5 - s.e1} ${mehr(5 - s.e1, "Thema", "Themen")} mit mindestens 1 Stern.` },
-    { id: "kontenmeister", name: "Kontenmeister", bed: "12 Themen mit mindestens 2 Sternen", ok: s => s.e2 >= 12, fehlt: s => `Noch ${12 - s.e2} ${mehr(12 - s.e2, "Thema", "Themen")} mit mindestens 2 Sternen.` },
-    { id: "buchungsmeister", name: "Buchungsmeister", bed: "alle Themen mit mindestens 1 Stern", ok: s => s.e1 >= s.alle, fehlt: s => `Noch ${s.alle - s.e1} ${mehr(s.alle - s.e1, "Thema", "Themen")} mit mindestens 1 Stern.` }
-  ];
+    { id: "frischling", name: "Frischling", ab: 0 },
+    { id: "belegspuernase", name: "Belegspürnase", ab: 10 },
+    { id: "kontenass", name: "Kontenass", ab: 25 },
+    { id: "sollhaben", name: "Soll-und-Haben-Profi", ab: 45 },
+    { id: "bilanzgenie", name: "Bilanzgenie", ab: 70 },
+    { id: "legende", name: "Buchungslegende", ab: null }   // null = alle Sterne (3 je Thema, aus der Themenzahl berechnet)
+  ];   // ein einziges Rangsystem: Summe aller Sterne (je Thema bester Durchlauf, 0 bis 3)
+  const rangAb = (i, alle) => RAENGE[i].ab === null ? 3 * alle : RAENGE[i].ab;
   const ABZ = [
     { id: "ohnetipp", name: "Ohne Tipp", bed: "ein Thema mit 3 Sternen, ganz ohne Tipp", kurz: "3 Sterne ohne Tipp", ok: s => s.voll >= 1 },
     { id: "skonto", name: "Skonto-König", bed: "Lieferantenskonto und Kundenskonto mit 3 Sternen", kurz: "beide Skonto-Themen mit 3 Sternen", ok: s => s.skonto },
     { id: "serienheld", name: "Serienheld", bed: "10 richtig in Folge ohne Tipp", kurz: "10 in Folge ohne Tipp", ok: s => s.serie >= 10 }
   ];
-  function rangIndex(s) { let i = 0; while (i < RAENGE.length && RAENGE[i].ok(s)) i++; return i - 1; }   // -1 = noch kein Rang
+  function rangIndex(s) { let i = 0; while (i + 1 < RAENGE.length && s.summe >= rangAb(i + 1, s.alle)) i++; return i; }   // 0 = Frischling (Start); „Neuer Rang“ erst ab dem ersten Aufstieg
   function abzeichen(s) { return ABZ.filter(b => b.ok(s)).map(b => b.id); }
   function tagHeute() { return M.tag.datum === heute() ? M.tag.richtig : 0; }
   function folge() { const h = heute(); return M.ziel.letzter && (M.ziel.letzter === h || tageZwischen(M.ziel.letzter, h) === 1) ? M.ziel.folge : 0; }
@@ -3397,7 +3399,7 @@ const MOT = (() => {
   }
   function bind() { document.querySelectorAll("#teilen").forEach(b => b.onclick = karte); }
   function loeschen() { try { localStorage.removeItem(KEY); localStorage.removeItem(KEY_T); } catch (e) { } M = leer(); T = {}; }
-  return { ZIEL, RAENGE, ABZ, get SKONTO() { return skonto(); }, heute, stand, rangIndex, abzeichen, tagHeute, folge, buchung, schnappschuss, themaHtml, themaText, thema, themaFertig, hatFortschritt, sterneKlein, sterneGross, istRichtig, istTeil, gesamtPunkte, startHtml, neuHtml, zielFeiern, zielZu, ergebnis, teilbar, karte, bind, loeschen, get M() { return M; }, get T() { return T; } };
+  return { ZIEL, RAENGE, rangAb, ABZ, get SKONTO() { return skonto(); }, heute, stand, rangIndex, abzeichen, tagHeute, folge, buchung, schnappschuss, themaHtml, themaText, thema, themaFertig, hatFortschritt, sterneKlein, sterneGross, istRichtig, istTeil, gesamtPunkte, startHtml, neuHtml, zielFeiern, zielZu, ergebnis, teilbar, karte, bind, loeschen, get M() { return M; }, get T() { return T; } };
 })();
 
 

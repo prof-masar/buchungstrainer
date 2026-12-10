@@ -871,6 +871,28 @@ body.kpoffen{overflow:hidden;overscroll-behavior:none}
 @media (prefers-reduced-motion:reduce){#app .sd-stn.sd-neu .sd-dot{animation:none}}
 html.bf-ruhig #app .sd-stn.sd-neu .sd-dot{animation:none}
 @media (min-width:900px){.sd-weiter-btn{min-height:92px}.sd-weiter-tx b{font-size:1.4rem}}
+/* Rang-Karte (aus Variante Abzeichen), Medaille wechselt je Rang Farbe */
+.sd-spieler{background:#fff;border-radius:22px;padding:14px 14px 12px;margin:6px 0 10px;box-shadow:0 1px 2px rgba(20,30,50,.05),0 10px 28px rgba(20,30,50,.07)}
+.sd-rang{display:flex;align-items:center;gap:12px;margin:0 0 10px;--m1:#c77b3b;--m2:#e8b283;--m3:#e09a00;--mb:#d9473b;--ms:#fff}
+.sd-rang[data-rang="1"]{--m1:#8d99a6;--m2:#d8dee4;--m3:#6f7c8a;--mb:#2f6fd6;--ms:#3b4652}
+.sd-rang[data-rang="2"]{--m1:#f0a800;--m2:#ffd45c;--m3:#e09a00;--mb:#7b3fd0;--ms:#7a4a00}
+.sd-rang[data-rang="3"]{--m1:#0e9f8a;--m2:#7fe0cf;--m3:#0b7a6b;--mb:#f0a800;--ms:#064d43}
+.sd-rang[data-rang="4"]{--m1:#6b3fd0;--m2:#c9b0ff;--m3:#4b2596;--mb:#0e9f8a;--ms:#2f1470}
+.sd-rang[data-rang="5"]{--m1:#d42f5b;--m2:#ffd45c;--m3:#a01e3f;--mb:#f0a800;--ms:#7a1030}
+.sd-med{flex:none;width:60px;height:68px}
+.sd-med-band{fill:var(--mb)}
+.sd-med-r{fill:var(--m1)}
+.sd-med-i{fill:var(--m2);stroke:var(--m3);stroke-width:2}
+.sd-med-st{fill:var(--ms)}
+.sd-rang-tx{flex:1;min-width:0}
+.sd-rang-tx small{display:block;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sd-rang-tx>b{display:block;font-size:1.3rem;line-height:1.2;letter-spacing:-.01em}
+.sd-balken{height:10px;border-radius:99px;background:#eef1f4;overflow:hidden;margin:6px 0 4px}
+.sd-balken i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ffcf4a,#f0a800)}
+.sd-rang-noch{margin:0;font-size:.85rem;color:#4a5465}
+.sd-rang-sum{font-weight:800;color:#9a5b00;margin-right:4px}
+.sd-spieler .sd-weiter-zeile{margin:4px 0 2px}
+@media (min-width:860px){.sd-spieler{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:center;padding:18px 20px}.sd-rang{margin:0}.sd-spieler .sd-weiter-zeile{margin:0}.sd-spieler .sd-vidzeile{grid-column:2;margin:-10px 0 -6px}}
 </style>
 <link rel="stylesheet" href="bf.css?v=2026120910">
 </head>
@@ -2033,7 +2055,24 @@ const SD = (() => {
 })();
 /* Variante Lernkarte: Themen als Stationen auf einem geschwungenen Weg (Kern → Aufbau → Vertiefung) */
 const SDV = (() => {
-  const kopfHtml = (akt) => akt ? `<section class="sd-weiter" aria-label="Weiterlernen">${SD.weiterKnopf(akt)}</section>` : "";
+  /* Rang-Karte: Rang aus der Summe aller Sterne (MOT.RAENGE), Balken zum nächsten Rang, darunter „Weiter mit“ und Erklärvideo */
+  function medaille(i) {
+    const n = Math.ceil((i + 1) / 2);
+    return `<svg class="sd-med" viewBox="0 0 64 72" aria-hidden="true" focusable="false"><path class="sd-med-band" d="M20 46l-6 24 10-5 6 7 2-24zM44 46l6 24-10-5-6 7-2-24z"/><circle class="sd-med-r" cx="32" cy="30" r="26"/><circle class="sd-med-i" cx="32" cy="30" r="20"/>
+      ${[...Array(n).keys()].map(j => `<path class="sd-med-st" transform="translate(${32 + (j - (n - 1) / 2) * 13 - 6} 24) scale(.5)" d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z"/>`).join("")}</svg>`;
+  }
+  const kopfHtml = (akt) => {
+    const st = MOT.stand(), R = MOT.RAENGE, summe = st.summe, i = MOT.rangIndex(st), naechster = R[i + 1] ? MOT.rangAb(i + 1, st.alle) : null;
+    const von = MOT.rangAb(i, st.alle), bis = naechster === null ? von : naechster;
+    const anteil = naechster === null ? 1 : Math.max(0, Math.min(1, (summe - von) / Math.max(1, bis - von)));
+    const fehlt = naechster === null ? 0 : naechster - summe;
+    const text = naechster === null ? `Höchster Rang erreicht. Alle ${summe} Sterne geholt` : `Noch ${fehlt} ${fehlt === 1 ? "Stern" : "Sterne"} bis <b>${esc(R[i + 1].name)}</b>`;
+    return `<section class="sd-spieler" aria-label="Dein Rang und Weiterlernen">
+      <div class="sd-rang" id="sd-rang" data-rang="${i}">${medaille(i)}<div class="sd-rang-tx"><small>Dein Rang</small><b>${esc(R[i].name)}</b>
+        <div class="sd-balken" role="progressbar" aria-label="Fortschritt zum nächsten Rang" aria-valuemin="${von}" aria-valuemax="${bis}" aria-valuenow="${summe}"><i style="width:${(anteil * 100).toFixed(1)}%"></i></div>
+        <p class="sd-rang-noch"><span class="sd-rang-sum">${summe} ★</span> ${text}</p></div></div>
+      ${akt ? SD.weiterKnopf(akt) : ""}</section>`;
+  };
   function themenHtml(gr, akt, neu) {
     let i = 0, h = "";
     gr.forEach(g => {
@@ -3860,23 +3899,25 @@ const MOT = (() => {
   const SKONTO = UEBUNG.filter(k => /skonto/i.test(k.titel)).map(k => k.id);
   function stand() {
     const E = UEBUNG.map(k => thema(k));
-    return { richtig: Object.keys(M.punkte).filter(istRichtig).length, e1: E.filter(x => x.sterne >= 1).length, e2: E.filter(x => x.sterne >= 2).length, e3: E.filter(x => x.sterne >= 3).length, alle: E.length,
+    return { richtig: Object.keys(M.punkte).filter(istRichtig).length, e1: E.filter(x => x.sterne >= 1).length, e2: E.filter(x => x.sterne >= 2).length, e3: E.filter(x => x.sterne >= 3).length, alle: E.length, summe: E.reduce((t, x) => t + x.sterne, 0),
              voll: E.filter(x => x.ohneTipp).length, skonto: SKONTO.length > 0 && SKONTO.every(id => thema(qsKachel(id)).sterne >= 3), serie: M.besteSerie };
   }
   const mehr = (n, eins, viele) => n === 1 ? eins : viele;
   const RAENGE = [
-    { id: "einsteiger", name: "Einsteiger", bed: "1 richtige Buchung", ok: s => s.richtig >= 1, fehlt: s => "Buche eine Aufgabe richtig." },
-    { id: "buchungsprofi", name: "Buchungsprofi", bed: "1 Thema mit mindestens 1 Stern", ok: s => s.e1 >= 1, fehlt: s => "Hol dir in einem Thema mindestens 1 Stern." },
-    { id: "belegprofi", name: "Belegprofi", bed: "5 Themen mit mindestens 1 Stern", ok: s => s.e1 >= 5, fehlt: s => `Noch ${5 - s.e1} ${mehr(5 - s.e1, "Thema", "Themen")} mit mindestens 1 Stern.` },
-    { id: "kontenmeister", name: "Kontenmeister", bed: "12 Themen mit mindestens 2 Sternen", ok: s => s.e2 >= 12, fehlt: s => `Noch ${12 - s.e2} ${mehr(12 - s.e2, "Thema", "Themen")} mit mindestens 2 Sternen.` },
-    { id: "buchungsmeister", name: "Buchungsmeister", bed: "alle Themen mit mindestens 1 Stern", ok: s => s.e1 >= s.alle, fehlt: s => `Noch ${s.alle - s.e1} ${mehr(s.alle - s.e1, "Thema", "Themen")} mit mindestens 1 Stern.` }
-  ];
+    { id: "frischling", name: "Frischling", ab: 0 },
+    { id: "belegspuernase", name: "Belegspürnase", ab: 10 },
+    { id: "kontenass", name: "Kontenass", ab: 25 },
+    { id: "sollhaben", name: "Soll-und-Haben-Profi", ab: 45 },
+    { id: "bilanzgenie", name: "Bilanzgenie", ab: 70 },
+    { id: "legende", name: "Buchungslegende", ab: null }   // null = alle Sterne (3 je Thema, aus der Themenzahl berechnet)
+  ];   // ein einziges Rangsystem: Summe aller Sterne (je Thema bester Durchlauf, 0 bis 3)
+  const rangAb = (i, alle) => RAENGE[i].ab === null ? 3 * alle : RAENGE[i].ab;
   const ABZ = [
     { id: "ohnetipp", name: "Ohne Tipp", bed: "ein Thema mit 3 Sternen, ganz ohne Tipp", kurz: "3 Sterne ohne Tipp", ok: s => s.voll >= 1 },
     { id: "skonto", name: "Skonto-König", bed: "Lieferantenskonto und Kundenskonto mit 3 Sternen", kurz: "beide Skonto-Themen mit 3 Sternen", ok: s => s.skonto },
     { id: "serienheld", name: "Serienheld", bed: "10 richtig in Folge ohne Tipp", kurz: "10 in Folge ohne Tipp", ok: s => s.serie >= 10 }
   ];
-  function rangIndex(s) { let i = 0; while (i < RAENGE.length && RAENGE[i].ok(s)) i++; return i - 1; }   // -1 = noch kein Rang
+  function rangIndex(s) { let i = 0; while (i + 1 < RAENGE.length && s.summe >= rangAb(i + 1, s.alle)) i++; return i; }   // 0 = Frischling (Start); „Neuer Rang“ erst ab dem ersten Aufstieg
   function abzeichen(s) { return ABZ.filter(b => b.ok(s)).map(b => b.id); }
   function tagHeute() { return M.tag.datum === heute() ? M.tag.richtig : 0; }
   function folge() { const h = heute(); return M.ziel.letzter && (M.ziel.letzter === h || tageZwischen(M.ziel.letzter, h) === 1) ? M.ziel.folge : 0; }
@@ -4017,7 +4058,7 @@ const MOT = (() => {
   }
   function bind() { document.querySelectorAll("#teilen").forEach(b => b.onclick = karte); }
   function loeschen() { try { localStorage.removeItem(KEY); localStorage.removeItem(KEY_T); } catch (e) { } M = leer(); T = {}; }
-  return { ZIEL, RAENGE, ABZ, SKONTO, kennzahlen, heute, stand, rangIndex, abzeichen, tagHeute, folge, buchung, schnappschuss, themaHtml, themaText, thema, themaFertig, hatFortschritt, sterneKlein, sterneGross, istRichtig, istTeil, gesamtPunkte, startHtml, neuHtml, neuZeile, zielFeiern, zielZu, ergebnis, teilbar, karte, bind, loeschen, get M() { return M; }, get T() { return T; } };
+  return { ZIEL, RAENGE, rangAb, ABZ, SKONTO, kennzahlen, heute, stand, rangIndex, abzeichen, tagHeute, folge, buchung, schnappschuss, themaHtml, themaText, thema, themaFertig, hatFortschritt, sterneKlein, sterneGross, istRichtig, istTeil, gesamtPunkte, startHtml, neuHtml, neuZeile, zielFeiern, zielZu, ergebnis, teilbar, karte, bind, loeschen, get M() { return M; }, get T() { return T; } };
 })();
 
 
