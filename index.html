@@ -792,20 +792,37 @@ body.kpoffen{overflow:hidden;overscroll-behavior:none}
 .sogehts{margin:8px 0 0;padding:10px 12px;border-radius:10px;background:var(--accent-soft)}
 .sogehts p{margin:0;font-size:.95rem;line-height:1.45}
 #aufgabe > #tipps:not(:empty){margin-top:8px}
-/* Laptop-Übungsansicht mit Beleg (10.12.2026): links Beleg möglichst bildschirmhoch, rechts So geht’s/Tipp, Angabe, Buchung */
+/* Laptop-Übungsansicht mit Beleg (10.12.2026): links Beleg in voller Spaltenbreite, rechts So geht’s/Tipp, Angabe, Buchung */
 @media (min-width:1000px){
-  body.ul-an main.wrap.ul-breit{max-width:none;width:100%;padding:8px 20px 0}
-  body.ul-an .ul-layout.mit-beleg{padding-bottom:calc(var(--ul-sticky-h,71px) + 12px)}
+  body.ul-an{overflow:hidden}
+  body.ul-an header.top .wrap{padding:6px 14px 6px}
+  body.ul-an header.top h1{font-size:1.25rem;line-height:1.2}
+  body.ul-an header.top .sub{font-size:.8rem;margin-top:0}
+  body.ul-an main.wrap.ul-breit{max-width:none;width:100%;padding:4px 16px 0}
+  body.ul-an .bar{margin-top:0!important}
+  body.ul-an .bar .linkbtn{min-height:32px;padding:4px}
+  body.ul-an .progress{margin-top:4px;height:4px}
+  body.ul-an .serie.leer{display:none}
   body.ul-an .sticky .inner{max-width:none}
-  .ul-layout.mit-beleg{display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,34%);grid-template-rows:auto auto 1fr;column-gap:20px;align-items:start}
+  .ul-layout.mit-beleg{display:grid;grid-template-columns:minmax(0,58%) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:16px;align-items:start}
   .ul-layout.mit-beleg > #aufgabe{display:contents}
-  .ul-layout.mit-beleg .ul-angabe{grid-column:2;grid-row:1;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin:12px 0}
-  .ul-layout.mit-beleg .ul-belege{grid-column:1;grid-row:1 / span 3;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;height:var(--ul-h,auto);min-height:0}
+  .ul-layout.mit-beleg .ul-belege{grid-column:1;grid-row:1 / span 3;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;height:var(--ul-h,auto);min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-bottom:8px;box-sizing:border-box}
   .ul-layout.mit-beleg > :not(#aufgabe){grid-column:2}
-  .ul-layout.mit-beleg .beleg-frame{margin:0;display:block}
-  .ul-layout.mit-beleg .ul-belege.ul-reihe{flex-direction:row;justify-content:center;align-items:flex-start}
-  .ul-layout.mit-beleg .ul-belege{position:sticky;top:8px}
-  body.ul-an .sticky.ul-rechts{left:var(--ul-st-left,0);right:var(--ul-st-right,0)}
+  .ul-layout.mit-beleg .beleg-frame{margin:0;display:block;flex:0 0 auto}
+  /* rechte Spalte kompakt */
+  .ul-layout.mit-beleg .ul-angabe{grid-column:2;grid-row:1;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px 14px;margin:6px 0}
+  .ul-layout.mit-beleg .hilfzeile{margin-top:4px}
+  .ul-layout.mit-beleg .hilfzeile .hilfknopf{min-height:38px;padding:5px 10px}
+  .ul-layout.mit-beleg .hilfzeile .tippmore .small{flex-basis:auto;margin-left:auto;font-size:.75rem;align-self:center}
+  .ul-layout.mit-beleg .wir{margin-top:6px!important;padding:6px 10px}
+  .ul-layout.mit-beleg .fall{margin:6px 0 0}
+  .ul-layout.mit-beleg #buchung{padding:10px 14px;margin:6px 0}
+  .ul-layout.mit-beleg #buchung .side{margin-top:8px}
+  .ul-layout.mit-beleg #buchung .brow{margin-top:4px;padding:4px}
+  .ul-layout.mit-beleg #buchung .slot{min-height:44px}
+  .ul-layout.mit-beleg #buchung .add{margin-top:4px;min-height:36px}
+  .ul-layout.mit-beleg{padding-bottom:calc(var(--ul-sticky-h,71px) + 6px)}
+  body.ul-an .sticky.ul-rechts{left:var(--ul-st-left,0);right:var(--ul-st-right,0);padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
 }
 /* Startdesign (Vorschau 9.12.2026): gemeinsame Teile */
 #app.qs-start .card.hue{border:2px solid var(--hue);background:var(--hue-soft);padding:14px 16px;margin:6px 0 14px;border-radius:18px;box-shadow:0 6px 18px rgba(91,47,184,.12)}
@@ -1663,43 +1680,35 @@ function ulLaptopAnpassen() {
   const st = document.querySelector(".sticky"); if (st) st.classList.remove("ul-rechts");
   if (!an) { if (lay) { const bl = lay.querySelector(".ul-belege"); if (bl) bl.style.removeProperty("--ul-h"); } return null; }
   const bl = lay.querySelector(".ul-belege");
-  const oben = bl.getBoundingClientRect().top + window.scrollY;
-  const unten = st ? st.getBoundingClientRect().height : 0;
-  if (lay) lay.style.setProperty("--ul-sticky-h", unten + "px");
-  const kopf = document.querySelector("header.top");
-  const kopfH = kopf && getComputedStyle(kopf).display !== "none" ? kopf.getBoundingClientRect().height : 0;
-  const h = Math.max(240, Math.floor(window.innerHeight - Math.max(oben, kopfH + 8) - unten - 10));
-  bl.style.setProperty("--ul-h", h + "px");
+  if (window.scrollY) window.scrollTo(0, 0);
+  // Linke Spalte: volle Höhe von ihrer Oberkante bis zur unteren Bildschirmkante (eigener Scrollbereich)
+  const oben = bl.getBoundingClientRect().top;
+  bl.style.setProperty("--ul-h", Math.max(240, Math.floor(window.innerHeight - oben - 4)) + "px");
   // Fixe Leiste nur unter der rechten Spalte
   if (st) {
+    const unten = st.getBoundingClientRect().height;
+    lay.style.setProperty("--ul-sticky-h", unten + "px");
     const seite = lay.querySelector(".ul-angabe").getBoundingClientRect();
     st.classList.add("ul-rechts");
     st.style.setProperty("--ul-st-left", Math.round(seite.left) + "px");
     st.style.setProperty("--ul-st-right", Math.round(window.innerWidth - seite.right) + "px");
   }
-  return { bl, h };
+  return { bl, h: 0 };
 }
 function fitBelege() {
   const lp = ulLaptopAnpassen();
   const frames = [...document.querySelectorAll(".beleg-frame")];
   if (lp) {
-    // Laptop mit Beleg: Beleg so groß wie möglich in die linke Spalte, Seitenverhältnis bleibt
-    const n = frames.length || 1, gap = 10 * (n - 1);
-    const nat = frames.map(fr => { const sc = fr.querySelector(".scaler"); sc.style.transform = "none"; return { fr, sc, w: sc.scrollWidth, h: sc.scrollHeight }; });
-    const availW = lp.bl.clientWidth;
-    const sumH = nat.reduce((t, x) => t + x.h, 0) || 1;
-    const sumW = nat.reduce((t, x) => t + x.w, 0) || 1;
-    const maxH = Math.max(...nat.map(x => x.h), 1);
-    const sStapel = Math.min((lp.h - gap) / sumH, ...nat.map(x => availW / x.w));
-    const sReihe = n > 1 ? Math.min(lp.h / maxH, (availW - gap) / sumW) : 0;
-    const reihe = n > 1 && sReihe > sStapel;
-    lp.bl.classList.toggle("ul-reihe", reihe);
-    let s = reihe ? sReihe : sStapel;
-    s = Math.min(s, 1.5);   // nicht mehr als 1,5-fach der natürlichen Größe (Bilder bleiben scharf)
+    // Laptop mit Beleg: Beleg füllt die linke Spalte in der Breite (HTML-Belege bleiben scharf), Höhe darf scrollen
+    lp.bl.classList.remove("ul-reihe");
+    const nat = frames.map(fr => { const sc = fr.querySelector(".scaler"); sc.style.transform = "none"; fr.style.width = ""; return { fr, sc, w: sc.scrollWidth, h: sc.scrollHeight }; });
+    const breiteInnen = lp.bl.clientWidth;
     nat.forEach(x => {
+      let s = breiteInnen / x.w;
+      s = Math.min(s, 1.5);   // Obergrenze gegen absurd große Schrift (schmale Bons, sehr breite Bildschirme)
       x.sc.style.transform = `scale(${s})`;
       x.sc.style.margin = "0";
-      x.fr.style.width = Math.ceil(x.w * s) + "px";
+      x.fr.style.width = Math.floor(x.w * s) + "px";
       x.fr.style.height = Math.ceil(x.h * s) + "px";
     });
     return;
