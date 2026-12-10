@@ -778,13 +778,35 @@ body.kpoffen{overflow:hidden;overscroll-behavior:none}
 .buchung-kopf .kpnaben{margin:0;padding:6px 4px;min-height:44px;flex:0 0 auto}
 .kpblatt{display:flex;align-items:center;justify-content:center;width:100%;margin:0 0 12px;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
 .kpblatt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.sogehts{margin:12px 0 2px;padding:10px 12px;border-radius:10px;background:var(--accent-soft)}
-.sogehts-kopf{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.sogehts-kopf b{font-weight:700;font-size:1rem}
-.sogehts-kopf .linkbtn{margin:0;padding:6px 4px;min-height:44px}
-.sogehts p{margin:6px 0 0;font-size:.95rem;line-height:1.45}
-.sogehts-auf{display:block;width:100%;margin:12px 0 2px;padding:10px 12px;border-radius:10px;border:0;background:var(--accent-soft);color:var(--accent);font-weight:700;text-align:left;min-height:44px}
-.sogehts-auf:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* So geht’s + Tipp anzeigen: eine Zeile oben vor „Wir sind“ */
+.hilfzeile{display:flex;gap:8px;align-items:stretch;margin:8px 0 0}
+.hilfzeile .hilfknopf{flex:1 1 0;min-width:0;width:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:44px;padding:8px 10px;border-radius:12px;font-weight:700;text-align:left;line-height:1.25}
+.hilfzeile .tippmore{border:1.5px solid #f0d58a;background:var(--tipp-soft);color:var(--tipp)}
+.hilfzeile .hk-haupt{display:flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0}
+.hilfzeile .tippmore .bulb{width:20px;height:20px;flex:0 0 auto}
+.hilfzeile .tippmore .small{flex-basis:100%;font-size:.8rem;font-weight:500;line-height:1.3}
+.sogehts-knopf{border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--accent)}
+.sogehts-knopf:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hk-pfeil{margin-left:auto;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);transition:.15s;flex:0 0 auto}
+.sogehts-knopf[aria-expanded="true"] .hk-pfeil{transform:rotate(-135deg) translate(-2px,-2px)}
+.sogehts{margin:8px 0 0;padding:10px 12px;border-radius:10px;background:var(--accent-soft)}
+.sogehts p{margin:0;font-size:.95rem;line-height:1.45}
+#aufgabe > #tipps:not(:empty){margin-top:8px}
+/* Laptop-Übungsansicht mit Beleg (10.12.2026): links Beleg möglichst bildschirmhoch, rechts So geht’s/Tipp, Angabe, Buchung */
+@media (min-width:1000px){
+  body.ul-an main.wrap.ul-breit{max-width:none;width:100%;padding:8px 20px 0}
+  body.ul-an .ul-layout.mit-beleg{padding-bottom:calc(var(--ul-sticky-h,71px) + 12px)}
+  body.ul-an .sticky .inner{max-width:none}
+  .ul-layout.mit-beleg{display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,34%);grid-template-rows:auto auto 1fr;column-gap:20px;align-items:start}
+  .ul-layout.mit-beleg > #aufgabe{display:contents}
+  .ul-layout.mit-beleg .ul-angabe{grid-column:2;grid-row:1;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin:12px 0}
+  .ul-layout.mit-beleg .ul-belege{grid-column:1;grid-row:1 / span 3;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;height:var(--ul-h,auto);min-height:0}
+  .ul-layout.mit-beleg > :not(#aufgabe){grid-column:2}
+  .ul-layout.mit-beleg .beleg-frame{margin:0;display:block}
+  .ul-layout.mit-beleg .ul-belege.ul-reihe{flex-direction:row;justify-content:center;align-items:flex-start}
+  .ul-layout.mit-beleg .ul-belege{position:sticky;top:8px}
+  body.ul-an .sticky.ul-rechts{left:var(--ul-st-left,0);right:var(--ul-st-right,0)}
+}
 /* Startdesign (Vorschau 9.12.2026): gemeinsame Teile */
 #app.qs-start .card.hue{border:2px solid var(--hue);background:var(--hue-soft);padding:14px 16px;margin:6px 0 14px;border-radius:18px;box-shadow:0 6px 18px rgba(91,47,184,.12)}
 .hue h2{color:var(--hue)}
@@ -1631,15 +1653,66 @@ function kontoauszugHtml(b) {
   <div class="kfuss">${esc(b.aussteller.name)} · Sitz Wien${f.fn ? " · " + esc(f.fn) : ""} · BIC ${esc(k.bic || "")}</div>
 </div>`;
 }
+function ulLaptop() { return window.innerWidth >= 1000 && !!document.querySelector(".ul-layout.mit-beleg"); }
+function ulLaptopAnpassen() {
+  const lay = document.querySelector(".ul-layout.mit-beleg");
+  const sichtbar = !!lay && lay.getClientRects().length > 0;
+  const an = sichtbar && window.innerWidth >= 1000;
+  document.body.classList.toggle("ul-an", an);
+  const appEl = app(); if (appEl) appEl.classList.toggle("ul-breit", an);
+  const st = document.querySelector(".sticky"); if (st) st.classList.remove("ul-rechts");
+  if (!an) { if (lay) { const bl = lay.querySelector(".ul-belege"); if (bl) bl.style.removeProperty("--ul-h"); } return null; }
+  const bl = lay.querySelector(".ul-belege");
+  const oben = bl.getBoundingClientRect().top + window.scrollY;
+  const unten = st ? st.getBoundingClientRect().height : 0;
+  if (lay) lay.style.setProperty("--ul-sticky-h", unten + "px");
+  const kopf = document.querySelector("header.top");
+  const kopfH = kopf && getComputedStyle(kopf).display !== "none" ? kopf.getBoundingClientRect().height : 0;
+  const h = Math.max(240, Math.floor(window.innerHeight - Math.max(oben, kopfH + 8) - unten - 10));
+  bl.style.setProperty("--ul-h", h + "px");
+  // Fixe Leiste nur unter der rechten Spalte
+  if (st) {
+    const seite = lay.querySelector(".ul-angabe").getBoundingClientRect();
+    st.classList.add("ul-rechts");
+    st.style.setProperty("--ul-st-left", Math.round(seite.left) + "px");
+    st.style.setProperty("--ul-st-right", Math.round(window.innerWidth - seite.right) + "px");
+  }
+  return { bl, h };
+}
 function fitBelege() {
-  document.querySelectorAll(".beleg-frame").forEach(fr => {
+  const lp = ulLaptopAnpassen();
+  const frames = [...document.querySelectorAll(".beleg-frame")];
+  if (lp) {
+    // Laptop mit Beleg: Beleg so groß wie möglich in die linke Spalte, Seitenverhältnis bleibt
+    const n = frames.length || 1, gap = 10 * (n - 1);
+    const nat = frames.map(fr => { const sc = fr.querySelector(".scaler"); sc.style.transform = "none"; return { fr, sc, w: sc.scrollWidth, h: sc.scrollHeight }; });
+    const availW = lp.bl.clientWidth;
+    const sumH = nat.reduce((t, x) => t + x.h, 0) || 1;
+    const sumW = nat.reduce((t, x) => t + x.w, 0) || 1;
+    const maxH = Math.max(...nat.map(x => x.h), 1);
+    const sStapel = Math.min((lp.h - gap) / sumH, ...nat.map(x => availW / x.w));
+    const sReihe = n > 1 ? Math.min(lp.h / maxH, (availW - gap) / sumW) : 0;
+    const reihe = n > 1 && sReihe > sStapel;
+    lp.bl.classList.toggle("ul-reihe", reihe);
+    let s = reihe ? sReihe : sStapel;
+    s = Math.min(s, 1.5);   // nicht mehr als 1,5-fach der natürlichen Größe (Bilder bleiben scharf)
+    nat.forEach(x => {
+      x.sc.style.transform = `scale(${s})`;
+      x.sc.style.margin = "0";
+      x.fr.style.width = Math.ceil(x.w * s) + "px";
+      x.fr.style.height = Math.ceil(x.h * s) + "px";
+    });
+    return;
+  }
+  frames.forEach(fr => {
     const sc = fr.querySelector(".scaler"); if (!sc) return;
     sc.style.transform = "none";
+    fr.style.width = "";
     const w = sc.scrollWidth, h = sc.scrollHeight, avail = fr.clientWidth;
     const s = Math.min(1, avail / w);
     sc.style.transform = `scale(${s})`;
     fr.style.height = Math.ceil(h * s) + "px";
-    if (s >= 1) sc.style.margin = "0 auto"; 
+    if (s >= 1) sc.style.margin = "0 auto"; else sc.style.margin = "0";
   });
 }
 window.addEventListener("resize", fitBelege);
@@ -1647,6 +1720,7 @@ window.addEventListener("resize", fitBelege);
 /* lauf: laufender Themen-Durchlauf (3 Belege, je 1 Versuch); laufEnde: Ergebnis des letzten Durchlaufs für die Übersicht */
 const S = { queue: [], idx: 0, ergebnisse: [], cur: null, serie: 0, besteSerie: 0, lauf: null, laufEnde: null };
 const app = () => $("#app");
+new MutationObserver(() => { if (document.body.classList.contains("ul-an") && !document.querySelector(".ul-layout.mit-beleg")) ulLaptopAnpassen(); }).observe(app(), { childList: true });
 
 /* ---------- Startseite ---------- */
 /* ---------- Quick-Start-Themen v2 (28.11.2026) ---------- */
@@ -2411,6 +2485,7 @@ function qs0Host() {
     geheZu: i => { if (i >= 0 && i < S.queue.length) { S.idx = i; renderAufgabe(); } } };
 }
 function renderAufgabe() {
+  soGehtsOffen = false;   // So geht’s bei jedem neuen Beleg eingeklappt
   const a = AUFG[S.queue[S.idx]];
   if (a && a.typ === "qs0" && typeof QS0 === "object") {
     S.cur = QS0.neu(a);
@@ -2438,21 +2513,25 @@ function drawAufgabe() {
         : `<span class="pill">${typeof KL === "object" && KL.pillText && KL.pillText() ? KL.pillText() : `Aufgabe ${S.idx + 1} von ${S.queue.length}`}</span><span class="pill" id="punkte" title="Punkte">${punkteTxt(punkte)} P.</span>`}${zielPillHtml()}</div>
     <div class="progress"><i style="width:${(S.idx / S.queue.length) * 100}%"></i></div>${typeof KL === "object" && KL.lzkBanner ? KL.lzkBanner() : ""}${typeof KL === "object" ? KL.endeHtml(c) : ""}
     <div class="serie ${S.serie ? "" : "leer"}" id="serie" data-serie="${S.serie}">${S.serie ? `${FLAMME}<span>${S.serie} richtig in Folge</span>` : ""}</div>
-    <div class="card" id="aufgabe" data-id="${esc(a.id)}">
+    <div class="ul-layout${(a.beleg || a.zusatzbeleg) ? " mit-beleg" : ""}">
+    <div class="card" id="aufgabe" data-id="${esc(a.id)}"><div class="ul-angabe">
       <div class="einheit-tag">${L && L.hue ? "Hausübung · " : ""}${LK ? esc(LK.titel) : esc(fallThemaTitel(a))}</div>
+      ${hilfeObenHtml(c)}
       <div class="wir" style="margin-top:8px">Wir sind: <b>${esc(a.wir)}</b></div>
       <div class="fall">${nbsp(esc(a.text)).replace(/\(([A-Z]{1,2}) (\d+)\)/g, "($1\u00a0$2)")}</div>
+      ${typeof LZ === "object" && LZ.lehrkraft() ? `<details class="lklsg" id="lklsg"><summary>Lösung anzeigen (Lehrkraft)</summary><div class="loesung">${loesungHtml(a)}</div>${a.erklaerung ? `<div class="erkl"><b>Erklärung:</b> ${esc(a.erklaerung)}</div>` : ""}</details>` : ""}
+    </div>
+      <div class="ul-belege">
       ${a.zusatzbeleg ? `<div class="beleg-frame zusatz" id="zusatzframe"><div class="scaler">${belegHtml(a.zusatzbeleg, zusatzSymbol(a.zusatzbeleg, a.text))}</div></div>` : ""}
       ${a.beleg ? `<div class="beleg-frame" id="belegframe"><div class="scaler">${belegHtml(a.beleg, belegSymbol(a.text))}</div></div>` : ""}
-      <div id="tipps">${tippHtml()}</div>
-      ${typeof LZ === "object" && LZ.lehrkraft() ? `<details class="lklsg" id="lklsg"><summary>Lösung anzeigen (Lehrkraft)</summary><div class="loesung">${loesungHtml(a)}</div>${a.erklaerung ? `<div class="erkl"><b>Erklärung:</b> ${esc(a.erklaerung)}</div>` : ""}</details>` : ""}
+      </div>
     </div>
     ${c.rz ? rechenzeileHtml() : ""}
     ${c.rz && !c.rz.fertig ? "" : `<div class="card" id="buchung"><div class="buchung-kopf"><div style="font-weight:700">${c.rz ? "Schritt 2: Dein Buchungssatz" : "Dein Buchungssatz"}</div><button type="button" class="linkbtn kpnaben" id="buchungkp">Kontenplan</button></div>
-      ${soGehtsHtml(c)}
       ${seiteHtml("Soll")}${seiteHtml("Haben")}
       <div id="fb"></div>
-    </div>`}${typeof KL === "object" && KL.ruheHtml ? KL.ruheHtml(c) : ""}`;
+    </div>`}${typeof KL === "object" && KL.ruheHtml ? KL.ruheHtml(c) : ""}
+    </div>`;
   h += `<div class="sticky"><div class="inner">${typeof KL === "object" && KL.sticky(c) ? KL.sticky(c) : c.rz && !c.rz.fertig
       ? `<button class="btn tippbtn" data-tipp ${c.tipps >= 3 ? "disabled" : ""} aria-label="Tipp anzeigen">${BULB}<span>${c.tipps === 0 ? "Tipp" : c.tipps < 3 ? "Tipp " + (c.tipps + 1) : "Tipps"}</span></button><button class="btn primary" id="rzpruefen" ${rzBereit() ? "" : "disabled"}>Rechnung prüfen</button>`
       : c.geprueft
@@ -2605,9 +2684,29 @@ function naechsterTipp() {
   const el = document.querySelector(`#tipps details[data-stufe="${c.tipps}"]`);
   if (el) { const r = el.getBoundingClientRect(); if (r.top < 60 || r.bottom > window.innerHeight - 90) el.scrollIntoView({ behavior: "smooth", block: "center" }); }
 }
-function tippHtml() {
+/* So geht’s + Tipp anzeigen: eine Knopfzeile ganz oben in der Aufgabenkarte, vor „Wir sind“ (10.12.2026).
+   So geht’s ist standardmäßig eingeklappt; der Zustand wird nicht gespeichert. Bei jedem neuen Beleg wieder eingeklappt. */
+let soGehtsOffen = false;
+function soGehtsSichtbar(c) {
+  if (!c || c.qs0 || c.geprueft) return false;
+  if (typeof LZ === "object" && LZ.lehrkraft && LZ.lehrkraft()) return false;
+  return true;
+}
+const SOGEHTS_TEXT = "Lies zuerst den Beleg. Tippe bei Soll und bei Haben auf „Konto wählen“, suche das Konto und dann den Betrag. Wenn beide Seiten fertig sind, tippe auf „Prüfen“.";
+function soGehtsKnopfHtml(c) {
+  if (!soGehtsSichtbar(c)) return "";
+  return `<button type="button" class="hilfknopf sogehts-knopf" id="sogehts-knopf" aria-expanded="${soGehtsOffen ? "true" : "false"}" aria-controls="sogehts"><span>So geht’s</span><span class="hk-pfeil" aria-hidden="true"></span></button>`;
+}
+function tippKnopfHtml() {
+  const c = S.cur, n = c.tipps;
+  if (c.geprueft || n >= 3) return "";
+  const lzk = typeof KL === "object" && KL.imLzk && KL.imLzk();
+  const hinweis = lzk ? (n === 0 ? "Jeder Tipp kostet 1 Punkt (von 3 in diesem Fall)." : "Noch ein Tipp kostet wieder 1 Punkt.") : (n === 0 ? (S.lauf ? "Ein Tipp kostet keinen Stern." : "Richtig mit Tipp = ½ Punkt") : "");
+  return `<button type="button" class="hilfknopf tippmore" data-tipp><span class="hk-haupt">${BULB}<span>${n === 0 ? "Tipp anzeigen" : `Nächster Tipp (${n + 1} von 3)`}</span></span>${hinweis ? `<span class="small muted">${hinweis}</span>` : ""}</button>`;
+}
+function tippListeHtml() {
   const c = S.cur, a = c.a, n = c.tipps;
-  if (!n && c.geprueft) return "";
+  if (!n) return "";
   const e = EINHEITEN.find(x => x.nr === a.einheit);
   const lzk = typeof KL === "object" && KL.imLzk && KL.imLzk();
   const konten = [...new Set(a.loesung.map(l => l.konto))].sort(kontoSort);
@@ -2620,34 +2719,19 @@ function tippHtml() {
     ["Tipp 2 · Diese Konten brauchst du", `<ul class="tkonten">${konten.map(k => `<li><b>${esc(k)}</b> ${esc(KONTO[k])}</li>`).join("")}</ul><p class="small muted">Auf welche Seite und mit welchem Betrag? Das findest du selbst heraus.</p>`],
     ["Tipp 3 · Theorie", `<ul>${(e ? e.kernsaetze : []).map(k => `<li>${esc(k)}</li>`).join("")}</ul>`]
   ];
-  let h = n && typeof KL === "object" ? KL.zahlHtml(c) : "";
+  let h = typeof KL === "object" ? KL.zahlHtml(c) : "";
   for (let i = 0; i < n; i++) h += `<details class="tipp" data-stufe="${i + 1}" ${c.tippZu[i + 1] ? "" : "open"}><summary>${BULB}${st[i][0]}</summary><div class="tbody">${st[i][1]}</div></details>`;
-  if (!c.geprueft && n < 3) h += `<button class="tippmore" data-tipp>${BULB}<span>${n === 0 ? "Tipp anzeigen" : `Nächster Tipp (${n + 1} von 3)`}</span><span class="small muted">${lzk ? (n === 0 ? "Jeder Tipp kostet 1 Punkt (von 3 in diesem Fall)." : "Noch ein Tipp kostet wieder 1 Punkt.") : (n === 0 ? (S.lauf ? "Ein Tipp kostet keinen Stern." : "Richtig mit Tipp = ½ Punkt") : "")}</span></button>`;
   return h;
 }
-
-/* So geht’s: nur am ersten Buchungsbeleg, wegklappbar, nur in dieser Sitzung merken (kein Server). */
-let soGehtsZu = false;
-try { soGehtsZu = sessionStorage.getItem("btSoGehtsZu") === "1"; } catch (e) { }
-function soGehtsSichtbar(c) {
-  if (!c || c.qs0 || c.geprueft || S.idx !== 0) return false;
-  if (typeof LZ === "object" && LZ.lehrkraft && LZ.lehrkraft()) return false;
-  return true;
-}
-function soGehtsMerken(zu) {
-  soGehtsZu = !!zu;
-  try { sessionStorage.setItem("btSoGehtsZu", soGehtsZu ? "1" : "0"); } catch (e) { }
-}
-function soGehtsHtml(c) {
-  if (!soGehtsSichtbar(c)) return "";
-  if (soGehtsZu) return `<button type="button" class="sogehts-auf" id="sogehts-auf">So geht’s anzeigen</button>`;
-  return `<div class="sogehts" id="sogehts"><div class="sogehts-kopf"><b>So geht’s</b><button type="button" class="linkbtn" id="sogehts-zu">Einklappen</button></div><p>Lies zuerst den Beleg. Tippe bei Soll und bei Haben auf „Konto wählen“, suche das Konto und dann den Betrag. Wenn beide Seiten fertig sind, tippe auf „Prüfen“.</p></div>`;
+function hilfeObenHtml(c) {
+  const knoepfe = soGehtsKnopfHtml(c) + tippKnopfHtml();
+  const sg = soGehtsSichtbar(c) && soGehtsOffen ? `<div class="sogehts" id="sogehts"><p>${SOGEHTS_TEXT}</p></div>` : "";
+  const tipps = tippListeHtml();
+  return `${knoepfe ? `<div class="hilfzeile" id="hilfzeile">${knoepfe}</div>` : ""}${sg}${tipps ? `<div id="tipps">${tipps}</div>` : ""}`;
 }
 function soGehtsBinden() {
-  const zu = $("#sogehts-zu");
-  if (zu) zu.onclick = () => { soGehtsMerken(true); const box = $("#sogehts"); if (box) box.outerHTML = soGehtsHtml(S.cur); soGehtsBinden(); };
-  const auf = $("#sogehts-auf");
-  if (auf) auf.onclick = () => { soGehtsMerken(false); const box = $("#sogehts-auf"); if (box) box.outerHTML = soGehtsHtml(S.cur); soGehtsBinden(); };
+  const k = $("#sogehts-knopf");
+  if (k) k.onclick = () => { soGehtsOffen = !soGehtsOffen; drawKeepScroll(); const n = $("#sogehts-knopf"); if (n) n.focus({ preventScroll: true }); };
 }
 
 /* ---------- Auswahl-Sheet ---------- */
