@@ -2182,9 +2182,10 @@ function belegWahlBinden() {
 const lw = L => (L && L.wort === "Aufgabe") ? { e: "Aufgabe", m: "Aufgaben", d: "Aufgaben" } : { e: "Beleg", m: "Belege", d: "Belegen" };
 function belegErsatzHinweis(L, a) {
   if (!L || !L.ersatz || L.ersatz.indexOf(a.id) < 0) return "";
+  const w = L.hue ? "dieser Hausübung" : "diesem Thema";
   return qsHatBeleg(a)
-    ? "Zu diesem Thema gibt es nicht genug Aufgaben ohne Beleg. Diese Aufgabe hat deshalb einen Beleg."
-    : "Zu diesem Thema gibt es nicht genug Aufgaben mit Beleg. Diese Aufgabe hat deshalb keinen Beleg.";
+    ? `Zu ${w} gibt es nicht genug Aufgaben ohne Beleg. Diese Aufgabe hat deshalb einen Beleg.`
+    : `Zu ${w} gibt es nicht genug Aufgaben mit Beleg. Diese Aufgabe hat deshalb keinen Beleg.`;
 }
 function qsStufenHtml() {
   const zahlInfo = k => (k.uebungen || 5) + " Übungen";
@@ -3363,14 +3364,26 @@ const HUE = (() => {
     const frei = a.themen.filter(id => !(typeof FG === "object" && FG.gesperrt(id)));
     if (!frei.length) return null;
     const reihe = qsShuffle(frei.slice());
-    const pools = reihe.map(id => laufPlan(id, Math.ceil(a.n / reihe.length) + 1));
+    /* Belegwahl wie im freien Üben (Standard: nur mit Beleg). Ersatz = Aufgaben der anderen Art, wenn ein Thema zu wenige der gewählten Art hat. */
+    const art = belegArtLesen();
+    const plaene = reihe.map(id => laufPlanArt(id, Math.ceil(a.n / reihe.length) + 1, art));
+    /* Zuerst nur Aufgaben der gewählten Art (abwechselnd aus den Themen), Ersatz-Aufgaben nur, wenn es sonst zu wenige sind. */
+    const ersatzAlle = new Set(); plaene.forEach(r => (r.ersatz || []).forEach(x => ersatzAlle.add(x)));
+    const pools = plaene.map(r => r.ids.filter(x => !ersatzAlle.has(x)));
+    const ersatzPools = plaene.map(r => r.ids.filter(x => ersatzAlle.has(x)));
     const ids = [], von = {};
-    while (ids.length < a.n && pools.some(p => p.length)) {
-      pools.forEach((p, j) => {
-        while (ids.length < a.n && p.length) { const id = p.shift(); if (von[id]) continue; von[id] = reihe[j]; ids.push(id); break; }
-      });
-    }
-    return ids.length ? { ids, von, gesperrt: a.themen.length - frei.length } : null;
+    const nehmen = liste => {
+      while (ids.length < a.n && liste.some(p => p.length)) {
+        liste.forEach((p, j) => {
+          while (ids.length < a.n && p.length) { const id = p.shift(); if (von[id]) continue; von[id] = reihe[j]; ids.push(id); break; }
+        });
+      }
+    };
+    nehmen(pools);
+    nehmen(ersatzPools);
+    const ersatz = ids.filter(x => ersatzAlle.has(x));
+    const wort = (art === "mit" && !ersatz.length) ? "Beleg" : "Aufgabe";   // wie im freien Üben
+    return ids.length ? { ids, von, ersatz, art, wort, gesperrt: a.themen.length - frei.length } : null;
   }
   function starten(id) {
     const a = finde(id); if (!a) return;
@@ -3378,7 +3391,7 @@ const HUE = (() => {
     const p = plan(a);
     if (!p) { if (typeof FG === "object") FG.zuKlick(); return; }
     S.laufEnde = null; neuId = "";
-    starte(p.ids, true, { hue: a.id, thema: "", themaVon: p.von, n: p.ids.length, richtig: 0, ohneTipp: true });
+    starte(p.ids, true, { hue: a.id, thema: "", themaVon: p.von, n: p.ids.length, richtig: 0, ohneTipp: true, belegart: p.art, ersatz: p.ersatz, wort: p.wort });
   }
   function fertig(id, sterne, richtig, n, fehler) {
     const a = finde(id); if (!a) return { beste: sterne };
