@@ -322,7 +322,7 @@ body.vidoffen{overflow:hidden}
 
 /* v10: Inventurlisten Vorjahr (ANFANGSBESTAND, blau) und heuer (ENDBESTAND, orange) */
 .beleg-frame.zusatz + .beleg-frame{margin-top:10px}
-.bl.inv .invband{margin:16px -22px 0;padding:9px 22px;font:800 27px/1.15 "Helvetica Neue",Arial,sans-serif;letter-spacing:.09em;color:#fff;text-align:center;background:#555}
+.bl.inv .invband{margin:16px -22px 0;padding:9px 22px;font:800 27px/1.15 Arial,Helvetica,sans-serif;letter-spacing:.09em;color:#fff;text-align:center;background:#555}
 .bl.inv-ab{border-top:7px solid #1f4e8c}.bl.inv-ab .invband{background:#1f4e8c}
 .bl.inv-eb{border-top:7px solid #b45309}.bl.inv-eb .invband{background:#b45309}
 .bl.inv-ab .invsum tr.eb td{color:#1f4e8c}.bl.inv-eb .invsum tr.eb td{color:#8a3f06}
@@ -360,7 +360,7 @@ body.vidoffen{overflow:hidden}
 .vidweiter .btn.klein{flex:1 1 0;min-height:44px;padding:0 14px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}
 .vidmodal.fertig .vidweiter{display:none}
 
-.bl{font-family:"Helvetica Neue",Arial,"Segoe UI",sans-serif;color:#222;background:#fff;font-size:13.5px;line-height:1.4;box-shadow:0 1px 3px rgba(0,0,0,.12),0 6px 20px rgba(0,0,0,.08)}
+.bl{font-family:Arial,Helvetica,sans-serif;color:#222;background:#fff;font-size:13.5px;line-height:1.4;box-shadow:0 1px 3px rgba(0,0,0,.12),0 6px 20px rgba(0,0,0,.08)}
 .bl table{border-collapse:collapse;width:100%}
 .bl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .bl .logo img{display:block}
@@ -386,7 +386,7 @@ body.vidoffen{overflow:hidden}
 .bl.a4 .zb{margin-top:20px;font-size:13.5px;padding:9px 12px;background:#f4f4f4;border-left:3px solid var(--bc,#444)}
 .bl.a4 .fuss{margin-top:26px;border-top:1px solid #ddd;padding-top:8px;font-size:13.5px;color:#777;display:flex;justify-content:space-between;gap:14px}
 /* Kassabeleg (Bon) */
-.bl.bon{width:330px;padding:20px 22px 24px;font-family:"Courier New",ui-monospace,Menlo,monospace;font-size:13.5px;background:#fffefb;
+.bl.bon{width:330px;padding:20px 22px 24px;font-family:Arial,Helvetica,sans-serif;font-size:13.5px;background:#fffefb;
   -webkit-mask:radial-gradient(circle 6px at 50% 100%,transparent 98%,#000) 0 0/14px 100% repeat-x;mask:radial-gradient(circle 6px at 50% calc(100% + 1px),transparent 98%,#000) 0 0/14px 100% repeat-x}
 .bl.bon .c{text-align:center}
 .bl.bon .logo{display:flex;justify-content:center;margin-bottom:8px}
@@ -413,9 +413,9 @@ body.vidoffen{overflow:hidden}
 .bl.a4 .fuss span:last-child{text-align:right}
 
 .bl{position:relative}
-.bl h4 .uebungsbeleg-vermerk{display:inline-block;margin-left:12px;font:500 13.5px/1.2 "Helvetica Neue",Arial,sans-serif;font-weight:500;color:#555;letter-spacing:.03em;vertical-align:middle}
-.bl.bon .uebungsbeleg-vermerk{display:block;margin:4px 0 0;font:500 13.5px/1.2 "Helvetica Neue",Arial,sans-serif;font-weight:500;color:#555;letter-spacing:.03em}
-.bl .stempel{position:absolute;top:10px;right:12px;z-index:2;font:700 17px/1 "Courier New",ui-monospace,monospace;color:#2b4c9b;border:2.5px solid #2b4c9b;border-radius:6px;padding:5px 9px 4px;transform:rotate(-6deg);opacity:.85;background:rgba(255,255,255,.55);letter-spacing:.02em}
+.bl h4 .uebungsbeleg-vermerk{display:inline-block;margin-left:12px;font:500 13.5px/1.2 Arial,Helvetica,sans-serif;font-weight:500;color:#555;letter-spacing:.03em;vertical-align:middle}
+.bl.bon .uebungsbeleg-vermerk{display:block;margin:4px 0 0;font:500 13.5px/1.2 Arial,Helvetica,sans-serif;font-weight:500;color:#555;letter-spacing:.03em}
+.bl .stempel{position:absolute;top:10px;right:12px;z-index:2;font:700 17px/1 Arial,Helvetica,sans-serif;color:#2b4c9b;border:2.5px solid #2b4c9b;border-radius:6px;padding:5px 9px 4px;transform:rotate(-6deg);opacity:.85;background:rgba(255,255,255,.55);letter-spacing:.02em}
 .bl.a4 .stempel,.bl.ka .stempel{top:14px;right:16px}
 .bl.a4,.bl.ka{padding-top:54px}
 .bl.a4 .stempel,.bl.ka .stempel{top:12px;right:18px}
@@ -579,7 +579,8 @@ details.lzzu[open] > summary{margin-bottom:8px}
 @media (max-width:420px){.pill.zielpill .zt{display:none}.pill.zielpill{padding:4px 7px;gap:4px}.pill.zielpill .zb{width:18px}.bar:has(.zielpill){gap:6px}}
 
 /* Fiktive Firmen: Firmenschrift für Kopfzeilen, Hinweis-Fußzeile, Mindestschrift 10 pt (13,5 px) auf Belegen */
-.bl h4,.bl .absender b,.bl.bon .fn,.bl .wm{font-family:var(--bk,inherit)}
+
+.bl.a4 .fuss:empty,.bl.ka .kfuss:empty{display:none}
 .bl .fiktiv-hinweis{margin-top:10px;padding-top:6px;border-top:1px dashed #ccc;font:italic 13.5px/1.3 Arial,Helvetica,sans-serif;color:#555;text-align:center}
 .bl .logo img{display:block}
 .bl.a4 .fuss{flex-wrap:wrap;gap:6px 14px}
@@ -1587,7 +1588,7 @@ function istBehoerde(n) {
   return !!(f.behoerde) || /Finanzamt|Gesundheitskasse|\bÖGK\b|Wirtschaftskammer|\bWKO\b|\(MA 6\)|Rechnungs- und Abgabenwesen/.test(n);
 }
 function fussHinweis(b) { return istBehoerde((b && b.aussteller && b.aussteller.name) || "") ? BEHOERDE_HINWEIS : FIKTIV_HINWEIS; }
-function bStil(f, d, bon) { return `--bc:${f.farbe || d}${f.kopf ? `;--bk:${f.kopf}` : ""}${f.text && !bon ? `;font-family:${f.text}` : ""}`; }
+function bStil(f, d, bon) { return `--bc:${f.farbe || d}`; }   /* Belege 11.12.2026: eine Schrift für alle Belege, keine Firmenschrift */
 /* ---------- Belege ---------- */
 function logoHtml(name, h) {
   const f = FIRMEN[name];
@@ -1626,7 +1627,7 @@ function inventurHtml(b) {
   <div class="lead">Zählliste: Was ist am ${esc(kurzDatum(b.datum))} noch da?</div>
   <table class="pos"><thead><tr><th style="width:34px">Pos.</th><th>Bezeichnung</th><th class="num">Menge</th><th class="num">Einzelpreis</th><th class="num">Wert</th></tr></thead><tbody>${posRows(b)}</tbody></table>
   <table class="sum invsum"><tr class="eb"><td>${esc(su.bezeichnung)}</td><td class="num">${eur(su.betrag)}</td></tr></table>
-  <div class="fuss"><span>Aufgenommen von: ${esc(b.aufgenommen_von || "")}</span><span>${esc(b.aussteller.name)} · ${esc(b.datum)}</span></div>
+  <div class="fuss"><span>Aufgenommen von: ${esc(b.aufgenommen_von || "")}</span><span>${esc(b.datum)}</span></div>
 </div>`;
 }
 /* Symbol des Zusatzbelegs (Inventurliste Vorjahr „V n“) aus dem Aufgabentext, sonst aus dem Feld symbol */
@@ -1653,15 +1654,14 @@ function a4Html(b) {
   return `<div class="bl a4" style="${bStil(f, "#444")}">
   <div class="kopf">${logoHtml(b.aussteller.name)}
     <div class="absender"><b>${esc(b.aussteller.name)}</b><br>${esc(b.aussteller.adresse).replace(/, /, "<br>")}<br>UID: ${esc(b.aussteller.uid)}</div></div>
-  <div class="fenster"><div><div class="ruecksende">${esc(b.aussteller.name)} · ${esc(b.aussteller.adresse)}</div>
-    <div class="empf">${esc(e.name)}<br>${esc(e.adresse).replace(/, /, "<br>")}${e.uid ? `<br>UID: ${esc(e.uid)}` : ""}</div></div>
+  <div class="fenster"><div><div class="empf">${esc(e.name)}<br>${esc(e.adresse).replace(/, /, "<br>")}${e.uid ? `<br>UID: ${esc(e.uid)}` : ""}</div></div>
     <table class="meta"><tr><td>${titel}snummer</td><td><b>${esc(b.nummer)}</b></td></tr><tr><td>${titel}sdatum</td><td>${esc(b.datum)}</td></tr>${gs ? "" : `<tr><td>Liefer-/Leistungsdatum</td><td>${esc(b.leistungsdatum || b.datum)}</td></tr>`}<tr><td>Seite</td><td>1 von 1</td></tr></table></div>
   <h4>${titel}</h4>
   <div class="lead">${gs ? "Wir schreiben Ihnen folgende Beträge gut:" : "Für unsere Lieferungen und Leistungen erlauben wir uns zu verrechnen:"}</div>
   <table class="pos"><thead><tr><th style="width:34px">Pos.</th><th>Bezeichnung</th><th class="num">Menge</th><th class="num">Einzelpreis</th><th class="num">Gesamt</th></tr></thead><tbody>${posRows(b)}</tbody></table>
   <table class="sum">${sum}</table>
   ${b.zahlungsbedingungen ? `<div class="zb">${esc(b.zahlungsbedingungen)}</div>` : ""}
-  <div class="fuss"><span>${esc(b.aussteller.name)}<br>${esc(b.aussteller.adresse)}</span><span>UID: ${esc(b.aussteller.uid)}${f.fn ? `<br>${esc(f.fn)}` : ""}</span>${b.bankverbindung ? `<span>Bankverbindung<br>IBAN ${esc(b.bankverbindung.iban)}</span>` : ""}</div>
+  <div class="fuss">${f.fn ? `<span>${esc(f.fn)}</span>` : ""}${b.bankverbindung ? `<span>Bankverbindung<br>IBAN ${esc(b.bankverbindung.iban)}</span>` : ""}</div>
 </div>`;
 }
 /* Mahnung, Bankabrechnung, Zahlungsaufforderung: A4-Optik, Positionen mit Betrag, Summe = brutto */
@@ -1684,8 +1684,7 @@ function abrechnungHtml(b) {
   return `<div class="bl a4 abr" data-typ="${esc(b.typ)}" style="${bStil(f, "#444")}">
   <div class="kopf">${logoHtml(b.aussteller.name)}
     <div class="absender"><b>${esc(b.aussteller.name)}</b><br>${esc(b.aussteller.adresse).replace(/, /, "<br>")}${b.aussteller.uid ? `<br>UID: ${esc(b.aussteller.uid)}` : ""}</div></div>
-  <div class="fenster"><div><div class="ruecksende">${esc(b.aussteller.name)} · ${esc(b.aussteller.adresse)}</div>
-    <div class="empf">${esc(e.name)}<br>${esc(e.adresse).replace(/, /, "<br>")}${e.uid ? `<br>UID: ${esc(e.uid)}` : ""}</div></div>
+  <div class="fenster"><div><div class="empf">${esc(e.name)}<br>${esc(e.adresse).replace(/, /, "<br>")}${e.uid ? `<br>UID: ${esc(e.uid)}` : ""}</div></div>
     <table class="meta">${meta}</table></div>
   <h4>${T.titel}</h4>
   ${b.bezug ? `<div class="bezug">${esc(b.bezug)}</div>` : ""}
@@ -1693,7 +1692,7 @@ function abrechnungHtml(b) {
   <table class="pos"><thead><tr><th style="width:34px">Pos.</th><th>Bezeichnung</th><th class="num">Betrag</th></tr></thead><tbody>${zeilen}</tbody></table>
   <table class="sum">${sum}</table>
   ${b.zahlungsbedingungen ? `<div class="zb">${esc(b.zahlungsbedingungen)}</div>` : ""}
-  <div class="fuss"><span>${esc(b.aussteller.name)}<br>${esc(b.aussteller.adresse)}</span>${b.aussteller.uid || f.fn ? `<span>${b.aussteller.uid ? "UID: " + esc(b.aussteller.uid) : ""}${f.fn ? `<br>${esc(f.fn)}` : ""}</span>` : ""}${f.iban ? `<span>${b.typ === "Bankabrechnung" ? "Bankverbindung der Bank" : "Bankverbindung"}<br>IBAN ${esc(f.iban)}${f.bic ? `<br>BIC ${esc(f.bic)}` : ""}</span>` : ""}</div>
+  <div class="fuss">${f.fn ? `<span>${esc(f.fn)}</span>` : ""}${f.iban ? `<span>${b.typ === "Bankabrechnung" ? "Bankverbindung der Bank" : "Bankverbindung"}<br>IBAN ${esc(f.iban)}${f.bic ? `<br>BIC ${esc(f.bic)}` : ""}</span>` : ""}</div>
 </div>`;
 }
 function bonHtml(b) {
@@ -1733,7 +1732,7 @@ function kontoauszugHtml(b) {
   ${k.iban ? `<tr><td>IBAN</td><td>${esc(k.iban)}</td><td>Blatt</td><td class="num">${esc(b.blatt || "1 von 1")}</td></tr><tr><td>BIC</td><td>${esc(k.bic || "")}</td><td>Währung</td><td class="num">EUR</td></tr>` : ""}</table>
   <table><thead><tr><th>Buchung</th><th>Buchungstext</th><th>Valuta</th><th class="num" style="text-align:right">Betrag</th></tr></thead><tbody>${b.saldo_alt != null ? `<tr class="saldo"><td></td><td>Alter Kontostand</td><td></td><td class="num">${eur(b.saldo_alt)}</td></tr>` : ""}${rows}${b.saldo_neu != null ? `<tr class="saldo neu"><td></td><td>Neuer Kontostand</td><td></td><td class="num">${eur(b.saldo_neu)}</td></tr>` : ""}</tbody></table>
   ${b.zahlungsbedingungen ? `<div style="margin-top:12px;font-size:13.5px;color:#555">${esc(b.zahlungsbedingungen)}</div>` : ""}
-  <div class="kfuss">${esc(b.aussteller.name)} · Sitz Wien${f.fn ? " · " + esc(f.fn) : ""} · BIC ${esc(k.bic || "")}</div>
+  <div class="kfuss">${[f.fn ? esc(f.fn) : "", k.bic ? "BIC " + esc(k.bic) : ""].filter(Boolean).join(" · ")}</div>
 </div>`;
 }
 function ulLaptop() { return window.innerWidth >= 1000 && !!document.querySelector(".ul-layout.mit-beleg"); }
