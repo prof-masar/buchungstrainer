@@ -2371,7 +2371,6 @@ function belegHtml(b, sym) {
   if (/<h4[\s>]/.test(html)) html = html.replace(/<h4([^>]*)>([\s\S]*?)<\/h4>/, `<h4$1>$2 <span class="uebungsbeleg-vermerk">Übungsbeleg · profmasar.at</span></h4>`);
   else if (/<b>(KASSABELEG|KARTENBELEG)<\/b>/.test(html)) html = html.replace(/(<div class="c"><b>(?:KASSABELEG|KARTENBELEG)<\/b>)(<\/div>)/, `$1<div class="uebungsbeleg-vermerk">Übungsbeleg · profmasar.at</div>$2`);
   else html = html.replace(/^(<div class="bl(?:\s[^"]*)?"[^>]*>)/, `$1<div class="uebungsbeleg-vermerk">Übungsbeleg · profmasar.at</div>`);
-  html = html.replace(/<\/div>\s*$/, `<div class="fiktiv-hinweis">${fussHinweis(b)}</div></div>`);
   const extra = sym ? `<div class="stempel" aria-label="Belegsymbol">${esc(sym)}</div>` : "";
   return extra ? html.replace(/^(<div class="bl(?:\s[^"]*)?"[^>]*>)/, `$1${extra}`) : html;
 }
