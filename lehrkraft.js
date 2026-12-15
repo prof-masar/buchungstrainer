@@ -192,10 +192,11 @@
       return;
     }
     if (!daten) {
-      app.innerHTML = banner + `<section class="card" aria-labelledby="anm"><h2 id="anm">Anmelden</h2>
-        <p>Melde dich mit deinem Lizenzschlüssel für Lehrkräfte an. Hat deine Schule eine Schullizenz, gib den Schulschlüssel ein (nur beim ersten Mal) oder deinen persönlichen Code. Als Lehrkraft bist du kostenlos dabei: Du legst hier deine Klassen an und siehst im Buchungstrainer bei jeder Aufgabe die Lösung.</p>
-        <form id="anmform" novalidate><div class="zeile"><label class="feld">Lizenzschlüssel oder persönlicher Code<input id="schluessel" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" placeholder="BT-XXXX-XXXX-XXXX-XXXX" value="${esc(eingabe || "")}"></label>
-        <button class="btn primary" id="anmok" type="submit">Anmelden</button></div>${m}</form>
+      app.innerHTML = banner + `<section class="card willkommen" aria-labelledby="anm"><p class="hallo" aria-hidden="true">Schön, dass du da bist</p><h2 id="anm">Willkommen im Buchungstrainer</h2>
+        <p class="lead">Mit deinem Schlüssel kommst du gleich zur Lehreransicht. Dort legst du deine Klassen an und siehst bei jeder Aufgabe die Lösung. Für dich als Lehrkraft ist das kostenlos.</p>
+        <form id="anmform" novalidate><div class="zeile"><label class="feld">Dein Lizenzschlüssel oder persönlicher Code<input id="schluessel" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" placeholder="BT-XXXX-XXXX-XXXX-XXXX" value="${esc(eingabe || "")}"></label>
+        <button class="btn primary gross" id="anmok" type="submit">Anmelden</button></div>${m}</form>
+        <p class="small muted schulhinweis">Hat deine Schule eine Schullizenz? Dann gib den Schulschlüssel ein (nur beim ersten Mal) oder deinen persönlichen Code.</p>
         <div class="knoepfe"><button type="button" class="linkbtn" id="lokalweg" aria-describedby="lokalhinweis">Lokale Daten löschen</button></div>${LOKAL_HINWEIS}</section>
         <footer class="foot"><a href="index.html">Zum Buchungstrainer</a>${schulLink} · Keine Anmeldung, keine Namen, keine Werbe- oder Analyse-Tracker.</footer>`;
       if (T) T.bannerBinden();
@@ -207,14 +208,15 @@
     const S = !!L.zugang, kAnz = S ? L.klassen_schule : daten.klassen.length;
     const vollText = S ? `<p class="vollhinweis" id="vollhinweis"><strong>Voll:</strong> Alle ${L.plaetze} Plätze der Schule sind belegt. Neue Geräte können erst beitreten, wenn Plätze frei werden (Plätze einer Klasse freigeben oder die Administration fragen). Geräte, die schon in einer Klasse sind, arbeiten weiter.</p>`
                        : `<p class="vollhinweis" id="vollhinweis"><strong>Voll:</strong> Alle Plätze sind belegt. Gib Plätze einer Klasse frei, wenn Geräte gewechselt haben. Geräte, die schon in einer Klasse sind, arbeiten weiter.</p>`;
-    app.innerHTML = banner + codeKarte() + zurueckKarte() + `<section class="card" aria-labelledby="lzt"><h2 id="lzt">${S ? "Schullizenz" : "Deine Lizenz"}${L.test ? " (Test)" : ""}</h2>
+    app.innerHTML = banner + codeKarte() + zurueckKarte() + `<section class="card lizkarte" aria-labelledby="lzt"><p class="hallo">Willkommen zurück!</p><h2 id="lzt">${S ? "Deine Schullizenz ist aktiv" : "Deine Lizenz ist aktiv"}${L.test ? " (Test)" : ""}</h2>
       ${S ? `<p class="zugang" id="zugang">Dein Zugang: <strong>Nr. ${L.zugang.nr}</strong> · persönlicher Code …-${esc(L.zugang.hinweis)}${L.schule ? " · " + esc(L.schule) : ""}</p>` : ""}
       <div class="plaetze"><span class="zahl" id="belegt">${L.belegt} von ${L.plaetze}</span><span>${S ? "Plätzen der Schule belegt" : "Plätzen belegt"}</span></div>
       <div class="balken${voll ? " voll" : ""}" role="img" aria-label="${L.belegt} von ${L.plaetze} ${S ? "Plätzen der Schule" : "Plätzen"} belegt${voll ? ", voll" : ""}"><i style="width:${pz}%"></i></div>
       ${S ? `<p class="small" id="eigene">Davon in deinen Klassen: ${L.eigene} · Klassen der Schule: ${kAnz} von ${L.max_klassen}</p>` : ""}
       ${voll ? vollText : ""}
-      <p class="small muted">Gültig bis ${esc(datumAT(L.gueltig_bis))}${S ? "" : " · Schlüssel …-" + esc(L.hinweis) + (L.schule ? " · " + esc(L.schule) : "")}</p>
-      ${ZURUECK ? "" : '<p><a class="btn primary" id="zum-beamer" href="beamer.html">Weiter zur Lehreransicht (Präsentation am Beamer)</a></p>'}
+      <p class="gueltig" id="gueltig"><span class="haken" aria-hidden="true">✓</span> Gültig bis <strong>${esc(datumAT(L.gueltig_bis))}</strong>${S ? "" : " · <span class='nw'>Schlüssel …-" + esc(L.hinweis) + "</span>" + (L.schule ? " · " + esc(L.schule) : "")}</p>
+      <p class="small muted">Dieses Gerät ist angemeldet. Mit „Abmelden“ gibst du seinen Platz wieder frei.</p>
+      ${ZURUECK ? "" : '<p><a class="btn primary" id="zum-beamer" href="beamer.html">Weiter zur Lehreransicht</a></p>'}
       <div class="knoepfe"><a class="linkbtn" href="index.html">Zum Buchungstrainer</a>${S ? `<button type="button" class="linkbtn" id="pcodeneu">Neuen persönlichen Code erzeugen</button><a class="linkbtn" href="schule.html">Schul-Übersicht (Administration)</a>` : ""}<button type="button" class="linkbtn" id="abmelden">Abmelden</button><button type="button" class="linkbtn" id="lokalweg" aria-describedby="lokalhinweis">Lokale Daten löschen</button></div>${m}${LOKAL_HINWEIS}</section>
       ${daten.klassen.map(klasseHtml).join("")}
       <section class="card" aria-labelledby="nk"><h2 id="nk">Neue Klasse</h2>
