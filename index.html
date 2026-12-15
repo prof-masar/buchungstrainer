@@ -4072,7 +4072,7 @@ const KL = (() => {
       }
       r = await fetch(srv("fall.php"), { ...OPT, method: "POST", cache: "no-store", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify({ c: st.code, t: st.t }) });
       if (r.status === 404 || r.status === 410) { stundeVorbei(); return; }
-      if (r.status === 403) { stundeVorbei(false); return; }
+      if (r.status === 403) { stundeVorbei(); return; }   // Server kennt die Teilnahme nicht mehr: Stunde wurde beendet
       j = await r.json();
       if (j && j.ok) {
         if (!j.offen) { stundeVorbei(); return; }
