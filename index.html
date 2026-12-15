@@ -1778,8 +1778,9 @@ function bzKnoepfe() {
   $("#bz-plus").onclick = () => bzSetzen(z + Math.max(0.1, (1 - zMin) / 4));
   $("#bz-ganz").onclick = () => bzSetzen(zMin);
   // Leiste war vorher ausgeblendet: Höhe neu berechnen, damit „Ganz zeigen“ wirklich ganz zeigt
-  if (bzEl_warVersteckt) fitBelege();
+  if (bzEl_warVersteckt && !bzNeuRechnen) { bzNeuRechnen = true; try { fitBelege(); } finally { bzNeuRechnen = false; } }   // höchstens einmal neu rechnen (kein Hin und Her)
 }
+var bzNeuRechnen = false;
 /* Laptop-Übung mit Beleg: Zeile „Beenden / Beleg x von y …“ und Zoom-Leiste in die Titelzeile (eine schmale Kopfzeile). */
 let kopfBarPlatz = null, kopfBzPlatz = null;
 function kopfZusammenlegen(an) {

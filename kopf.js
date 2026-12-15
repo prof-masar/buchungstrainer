@@ -33,7 +33,11 @@
     'html.bf-kontrast .kb-knopf{color:#000;border-color:#000;background:#fff}' +
     'html.bf-kontrast #bmchrome .kb-knopf{color:#fff;border-color:#fff;background:#1f2a3a}' +
     /* der bisherige „Beenden“ links in der Aufgabenleiste und „Start“ in der Beamer-Leiste: jetzt rechts oben */
-    'body.kb-an .bar>#ende{display:none}body.kb-an #bmhome{display:none !important}';
+    'body.kb-an .bar>#ende{display:none}body.kb-an #bmhome{display:none !important}' +
+    /* Laptop-Übung mit Beleg: eine Kopfzeile, Beenden bleibt immer ganz rechts sichtbar */
+    '@media (min-width:1000px){body.ul-an.kb-an header.top .top-zeile>.bar{min-width:0}body.ul-an.kb-an header.top .kb-knopf{min-height:32px;padding:2px 10px;font-size:14px}}' +
+    '@media (min-width:1000px) and (max-width:1439px){body.ul-an.kb-an header.top .sub{display:none}body.ul-an.kb-an header.top .bf-knopf .bf-knopf-txt{display:none}}' +
+    '@media (min-width:1000px) and (max-width:1199px){body.ul-an.kb-an header.top .kb-voll .kb-txt{display:none}}';
   var s = d.createElement("style"); s.id = "kb-stil"; s.textContent = css; d.head.appendChild(s);
   var EIN = '<svg class="vb-ein" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var AUS = '<svg class="vb-aus" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -78,7 +82,7 @@
     if (bf && z.classList.contains("ls-kopf") && bf.previousElementSibling !== g) z.insertBefore(bf, g.nextSibling);
     d.body.classList.add("kb-an");
     var an = imVollbild(), v = d.getElementById("kb-vollbild");
-    if (v) { v.classList.toggle("vb-an", an); var t = an ? "Vollbild beenden" : "Vollbild"; v.setAttribute("aria-pressed", an ? "true" : "false"); v.title = t; var tx = v.querySelector(".kb-txt"); if (tx && tx.textContent !== t) tx.textContent = t; }
+    if (v) { v.classList.toggle("vb-an", an); var t = an ? "Vollbild beenden" : "Vollbild"; v.setAttribute("aria-pressed", an ? "true" : "false"); v.title = t; v.setAttribute("aria-label", t); var tx = v.querySelector(".kb-txt"); if (tx && tx.textContent !== t) tx.textContent = t; }
   }
   var geplant = false;
   function planen() { if (geplant) return; geplant = true; requestAnimationFrame(function () { geplant = false; einbauen(); }); }
