@@ -47,7 +47,7 @@ window.LS_KW = (function () {
   /* themen: null = alle Lektionen freigegeben, [] = keine, sonst Themen-IDs (qs-NN) der freigegebenen Lektionen */
   const klasseAus = k => ({ id: k.id, name: k.name, hinweis: k.hinweis || "", code: k.code || "", belegt: k.belegt || 0, themen: Array.isArray(k.themen) ? k.themen.filter(x => typeof x === "string") : null, stand: +k.stand || 0 });
   /* Klassen der angemeldeten Lehrkraft. status: ok | abgemeldet | offline */
-  async function klassen() {
+  async function klassenInner() {
     if (!angemeldet()) return { status: "abgemeldet" };
     const r = await post("/api/refresh.php", { token: ls.get(K_TOK), geraet: ls.get(K_GER) });   // frisches Token wie auf der Lizenzseite
     if (r.ok && r.token) ls.set(K_TOK, r.token);
@@ -57,6 +57,14 @@ window.LS_KW = (function () {
     if (j.ok) { lizenzHinweis = (j.lizenz && j.lizenz.hinweis) || lizenzHinweis; return { status: "ok", klassen: (j.klassen || []).map(klasseAus), lizenz: j.lizenz || {} }; }
     if (j.fehler === "nicht_verfuegbar") return { status: "offline" };
     return { status: "abgemeldet", grund: j.grund || j.fehler };
+  }
+  /* Nie endlos laden: nach spätestens 15 Sekunden gilt „offline“ (Meldung mit „Neu laden“), egal was am Netz oder Server hängt. */
+  function klassen() {
+    return new Promise(res => {
+      let fertig = false;
+      const zeit = setTimeout(() => { if (!fertig) { fertig = true; res({ status: "offline" }); } }, 15000);
+      klassenInner().then(r => { if (!fertig) { fertig = true; clearTimeout(zeit); res(r); } }, () => { if (!fertig) { fertig = true; clearTimeout(zeit); res({ status: "offline" }); } });
+    });
   }
   /* Neue Klasse (wie auf der Lizenzseite). Der Klassencode liegt am Lizenzserver und wird zusätzlich lokal gemerkt. */
   async function anlegen(name) {

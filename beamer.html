@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
-<!-- cache-buster ?v=2026121510 -->
+<!-- cache-buster ?v=2026121512 -->
 <title>Buchungstrainer · Präsentationsansicht</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f73'/%3E%3Cpath d='M18 22h28M18 32h20M18 42h24' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -1880,7 +1880,7 @@ body.bm-kompakt .buchung-kopf .kpnaben{min-height:36px;padding:2px 4px;font-size
 body.bm-kompakt .bm-neben-satz .bm-actions .btn, body.bm-kompakt .bm-unten .bm-actions .btn{min-height:44px;}
 body.bm-kompakt .bm-oben .bm-belegflaeche{max-width:none;padding:4px;}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026121510">
+<link rel="stylesheet" href="bf.css?v=2026121512">
 </head>
 <body class="beamer ls-hub bm-am-start">
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -1910,11 +1910,11 @@ body.bm-kompakt .bm-oben .bm-belegflaeche{max-width:none;padding:4px;}
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="kpview" id="kpview" hidden role="dialog" aria-modal="true" aria-labelledby="kptitel"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026121510"></script>
-<script src="bf.js?v=2026121510"></script>
-<script src="startlektion.js?v=2026121510"></script>
-<script src="lizenz-test.js?v=2026121510"></script>
-<script src="klassenwahl.js?v=2026121510"></script>
+<script src="konfig.js?v=2026121512"></script>
+<script src="bf.js?v=2026121512"></script>
+<script src="startlektion.js?v=2026121512"></script>
+<script src="lizenz-test.js?v=2026121512"></script>
+<script src="klassenwahl.js?v=2026121512"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -5412,11 +5412,15 @@ function lsTabWaechter() {
   function nimmStand(msg) {
     if (!msg || abgegeben) return;
     if (msg.lehrer) {
-      S.lehrerScreen = msg.lehrer.lehrerScreen || S.lehrerScreen;
+      /* Nur Bildschirme übernehmen, die ohne weitere Daten des alten Tabs funktionieren. Klassenansichten (Fortschritt, Hausübung, Freigabe …)
+         brauchen Daten, die der neue Tab nicht hat: er blieb sonst endlos bei „Klassen werden geladen …“. Dann bleibt es bei der Startseite. */
+      const vorher = S.lehrerScreen, sc = msg.lehrer.lehrerScreen;
+      if (sc && ["hub", "themen", "lzk-themen"].indexOf(sc) >= 0) S.lehrerScreen = sc;
       S.lehrerModus = msg.lehrer.lehrerModus || S.lehrerModus;
       S.lehrerThemen = msg.lehrer.lehrerThemen || S.lehrerThemen;
       S.lehrerKlasseId = msg.lehrer.lehrerKlasseId || S.lehrerKlasseId;
       S.letzteStunde = msg.lehrer.letzteStunde || S.letzteStunde;
+      if (S.lehrerScreen !== vorher && typeof renderStart === "function" && document.body.classList.contains("ls-hub")) { try { renderStart(); } catch (e) { } }
     }
     if (msg.sitz && window.LIVE && typeof LIVE.uebernehmen === "function") LIVE.uebernehmen(msg.sitz);
   }
@@ -6234,15 +6238,24 @@ function lsHubLaden(neu) {
   if (!neu && LS_HUB.status === "ok" && Date.now() - LS_HUB.t < 30000) return;
   if (LS_HUB.holt) return;
   LS_HUB.holt = true;
+  const nr = LS_HUB.nr = (LS_HUB.nr || 0) + 1;
   if (LS_HUB.status !== "ok") LS_HUB.status = "laden";
-  LS_KW.klassen().then(r => r, () => ({ status: "offline" })).then(r => {
-    LS_HUB.holt = false;
-    LS_HUB.status = r.status; LS_HUB.t = Date.now();
-    if (r.status === "ok") { LS_HUB.klassen = r.klassen || []; LS_HUB.lizenz = r.lizenz || {}; }
-    if (r.status === "ok" && LS_HUB.wahl && !LS_HUB.klassen.some(k => k.id === LS_HUB.wahl)) lsHubWahlSetzen(null);
-    if (r.status === "ok" && !LS_HUB.wahl && LS_HUB.klassen.length === 1) lsHubWahlSetzen(LS_HUB.klassen[0].id);
-    lsHubNeu();
-  });
+  /* Nie endlos laden: Antwort, Fehler oder nach 16 Sekunden „offline“ (Meldung mit „Neu laden“). Spätere Antworten der alten Anfrage werden ignoriert. */
+  const fertig = r => {
+    if (nr !== LS_HUB.nr) return;
+    LS_HUB.nr++; LS_HUB.holt = false; clearTimeout(LS_HUB.wd);
+    try {
+      r = r || { status: "offline" };
+      LS_HUB.status = r.status; LS_HUB.t = Date.now();
+      if (r.status === "ok") { LS_HUB.klassen = r.klassen || []; LS_HUB.lizenz = r.lizenz || {}; }
+      if (r.status === "ok" && LS_HUB.wahl && !LS_HUB.klassen.some(k => k.id === LS_HUB.wahl)) lsHubWahlSetzen(null);
+      if (r.status === "ok" && !LS_HUB.wahl && LS_HUB.klassen.length === 1) lsHubWahlSetzen(LS_HUB.klassen[0].id);
+    } catch (x) { LS_HUB.status = "offline"; }
+    try { lsHubNeu(); } catch (x) { }
+  };
+  clearTimeout(LS_HUB.wd);
+  LS_HUB.wd = setTimeout(() => fertig({ status: "offline" }), 16000);
+  try { LS_KW.klassen().then(fertig, () => fertig({ status: "offline" })); } catch (x) { fertig({ status: "offline" }); }
 }
 function lsHubVoll() {
   const l = LS_HUB.lizenz || {}, max = +l.max_klassen || 0;
@@ -6254,7 +6267,7 @@ function lsHubHtml() {
   const msg = `<p class="ls-kl-msg${h.bad ? " bad" : ""}" id="ls-kl-msg" role="${h.bad ? "alert" : "status"}">${esc(h.msg || "")}</p>`;
   if (h.status === "laden" || h.status === "") return `<section class="ls-klassen" id="ls-klassen" aria-label="Deine Klassen"><p class="ls-kl-info" role="status">Deine Klassen werden geladen …</p></section>`;
   if (h.status === "abgemeldet") return `<section class="ls-klassen" id="ls-klassen" aria-label="Deine Klassen"><p class="ls-kl-info" id="ls-kl-abgemeldet">Deine Klassen erscheinen hier, sobald du auf diesem Gerät mit deinem Lehrkraft-Zugang angemeldet bist. <a href="lehrkraft.html">Zur Lizenzseite</a></p></section>`;
-  if (h.status !== "ok") return `<section class="ls-klassen" id="ls-klassen" aria-label="Deine Klassen"><div class="ls-kl-leiste"><p class="ls-kl-info" id="ls-kl-offline">Deine Klassen konnten nicht geladen werden (keine Verbindung zum Lizenzserver).</p><button type="button" class="linkbtn" id="ls-kl-nochmal">Nochmal versuchen</button></div></section>`;
+  if (h.status !== "ok") return `<section class="ls-klassen" id="ls-klassen" aria-label="Deine Klassen"><div class="ls-kl-leiste"><p class="ls-kl-info" id="ls-kl-offline" role="alert">Die Klassen konnten nicht geladen werden. Vielleicht ist das Internet weg oder der Lizenzserver antwortet gerade nicht.</p><button type="button" class="btn primary" id="ls-kl-nochmal">Neu laden</button></div></section>`;
   const voll = lsHubVoll();
   const chips = h.klassen.map(k => `<button type="button" class="ls-kl-chip" data-hub-klasse="${k.id}" aria-pressed="${k.id === h.wahl ? "true" : "false"}">${esc(k.name)}</button>`).join("");
   const plus = voll ? "" : `<button type="button" class="ls-kl-chip ls-kl-plus" id="ls-kl-plus" aria-label="Neue Klasse anlegen" aria-expanded="${h.form ? "true" : "false"}" title="Neue Klasse anlegen">+</button>`;
@@ -7357,9 +7370,9 @@ function renderKlassenwahl(fokusKopf) {
         <button type="button" class="btn" id="ls-kw-neu">Neue Klasse anlegen</button></div>`;
   } else if (kw.status === "offline") {
     inhalt = `<h1 class="ls-kw-h1" tabindex="-1">${esc(titel)}: Klasse wählen</h1>
-      <p class="ls-lead" id="ls-kw-offline">Deine Klassen konnten nicht geladen werden. Es gibt gerade keine Verbindung zum Lizenzserver.</p>
+      <p class="ls-lead" id="ls-kw-offline" role="alert">Die Klassen konnten nicht geladen werden. Vielleicht ist das Internet weg oder der Lizenzserver antwortet gerade nicht.</p>
       <div class="ls-kw-zwei" id="ls-kw-zwei">
-        <button type="button" class="ls-karte" id="ls-kw-nochmal"><h2>Nochmal versuchen</h2><p class="ls-erkl">Klassen neu laden.</p></button>
+        <button type="button" class="ls-karte" id="ls-kw-nochmal"><h2>Neu laden</h2><p class="ls-erkl">Die Klassen noch einmal laden.</p></button>
         <button type="button" class="ls-karte ls-quick" id="ls-kw-solo"><h2>Solo starten</h2><p class="ls-erkl">Lehrgerät solo: nur dieses Gerät, ohne Schülergeräte.</p></button>
       </div>`;
   } else {

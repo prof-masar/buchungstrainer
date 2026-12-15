@@ -105,12 +105,24 @@
     else meldung = { art: "err", text: j.fehler === "voll" ? `Voll: Alle ${j.plaetze || ""} Plätze sind belegt.` : text(j.fehler) };
     return null;
   }
+  let ladeNr = 0, ladeFehler = false;
+  /* Nie endlos laden: Antwort, Fehler oder nach 15 Sekunden eine verständliche Meldung mit „Neu laden“. */
   async function laden() {
     if (!ls.get(K_TOK)) { zeichnen(); return; }
+    const nr = ++ladeNr; ladeFehler = false; meldung = null;
+    app.innerHTML = '<section class="card" aria-busy="true"><p role="status" id="ladetext">Deine Lizenz wird geladen …</p></section>';
+    const wd = setTimeout(() => { if (nr === ladeNr) { ladeNr++; ladeFehler = true; zeichnen(); } }, 15000);
+    try { await ladenInner(nr); } catch (e) { if (nr === ladeNr) { ladeNr++; ladeFehler = true; zeichnen(); } } finally { clearTimeout(wd); }
+  }
+  async function ladenInner(nr) {
     const r = await post("/api/refresh.php", { token: ls.get(K_TOK), geraet: geraet() });   // frisches Token (gilt 1 Woche offline)
+    if (nr !== ladeNr) return;
     if (r.ok) ls.set(K_TOK, r.token);
     else if (r.fehler !== "nicht_verfuegbar") { abmeldenLokal(grund(r)); zeichnen(); return; }
+    else { ladeFehler = true; zeichnen(); return; }
     const ok = await lehrer("uebersicht");
+    if (nr !== ladeNr) return;
+    if (!ok && !daten && ls.get(K_TOK)) { ladeFehler = true; zeichnen(); return; }   // Netz- oder Serverfehler: Meldung mit „Neu laden“
     // Schon angemeldet und ganz normal geöffnet (z. B. Link aus der Mail): gleich zur Lehreransicht.
     // Auf der Lizenzseite bleibt nur, wer mit ?lizenz=1 kommt (Link „Lizenz und Abmelden“) oder aus dem Beamer mit ?zurueck=… eine Klasse anlegen will.
     if (ok && !LIZENZ_BLEIBEN && !ZURUECK) { location.replace("beamer.html"); return; }
@@ -181,6 +193,14 @@
   function zeichnen(eingabe) {
     const banner = T ? T.bannerHtml(false) : "";
     const m = meldung ? `<p class="msg ${meldung.art}" id="msg" role="status">${esc(meldung.text)}</p>` : `<p class="msg" id="msg" role="status"></p>`;
+    if (!daten && ladeFehler) {
+      app.innerHTML = banner + `<section class="card" aria-labelledby="lf"><h2 id="lf">Das Laden hat nicht geklappt</h2>
+        <p role="alert">Die Lizenzseite konnte nicht geladen werden. Vielleicht ist das Internet weg oder der Lizenzserver antwortet gerade nicht. Deine Anmeldung bleibt erhalten.</p>
+        <div class="knoepfe"><button type="button" class="btn primary" id="neuladen">Neu laden</button><a class="linkbtn" href="index.html">Zum Buchungstrainer</a></div></section>`;
+      if (T) T.bannerBinden();
+      document.getElementById("neuladen").onclick = () => { laden(); };
+      return;
+    }
     const schulLink = schulFunktion ? ` · <a href="schule.html">Schul-Übersicht (Administration)</a>` : "";
     if (!daten && schulSchluessel) {
       app.innerHTML = banner + `<section class="card" aria-labelledby="schulk"><h2 id="schulk">Schulschlüssel erkannt</h2>
@@ -314,6 +334,6 @@
       };
     });
   }
-  if (!T && K.lizenzServer) post("/api/schule.php", { aktion: "info" }).then(j => { if (j.ok && j.schullizenz && !schulFunktion) { schulFunktion = true; if (!daten) zeichnen(); } });   // Feature-Erkennung: Server mit Update 7?
+  if (!T && K.lizenzServer) post("/api/schule.php", { aktion: "info" }).then(j => { if (j.ok && j.schullizenz && !schulFunktion) { schulFunktion = true; if (!daten && !ls.get(K_TOK)) zeichnen(); } });   // Feature-Erkennung: Server mit Update 7?
   laden();
 })();
