@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
-<!-- cache-buster ?v=2026121512 -->
+<!-- cache-buster ?v=2026121513 -->
 <title>Buchungstrainer · Präsentationsansicht</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f73'/%3E%3Cpath d='M18 22h28M18 32h20M18 42h24' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -1503,16 +1503,47 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 #lehrerstart .ls-ka-einheit{grid-column:span 2;cursor:default}
 #lehrerstart .ls-ka-einh-liste{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
 #lehrerstart .ls-ka-einh-liste .btn{min-height:44px}
-#lehrerstart .ls-ka-hue{background:#f3f0fa}
-#lehrerstart .ls-ka-fort{background:#eef7f0}
-#lehrerstart .ls-ka-frei{background:#fff8ec}
-#lehrerstart .ls-ka-solo{background:#fff}
-#lehrerstart .ls-ka-modi.ls-ka-modi-kompakt{grid-template-columns:repeat(3,minmax(0,1fr))}
-#lehrerstart .ls-ka-modi .ls-karte.ls-ka-fort{padding:10px 14px 10px}
-#bmstage #lehrerstart .ls-ka-modi .ls-karte.ls-ka-fort h2{font-size:20px !important}
-#bmstage #lehrerstart .ls-ka-modi .ls-karte.ls-ka-fort .ls-erkl{font-size:14px !important;line-height:1.3}
-@media (max-width:1100px){#lehrerstart .ls-ka-modi.ls-ka-modi-kompakt{grid-template-columns:1fr 1fr}}
-@media (max-width:500px){#lehrerstart .ls-ka-modi.ls-ka-modi-kompakt{grid-template-columns:1fr}}
+/* Klassenansicht: Kacheln nach Art gruppiert, sehr helle Töne mit farbigem linken Rand, Linien-Symbole */
+#lehrerstart .ls-ka-modi.ls-ka-gruppen{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 16px;margin:10px 0 16px}
+#lehrerstart .ls-ka-gr{min-width:0;display:flex;flex-direction:column;gap:7px}
+#lehrerstart .ls-ka-gr.ls-gr-n1{grid-column:span 2}
+#lehrerstart .ls-ka-gr.ls-gr-n2{grid-column:span 4}
+#lehrerstart .ls-ka-gr.ls-gr-n3{grid-column:span 6}
+#lehrerstart .ls-ka-gr-titel{margin:0 0 0 4px;font-size:14px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#5d6778;display:flex;align-items:center;gap:8px}
+#lehrerstart .ls-ka-gr-titel::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--gr-rand)}
+#lehrerstart .ls-ka-gr-kacheln{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;flex:1 1 auto}
+#lehrerstart .ls-gr-n2 .ls-ka-gr-kacheln{grid-template-columns:repeat(2,minmax(0,1fr))}
+#lehrerstart .ls-gr-n3 .ls-ka-gr-kacheln{grid-template-columns:repeat(3,minmax(0,1fr))}
+#lehrerstart .ls-gr-unterricht{--gr-bg:#eef5fb;--gr-rand:#8dbbe3;--gr-sym:#245f94;--gr-ico:#dcebf8}
+#lehrerstart .ls-gr-zuhause{--gr-bg:#fffbea;--gr-rand:#e7cb62;--gr-sym:#8a6a00;--gr-ico:#fbf0c4}
+#lehrerstart .ls-gr-pruefen{--gr-bg:#eff8f2;--gr-rand:#86c79f;--gr-sym:#216b43;--gr-ico:#d9eee1}
+#lehrerstart .ls-gr-verwalten{--gr-bg:#f3f5f7;--gr-rand:#b3bcc8;--gr-sym:#455264;--gr-ico:#e3e7ec}
+#lehrerstart .ls-ka-gr .ls-karte.ls-ka-k{flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;text-align:left;background:var(--gr-bg);border:1px solid rgba(31,46,64,.07);border-left:6px solid var(--gr-rand);border-radius:16px;padding:14px 16px;box-shadow:none;height:auto;min-height:0}
+#lehrerstart .ls-ka-gr .ls-karte.ls-ka-k:hover,#lehrerstart .ls-ka-gr .ls-karte.ls-ka-k:focus-visible{border-color:var(--gr-rand);box-shadow:0 6px 18px rgba(31,46,64,.12)}
+#lehrerstart .ls-ka-gr .ls-karte.ls-ka-k:focus-visible{outline:3px solid #1F4E79;outline-offset:2px}
+#lehrerstart .ls-ka-ico{flex:0 0 auto;width:56px;height:56px;border-radius:50%;background:var(--gr-ico);color:var(--gr-sym);display:flex;align-items:center;justify-content:center}
+#lehrerstart .ls-ka-sym{width:34px;height:34px;display:block}
+#lehrerstart .ls-ka-txt{display:block;min-width:0;flex:1 1 auto}
+#lehrerstart .ls-ka-txt h2{margin:0 0 3px}
+#lehrerstart .ls-ka-txt .ls-erkl{margin:0}
+#lehrerstart .ls-ka-txt .ls-ka-einh-liste{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#lehrerstart .ls-ka-gr .ls-karte.ls-ka-fort{padding:10px 14px;gap:10px}
+#lehrerstart .ls-ka-gr .ls-ka-fort .ls-ka-ico{width:40px;height:40px}
+#lehrerstart .ls-ka-gr .ls-ka-fort .ls-ka-sym{width:24px;height:24px}
+#bmstage #lehrerstart .ls-ka-gr .ls-ka-fort h2{font-size:19px !important}
+#bmstage #lehrerstart .ls-ka-gr .ls-ka-fort .ls-erkl{font-size:14px !important;line-height:1.3}
+@media (max-width:1100px){
+  #lehrerstart .ls-ka-modi.ls-ka-gruppen{grid-template-columns:1fr 1fr}
+  #lehrerstart .ls-ka-gr.ls-gr-n1{grid-column:span 1}
+  #lehrerstart .ls-ka-gr.ls-gr-n2,#lehrerstart .ls-ka-gr.ls-gr-n3{grid-column:span 2}
+}
+@media (max-width:500px){
+  #lehrerstart .ls-ka-modi.ls-ka-gruppen{grid-template-columns:1fr;gap:14px}
+  #lehrerstart .ls-ka-gr.ls-gr-n1,#lehrerstart .ls-ka-gr.ls-gr-n2,#lehrerstart .ls-ka-gr.ls-gr-n3{grid-column:span 1}
+  #lehrerstart .ls-ka-gr .ls-ka-gr-kacheln{grid-template-columns:minmax(0,1fr)}
+  #lehrerstart .ls-ka-ico{width:48px;height:48px}
+  #lehrerstart .ls-ka-sym{width:30px;height:30px}
+}
 #lehrerstart .ls-ka-leer{background:#fff;border:2px dashed #1F4E79;border-radius:18px;padding:18px 24px;margin:12px 0}
 #lehrerstart .ls-ka-leer h2{margin:0 0 6px;font-size:28px}
 #lehrerstart .ls-ka-leer p{margin:0 0 12px;font-size:18px;color:#3d4757}
@@ -1649,9 +1680,6 @@ body.ls-hub #lehrerstart.leb-schirm{overflow:auto}
 #lehrerstart .ls-modi{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
 #lehrerstart .ls-karte.ls-modus{align-items:flex-start;justify-content:flex-start;text-align:left;padding:16px 14px 14px}
 #lehrerstart .ls-karte.ls-modus h2{font-size:24px;line-height:1.2}
-#lehrerstart .ls-karte.ls-gemein{background:#eef5f8}
-#lehrerstart .ls-karte.ls-tempo{background:#fff6dc}
-#lehrerstart .ls-karte.ls-lzk{background:#e8f5ee}
 #lehrerstart .ls-lzk-wahl{padding:10px 28px 18px;box-sizing:border-box;height:100%;overflow:auto}
 #bmstage main.wrap:has(.ls-lzk-wahl),#bmstage #app:has(.ls-lzk-wahl){height:100%;overflow:auto}
 #lehrerstart .ls-lzk-wahl h1{margin:0 0 6px;font-size:30px}
@@ -1920,7 +1948,7 @@ body.bm-kompakt .buchung-kopf .kpnaben{min-height:36px;padding:2px 4px;font-size
 body.bm-kompakt .bm-neben-satz .bm-actions .btn, body.bm-kompakt .bm-unten .bm-actions .btn{min-height:44px;}
 body.bm-kompakt .bm-oben .bm-belegflaeche{max-width:none;padding:4px;}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026121512">
+<link rel="stylesheet" href="bf.css?v=2026121513">
 </head>
 <body class="beamer ls-hub bm-am-start">
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -1950,11 +1978,11 @@ body.bm-kompakt .bm-oben .bm-belegflaeche{max-width:none;padding:4px;}
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="kpview" id="kpview" hidden role="dialog" aria-modal="true" aria-labelledby="kptitel"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026121512"></script>
-<script src="bf.js?v=2026121512"></script>
-<script src="startlektion.js?v=2026121512"></script>
-<script src="lizenz-test.js?v=2026121512"></script>
-<script src="klassenwahl.js?v=2026121512"></script>
+<script src="konfig.js?v=2026121513"></script>
+<script src="bf.js?v=2026121513"></script>
+<script src="startlektion.js?v=2026121513"></script>
+<script src="lizenz-test.js?v=2026121513"></script>
+<script src="klassenwahl.js?v=2026121513"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -6423,53 +6451,51 @@ function lsKaCodeHtml(k) {
 /* Schalter für die Startseite der Klasse: Einheit (mit „+ Einheit bauen“) und „Gemeinsam üben“ sind in dieser Version ausgeblendet, der Code dahinter ist unverändert da.
    Zum Wiedereinschalten einfach auf true setzen. */
 const LS_MODI_SICHTBAR = { einheit: false, gemeinsam: false };
+/* Schlichte Linien-Symbole (inline, 48 × 48, ohne externe Quellen) für die Kacheln der Klassenansicht */
+function lsKaSym(name) {
+  const pfade = {
+    solo: '<rect x="7" y="9" width="34" height="22" rx="3"/><path d="M24 31v7M16 38h16"/><path d="M21 15.5l8 4.5-8 4.5z"/>',
+    tempo: '<circle cx="24" cy="27" r="14"/><path d="M24 27l6-7M20 7h8M24 7v6"/>',
+    hue: '<path d="M7 23L24 8l17 15"/><path d="M12 20v20h24V20"/><path d="M20 40V29h8v11"/>',
+    lzk: '<rect x="10" y="8" width="28" height="33" rx="3"/><path d="M18 8V6h12v2"/><path d="M16 21l3 3 5-6M16 33l3 3 5-6M28 22h6M28 34h6"/>',
+    frei: '<rect x="10" y="22" width="28" height="19" rx="3"/><path d="M16 22v-6a8 8 0 0 1 15.5-2.8"/><path d="M24 29v6"/>',
+    fort: '<path d="M8 41h32"/><rect x="11" y="27" width="6" height="14" rx="1"/><rect x="21" y="19" width="6" height="22" rx="1"/><rect x="31" y="9" width="6" height="32" rx="1"/>',
+    gemein: '<circle cx="17" cy="17" r="5"/><circle cx="32" cy="19" r="4"/><path d="M7 38c0-6 4-10 10-10s10 4 10 10M29 29c5-1 11 2 11 9"/>',
+    einheit: '<rect x="8" y="9" width="32" height="8" rx="2"/><rect x="8" y="20" width="32" height="8" rx="2"/><rect x="8" y="31" width="32" height="8" rx="2"/>'
+  };
+  return `<svg class="ls-ka-sym" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${pfade[name] || ""}</svg>`;
+}
 function lsKaModiHtml(k) {
   const l = LS_EINH.liste(k.id);
   const einh = l.map(e => `<button type="button" class="ls-kl-chip ls-einh-chip" data-hub-einheit="${esc(e.id)}" title="${esc(e.themen.map(lebTitel).join(", "))}">${esc(e.name || "Einheit")}<small>${e.themen.length} ${e.themen.length === 1 ? "Thema" : "Themen"}</small></button>`).join("");
+  const kachel = (id, name, titel, text, extra) => `<button type="button" class="ls-karte ls-modus ls-ka-k ${name === "tempo" ? "ls-tempo" : (name === "lzk" ? "ls-lzk" : "ls-ka-" + name)}" id="${id}">
+        <span class="ls-ka-ico">${lsKaSym(name)}</span>
+        <span class="ls-ka-txt"><h2>${titel}</h2><p class="ls-erkl"${extra || ""}>${text}</p></span>
+      </button>`;
   const karte = {
-    einheit: `<div class="ls-karte ls-modus ls-ka-einheit" id="ls-kl-einh" role="group" aria-labelledby="ls-ka-einh-h">
-        <h2 id="ls-ka-einh-h">Einheit</h2>
+    einheit: `<div class="ls-karte ls-modus ls-ka-k ls-ka-einheit" id="ls-kl-einh" role="group" aria-labelledby="ls-ka-einh-h">
+        <span class="ls-ka-ico">${lsKaSym("einheit")}</span>
+        <span class="ls-ka-txt"><h2 id="ls-ka-einh-h">Einheit</h2>
         <p class="ls-erkl">Drei Stufen je Thema: Lehrvideo, gemeinsamer Beleg, eigenes Tempo.</p>
-        <div class="ls-ka-einh-liste">${einh}<button type="button" class="btn${l.length ? "" : " primary"}" id="ls-einh-neu">+ Einheit bauen</button></div>
+        <span class="ls-ka-einh-liste">${einh}<button type="button" class="btn${l.length ? "" : " primary"}" id="ls-einh-neu">+ Einheit bauen</button></span></span>
       </div>`,
-    gemein: `<button type="button" class="ls-karte ls-modus ls-gemein" id="ls-gemein">
-        <span id="ls-modus-gemein" hidden></span>
-        <h2>Gemeinsam üben</h2>
-        <p class="ls-erkl">Ein Beleg für alle, am Beamer und auf den Schülergeräten.</p>
-      </button>`,
-    solo: `<button type="button" class="ls-karte ls-modus ls-ka-solo" id="ls-quick">
-        <span id="ls-modus-solo" hidden></span>
-        <h2>Lehrgerät solo</h2>
-        <p class="ls-erkl">Nur am Beamer, ohne Schülergeräte.</p>
-      </button>`,
-    tempo: `<button type="button" class="ls-karte ls-modus ls-tempo" id="ls-tempo">
-        <span id="ls-modus-tempo" hidden></span>
-        <h2>Im eigenen Tempo üben</h2>
-        <p class="ls-erkl">Du gibst Themen vor, jede(r) arbeitet im eigenen Tempo.</p>
-      </button>`,
-    hue: `<button type="button" class="ls-karte ls-modus ls-ka-hue" id="ls-ka-hue">
-        <h2>Hausübung</h2>
-        <p class="ls-erkl">Der Klasse geben und die Rückmeldung der Klasse ansehen: Prozent und Durchschnitt, ab 5 Abgaben. Mehrere Hausübungen, Abschließen und frühere Hausübungen.</p>
-      </button>`,
-    lzk: `<button type="button" class="ls-karte ls-modus ls-lzk" id="ls-lzk">
-        <span id="ls-modus-lzk" hidden></span>
-        <h2>Lernzielkontrolle</h2>
-        <p class="ls-erkl">Belege mit Sternen, ohne Musterlösung.</p>
-      </button>`,
-    frei: `<button type="button" class="ls-karte ls-modus ls-ka-frei" id="ls-kl-freigeben">
-        <h2>Themen freigeben</h2>
-        <p class="ls-erkl" id="ls-kl-frei-text">${esc(lsFreigabeText(k))}</p>
-      </button>`,
-    fort: `<button type="button" class="ls-karte ls-modus ls-ka-fort" id="ls-ka-fort">
-        <h2>Fortschritt</h2>
-        <p class="ls-erkl">Wie viele Geräte üben und wie viele Sterne, gelöste Belege und % richtig es im Schnitt sind, nur als Summen der Klasse ab 5 Geräten.</p>
-      </button>`
+    gemein: kachel("ls-gemein", "gemein", "Gemeinsam üben", "Ein Beleg für alle, am Beamer und auf den Schülergeräten.").replace("ls-ka-gemein", "ls-gemein"),
+    solo: kachel("ls-quick", "solo", "Lehrgerät solo", "Nur am Beamer, ohne Schülergeräte."),
+    tempo: kachel("ls-tempo", "tempo", "Im eigenen Tempo üben", "Du gibst Themen vor, jede(r) arbeitet im eigenen Tempo."),
+    hue: kachel("ls-ka-hue", "hue", "Hausübung", "Der Klasse geben und die Rückmeldung der Klasse ansehen: Prozent und Durchschnitt, ab 5 Abgaben. Mehrere Hausübungen, Abschließen und frühere Hausübungen."),
+    lzk: kachel("ls-lzk", "lzk", "Lernzielkontrolle", "Belege mit Sternen, ohne Musterlösung."),
+    frei: kachel("ls-kl-freigeben", "frei", "Themen freigeben", esc(lsFreigabeText(k)), ` id="ls-kl-frei-text"`),
+    fort: kachel("ls-ka-fort", "fort", "Fortschritt", "Wie viele Geräte üben und wie viele Sterne, gelöste Belege und % richtig es im Schnitt sind, nur als Summen der Klasse ab 5 Geräten.")
   };
-  // Reihenfolge: Lehrgerät solo, Im eigenen Tempo, Hausübung, Lernzielkontrolle, Themen freigeben, Fortschritt (klein, zuletzt)
-  const reihe = [LS_MODI_SICHTBAR.einheit && "einheit", "solo", LS_MODI_SICHTBAR.gemeinsam && "gemein", "tempo", "hue", "lzk", "frei", "fort"].filter(Boolean);
-  const kompakt = !LS_MODI_SICHTBAR.einheit && !LS_MODI_SICHTBAR.gemeinsam;
-  return `<div class="ls-modi-start ls-ka-modi${kompakt ? " ls-ka-modi-kompakt" : ""}" id="ls-modi" role="group" aria-label="Modi für die Klasse ${esc(k.name)}">
-      ${reihe.map(n => karte[n]).join("\n      ")}
+  // Gruppen und Reihenfolge: Im Unterricht (Lehrgerät solo, Im eigenen Tempo), Zu Hause (Hausübung), Prüfen (Lernzielkontrolle), Verwalten (Themen freigeben, Fortschritt – klein, zuletzt)
+  const gruppen = [
+    { cls: "unterricht", titel: "Im Unterricht", n: [LS_MODI_SICHTBAR.einheit && "einheit", "solo", LS_MODI_SICHTBAR.gemeinsam && "gemein", "tempo"].filter(Boolean) },
+    { cls: "zuhause", titel: "Zu Hause", n: ["hue"] },
+    { cls: "pruefen", titel: "Prüfen", n: ["lzk"] },
+    { cls: "verwalten", titel: "Verwalten", n: ["frei", "fort"] }
+  ];
+  return `<div class="ls-modi-start ls-ka-modi ls-ka-gruppen" id="ls-modi" role="group" aria-label="Modi für die Klasse ${esc(k.name)}">
+      ${gruppen.map(g => `<section class="ls-ka-gr ls-gr-${g.cls} ls-gr-n${Math.min(g.n.length, 3)}" aria-label="${g.titel}"><p class="ls-ka-gr-titel">${g.titel}</p><div class="ls-ka-gr-kacheln">${g.n.map(n => karte[n]).join("")}</div></section>`).join("\n      ")}
     </div>`;
 }
 function lsKlassenansichtHtml() {
