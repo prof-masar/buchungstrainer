@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
-<!-- cache-buster ?v=2026121518 -->
+<!-- cache-buster ?v=2026121519 -->
 <title>Buchungstrainer · Präsentationsansicht</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f73'/%3E%3Cpath d='M18 22h28M18 32h20M18 42h24' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -1514,6 +1514,17 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 #lehrerstart .ls-ka-gr-kacheln{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;flex:1 1 auto}
 #lehrerstart .ls-gr-n2 .ls-ka-gr-kacheln{grid-template-columns:repeat(2,minmax(0,1fr))}
 #lehrerstart .ls-gr-n3 .ls-ka-gr-kacheln{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* Band „Läuft gerade“ auf der Startansicht */
+#lehrerstart .ls-laeuft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin:12px 0 4px;padding:14px 18px;border-radius:14px;color:#fff;font-size:18px;line-height:1.35;box-shadow:0 2px 8px rgba(31,46,64,.18)}
+#lehrerstart .ls-laeuft-tempo{background:#1d5f8f}
+#lehrerstart .ls-laeuft-lzk{background:#b45309}
+#lehrerstart .ls-laeuft-text{margin:0;flex:1 1 280px;min-width:0}
+#lehrerstart .ls-laeuft-akt{display:flex;flex-wrap:wrap;gap:10px}
+#lehrerstart .ls-laeuft-knopf{min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid #fff;background:#fff;color:#1b2a3a;font:inherit;font-weight:700;cursor:pointer}
+#lehrerstart .ls-laeuft-knopf#ls-laeuft-ende,#lehrerstart .ls-laeuft-knopf#ls-laeuft-nein{background:transparent;color:#fff}
+#lehrerstart .ls-laeuft-knopf:focus-visible{outline:3px solid #ffd54a;outline-offset:2px}
+#lehrerstart .ls-laeuft-zeichen{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:999px;background:#1d5f8f;color:#fff;font-size:13px;font-weight:700;letter-spacing:.03em;vertical-align:middle}
+#lehrerstart .ls-ka-k.ls-lzk .ls-laeuft-zeichen{background:#b45309}
 #lehrerstart .ls-gr-unterricht{--gr-bg:#eef5fb;--gr-rand:#8dbbe3;--gr-sym:#245f94;--gr-ico:#dcebf8}
 #lehrerstart .ls-gr-zuhause{--gr-bg:#fffbea;--gr-rand:#e7cb62;--gr-sym:#8a6a00;--gr-ico:#fbf0c4}
 #lehrerstart .ls-gr-pruefen{--gr-bg:#eff8f2;--gr-rand:#86c79f;--gr-sym:#216b43;--gr-ico:#d9eee1}
@@ -1969,7 +1980,7 @@ body.bm-kompakt .buchung-kopf .kpnaben{min-height:36px;padding:2px 4px;font-size
 body.bm-kompakt .bm-neben-satz .bm-actions .btn, body.bm-kompakt .bm-unten .bm-actions .btn{min-height:44px;}
 body.bm-kompakt .bm-oben .bm-belegflaeche{max-width:none;padding:4px;}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026121518">
+<link rel="stylesheet" href="bf.css?v=2026121519">
 </head>
 <body class="beamer ls-hub bm-am-start">
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -1999,11 +2010,11 @@ body.bm-kompakt .bm-oben .bm-belegflaeche{max-width:none;padding:4px;}
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="kpview" id="kpview" hidden role="dialog" aria-modal="true" aria-labelledby="kptitel"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026121518"></script>
-<script src="bf.js?v=2026121518"></script>
-<script src="startlektion.js?v=2026121518"></script>
-<script src="lizenz-test.js?v=2026121518"></script>
-<script src="klassenwahl.js?v=2026121518"></script>
+<script src="konfig.js?v=2026121519"></script>
+<script src="bf.js?v=2026121519"></script>
+<script src="startlektion.js?v=2026121519"></script>
+<script src="lizenz-test.js?v=2026121519"></script>
+<script src="klassenwahl.js?v=2026121519"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -6492,7 +6503,7 @@ function lsKaModiHtml(k) {
   const einh = l.map(e => `<button type="button" class="ls-kl-chip ls-einh-chip" data-hub-einheit="${esc(e.id)}" title="${esc(e.themen.map(lebTitel).join(", "))}">${esc(e.name || "Einheit")}<small>${e.themen.length} ${e.themen.length === 1 ? "Thema" : "Themen"}</small></button>`).join("");
   const kachel = (id, name, titel, text, extra) => `<button type="button" class="ls-karte ls-modus ls-ka-k ${name === "tempo" ? "ls-tempo" : (name === "lzk" ? "ls-lzk" : "ls-ka-" + name)}" id="${id}">
         <span class="ls-ka-ico">${lsKaSym(name)}</span>
-        <span class="ls-ka-txt"><h2>${titel}</h2><p class="ls-erkl"${extra || ""}>${text}</p></span>
+        <span class="ls-ka-txt"><h2>${titel}${lsLaeuftZeichen(name, k)}</h2><p class="ls-erkl"${extra || ""}>${text}</p></span>
       </button>`;
   const karte = {
     einheit: `<div class="ls-karte ls-modus ls-ka-k ls-ka-einheit" id="ls-kl-einh" role="group" aria-labelledby="ls-ka-einh-h">
@@ -6543,7 +6554,85 @@ function lsKlassenansichtHtml() {
       <h2>Schularbeiten-Generator</h2>
       <p class="ls-erkl">Themen und Anzahl der Belege wählen, Angabe und Lösung als Word-Dokumente laden.</p></button></div>`;
 }
-function lsHubInhaltHtml() { return lsHubHtml() + lsKlassenansichtHtml(); }
+/* ===== Band „Läuft gerade“ auf der Startansicht (Entwurf 15.12.2026) =====
+   Zeigt, dass eine Stunde (Im eigenen Tempo, Lernzielkontrolle) offen ist: Modus, Klasse, Startzeit. „Zurückkehren“ öffnet die Live-Übersicht,
+   „Stunde beenden“ fragt nach und nutzt LIVE.beenden(). Quelle ist nur die Stunde dieses Browsers (LIVE.sitzung); nichts wird zusätzlich gesendet. */
+const LS_LAEUFT = { sig: "", frage: false };
+function lsLaeuftInfo() {
+  const z = window.LIVE && LIVE.sitzung;
+  if (!z || !z.code) return null;
+  const modus = z.modus === "lzk" ? "lzk" : (z.modus === "tempo" ? "tempo" : "live");
+  let zeit = "";
+  if (z.start) { try { zeit = new Date(z.start).toLocaleTimeString("de-AT", { hour: "2-digit", minute: "2-digit" }); } catch (x) { zeit = ""; } }
+  return { modus, klasseId: z.klasse ? z.klasse.id : null, klasse: z.klasse ? z.klasse.name : "", zeit, begonnen: !!z.begonnen };
+}
+function lsLaeuftSig() {
+  const i = lsLaeuftInfo();
+  return i ? [i.modus, i.klasseId, i.klasse, i.zeit, i.begonnen ? 1 : 0].join("|") : "";
+}
+function lsLaeuftZeichen(name, k) {
+  const i = lsLaeuftInfo();
+  if (!i || !k || i.klasseId !== k.id) return "";
+  if ((name === "tempo" && i.modus === "tempo") || (name === "lzk" && i.modus === "lzk")) return ` <span class="ls-laeuft-zeichen">läuft</span>`;
+  return "";
+}
+function lsLaeuftBandHtml() {
+  const i = lsLaeuftInfo();
+  LS_LAEUFT.sig = lsLaeuftSig();
+  if (!i) { LS_LAEUFT.frage = false; return ""; }
+  const kl = i.klasse ? `Klasse ${esc(i.klasse)}` : "";
+  const seit = i.zeit ? `seit ${esc(i.zeit)}` : "";
+  const teile = a => a.filter(Boolean).join(", ");
+  let kopf, rest;
+  if (i.modus === "lzk") {
+    kopf = i.begonnen ? "Lernzielkontrolle läuft:" : "Lernzielkontrolle geöffnet:";
+    rest = teile([kl, seit, i.begonnen ? "" : "noch ohne Belege"]);
+  } else {
+    const name = i.modus === "tempo" ? "Im eigenen Tempo" : "Gemeinsam üben";
+    kopf = i.begonnen ? "Läuft gerade:" : "Offen:";
+    rest = teile([name, kl, seit, i.begonnen ? "" : "noch ohne Themen"]);
+  }
+  const cls = i.modus === "lzk" ? "ls-laeuft-lzk" : "ls-laeuft-tempo";
+  if (LS_LAEUFT.frage) {
+    return `<section class="ls-laeuft ${cls}" id="ls-laeuft" role="status" aria-live="polite">
+      <p class="ls-laeuft-text"><b>Stunde wirklich beenden?</b> Die Schülergeräte sehen sie dann nicht mehr.</p>
+      <div class="ls-laeuft-akt"><button type="button" class="ls-laeuft-knopf" id="ls-laeuft-ja">Ja, beenden</button>
+      <button type="button" class="ls-laeuft-knopf" id="ls-laeuft-nein">Nein, weiterlaufen lassen</button></div></section>`;
+  }
+  return `<section class="ls-laeuft ${cls}" id="ls-laeuft" role="status" aria-live="polite">
+    <p class="ls-laeuft-text"><b>${kopf}</b> ${rest}</p>
+    <div class="ls-laeuft-akt"><button type="button" class="ls-laeuft-knopf" id="ls-laeuft-zurueck">Zurückkehren</button>
+    <button type="button" class="ls-laeuft-knopf" id="ls-laeuft-ende">Stunde beenden</button></div></section>`;
+}
+function lsLaeuftBinden() {
+  const $ = id => document.getElementById(id);
+  const neu = fokus => {
+    const b = $("ls-laeuft"); if (!b) return;
+    const t = document.createElement("div"); t.innerHTML = lsLaeuftBandHtml();
+    const n = t.firstElementChild;
+    if (n) { b.replaceWith(n); lsLaeuftBinden(); } else lsHubNeu();
+    if (fokus && $(fokus)) $(fokus).focus();
+  };
+  if ($("ls-laeuft-zurueck")) $("ls-laeuft-zurueck").onclick = () => { if (window.LIVE && LIVE.sitzung) LIVE.oeffnen(); };
+  if ($("ls-laeuft-ende")) $("ls-laeuft-ende").onclick = () => { LS_LAEUFT.frage = true; neu("ls-laeuft-nein"); };
+  if ($("ls-laeuft-nein")) $("ls-laeuft-nein").onclick = () => { LS_LAEUFT.frage = false; neu("ls-laeuft-ende"); };
+  if ($("ls-laeuft-ja")) $("ls-laeuft-ja").onclick = () => {
+    LS_LAEUFT.frage = false;
+    const fertig = (window.LIVE && LIVE.sitzung && typeof LIVE.beenden === "function") ? LIVE.beenden() : Promise.resolve(false);
+    lsHubNeu();
+    Promise.resolve(fertig).then(() => { try { lsHubNeu(); } catch (x) { } });
+  };
+}
+/* Alle 2 Sekunden prüfen (ohne Netz), ob sich die Stunde geändert hat (gestartet, vom Server beendet); dann die Startansicht auffrischen */
+function lsLaeuftWaechter() {
+  try {
+    if (S.lehrerScreen !== "hub" || !document.getElementById("ls-hub-inhalt")) return;
+    if (LS_HUB.form) return;
+    if (lsLaeuftSig() !== LS_LAEUFT.sig) { LS_LAEUFT.frage = false; lsHubNeu(); }
+  } catch (x) { }
+}
+setInterval(lsLaeuftWaechter, 2000);
+function lsHubInhaltHtml() { return lsHubHtml() + lsLaeuftBandHtml() + lsKlassenansichtHtml(); }
 /* Modi der Klassenansicht starten (gleicher Weg wie bisher, Klasse ist die oben gewählte) */
 function lsModiBinden() {
   const geheThemen = modus => {
@@ -6623,6 +6712,7 @@ function lsHubBinden() {
     lsHubNeu(h.form ? "#ls-kl-name" : null);
   };
   if ($h("ls-kl-freigeben")) $h("ls-kl-freigeben").onclick = () => lsFreigabeOeffnen(lsHubKlasse());
+  lsLaeuftBinden();
   lsEinheitenHubBinden();
   lsModiBinden();
   lsEinstiegBeobachten(!!lsHubKlasse());
@@ -13694,7 +13784,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
         else lobbyStartFehler = "Die Stunde konnte nicht geöffnet werden. Bitte noch einmal versuchen.";
         return null;
       }
-      sitz = { code: j.code, token: j.token, plan: [], qr: "", modus: modus, titel: opts.titel || "", detailName: "", lzk: modus === "lzk", begonnen: false };
+      sitz = { code: j.code, token: j.token, plan: [], qr: "", modus: modus, titel: opts.titel || "", detailName: "", lzk: modus === "lzk", begonnen: false, start: Date.now() };
       sitz.qr = "";
       lobbyStartFehler = "";
       merken(); daten = null; bekannt = null;
