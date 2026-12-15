@@ -1011,8 +1011,31 @@ html.bf-ruhig #app .sd-stn.sd-neu .sd-dot{animation:none}
 .hb-auf .hue-stand{margin:2px 0}
 .hb-auf .hue-stand .sterne{display:inline-flex;vertical-align:middle}
 .hs-pill{font-size:.78rem;padding:2px 8px;background:#ebe2ff;color:#4b2596}
+
+/* Paket 15.12.: Klasse oben, Stunde beendet, Konten tippen (Laptop), Hausübung fertig */
+.kl-klasse{display:inline-flex;align-items:center;gap:4px;font-size:.8rem;font-weight:700;color:#334155;background:#eef2f6;border:1px solid #d5dde6;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.kl .klkopf .kl-klasse{margin-left:4px}
+.kl-klassenzeile{display:flex;justify-content:flex-end;margin:2px 0 6px}
+.pill.kl-klasse-pill{background:#eef2f6;color:#334155}
+.kl-ende{border:2px solid #b45309;background:#fff7ed}
+.kl-ende .klkopf{color:#92400e}
+.kl-ende-toast{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9999;background:#7c2d12;color:#fff;padding:10px 16px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.25);font-weight:700;max-width:92vw}
+.kt-lab{display:block;font-weight:700;margin:6px 0 4px}
+.kt-filter{width:100%;box-sizing:border-box;font-size:18px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;margin-bottom:6px}
+.kt-liste{display:flex;flex-direction:column;gap:4px}
+.kt-liste .kt-item{display:flex;gap:10px;justify-content:flex-start;text-align:left;width:100%}
+.kt-liste .kt-neu{margin-top:8px}
+.kt-leer{color:#64748b;margin:6px 2px}
+.hue-fertig{display:flex;align-items:center;gap:10px;padding:12px 14px;margin:0 0 6px;border-radius:14px;background:var(--hue-soft,#f6f1ff);border:2px solid var(--hue,#6b3fd0);color:#3b1d80;overflow:hidden;max-height:140px;animation:hueRein .3s ease-out both;transition:max-height .35s ease,opacity .3s ease,padding .35s ease,margin .35s ease,border-width .35s ease}
+.hue-fertig.weg{max-height:0;opacity:0;padding-top:0;padding-bottom:0;margin:0;border-width:0}
+.hue-fertig-haken{display:inline-flex;flex:none;width:30px;height:30px;border-radius:50%;background:var(--hue,#6b3fd0);color:#fff;align-items:center;justify-content:center;font-weight:800;animation:huePop .45s .08s cubic-bezier(.2,1.6,.4,1) both}
+#hue.hue-anim .hb-det{opacity:0}
+#hue .hb-det{transition:opacity .25s ease}
+@keyframes hueRein{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes huePop{from{transform:scale(.3)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.hue-fertig,.hue-fertig-haken{animation:none;transition:none}#hue .hb-det{transition:none}}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026121520">
+<link rel="stylesheet" href="bf.css?v=2026121521">
 </head>
 <body>
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -1024,11 +1047,13 @@ html.bf-ruhig #app .sd-stn.sd-neu .sd-dot{animation:none}
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="kpview" id="kpview" hidden role="dialog" aria-modal="true" aria-labelledby="kptitel"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026121520"></script>
-<script src="bf.js?v=2026121520"></script>
-<script src="bema-gen.js?v=2026121520"></script>
-<script src="startlektion.js?v=2026121520"></script>
-<script src="lizenz-test.js?v=2026121520"></script>
+<script src="konfig.js?v=2026121521"></script>
+<script src="bf.js?v=2026121521"></script>
+<script src="kopf.js?v=2026121521"></script>
+<script src="tastatur.js?v=2026121521"></script>
+<script src="bema-gen.js?v=2026121521"></script>
+<script src="startlektion.js?v=2026121521"></script>
+<script src="lizenz-test.js?v=2026121521"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -2463,7 +2488,10 @@ function renderStart(opt) {
   const fgOben = typeof FG === "object" ? FG.htmlOben() : "";
   const lernOben = typeof LZ === "object" && LZ.lernHtml ? LZ.lernHtml() : "";
   const sdGr = SD.gruppen(), sdAkt = SD.naechstes(sdGr), sdNeu = SD.neuOffenId();
-  let h = testHinweis() + laufEndeHtml() + (typeof KL === "object" ? KL.htmlOben() : "") + SDV.kopfHtml(sdAkt, sdGr) + HUE.html()
+  const klOben = typeof KL === "object" ? KL.htmlOben() : "";
+  const knStart = typeof FG === "object" && FG.klassenName ? FG.klassenName() : "";
+  const klZeile = knStart && klOben.indexOf('id="kl-klasse"') < 0 ? `<div class="kl-klassenzeile"><span class="kl-klasse" id="kl-klasse">Klasse ${esc(knStart)}</span></div>` : "";
+  let h = testHinweis() + laufEndeHtml() + klZeile + klOben + SDV.kopfHtml(sdAkt, sdGr) + HUE.html()
     + (typeof FG === "object" ? FG.wahlHtml() : "") + SDV.themenHtml(sdGr, sdAkt, sdNeu) + SD.mehrHtml(fgOben, lernOben);
   h += fuss + (typeof LZ === "object" ? LZ.html() : "") + (typeof FG === "object" && FG.htmlUnten ? FG.htmlUnten() : "");
   qsStartLeisteWeg();
@@ -2478,7 +2506,7 @@ function renderStart(opt) {
   HUE.bind();
   const lzu = document.getElementById("lauf-zu");
   if (lzu) lzu.onclick = () => { S.laufEnde = null; renderStart(); };
-  if (S.laufEnde && S.laufEnde.hue) { HUE.toast(S.laufEnde); S.laufEnde = null; }   // Hausübung fertig: kurzes Aufpoppen, kein großes Ergebnis
+  if (S.laufEnde && S.laufEnde.hue) { HUE.fertigAnimation(S.laufEnde); S.laufEnde = null; }   // Hausübung fertig: kurze Animation, dann nur noch die eingeklappte Zeile   // Hausübung fertig: kurzes Aufpoppen, kein großes Ergebnis
   const rs = document.getElementById("reset");
   if (rs) rs.onclick = () => { if (confirm("Gespeicherten Fortschritt auf diesem Gerät löschen?")) { store.clear(); MOT.loeschen(); HUE.loeschen(); try { localStorage.removeItem(SKEY + ":erklaert"); } catch (e) { } progress = {}; S.laufEnde = null; renderStart(); } };
   if (typeof FB === "object") FB.bindFooter();
@@ -2739,7 +2767,7 @@ function drawAufgabe() {
   const punkte = S.ergebnisse.reduce((s, r) => s + r.punkte, 0);
   let h = `<div class="bar" style="margin-top:4px"><button class="linkbtn" id="ende"><span aria-hidden="true">✕</span> Beenden</button>
       ${L ? `<span class="pill" id="belegpill">${lw(L).e} ${S.idx + 1} von ${L.n}</span>${L.n === LAUF_BELEGE ? `<span class="pill laufpill" id="laufsterne" data-sterne="${L.richtig}" title="Sterne in diesem Durchlauf">${MOT.sterneKlein(L.richtig, L.n)}</span>` : `<span class="pill laufpill" id="laufsterne" data-richtig="${L.richtig}">${L.richtig} richtig</span>`}`
-        : `<span class="pill">${typeof KL === "object" && KL.pillText && KL.pillText() ? KL.pillText() : `Aufgabe ${S.idx + 1} von ${S.queue.length}`}</span><span class="pill" id="punkte" title="Punkte">${punkteTxt(punkte)} P.</span>`}${zielPillHtml()}</div>
+        : `<span class="pill">${typeof KL === "object" && KL.pillText && KL.pillText() ? KL.pillText() : `Aufgabe ${S.idx + 1} von ${S.queue.length}`}</span><span class="pill" id="punkte" title="Punkte">${typeof KL === "object" && KL.lzkPunkteText && KL.lzkPunkteText() ? KL.lzkPunkteText() : punkteTxt(punkte) + " P."}</span>${typeof KL === "object" && KL.pillText && KL.pillText() && typeof FG === "object" && FG.klassenName && FG.klassenName() ? `<span class="pill kl-klasse-pill" id="kl-klasse">Klasse ${esc(FG.klassenName())}</span>` : ""}`}${zielPillHtml()}</div>
     <div class="progress"><i style="width:${(S.idx / S.queue.length) * 100}%"></i></div>${typeof KL === "object" && KL.lzkBanner ? KL.lzkBanner() : ""}${typeof KL === "object" ? KL.endeHtml(c) : ""}
     <div class="serie ${S.serie ? "" : "leer"}" id="serie" data-serie="${S.serie}">${S.serie ? `${FLAMME}<span>${S.serie} richtig in Folge</span>` : ""}</div>
     <div class="ul-layout${(a.beleg || a.zusatzbeleg) ? " mit-beleg" : ""}">
@@ -2794,6 +2822,26 @@ function seiteHtml(seite) {
   return `<div class="side ${cls}" data-side="${seite}"><div class="side-h"><span class="lbl"><span class="dot"></span>${seite.toUpperCase()}</span></div>${rows}
     ${c.geprueft ? (c.res && c.res.fehlt[seite] ? `<div class="rowhint bad">Im ${seite} fehlt noch ${c.res.fehlt[seite] === 1 ? "eine Zeile" : c.res.fehlt[seite] + " Zeilen"}.</div>` : "") : `<button class="add" data-add="${seite}">+ Zeile im ${seite}</button>`}</div>`;
 }
+/* „Beenden“ rechts oben (kopf.js): immer zum Schüler-Start. Eine laufende Live-Stunde und die Klasse bleiben; „Zurück zur Stunde“ steht dann am Start. */
+function btBeenden() {
+  try { closeSheet(); } catch (e) { }
+  try { if (kpOffen) schliesseKontenplan(); } catch (e) { }
+  try { schliesseVideo(); } catch (e) { }
+  if (S.cur && ($("#aufgabe") || S.cur.qs0)) {
+    if (typeof KL === "object" && S.cur.a && KL.imFall(S.cur.a.id)) { KL.pausieren(); S.cur = null; renderStart({ oben: true }); return; }
+    if (S.lauf) { if (confirm(S.lauf.hue ? "Hausübung abbrechen? Dieser Durchlauf bringt dann keine Sterne." : "Thema abbrechen? Dieser Durchlauf bringt dann keine Sterne.")) { S.lauf = null; S.cur = null; renderStart({ oben: true }); } return; }
+    if (S.ergebnisse.length && !confirm("Übung beenden? Du kommst zum Start.")) return;
+    S.cur = null; renderStart({ oben: true }); return;
+  }
+  if (!(app() && app().classList.contains("qs-start")) || $("#auswertung")) { S.cur = null; renderStart({ oben: true }); return; }
+  window.scrollTo(0, 0);
+}
+/* Esc ohne offenes Fenster: einen Schritt zurück (am Start passiert nichts) */
+function btEscZurueck() {
+  const amStart = app() && app().classList.contains("qs-start") && !$("#aufgabe") && !$("#auswertung");
+  if (!amStart) btBeenden();
+}
+window.btBeenden = btBeenden; window.btEscZurueck = btEscZurueck;
 function bindAufgabe() {
   $("#ende").onclick = () => {
     if (typeof KL === "object" && KL.imFall(S.cur.a.id)) return renderStart();
@@ -2975,18 +3023,31 @@ function openSheet(seite, i, art) {
   const c = S.cur, r = c.rows[seite][i];
   const sc = seite === "Soll" ? "s" : "h";
   let h = `<div class="grip"></div><div class="sheet-kopf"><h3><span class="${sc}">${seite}</span>, Zeile ${i + 1}: ${art === "konto" ? "Konto wählen" : "Betrag wählen"}</h3><button type="button" class="btn ghost sheet-zu-oben" id="sheetzu-oben">Schließen</button></div>`;
+  const tippen = art === "konto" && kontenTippen();
   if (art === "konto") {
     h += `<button type="button" class="kpblatt" id="sheetkp">Kontenplan anzeigen</button>`;
-    h += `<div class="klist">${c.konten.map(k => `<button class="kchip ${r.konto === k ? "cur" : ""}" data-konto="${k}"><span class="nr">${k}</span><span>${esc(KONTO[k])}</span></button>`).join("")}</div>`;
+    if (tippen) h += `<label class="kt-lab" for="kt-filter">Kontonummer tippen</label><input type="search" id="kt-filter" class="kt-filter" data-autofokus inputmode="numeric" autocomplete="off" placeholder="Kontonummer, z. B. 2500"><div class="kt-liste" id="kt-liste">${kontoTippListe(c.konten, "", r.konto)}</div>`;
+    else h += `<div class="klist">${c.konten.map(k => `<button class="kchip ${r.konto === k ? "cur" : ""}" data-konto="${k}"><span class="nr">${k}</span><span>${esc(KONTO[k])}</span></button>`).join("")}</div>`;
   } else {
     h += `<div class="bgrid">${c.betraege.map(v => `<button class="bchip ${r.betrag != null && cents(r.betrag) === cents(v) ? "cur" : ""}" data-betrag="${v.toFixed(2)}">${eur(v)}</button>`).join("")}</div>`;
   }
   h += `<button class="btn block ghost" id="sheetzu">Schließen</button>`;
   const sh = $("#sheet"); sh.innerHTML = h; sh.dataset.seite = seite; sh.dataset.i = i; sh.dataset.art = art;
   sh.classList.add("open"); $("#sheetbg").classList.add("open"); sh.scrollTop = 0;
-  sh.querySelectorAll("[data-konto]").forEach(b => b.onclick = () => {
+  const kontoBinden = () => sh.querySelectorAll("[data-konto]").forEach(b => b.onclick = () => {
     r.konto = b.dataset.konto; closeSheet(); drawKeepScroll();  // Betrag wählt man separat über das Betragsfeld
   });
+  kontoBinden();
+  if (tippen) {
+    const inp = $("#kt-filter");
+    inp.oninput = () => { $("#kt-liste").innerHTML = kontoTippListe(c.konten, inp.value, r.konto); kontoBinden(); };
+    inp.onkeydown = ev => {
+      const erstes = sh.querySelector("#kt-liste [data-konto]");
+      if (ev.key === "Enter") { ev.preventDefault(); if (erstes) erstes.click(); }
+      else if (ev.key === "ArrowDown" && erstes) { ev.preventDefault(); erstes.focus(); }
+    };
+    setTimeout(() => { if (document.activeElement !== inp) { try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); } } }, 60);
+  }
   sh.querySelectorAll("[data-betrag]").forEach(b => b.onclick = () => {
     r.betrag = parseFloat(b.dataset.betrag); closeSheet(); drawKeepScroll();
   });
@@ -2996,6 +3057,21 @@ function openSheet(seite, i, art) {
   if (skp) skp.onclick = () => { kpVonLink = skp; oeffneKontenplan(); };
 }
 function closeSheet() { $("#sheet").classList.remove("open"); $("#sheetbg").classList.remove("open"); }
+/* Laptop/Computer (breiter Bildschirm und Maus): Konten wie in der Lehrerversion eintippen, z. B. „7“ zeigt alle Konten der Klasse 7.
+   Am Handy und Tablet ohne Maus bleiben die Kacheln. */
+function kontenTippen() {
+  try { return matchMedia("(min-width: 900px)").matches && !matchMedia("(pointer: coarse)").matches; } catch (e) { return false; }
+}
+function kontoTippListe(konten, filter, cur) {
+  const q = String(filter || "").replace(/\s/g, "").toLowerCase(), nurZahl = /^\d+$/.test(q);   // Ziffern: nur am Anfang der Kontonummer
+  const liste = konten.filter(nr => !q || String(nr).startsWith(q) || (!nurZahl && String(KONTO[nr] || "").toLowerCase().includes(q)));
+  if (!liste.length) return `<p class="kt-leer" id="kt-leer">Kein Konto passt zu „${esc(filter)}“.</p>`;
+  let vor = "";
+  return liste.map(nr => {
+    const kl = String(nr).charAt(0), neu = vor && kl !== vor; vor = kl;
+    return `<button type="button" class="kchip kt-item${neu ? " kt-neu" : ""}${cur === nr ? " cur" : ""}" data-konto="${esc(nr)}" data-klasse="${esc(kl)}"><span class="nr">${esc(nr)}</span><span>${esc(KONTO[nr])}</span></button>`;
+  }).join("");
+}
 
 /* ---------- Vorratskonto 13xx statt Aufwand (kein 16xx/Handelsware) ---------- */
 function istVorratskonto(nr) { return /^13\d{2}$/.test(String(nr || "")); }
@@ -3525,6 +3601,18 @@ const HUE = (() => {
         ${n ? detailB(n) : ""}${rest.map(detailB).join("")}
         ${frueher.length ? `<details class="hue-frueher" id="hue-frueher"${frueherAuf ? " open" : ""}><summary>Frühere Hausübungen <span class="pill">${frueher.length}</span></summary>${frueher.map(detailB).join("")}</details>` : ""}</details></section>`;
   }
+  /* Hausübung fertig: im Hausübungsfeld kurz „Erledigt“ mit Haken (ca. 1 s), dann klappt es weg. Übrig bleibt die eingeklappte Zeile „Hausübungen (Anzahl)“. */
+  function fertigAnimation(e) {
+    const sec = document.getElementById("hue");
+    if (!sec) { toast(e); return; }
+    const satz = e.richtig === e.n ? "Ausgezeichnet!" : e.richtig === 0 ? "Probier es noch einmal." : "Gut gemacht!";
+    detAuf = false; const det = document.getElementById("hb-det"); if (det) det.open = false;
+    const el = document.createElement("div"); el.className = "hue-fertig"; el.id = "hue-fertig"; el.setAttribute("role", "status");
+    el.innerHTML = `<span class="hue-fertig-haken" aria-hidden="true">✓</span><span><b>Hausübung erledigt!</b> ${e.richtig} von ${e.n} richtig · ${esc(satz)}</span>`;
+    sec.classList.add("hue-anim"); sec.insertBefore(el, sec.firstChild);
+    setTimeout(() => { el.classList.add("weg"); sec.classList.remove("hue-anim"); }, 1000);
+    setTimeout(() => { el.remove(); }, 1500);
+  }
   /* Die Erfolgsmeldung ist nur ein kleines Aufpoppen (Toast) und verschwindet von selbst. Das Ergebnis bleibt klein auf der Hausübungs-Karte. */
   function endeHtml() { return ""; }
   let toastTimer = null;
@@ -3563,7 +3651,7 @@ const HUE = (() => {
     msg = "";
   }
   function loeschen() { L = []; speichern(); }
-  return { naechste: naechsteB, gezeigt: gezeigtB, html, bind, starten, fertig, endeHtml, toast, plan, lesen, loeschen, ausKlasse, get liste() { return L.slice(); } };
+  return { naechste: naechsteB, gezeigt: gezeigtB, html, bind, starten, fertig, endeHtml, toast, fertigAnimation, plan, lesen, loeschen, ausKlasse, get liste() { return L.slice(); } };
 })();
 
 /* ---------- Start ---------- */
@@ -3819,7 +3907,7 @@ const FG = (() => {
       };
     }
   }
-  return { aktiv: () => !!C, begrenzt, hatFreigabe, wahlHtml, nurBox, blockiert, erlaubt, kacheln, htmlOben, htmlUnten, bind, start, nachfragen, nachfragenMs: NACHFRAGEN_MS, demo, gesperrt, zuKlick, DEMO, kette, neuOffen, KETTE_STERNE, get status() { return status; }, get stand() { return st; } };
+  return { klassenName: () => (st && st.name ? String(st.name) : ""), aktiv: () => !!C, begrenzt, hatFreigabe, wahlHtml, nurBox, blockiert, erlaubt, kacheln, htmlOben, htmlUnten, bind, start, nachfragen, nachfragenMs: NACHFRAGEN_MS, demo, gesperrt, zuKlick, DEMO, kette, neuOffen, KETTE_STERNE, get status() { return status; }, get stand() { return st; } };
 })();
 
 /* ---------- KLASSE-LIVE: Live-Klasse über den Klassencode, ohne Namen und ohne Spitznamen ----------
@@ -3832,7 +3920,7 @@ const KL = (() => {
   const C = (CONFIG.klassenLive && CONFIG.klassenLive.live && CONFIG.klassenLive.server) ? CONFIG.klassenLive : null;
   const KEY = "buchungstrainer:klasse", NAME_KEY = "buchungstrainer:klasse-name", AUS_KEY = "buchungstrainer:klasse-aus", POLL_MS = 3000;
   const ALPH = /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/;
-  let st = null, msg = "", msgBad = false, busy = false, timer = null, verlassen = "";
+  let st = null, msg = "", msgBad = false, busy = false, timer = null, verlassen = "", endeMsg = "", pause = false, letzterPoll = 0;
   try { localStorage.removeItem(NAME_KEY); verlassen = localStorage.getItem(AUS_KEY) || ""; } catch (e) { }   // alter Live-Nickname wird nicht mehr gebraucht: lokal löschen
   let angebot = "";   // interner Code der laufenden Live-Stunde der eigenen Klasse (kommt beim Check-in vom Lizenzserver; wird nie gezeigt oder eingetippt)
   try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) { st = null; }
@@ -3846,7 +3934,26 @@ const KL = (() => {
   const OPT = { mode: "cors", credentials: "omit", referrerPolicy: "no-referrer" };
   const aktiv = () => !!(C && st && !st.status);
   function stundeWeg() { st = null; clearTimeout(timer); timer = null; speichern(); }
-  function stundeVorbei() { stundeWeg(); aktualisieren(); }
+  /* Stunde ist am Server zu Ende (beendet oder abgelaufen): klarer Hinweis und zurück zum Start, auch mitten in einer Aufgabe der Stunde */
+  function stundeVorbei(meldung) {
+    const alt = st;
+    const liveAufgabe = !!(alt && S.cur && S.cur.a && !S.lauf && $("#aufgabe") && (alt.fall === S.cur.a.id || (alt.pfad || []).indexOf(S.cur.a.id) >= 0 || (alt.reihe || []).indexOf(S.cur.a.id) >= 0));
+    stundeWeg(); pause = false;
+    if (!alt) { aktualisieren(); return; }
+    if (meldung !== false) endeMsg = "Die Lehrkraft hat die Stunde beendet.";
+    if (liveAufgabe || !$("#aufgabe")) {
+      try { if (typeof closeSheet === "function") closeSheet(); } catch (e) { }
+      try { if (typeof kpOffen !== "undefined" && kpOffen && typeof schliesseKontenplan === "function") schliesseKontenplan(); } catch (e) { }
+      S.cur = null;
+      if (typeof renderStart === "function") renderStart({ oben: true });
+      const k = document.getElementById("kl-ende"); if (k) { try { k.focus({ preventScroll: true }); } catch (e) { } }
+    } else if (endeMsg) endeToast(endeMsg);   // eigene Übung (Thema, Hausübung) läuft weiter: nur kurzer Hinweis
+  }
+  function endeToast(t) {
+    const alt = document.getElementById("kl-ende-toast"); if (alt) alt.remove();
+    const el = document.createElement("div"); el.id = "kl-ende-toast"; el.className = "kl-ende-toast"; el.setAttribute("role", "alert"); el.textContent = t;
+    document.body.appendChild(el); setTimeout(() => { el.remove(); }, 6000);
+  }
   const imTempo = () => !!(aktiv() && st.modus === "tempo");
   const imLzk = () => !!(aktiv() && st.modus === "lzk");
   const imTempoArt = () => !!(aktiv() && (st.modus === "tempo" || st.modus === "lzk"));
@@ -3868,10 +3975,18 @@ const KL = (() => {
         : st.modus === "tempo" && st.fertig ? "Du hast alle Belege dieser Einheit geschafft."
         : st.modus === "tempo" ? (`Im eigenen Tempo` + (st.von ? `: Beleg ${st.pos || 1} von ${st.von}` : "") + ".")
         : st.phase === "fall" ? "Die Lehrkraft hat einen Fall verteilt." : st.phase === "abschluss" ? "Fall beendet. Warte auf den nächsten Fall." : "Warte auf den ersten Fall der Lehrkraft …";
-      return `<div class="card kl an" id="kl" data-code="${esc(st.code)}"><div class="klkopf"><span>Live-Stunde</span>
+      const kn = typeof FG === "object" && FG.klassenName ? FG.klassenName() : "";
+      return `<div class="card kl an" id="kl" data-code="${esc(st.code)}"><div class="klkopf"><span>Live-Stunde</span>${kn ? `<span class="kl-klasse" id="kl-klasse">Klasse ${esc(kn)}</span>` : ""}
         <button type="button" class="linkbtn" id="klweg" style="margin-left:auto">Verlassen</button></div>
         <div class="klhinweis" id="klstatus">${t}</div><div class="klhinweis small" id="klanonym">Deine Lehrkraft sieht nur Summen der Klasse (ab 5 Geräten), keinen Namen.</div>${aktiv() && st.modus === "lzk" && st.fertig ? lzkSterneHtml() : ""}${aktiv() && st.phase === "abschluss" ? statHtml(st.stat) : ""}
-        ${aktiv() && st.phase === "fall" && hatFall(st.fall) ? `<div class="row-btns" style="margin-top:8px"><button type="button" class="btn primary" id="klzumfall">Zum aktuellen Fall</button></div>` : ""}</div>`;
+        ${aktiv() && st.phase === "fall" && hatFall(st.fall) ? `<div class="row-btns" style="margin-top:8px"><button type="button" class="btn primary" id="klzumfall">Zum aktuellen Fall</button></div>`
+          : aktiv() && st.modus === "lzk" && !st.fertig && st.fall && hatFall(st.fall) ? `<div class="row-btns" style="margin-top:8px"><button type="button" class="btn primary" id="klzumfall">Zurück zur Lernzielkontrolle</button></div>` : ""}</div>`;
+    }
+    if (endeMsg) {
+      const kn = typeof FG === "object" && FG.klassenName ? FG.klassenName() : "";
+      return `<div class="card kl kl-ende" id="kl-ende" tabindex="-1" role="alert"><div class="klkopf"><span>Live-Stunde</span>${kn ? `<span class="kl-klasse" id="kl-klasse">Klasse ${esc(kn)}</span>` : ""}</div>
+        <div class="klhinweis" id="klende-text"><b>${esc(endeMsg)}</b> Du kannst normal weiterüben.</div>
+        <div class="row-btns" style="margin-top:8px"><button type="button" class="btn" id="klendeok">OK</button></div></div>`;
     }
     if (!msg) return "";
     return `<div class="card kl an" id="kl"><div class="klkopf">Live-Stunde</div><div class="klmsg ${msgBad ? "bad" : ""}" id="klmsg" role="status">${esc(msg)}</div></div>`;
@@ -3882,6 +3997,7 @@ const KL = (() => {
     angebot = ALPH.test(code || "") ? code : "";
     if (angebot && st && st.code !== angebot) { st = null; clearTimeout(timer); speichern(); }   // neue Stunde: automatisch beitreten (ohne Namen)
     if (!angebot) msg = "";
+    if (!angebot && aktiv() && Date.now() - letzterPoll > 1500) poll();   // Klasse hat keine Stunde mehr: gleich am Live-Server nachfragen
     if (angebot && !st && !busy && verlassen !== angebot) beitreten(angebot);
   }
   function htmlUnten() { return ""; }
@@ -3893,7 +4009,7 @@ const KL = (() => {
       if (r.ok && j.ok) {
         st = { code, t: j.t, fall: j.fall || "", phase: j.phase || "", stand: -1, status: "", modus: j.modus || "live" };
         if (st.modus === "tempo" || st.modus === "lzk") { st.versuche = j.versuche === 1 ? 1 : 0; st.reihe = Array.isArray(j.reihe) ? j.reihe.filter(f => typeof f === "string") : []; tempoRechnen(); }
-        angebot = ""; msg = ""; speichern(); busy = false;
+        angebot = ""; msg = ""; endeMsg = ""; pause = false; speichern(); busy = false;
         if (st.fall && hatFall(st.fall) && (st.phase === "fall" || st.phase === "tempo" || st.modus === "tempo" || st.modus === "lzk")) { renderStart(); starte([st.fall]); poll(); return; }
         renderStart(); poll(); return;
       }
@@ -3931,11 +4047,12 @@ const KL = (() => {
   async function poll() {
     clearTimeout(timer); timer = null;
     if (!aktiv() || document.hidden) return;
+    letzterPoll = Date.now();
     try {
       let r, j;
       if (st.modus !== "tempo" && st.modus !== "lzk") {
         r = await fetch(srv("fall.php?code=" + encodeURIComponent(st.code)), { ...OPT, method: "GET", cache: "no-cache" });
-        if (r.status === 404) { stundeVorbei(); return; }
+        if (r.status === 404 || r.status === 410) { stundeVorbei(); return; }
         j = await r.json();
         if (j && j.ok && (j.modus === "tempo" || j.modus === "lzk")) st.modus = j.modus;
         else {
@@ -3943,6 +4060,7 @@ const KL = (() => {
             if (!j.offen) { stundeVorbei(); return; }
             if (j.stand !== st.stand) {
               const neuerFall = j.phase === "fall" && (j.fall !== st.fall || st.phase !== "fall");
+              if (neuerFall) pause = false;   // die Lehrkraft verteilt einen neuen Fall: der kommt wieder automatisch
               st.fall = j.fall; st.phase = j.phase; st.stand = j.stand; st.stat = j.statistik || null; speichern();
               if (neuerFall && hatFall(j.fall) && !(S.cur && S.cur.a.id === j.fall && $("#aufgabe"))) starte([j.fall]);
               else aktualisieren();
@@ -3953,7 +4071,8 @@ const KL = (() => {
         }
       }
       r = await fetch(srv("fall.php"), { ...OPT, method: "POST", cache: "no-store", headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify({ c: st.code, t: st.t }) });
-      if (r.status === 404 || r.status === 403) { stundeVorbei(); return; }
+      if (r.status === 404 || r.status === 410) { stundeVorbei(); return; }
+      if (r.status === 403) { stundeVorbei(false); return; }
       j = await r.json();
       if (j && j.ok) {
         if (!j.offen) { stundeVorbei(); return; }
@@ -3967,6 +4086,7 @@ const KL = (() => {
         // 1 Versuch je Beleg: nach falscher Buchung bleibt der Beleg stehen (Lösung bzw. Ergebnis ansehen), „Weiter“ holt den nächsten
         const loesungAnsehen = st.versuche === 1 && !st.fertig && j.fall && j.fall !== prev && S.cur && S.cur.a.id === prev && S.cur.geprueft && !S.cur.ok && $("#aufgabe") && hatFall(j.fall);
         if (loesungAnsehen) { const neu = st.fall; st.fall = prev; if (st.naechster !== neu) { st.naechster = neu; speichern(); drawKeepScroll(); } }
+        else if (neuerFall && hatFall(j.fall) && pause) { if (j.fall !== prev) aktualisieren(); }   // nach „Beenden“: nicht von selbst in die Aufgabe zurück
         else if (neuerFall && hatFall(j.fall)) { st.naechster = ""; starte([j.fall]); }
         else if (st.fertig && !prevFertig) aktualisieren();
         else if (j.fall !== prev || j.phase !== prevPhase) aktualisieren();
@@ -3976,10 +4096,18 @@ const KL = (() => {
   }
   function aktualisieren() { if ($("#aufgabe") && S.cur) drawKeepScroll(); else if ($("#start")) renderStart(); }
   document.addEventListener("visibilitychange", () => { if (!document.hidden && aktiv()) poll(); });
+  /* Zurück aus dem Hintergrund, aus dem Zwischenspeicher (iOS Safari) oder wieder online: gleich nachfragen.
+     Wächter: bleibt das Nachfragen hängen (z. B. nach dem Sperrbildschirm), startet es nach spätestens 8 s neu. */
+  window.addEventListener("pageshow", () => { if (aktiv()) poll(); });
+  window.addEventListener("focus", () => { if (aktiv() && Date.now() - letzterPoll > 1500) poll(); });
+  window.addEventListener("online", () => { if (aktiv()) poll(); });
+  setInterval(() => { if (aktiv() && !document.hidden && Date.now() - letzterPoll > 8000) poll(); }, 4000);
+  function pausieren() { if (aktiv()) pause = true; }
   function bind() {
+    const eo = $("#klendeok"); if (eo) eo.onclick = () => { endeMsg = ""; renderStart(); };
     if (!C) return;
     const w = $("#klweg"); if (w) w.onclick = () => { verlassen = st ? st.code : ""; try { verlassen ? localStorage.setItem(AUS_KEY, verlassen) : localStorage.removeItem(AUS_KEY); } catch (e) { } st = null; clearTimeout(timer); speichern(); renderStart(); };
-    const zf = $("#klzumfall"); if (zf) zf.onclick = () => { if (hatFall(st.fall)) starte([st.fall]); };
+    const zf = $("#klzumfall"); if (zf) zf.onclick = () => { pause = false; if (st && hatFall(st.fall)) starte([st.fall]); };
     if (aktiv() && !timer) poll();
   }
   /* Senden nach jedem Prüfen (nur im aktuellen Klassenfall): klein, ohne Preflight (text/plain), Fehler still */
@@ -3989,6 +4117,9 @@ const KL = (() => {
       st.lzk = st.lzk && typeof st.lzk === "object" ? st.lzk : {};
       const x = st.lzk[fall] = st.lzk[fall] || { v: 0, ok: false };
       x.v++; if (x.v === 1 && ok) x.ok = true;
+      const c = S.cur && S.cur.a && S.cur.a.id === fall ? S.cur : null;   // Punkte dieses Falls: 3, je Tipp und Fehlversuch 1 weniger (mindestens 0)
+      if (ok && x.p == null) x.p = c ? Math.max(0, 3 - (c.tipps || 0) - (c.lzkFehl || 0)) : 3;
+      else if (!ok && st.versuche === 1 && x.p == null) x.p = 0;
       speichern();
     }
     st.ft = st.ft && typeof st.ft === "object" ? st.ft : {}; st.fe = st.fe && typeof st.fe === "object" ? st.fe : {};
@@ -4148,6 +4279,7 @@ const KL = (() => {
   }
   /* Knopfleiste im Klassenfall: falsch -> nochmal versuchen (Lösung kommt beim Abschluss), richtig/abgeschlossen -> warten */
   function sticky(c) {
+    if (imLzk() && st.fertig && lzkGemerkt(c.a.id)) return `<p class="msg" id="klwarte" role="status">Lernzielkontrolle beendet.</p><button type="button" class="btn primary" id="klzumstart">Zum Start</button>`;
     if (!imFall(c.a.id)) return "";
     if (st.modus === "lzk") {
       if (st.fertig) return `<button class="btn" id="klwarte" disabled>Lernzielkontrolle beendet</button>`;
@@ -4175,16 +4307,25 @@ const KL = (() => {
     return naechster ? `<button class="btn primary" id="klweiter">Weiter zum nächsten Beleg</button>`
       : `<p class="msg" id="klwarte" role="status">${st.fertig ? "Alle Belege erledigt." : imLzk() ? "Nicht richtig. Der nächste Beleg kommt gleich." : "Nicht richtig. Schau dir die Lösung an, der nächste Beleg kommt gleich."}</p>`;
   }
-  function bindAufgabe() { const w = $("#klweiter"); if (w) w.onclick = () => { const n = st.naechster; if (n && hatFall(n)) { st.fall = n; st.naechster = ""; speichern(); starte([n]); } }; const n = $("#klnochmal"); if (n) n.onclick = () => { const c = S.cur; c.geprueft = false; c.res = null; c.ok = false; drawKeepScroll(); }; bindRuhe(); }
+  function bindAufgabe() { const zs = $("#klzumstart"); if (zs) zs.onclick = () => { S.cur = null; renderStart({ oben: true }); }; const w = $("#klweiter"); if (w) w.onclick = () => { const n = st.naechster; if (n && hatFall(n)) { st.fall = n; st.naechster = ""; speichern(); starte([n]); } }; const n = $("#klnochmal"); if (n) n.onclick = () => { const c = S.cur; c.geprueft = false; c.res = null; c.ok = false; drawKeepScroll(); }; bindRuhe(); }
   const versteckeLoesung = c => imFall(c.a.id) && (st.phase === "fall" || st.phase === "tempo") && c.geprueft && !c.ok && !imLzk() && !(st.modus !== "live" && st.versuche === 1);
   function lzkPunkteFall(c) {
     if (!c || !c.ok) return 0;
     return Math.max(0, 3 - (c.tipps || 0) - (c.lzkFehl || 0));
   }
+  function lzkGemerkt(id) { return !!(st && st.lzk && st.lzk[id]); }
+  /* Summe der Lernzielkontrolle auf diesem Gerät: je Beleg 3 Punkte (z. B. 9/9 bei 3 Belegen) */
+  function lzkPunkte() {
+    if (!st || st.modus !== "lzk") return null;
+    const ids = Array.isArray(st.pfad) && st.pfad.length ? st.pfad : Object.keys(st.lzk || {});
+    const p = ids.reduce((s, id) => s + ((st.lzk && st.lzk[id] && typeof st.lzk[id].p === "number") ? st.lzk[id].p : 0), 0);
+    return { p, max: 3 * (st.von || ids.length) };
+  }
+  function lzkPunkteText() { const x = imLzk() ? lzkPunkte() : null; return x && x.max ? `${punkteTxt(x.p)}/${x.max} P.` : ""; }
   function feedbackHtmlLzk(c) {
-    if (!imLzk() || !imFall(c.a.id) || !c.geprueft) return "";
+    if (!imLzk() || !(imFall(c.a.id) || lzkGemerkt(c.a.id)) || !c.geprueft) return "";
     if (c.ok) {
-      const p = lzkPunkteFall(c);
+      const g = st.lzk && st.lzk[c.a.id], p = g && typeof g.p === "number" ? g.p : lzkPunkteFall(c);
       return `<div class="msg ok" id="ergebnis" data-ok="true"><span class="lobzeile">${typeof HAKEN === "string" ? HAKEN : ""}<span><b>Richtig!</b> ${p} von 3 Punkten.</span></span></div>`;
     }
     if (c.teilVorrat) {
@@ -4204,7 +4345,8 @@ const KL = (() => {
   }
   function lzkSterneHtml() {
     const e = lzkErgebnis();
-    return `<div class="kl-lzk-sterne" id="kl-lzk-sterne" data-sterne="${e.sterne}">${MOT.sterneGross(e.sterne)}<div><b>${e.r} von ${e.n} Belegen richtig</b> (zählt nur der erste Versuch). Die Lehrkraft sieht deine Punkte.</div></div>`;
+    const pk = lzkPunkte();
+    return `<div class="kl-lzk-sterne" id="kl-lzk-sterne" data-sterne="${e.sterne}">${MOT.sterneGross(e.sterne)}<div>${pk && pk.max ? `<b id="kl-lzk-punkte">${punkteTxt(pk.p)} von ${pk.max} Punkten</b><br>` : ""}${e.r} von ${e.n} Belegen beim 1. Versuch richtig. Deine Punkte siehst nur du.</div></div>`;
   }
   function lzkBanner() {
     if (!imLzk()) return "";
@@ -4212,7 +4354,7 @@ const KL = (() => {
     return `<div class="klhinweis" id="kl-lzk-hinweis">Lernzielkontrolle: je Fall 3 Punkte. Jeder Tipp und jeder falsche Versuch kostet 1 Punkt (mindestens 0). Keine Musterlösung.</div>`;
   }
   function pillText() { return imLzk() && st.von ? (`Fall ${st.pos || 1} von ${st.von}`) : (imTempo() && st.von ? (`Beleg ${st.pos || 1} von ${st.von}`) : ""); }
-  return { htmlOben, htmlUnten, ruheHtml, lzkErgebnis, bind, versuch, fehlerart, fehlerDetail, tippZahl, zahlHtml, sticky, bindAufgabe, versteckeLoesung, feedbackHtmlLzk, lzkPunkteFall, lzkBanner, endeHtml, imFall, imTempo, imLzk, imTempoArt, pillText, aktiv, angebot: () => angebot, setzeAngebot, merkeName, nameWeg, name: () => "", get stand() { return st; } };
+  return { pausieren, lzkPunkteText, htmlOben, htmlUnten, ruheHtml, lzkErgebnis, bind, versuch, fehlerart, fehlerDetail, tippZahl, zahlHtml, sticky, bindAufgabe, versteckeLoesung, feedbackHtmlLzk, lzkPunkteFall, lzkBanner, endeHtml, imFall, imTempo, imLzk, imTempoArt, pillText, aktiv, angebot: () => angebot, setzeAngebot, merkeName, nameWeg, name: () => "", get stand() { return st; } };
 })();
 
 /* ---------- Motivation: Sterne, Rang, Abzeichen, Tagesziel, Ergebnis-Karte (nur lokal auf diesem Gerät, keine Werbe- oder Analyse-Tracker) ---------- */

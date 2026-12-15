@@ -193,7 +193,7 @@
     if (Date.now() - letzteAktion > 2500) return;     // nur direkt nach einer Eingabe, nie bei Hintergrund-Updates
     if (letzteArt !== "keydown" && !zurueckNachSheet) return;   // Maus/Touch: die App steuert den Fokus selbst
     var dlg = offenerDialog();
-    if (dlg) { var f = fokusListe(dlg)[0]; if (f) fokusSetzen(f); return; }
+    if (dlg) { var f = dlg.querySelector("[data-autofokus]") || fokusListe(dlg)[0]; if (f) fokusSetzen(f); return; }
     var ziel = finde(zurueckNachSheet) || finde(letzteKennung);
     zurueckNachSheet = null;
     if (!ziel) ziel = inhaltsAnfang();
@@ -224,7 +224,7 @@
         sheetOpener = kennung(document.activeElement);
         var h = sh.querySelector("h3"); if (h) { h.id = "bf-sheet-titel"; sh.setAttribute("aria-labelledby", "bf-sheet-titel"); }
         sh.querySelectorAll(".kchip, .bchip").forEach(function (b) { if (b.classList.contains("cur")) b.setAttribute("aria-current", "true"); });
-        var start = sh.querySelector(".cur") || fokusListe(sh)[0];
+        var start = sh.querySelector("[data-autofokus]") || sh.querySelector(".cur") || fokusListe(sh)[0];   // Kontonummer-Feld (Laptop) zuerst
         if (start) setTimeout(function () { if (sh.classList.contains("open")) fokusSetzen(start); }, 30);
       } else if (!offen && sheetOffen) {
         sheetOffen = false;
