@@ -13403,7 +13403,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
   }
   function renderStatistik(o) {
     const fall = aktuellerLoesungFall();
-    const a = (typeof AUFG === "object" && AUFG[fall]) || null;
+    const a = fallAufg(fall);
     const saetze = fehlerSaetze(daten, fall, 5);
     const symZ = (typeof zusatzSymbol === "function" && a && a.zusatzbeleg) ? zusatzSymbol(a.zusatzbeleg, a.text) : "";
     const symB = (typeof belegSymbol === "function" && a) ? belegSymbol(a.text) : "";
@@ -13578,7 +13578,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
   }
   function zeigeFall(fall) {
     ov().hidden = true;
-    try { if (typeof AUFG === "object" && AUFG[fall] && typeof starteFest === "function") starteFest([fall]); } catch (x) { }
+    try { if (fallAufg(fall) && typeof starteFest === "function") starteFest([fall]); } catch (x) { }
     renderBar();
   }
   async function abschliessen() {
@@ -13671,8 +13671,14 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     binden(o);
   }
   /* Vorschau-Kachel: dieselbe Belegdarstellung wie am Beamer, nur verkleinert (kein extra Bild, keine externen Ressourcen). Ohne Beleg: Anfang der Aufgabe. */
+  /* Fall zur ID: auch ähnliche Fälle (V…-IDs aus dem Generator) nach Neuladen der Seite wieder erzeugen, sonst fehlen Vorschau und Großansicht */
+  function fallAufg(f) {
+    if (typeof AUFG === "object" && AUFG[f]) return AUFG[f];
+    try { if (typeof lsVarianteAusId === "function") return lsVarianteAusId(f) || null; } catch (x) { }
+    return null;
+  }
   function kachelHtml(f, i) {
-    const a = (typeof AUFG === "object" && AUFG[f]) || null;
+    const a = fallAufg(f);
     let bild = "";
     try {
       if (a && typeof belegHtml === "function" && (a.beleg || a.zusatzbeleg)) {
