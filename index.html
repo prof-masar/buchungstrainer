@@ -3849,7 +3849,7 @@ const FG = (() => {
       ? `<p class="fg-wechsel" id="fg-wechsel"><button type="button" class="fg-wechsel-link" id="fgwechsel">Klasse wechseln</button></p>`
       : `<p class="fg-wechsel" id="fg-wechsel"><button type="button" class="fg-wechsel-link" id="fgneu">Anderen Klassencode eingeben</button><span class="fg-wechsel-opt"></span><button type="button" class="fg-wechsel-link" id="fgweg">Klasse verlassen</button></p>`;
     const sichtTxt = CONFIG.fortschrittSpeichern
-      ? `Deine Lehrkraft sieht nur Summen der ganzen Klasse (ab 5 Geräten), nie deinen einzelnen Fortschritt.${st.platz ? " Dein Platz in der Klasse: Nr. " + esc(String(st.platz)) + "." : ""}`
+      ? `Deine Lehrkraft sieht nur Summen der ganzen Klasse, nie deinen einzelnen Fortschritt.${st.platz ? " Dein Platz in der Klasse: Nr. " + esc(String(st.platz)) + "." : ""}`
       : "";
     const sicht = sichtTxt ? `<p class="fg-freigabe fg-sicht" id="fg-sicht">${sichtTxt}</p>` : "";
     return `<div class="fg-unten" id="fg-unten">${wechsel}<p class="fg-freigabe" id="fg-freigabe">${was}${bis}${offline}</p>${sicht}</div>`;
@@ -3979,7 +3979,7 @@ const KL = (() => {
       const kn = typeof FG === "object" && FG.klassenName ? FG.klassenName() : "";
       return `<div class="card kl an" id="kl" data-code="${esc(st.code)}"><div class="klkopf"><span>Live-Stunde</span>${kn ? `<span class="kl-klasse" id="kl-klasse">Klasse ${esc(kn)}</span>` : ""}
         <button type="button" class="linkbtn" id="klweg" style="margin-left:auto">Verlassen</button></div>
-        <div class="klhinweis" id="klstatus">${t}</div><div class="klhinweis small" id="klanonym">Deine Lehrkraft sieht nur Summen der Klasse (ab 5 Geräten), keinen Namen.</div>${aktiv() && st.modus === "lzk" && st.fertig ? lzkSterneHtml() : ""}${aktiv() && st.phase === "abschluss" ? statHtml(st.stat) : ""}
+        <div class="klhinweis" id="klstatus">${t}</div><div class="klhinweis small" id="klanonym">Deine Lehrkraft sieht nur Summen der Klasse, keinen Namen.</div>${aktiv() && st.modus === "lzk" && st.fertig ? lzkSterneHtml() : ""}${aktiv() && st.phase === "abschluss" ? statHtml(st.stat) : ""}
         ${aktiv() && st.phase === "fall" && hatFall(st.fall) ? `<div class="row-btns" style="margin-top:8px"><button type="button" class="btn primary" id="klzumfall">Zum aktuellen Fall</button></div>`
           : aktiv() && st.modus === "lzk" && !st.fertig && st.fall && hatFall(st.fall) ? `<div class="row-btns" style="margin-top:8px"><button type="button" class="btn primary" id="klzumfall">Zurück zur Lernzielkontrolle</button></div>` : ""}</div>`;
     }
