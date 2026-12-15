@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
-<!-- cache-buster ?v=2026121516 -->
+<!-- cache-buster ?v=2026121518 -->
 <title>Buchungstrainer · Präsentationsansicht</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f73'/%3E%3Cpath d='M18 22h28M18 32h20M18 42h24' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -1969,7 +1969,7 @@ body.bm-kompakt .buchung-kopf .kpnaben{min-height:36px;padding:2px 4px;font-size
 body.bm-kompakt .bm-neben-satz .bm-actions .btn, body.bm-kompakt .bm-unten .bm-actions .btn{min-height:44px;}
 body.bm-kompakt .bm-oben .bm-belegflaeche{max-width:none;padding:4px;}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026121516">
+<link rel="stylesheet" href="bf.css?v=2026121518">
 </head>
 <body class="beamer ls-hub bm-am-start">
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -1999,11 +1999,11 @@ body.bm-kompakt .bm-oben .bm-belegflaeche{max-width:none;padding:4px;}
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="kpview" id="kpview" hidden role="dialog" aria-modal="true" aria-labelledby="kptitel"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026121516"></script>
-<script src="bf.js?v=2026121516"></script>
-<script src="startlektion.js?v=2026121516"></script>
-<script src="lizenz-test.js?v=2026121516"></script>
-<script src="klassenwahl.js?v=2026121516"></script>
+<script src="konfig.js?v=2026121518"></script>
+<script src="bf.js?v=2026121518"></script>
+<script src="startlektion.js?v=2026121518"></script>
+<script src="lizenz-test.js?v=2026121518"></script>
+<script src="klassenwahl.js?v=2026121518"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -10986,7 +10986,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     /* Schreiblinien: Tabelle ohne Außenrahmen, je Zeile ein dünner (0,5 pt) hellgrauer unterer Zellrand in voller Breite */
     let rows = "";
     for (let i = 0; i < n; i++) {
-      rows += "<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val=\"480\" w:hRule=\"exact\"/></w:trPr>" +
+      rows += "<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val=\"440\" w:hRule=\"exact\"/></w:trPr>" +
         "<w:tc><w:tcPr><w:tcW w:w=\"5000\" w:type=\"pct\"/>" +
         "<w:tcBorders><w:top w:val=\"nil\"/><w:left w:val=\"nil\"/><w:bottom w:val=\"single\" w:sz=\"4\" w:space=\"0\" w:color=\"BFBFBF\"/><w:right w:val=\"nil\"/></w:tcBorders></w:tcPr>" +
         "<w:p><w:pPr>" + (i === 0 ? "<w:keepNext/>" : "") + "<w:spacing w:before=\"0\" w:after=\"0\" w:line=\"240\" w:lineRule=\"auto\"/></w:pPr>" +
@@ -11004,7 +11004,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       const nr = String((l && l.konto) || "");
       if (!/^(20|33)\d{3}$/.test(nr) || gesehen[nr]) return;
       gesehen[nr] = true;
-      x += P((nr.slice(0, 2) === "33" ? "Lieferantennummer: " : "Kundennummer: ") + nr, { size: 10.5, before: 60, after: 80, keepNext: true, keepLines: true });
+      x += P((nr.slice(0, 2) === "33" ? "Lieferantennummer: " : "Kundennummer: ") + nr, { size: 10.5, before: 20, after: 40, keepNext: true, keepLines: true });
     });
     return x;
   }
@@ -11033,7 +11033,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     rows.forEach(function (row, ri) {
       let tr = "<w:tr><w:trPr>";
       if (opt.keep !== false) tr += "<w:cantSplit/>";
-      if (opt.rowH) tr += "<w:trHeight w:val=\"" + opt.rowH + "\" w:hRule=\"atLeast\"/>";
+      if (opt.rowH) tr += "<w:trHeight w:val=\"" + opt.rowH + "\" w:hRule=\"" + (opt.rowExakt ? "exact" : "atLeast") + "\"/>";
       tr += "</w:trPr>";
       row.forEach(function (cell, ci) {
         const c = (cell && typeof cell === "object") ? cell : { text: cell };
@@ -11062,6 +11062,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
             align: c.align,
             after: c.after != null ? c.after : (opt.paraAfter != null ? opt.paraAfter : 0),
             before: c.before != null ? c.before : (opt.paraBefore != null ? opt.paraBefore : 0),
+            line: c.line,
             keepNext: keep
           });
         }
@@ -11234,7 +11235,10 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     s += P(opts.titel || "", { size: 14, bold: true, color: C_ACC, after: 40, before: 0, keepNext: true });
     let sub = "Rechnungswesen  ·  " + (opts.thema || "Buchhaltung");
     if (!opts.loesung) sub += "  ·  Datum: ________";
-    s += P(sub, { size: 10, color: C_GREY, after: 80, keepNext: true });
+    if (opts.loesung && opts.gleicheKopfhoehe) {
+      /* Generator: unsichtbarer Datumsteil (weiß), damit die Kopfzeile in Angabe und Lösung gleich umbricht */
+      s += Pparts([[sub, {}], ["  ·  Datum: ________", { color: "FFFFFF" }]], { size: 10, color: C_GREY, after: 80, keepNext: true });
+    } else s += P(sub, { size: 10, color: C_GREY, after: 80, keepNext: true });
     if (!opts.loesung) {
       if (opts.nameTable !== false) s += nameTable(opts.summe, { ohnePunkte: !!opts.ohnePunkte });
       if (opts.dauer) s += P("Dauer: ________ Min.", { size: 10, color: C_GREY, after: 80, keepNext: true });
@@ -11435,16 +11439,18 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     return s;
   }
 
-  function aufgabeKopf(label, punkte, first) {
-    const before = first ? 120 : BEFORE_H;
+  function aufgabeKopf(label, punkte, first, ov) {
+    const before = ov ? ov.before : (first ? 120 : BEFORE_H);
+    const afterH = ov ? 120 : AFTER_H;
+    const pbr = !!(ov && ov.pb);
     const left = String(label || "");
     if (punkte != null && punkte !== "") {
       return Pparts([
         [left, { bold: true, size: 11, color: C_ACC }],
         ["\t(" + punkte + " P)", { bold: true, size: 11, color: C_ACC }]
-      ], { before: before, after: AFTER_H, keepNext: true, keepLines: true, rightTab: TEXTW });
+      ], { before: before, after: afterH, keepNext: true, keepLines: true, rightTab: TEXTW, pageBreak: pbr });
     }
-    return P(left, { bold: true, size: 11, color: C_ACC, before: before, after: AFTER_H, keepNext: true, keepLines: true });
+    return P(left, { bold: true, size: 11, color: C_ACC, before: before, after: afterH, keepNext: true, keepLines: true, pageBreak: pbr });
   }
 
   function zeilenDerLoesung(loesung) {
@@ -11468,9 +11474,9 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     const kto = opts.voll ? ktoVoll : ktoKurz;
     const soll = (loesung || []).filter(function (l) { return l.seite !== "Haben"; });
     const haben = (loesung || []).filter(function (l) { return l.seite === "Haben"; });
-    const n = Math.max(soll.length, haben.length, 1);
+    const n = Math.max(soll.length, haben.length, 1, opts.padTo || 0);
     const color = C_SOL;
-    const sp = { size: 10, color: color, before: 60, after: 60 };
+    const sp = { size: 10, color: color, before: opts.paraPad != null ? opts.paraPad : 60, after: opts.paraPad != null ? opts.paraPad : 60 };
     const rows = [];
     for (let i = 0; i < n; i++) {
       const sk = soll[i] ? kto(soll[i].konto, soll[i].bezeichnung) : "";
@@ -11479,12 +11485,13 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       const ha = haben[i] && haben[i].betrag != null ? num(haben[i].betrag) : "";
       const nr = (i === 0 && opts.nr) ? opts.nr : "";
       const an = (i === 0) ? "an" : "";
+      const lang = opts.rowExakt ? { size: 8, before: 0, after: 0, line: 240 } : {};
       rows.push([
         Object.assign({ text: nr }, sp),
-        Object.assign({ text: sk }, sp),
+        Object.assign({ text: sk }, sp, (sk.length > 31 || hk.length > 31) ? lang : {}),
         Object.assign({ text: sa, align: "right" }, sp),
         Object.assign({ text: an, align: "center" }, sp),
-        Object.assign({ text: hk }, sp),
+        Object.assign({ text: hk }, sp, (sk.length > 31 || hk.length > 31) ? lang : {}),
         Object.assign({ text: ha, align: "right" }, sp)
       ]);
     }
@@ -11493,9 +11500,11 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       keep: true,
       cellMargins: [20, 20, 30, 30],
       vAlign: "center",
-      paraBefore: 60,
-      paraAfter: 60
-    }) + spacer(80);
+      paraBefore: opts.paraPad != null ? opts.paraPad : 60,
+      paraAfter: opts.paraPad != null ? opts.paraPad : 60,
+      rowH: opts.rowH,
+      rowExakt: opts.rowExakt
+    }) + (opts.keinSpacer ? "" : spacer(80));
   }
 
   function belegAlsText(b, color, size) {
@@ -11613,7 +11622,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     const a = normFall(raw);
     a.punkteVergeben = raw && raw.punkteVergeben;
     const pkt = punkteDes(a, i, pack);
-    let s = aufgabeKopf(label || labelsFuerFaelle([raw])[0] || ("Fall " + (i + 1)), pkt, first);
+    const plan = pack && pack.generator && pack.plan ? pack.plan[i] : null;
+    let s = aufgabeKopf(label || labelsFuerFaelle([raw])[0] || ("Fall " + (i + 1)), pkt, first, plan ? { before: plan.before + (loesung ? plan.loesungExtra || 0 : 0), pb: plan.pb } : null);
     const hatBeleg = !!(mitBeleg && a.beleg);
     const txt = mitPersonenkonten(textOhneBuche(a.text || ""), a.loesung);
     if (txt && !hatBeleg) s += P(txt, { size: 10.5, after: 80, keepNext: true, keepLines: true });
@@ -11628,6 +11638,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
         const maxHcm = gen ? 13 : 18;
         let wcm = gen ? 14 : 16;
         if (mass.w && mass.h && (wcm * mass.h / mass.w) > maxHcm) wcm = maxHcm * mass.w / mass.h;
+        if (plan && plan.w) wcm = plan.w;
         s += bildAbsatz(relId, mass.w || bild.w, mass.h || bild.h, wcm);
       } else {
         s += belegRahmen(belegAlsText(a.beleg, "000000", 10));
@@ -11636,8 +11647,9 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     if (pack && pack.generator) {
       /* Generator: Nummer des Personenkontos als Text unter dem Beleg, Leerzeilen zum Buchen (Lösung: gleiche Höhe, mit Buchung), keine Begründungszeile, eine Leerzeile zwischen den Aufgaben */
       s += personennummerZeilen(a.loesung);
-      s += bookingTable(a.loesung, { fuellen: loesung, nr: "1.", voll: true, leerzeilen: true });
-      s += P("\u00a0", { size: 11, before: 0, after: 120 });
+      s += bookingTable(a.loesung, { fuellen: loesung, nr: "1.", voll: true, leerzeilen: true, padTo: Math.max(zeilenDerLoesung(a.loesung) + 1, 3), rowH: 440, rowExakt: true, paraPad: 30, keinSpacer: true });
+      /* Leerzeile zwischen zwei Aufgaben einer Seite; am Seitenende nur ein winziger Absatz, damit nichts auf eine leere Folgeseite rutscht */
+      s += P("\u00a0", plan && !plan.sep ? { size: 2, before: 0, after: 0, line: 240 } : { size: 8, before: 0, after: 0 });
       return s;
     }
     s += bookingTable(a.loesung, { fuellen: loesung, nr: "1." });
@@ -11686,6 +11698,63 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     return teil;
   }
 
+  /* Seitenplan des Generators: Seite 1 trägt die Kopfzeile und einen Beleg; danach kommen zwei Belege je Seite, wenn beide ohne starkes Verkleinern
+     (mind. MIN_S der Normalgröße) samt Schreiblinien bzw. Buchung auf eine Seite passen, sonst steht der Beleg allein. Angabe und Lösung nutzen denselben Plan. */
+  const GEN_PAGE = 27.1, GEN_SAFE = 0.9, GEN_HEAD1 = 6.2, GEN_DPC = 80, GEN_WMAX = 14, GEN_MIN_S = 0.62, GEN_ZEILE = 0.776;
+  function generatorPlan(faelle, bilder) {
+    const items = faelle.map(function (raw, i) {
+      const a = normFall(raw);
+      const l = a.loesung || [];
+      const pers = {};
+      l.forEach(function (x) { const nr = String((x && x.konto) || ""); if (/^(20|33)\d{3}$/.test(nr)) pers[nr] = true; });
+      const n = Math.max(zeilenDerLoesung(l) + 1, 3);
+      const k = Object.keys(pers).length;
+      /* Zeilen der Lösung mit langem Kontonamen können in der Lösung zweizeilig werden: Platz dafür vorhalten */
+      const soll = l.filter(function (x) { return x.seite !== "Haben"; });
+      const haben = l.filter(function (x) { return x.seite === "Haben"; });
+      let umbr = 0;
+      for (let z = 0; z < Math.max(soll.length, haben.length); z++) {
+        const t1 = soll[z] ? ktoVoll(soll[z].konto, soll[z].bezeichnung).length : 0;
+        const t2 = haben[z] ? ktoVoll(haben[z].konto, haben[z].bezeichnung).length : 0;
+        if (t1 > 30 || t2 > 30) umbr++;
+      }
+      const b = bilder && bilder[i];
+      const u8 = b && b.dataUrl ? dataUrlZuU8(b.dataUrl) : null;
+      const mass = u8 ? pngMasse(u8) : null;
+      let w = 0, h = 9;
+      if (mass && mass.w && mass.h) { w = Math.min(GEN_WMAX, mass.w / GEN_DPC); h = w * mass.h / mass.w; }
+      return { n: n, k: k, w: w, h: h, img: w > 0, umbr: umbr };
+    });
+    function ov(it, zweiter) { return (zweiter ? 0.35 : 0) + 0.7 + 0.14 + 0.6 * it.k + it.n * GEN_ZEILE + 0.4; }
+    const out = [];
+    let i = 0;
+    while (i < items.length) {
+      const it = items[i];
+      if (i === 0) {
+        const maxH = Math.min(GEN_PAGE - GEN_HEAD1 - ov(it, false) - GEN_SAFE, 20);
+        const sc = it.img ? Math.min(1, maxH / it.h) : 1;
+        out[i] = { pb: false, before: 120, w: it.w * sc, h: it.h * sc, loesungExtra: 660, solo: true };
+        i++; continue;
+      }
+      const nx = items[i + 1];
+      if (nx && it.img && nx.img) {
+        const budget = GEN_PAGE - GEN_SAFE - ov(it, false) - ov(nx, true);
+        const s = budget / (it.h + nx.h);
+        if (s >= GEN_MIN_S) {
+          const sc = Math.min(1, s);
+          out[i] = { pb: true, before: 0, w: it.w * sc, h: it.h * sc, solo: false, sep: true };
+          out[i + 1] = { pb: false, before: 200, w: nx.w * sc, h: nx.h * sc, solo: false };
+          i += 2; continue;
+        }
+      }
+      const maxH = Math.min(GEN_PAGE - GEN_SAFE - ov(it, false), 20);
+      const sc = it.img ? Math.min(1, maxH / it.h) : 1;
+      out[i] = { pb: true, before: 0, w: it.w * sc, h: it.h * sc, solo: true };
+      i++;
+    }
+    return out;
+  }
+
   function whBodies(packW, gruppe, bilder) {
     const loesungFaelle = packW.faelle || packW.buchungen || [];
     const fragen = packW.fragen || [];
@@ -11696,6 +11765,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     const dauer = !!(packW.mitDauer || packW.dauer);
     const ns = packW.notenschluessel;
     const labels = labelsFuerFaelle(loesungFaelle);
+    if (packW.generator) packW.plan = generatorPlan(loesungFaelle, bilder);
     function body(istLoesung) {
       const images = [];
       let s = kopf({
@@ -11706,7 +11776,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
         dauer: dauer,
         ohnePunkte: !!packW.ohnePunkte,
         anweisung: packW.anweisung,
-        wirSatz: wirSatz
+        wirSatz: wirSatz,
+        gleicheKopfhoehe: !!packW.generator
       });
       loesungFaelle.forEach(function (a, i) {
         s += buchungsFall(a, i, istLoesung, packW, i === 0, !!belegDesFalls(a), labels[i], (bilder || [])[i], images);
@@ -11725,8 +11796,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     return {
       angabeBody: angabe.xml,
       loesungBody: loesung.xml,
-      angabe: pack(dn + "_Angabe.docx", angabe.xml, { title: tt + " – Angabe", images: angabe.images }),
-      loesung: pack(dn + "_Loesung.docx", loesung.xml, { title: tt + " – Lösung", images: loesung.images }),
+      angabe: pack(dn + "_Angabe.docx", angabe.xml, { title: tt + " – Angabe", images: angabe.images, marginTbCm: packW.generator ? 1.3 : undefined }),
+      loesung: pack(dn + "_Loesung.docx", loesung.xml, { title: tt + " – Lösung", images: loesung.images, marginTbCm: packW.generator ? 1.3 : undefined }),
       kombi: kombiDoc(angabe.xml, loesung.xml, dn + "_Angabe_und_Loesung.docx", tt + " – Angabe und Lösung", angabe.images)
     };
   }
