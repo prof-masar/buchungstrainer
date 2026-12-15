@@ -121,7 +121,9 @@
     if (!j.ok) { meldung = { art: "err", text: text(j.fehler) }; zeichnen(eingabe); return; }
     if (j.rolle !== "lehrer") { await post("/api/release.php", { token: j.token, geraet: geraet() }); meldung = { art: "err", text: TEXTE.keine_lehrkraft }; zeichnen(eingabe); return; }
     ls.set(K_TOK, j.token); meldung = null; schulSchluessel = null;
-    await lehrer("uebersicht"); zeichnen();
+    const ok = await lehrer("uebersicht"); zeichnen();
+    // Direkt nach der Eingabe weiter zur Lehreransicht (Beamer). Wer die Seite später öffnet (laden), bleibt hier: keine Schleife.
+    if (ok) location.assign("beamer.html" + (ZURUECK ? "?lsmodus=" + ZURUECK : ""));
   }
   function fokus(id) { const h = document.getElementById(id); if (h) { h.tabIndex = -1; h.focus(); } }
   // Schullizenz: eigenen Zugang mit dem Schulschlüssel anlegen. Der persönliche Code wird nur jetzt angezeigt.

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
-<!-- cache-buster ?v=2026120910 -->
+<!-- cache-buster ?v=2026121506 -->
 <title>Buchungstrainer · Präsentationsansicht</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f73'/%3E%3Cpath d='M18 22h28M18 32h20M18 42h24' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -1393,6 +1393,7 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 /* ===== Klassenleiste oben im Lehrer-Start: kleine Knöpfe je Klasse, „+“ für eine neue Klasse, Themen freigeben ===== */
 #lehrerstart .ls-klassen{flex:0 0 auto;margin:0 0 8px;display:flex;flex-direction:column;gap:6px}
 #lehrerstart .ls-kl-leiste{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#lehrerstart .ls-lizenz-link{margin-left:auto;padding:6px 4px;font-size:14px;font-weight:500;color:#5d6778;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 #lehrerstart .ls-kl-titel{font-size:15px;font-weight:700;color:#5d6778;margin-right:4px}
 #lehrerstart .ls-kl-chip{appearance:none;min-height:44px;min-width:44px;padding:6px 14px;border:2px solid #c9d1db;border-radius:999px;background:#fff;color:#1d2430;font:inherit;font-size:16px;font-weight:700;font-synthesis:none;cursor:pointer;line-height:1.1;display:inline-flex;align-items:center;gap:6px}
 #lehrerstart .ls-kl-chip:hover{border-color:var(--accent)}
@@ -1879,7 +1880,7 @@ body.bm-kompakt .buchung-kopf .kpnaben{min-height:36px;padding:2px 4px;font-size
 body.bm-kompakt .bm-neben-satz .bm-actions .btn, body.bm-kompakt .bm-unten .bm-actions .btn{min-height:44px;}
 body.bm-kompakt .bm-oben .bm-belegflaeche{max-width:none;padding:4px;}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026120910">
+<link rel="stylesheet" href="bf.css?v=2026121506">
 </head>
 <body class="beamer ls-hub bm-am-start">
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -1909,11 +1910,11 @@ body.bm-kompakt .bm-oben .bm-belegflaeche{max-width:none;padding:4px;}
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="kpview" id="kpview" hidden role="dialog" aria-modal="true" aria-labelledby="kptitel"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026120910"></script>
-<script src="bf.js?v=2026120910"></script>
-<script src="startlektion.js?v=2026120910"></script>
-<script src="lizenz-test.js?v=2026120910"></script>
-<script src="klassenwahl.js?v=2026120910"></script>
+<script src="konfig.js?v=2026121506"></script>
+<script src="bf.js?v=2026121506"></script>
+<script src="startlektion.js?v=2026121506"></script>
+<script src="lizenz-test.js?v=2026121506"></script>
+<script src="klassenwahl.js?v=2026121506"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -6266,7 +6267,7 @@ function lsHubHtml() {
       <button type="button" class="btn" id="ls-kl-abbrechen">Abbrechen</button>
       <span class="ls-kl-info">Bitte keine Namen von Schülerinnen und Schülern.</span></form>` : "";
   return `<section class="ls-klassen" id="ls-klassen" aria-label="Deine Klassen">
-    <div class="ls-kl-leiste" role="group" aria-label="Klasse wählen"><span class="ls-kl-titel">Klasse:</span>${chips}${plus}${leer}${vollTxt}</div>
+    <div class="ls-kl-leiste" role="group" aria-label="Klasse wählen"><span class="ls-kl-titel">Klasse:</span>${chips}${plus}${leer}${vollTxt}<a class="ls-lizenz-link" id="ls-lizenz-link" href="lehrkraft.html">Lizenz und Abmelden</a></div>
     ${form}${msg}</section>`;
 }
 function lsHubNeu(fokusSel) {
