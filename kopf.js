@@ -1,6 +1,6 @@
 /* =====================================================================
    Kopfleiste rechts oben (Schüler- und Lehreransicht)
-   - ganz rechts immer „Beenden“: Schüler → Schüler-Start, Lehrkraft → Kachelübersicht.
+   - ganz rechts „Beenden“: Schüler → Schüler-Start, Lehrkraft → Kachelübersicht. Auf der Startansicht selbst kein „Beenden“ (window.btAmStart).
      Eine laufende Stunde und der Klassenbeitritt bleiben bestehen (die Seite stellt dafür window.btBeenden bereit).
    - links daneben „Vollbild“ (nicht am Handy und nur, wenn der Browser Vollbild kann)
    - Barrierefreiheit und Zoom stehen links davon.
@@ -23,7 +23,7 @@
     '.kb-knopf:focus-visible{outline:3px solid #1f6f6a;outline-offset:2px}' +
     '.kb-knopf svg{display:block;width:18px;height:18px;flex:0 0 auto}' +
     '.kb-voll .vb-aus{display:none}.kb-voll.vb-an .vb-ein{display:none}.kb-voll.vb-an .vb-aus{display:block}' +
-    '.kb-ende{border-color:#b9c3ce}' +
+    '.kb-ende{border-color:#b9c3ce}.kb-knopf[hidden]{display:none!important}' +
     '#bmchrome>#kb-gruppe{margin-left:8px;order:99!important}' +
     '@media (max-width:760px){#bmchrome>#kb-gruppe{order:3!important;margin-left:0}body.kb-an #bmchrome>#bmzklapp{order:3!important;margin-left:auto}}' +
     '#bmchrome .kb-knopf{background:#3a4760;color:#fff;border-color:#55637d;min-height:36px}' +
@@ -82,6 +82,10 @@
     else if (g.parentNode !== z || z.lastElementChild !== g) z.appendChild(g);
     var bf = z.querySelector(":scope > .bf-knopf");
     if (bf && z.classList.contains("ls-kopf") && bf.previousElementSibling !== g) z.insertBefore(bf, g.nextSibling);
+    /* Auf einer reinen Startansicht beendet „Beenden“ nichts: dort ausblenden (die Seite meldet das über window.btAmStart). Vollbild bleibt. */
+    var b = d.getElementById("kb-beenden"), amStart = false;
+    try { amStart = typeof window.btAmStart === "function" && !!window.btAmStart(); } catch (e) { }
+    if (b && b.hidden !== amStart) b.hidden = amStart;
     d.body.classList.add("kb-an");
     var an = imVollbild(), v = d.getElementById("kb-vollbild");
     if (v) { v.classList.toggle("vb-an", an); var t = an ? "Vollbild beenden" : "Vollbild"; v.setAttribute("aria-pressed", an ? "true" : "false"); v.title = t; v.setAttribute("aria-label", t); var tx = v.querySelector(".kb-txt"); if (tx && tx.textContent !== t) tx.textContent = t; }

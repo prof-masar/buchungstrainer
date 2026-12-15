@@ -1040,7 +1040,7 @@ html.bf-ruhig #app .sd-stn.sd-neu .sd-dot{animation:none}
 <div class="vidmodal" id="vidmodal"></div>
 <script src="konfig.js?v=2026121521"></script>
 <script src="bf.js?v=2026121521"></script>
-<script src="kopf.js?v=2026121521"></script>
+<script src="kopf.js?v=2026121522"></script>
 <script src="tastatur.js?v=2026121521"></script>
 <script src="bema-gen.js?v=2026121521"></script>
 <script src="startlektion.js?v=2026121521"></script>
@@ -2803,6 +2803,8 @@ function btBeenden() {
   if (!(app() && app().classList.contains("qs-start")) || $("#auswertung")) { S.cur = null; renderStart({ oben: true }); return; }
   window.scrollTo(0, 0);
 }
+/* Startansicht (Klassencode, Rang, Lernweg): kopf.js blendet dort „Beenden“ aus */
+function btAmStart() { return !!(app() && app().classList.contains("qs-start") && !$("#aufgabe") && !$("#auswertung")); }
 /* Esc ohne offenes Fenster: einen Schritt zurück (am Start passiert nichts) */
 function btEscZurueck() {
   const amStart = app() && app().classList.contains("qs-start") && !$("#aufgabe") && !$("#auswertung");

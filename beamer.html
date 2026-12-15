@@ -2012,7 +2012,7 @@ body.bm-kompakt .bm-oben .bm-belegflaeche{max-width:none;padding:4px;}
 <div class="vidmodal" id="vidmodal"></div>
 <script src="konfig.js?v=2026121521"></script>
 <script src="bf.js?v=2026121521"></script>
-<script src="kopf.js?v=2026121521"></script>
+<script src="kopf.js?v=2026121522"></script>
 <script src="tastatur.js?v=2026121521"></script>
 <script src="startlektion.js?v=2026121521"></script>
 <script src="lizenz-test.js?v=2026121521"></script>
@@ -4522,6 +4522,8 @@ window.btBeenden = function () {
   bmGeheZurStartansicht();
 };
 window.btEscZurueck = function () { if (!bmAmStart()) window.btBeenden(); };
+/* Kachelübersicht: „Beenden“ täte dort nichts, kopf.js blendet ihn aus. Eine offene Stunde beendet man weiter im Band „Läuft gerade“. */
+window.btAmStart = function () { return bmAmStart(); };
 function bmSetzeZoombar(an, merken) {
   document.body.classList.toggle("bmz-offen", !!an);
   const btn = document.getElementById("bmzklapp");
