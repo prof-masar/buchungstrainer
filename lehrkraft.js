@@ -110,7 +110,10 @@
     const r = await post("/api/refresh.php", { token: ls.get(K_TOK), geraet: geraet() });   // frisches Token (gilt 1 Woche offline)
     if (r.ok) ls.set(K_TOK, r.token);
     else if (r.fehler !== "nicht_verfuegbar") { abmeldenLokal(grund(r)); zeichnen(); return; }
-    await lehrer("uebersicht");
+    const ok = await lehrer("uebersicht");
+    // Schon angemeldet und ganz normal geöffnet (z. B. Link aus der Mail): gleich zur Lehreransicht.
+    // Auf der Lizenzseite bleibt nur, wer mit ?lizenz=1 kommt (Link „Lizenz und Abmelden“) oder aus dem Beamer mit ?zurueck=… eine Klasse anlegen will.
+    if (ok && !LIZENZ_BLEIBEN && !ZURUECK) { location.replace("beamer.html"); return; }
     zeichnen();
   }
   async function anmelden(eingabe) {
@@ -123,7 +126,7 @@
     ls.set(K_TOK, j.token); meldung = null; schulSchluessel = null;
     const ok = await lehrer("uebersicht"); zeichnen();
     // Direkt nach der Eingabe weiter zur Lehreransicht (Beamer). Wer die Seite später öffnet (laden), bleibt hier: keine Schleife.
-    if (ok) location.assign("beamer.html" + (ZURUECK ? "?lsmodus=" + ZURUECK : ""));
+    if (ok && !ZURUECK) location.assign("beamer.html");
   }
   function fokus(id) { const h = document.getElementById(id); if (h) { h.tabIndex = -1; h.focus(); } }
   // Schullizenz: eigenen Zugang mit dem Schulschlüssel anlegen. Der persönliche Code wird nur jetzt angezeigt.
@@ -166,6 +169,7 @@
   }
   // Aus beamer.html („Klasse anlegen“ ohne Anmeldung): nach dem Anlegen zurück in den gewählten Modus
   const ZURUECK = (() => { try { const m = new URLSearchParams(location.search).get("zurueck"); return ({ live: "Gemeinsam üben", tempo: "Im eigenen Tempo üben", lzk: "Lernzielkontrolle" })[m] ? m : ""; } catch (e) { return ""; } })();
+  const LIZENZ_BLEIBEN = (() => { try { return new URLSearchParams(location.search).get("lizenz") === "1"; } catch (e) { return false; } })();
   function zurueckKarte() {
     if (!ZURUECK || !daten) return "";
     const t = ({ live: "Gemeinsam üben", tempo: "Im eigenen Tempo üben", lzk: "Lernzielkontrolle" })[ZURUECK];

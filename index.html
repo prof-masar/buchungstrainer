@@ -1445,7 +1445,7 @@ const LZ = (() => {
       const inKlasse = !!(zustand.kl) || (typeof FG === "object" && FG.stand);
       if (inKlasse) return "";   // in der Klasse: kein Lehrkraft-Link (Schüler sollen in der Klasse bleiben)
       if (zustand.rol === "lehrer") return `<div class="card lz lzlehrer" id="lz">${meldung && meldung.art === "ok" ? "" : m}<p class="lzmsg ok" id="lzstatus">${escH(TEXT.lehrkraft(datumAT(zustand.bis)))}</p>
-        <div class="lzlinks"><a class="linkbtn" id="lzseite" href="lehrkraft.html">Lizenzseite: Klassen und Plätze</a><button type="button" class="linkbtn" id="lzneu">Anderen Schlüssel eingeben</button><button type="button" class="linkbtn" id="lzab">Abmelden</button></div></div>`;
+        <div class="lzlinks"><a class="linkbtn" id="lzseite" href="lehrkraft.html?lizenz=1">Lizenzseite: Klassen und Plätze</a><button type="button" class="linkbtn" id="lzneu">Anderen Schlüssel eingeben</button><button type="button" class="linkbtn" id="lzab">Abmelden</button></div></div>`;
       const okMeldung = meldung && meldung.art === "ok";
       return `<div class="card lz" id="lz">${okMeldung ? m : ""}<p class="lzmsg ok" id="lzstatus">${okMeldung ? "" : escH(statusText())}</p>
         <div class="lzlinks"><button type="button" class="linkbtn" id="lzneu">Anderen Schlüssel eingeben</button>${istDemo() ? "" : `<button type="button" class="linkbtn" id="lzab">Abmelden</button>`}</div></div>`;
@@ -1455,7 +1455,7 @@ const LZ = (() => {
       <div class="lzrow"><input id="lzcode" name="schluessel" placeholder="BT-XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30">
       <button class="btn primary" id="lzok" type="submit">Freischalten</button></div>
       ${m}<p class="small muted lzinfo">${C.pflicht ? "Den Schlüssel bekommst du von deiner Lehrkraft." : "Schülerinnen und Schüler brauchen keinen Schlüssel: Sie geben oben den Klassencode ein."}</p></form>
-      <p class="small lzinfo"><a href="lehrkraft.html" id="lzseite">Zur Lizenzseite für Lehrkräfte</a></p></details>`;
+      <p class="small lzinfo"><a href="lehrkraft.html?lizenz=1" id="lzseite">Zur Lizenzseite für Lehrkräfte</a></p></details>`;
   }
   let offenLK = false;   // eingeklapptes Schlüsselfeld bleibt nach „Anderen Schlüssel eingeben“ offen
   function neuZeichnen() {

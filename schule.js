@@ -69,11 +69,11 @@
   function zeichnen() {
     const banner = T ? T.bannerHtml("schule") : "";
     const m = meldung ? `<p class="msg ${meldung.art}" id="msg" role="status">${esc(meldung.text)}</p>` : `<p class="msg" id="msg" role="status"></p>`;
-    const fuss = `<footer class="foot"><a href="lehrkraft.html">Lizenzseite für Lehrkräfte</a> · <a href="index.html">Zum Buchungstrainer</a> · Keine Anmeldung, keine Namen, keine Werbe- oder Analyse-Tracker.</footer>`;
+    const fuss = `<footer class="foot"><a href="lehrkraft.html?lizenz=1">Lizenzseite für Lehrkräfte</a> · <a href="index.html">Zum Buchungstrainer</a> · Keine Anmeldung, keine Namen, keine Werbe- oder Analyse-Tracker.</footer>`;
     if (verfuegbar === false) {
       app.innerHTML = banner + `<section class="card" aria-labelledby="nv"><h2 id="nv">Noch nicht verfügbar</h2>
         <p>Die Schul-Übersicht braucht ein Update des Lizenzservers, das noch nicht eingespielt ist. Bis dahin verwaltet jede Lehrkraft ihre Klassen und Plätze auf der Lizenzseite für Lehrkräfte.</p>
-        <div class="knoepfe"><a class="linkbtn" href="lehrkraft.html">Zur Lizenzseite für Lehrkräfte</a></div></section>` + fuss;
+        <div class="knoepfe"><a class="linkbtn" href="lehrkraft.html?lizenz=1">Zur Lizenzseite für Lehrkräfte</a></div></section>` + fuss;
       return;
     }
     if (!daten) {
