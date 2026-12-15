@@ -30,6 +30,8 @@
     '#bmchrome .kb-knopf:hover{background:#4b5a78}' +
     '.ls-kopf>.kb-gruppe{float:right;margin:0 0 6px 6px}' +
     '@media (max-width:520px){.kb-knopf{min-height:36px;padding:3px 9px;font-size:14px}.kb-voll{display:none}}' +
+    /* Handy in der Aufgabe: Titel kleiner, damit er neben Barrierefreiheit und Beenden nicht mitten im Wort umbricht */
+    '@media (max-width:520px){body.kb-an:not(.qs-start-sicht) header.top h1{font-size:1.15rem;line-height:1.2;overflow-wrap:normal;word-break:normal;hyphens:manual}body.kb-an header.top .top-titel{min-width:0;flex:1 1 auto}}' +
     'html.bf-kontrast .kb-knopf{color:#000;border-color:#000;background:#fff}' +
     'html.bf-kontrast #bmchrome .kb-knopf{color:#fff;border-color:#fff;background:#1f2a3a}' +
     /* der bisherige „Beenden“ links in der Aufgabenleiste und „Start“ in der Beamer-Leiste: jetzt rechts oben */
