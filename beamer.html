@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
-<!-- cache-buster ?v=2026121512 -->
+<!-- cache-buster ?v=2026121513 -->
 <title>Buchungstrainer · Präsentationsansicht</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f73'/%3E%3Cpath d='M18 22h28M18 32h20M18 42h24' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -1160,6 +1160,40 @@ body.lk-tabelle-offen #bmchrome-mitte .bm-navbox{display:none !important}
 #lkov .lk-detail h3{margin:0 0 8px}
 #lkov .lk-dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 #lkov .lk-faelle-wahl{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+/* Im eigenen Tempo: ruhiger Aufbau, Belege als Vorschau-Kacheln (nur diese Ansicht) */
+#lkov .lk-tempo-neu{grid-template-columns:300px minmax(0,1fr);gap:18px;padding:18px 22px 28px;max-width:1280px;margin:0 auto;box-sizing:border-box}
+#lkov .lk-tempo-neu .lk-karte{border-radius:18px;border-color:#e1e6ed;box-shadow:0 1px 2px rgba(31,78,121,.05),0 6px 18px rgba(31,78,121,.05)}
+#lkov .lk-tempo-neu .lk-spalte{display:flex;flex-direction:column;gap:14px;min-width:0}
+#lkov .lk-tempo-neu #lkklassenkarte{background:linear-gradient(180deg,#f4f8fc 0,#fff 60%);text-align:center}
+#lkov .lk-tempo-neu #lkklassenkarte .lk-klein{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#6b7686}
+#lkov .lk-tempo-neu #lkklassenkarte #lkklassehinweis{text-transform:none;letter-spacing:0;font-size:14px}
+#lkov .lk-tempo-neu #lkklassenkarte .lk-code.lk-klassenname{font-size:28px;font-weight:800;margin:2px 0 14px}
+#lkov .lk-tempo-neu #lkklassenkarte #lkklassecode{font-size:34px;letter-spacing:.08em;margin:2px 0 6px}
+#lkov .lk-tempo-neu #lkklassenkarte .lk-qr{width:180px;height:180px;padding:8px;background:#fff;border:1px solid #e1e6ed;border-radius:14px;box-sizing:content-box;margin:8px auto 10px}
+#lkov .lk-tempo-neu .lk-tempo-info{margin:0;padding:12px 14px;background:#f6f8fb;border-radius:14px;line-height:1.45}
+#lkov .lk-belege-kopf{display:flex;align-items:baseline;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;margin:0 0 12px}
+#lkov .lk-belege-kopf h3,#lkov .lk-zahlen-kopf{margin:0;font-size:20px;font-weight:800;color:#1d2430}
+#lkov .lk-belege-kopf .lk-klein{margin:0}
+#lkov .lk-zahlen-kopf{font-size:18px;margin:0 0 10px}
+#lkov .lk-kacheln{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+#lkov .lk-kachel{display:flex;flex-direction:column;gap:8px;padding:8px 8px 10px;border:1px solid #dfe4ea;border-radius:14px;background:#fff;cursor:pointer;text-align:center;font:inherit;color:#1d2430;transition:box-shadow .15s,border-color .15s,transform .15s;-webkit-tap-highlight-color:transparent;min-width:0;box-sizing:border-box}
+#lkov .lk-kachel:hover{border-color:#1F4E79;box-shadow:0 4px 14px rgba(31,78,121,.16)}
+#lkov .lk-kachel:active{transform:scale(.98)}
+#lkov .lk-kachel:focus-visible{outline:3px solid #1F4E79;outline-offset:2px}
+#lkov .lk-kachel-bild{display:block;position:relative;height:190px;overflow:hidden;border-radius:9px;background:#eef1f5;pointer-events:none;user-select:none;-webkit-user-select:none}
+#lkov .lk-kachel-bild .scaler{display:block;position:absolute;left:0;top:0;transform-origin:0 0;width:max-content}
+#lkov .lk-kachel-bild .bl{box-shadow:0 1px 3px rgba(0,0,0,.18)}
+#lkov .lk-kachel-text{display:block;height:190px;overflow:hidden;border-radius:9px;background:#f3f6fa;padding:10px 11px;text-align:left;font-size:13px;line-height:1.4;color:#33404f;position:relative;pointer-events:none;box-sizing:border-box}
+#lkov .lk-kachel-text::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:linear-gradient(rgba(243,246,250,0),#f3f6fa)}
+#lkov .lk-kachel-nr{display:inline-block;font-size:12px;font-weight:700;color:#5d6778;margin-right:6px}
+#lkov .lk-kachel-name{font-size:16px;font-weight:800;color:#1F4E79;letter-spacing:.02em;overflow-wrap:anywhere}
+#lkov .lk-kachel-zu{display:block;font-size:12px;color:#5d6778;margin-top:-4px}
+@media (max-width:899px){
+  #lkov .lk-tempo-neu{grid-template-columns:minmax(0,1fr);padding:12px 12px 24px;gap:12px;max-width:none}
+  #lkov .lk-tempo-neu #lkklassenkarte .lk-qr{width:150px;height:150px}
+  #lkov .lk-kacheln{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #lkov .lk-kachel-bild,#lkov .lk-kachel-text{height:170px}
+}
 #lkov td.lzk-richtig{color:#1f7a45;font-weight:700}
 #lkov td.lzk-falsch{color:#a33a2b;font-weight:700}
 #lkov td.lzk-offen{color:#5d6778}
@@ -1469,10 +1503,47 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 #lehrerstart .ls-ka-einheit{grid-column:span 2;cursor:default}
 #lehrerstart .ls-ka-einh-liste{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
 #lehrerstart .ls-ka-einh-liste .btn{min-height:44px}
-#lehrerstart .ls-ka-hue{background:#f3f0fa}
-#lehrerstart .ls-ka-fort{background:#eef7f0}
-#lehrerstart .ls-ka-frei{background:#fff8ec}
-#lehrerstart .ls-ka-solo{background:#fff}
+/* Klassenansicht: Kacheln nach Art gruppiert, sehr helle Töne mit farbigem linken Rand, Linien-Symbole */
+#lehrerstart .ls-ka-modi.ls-ka-gruppen{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 16px;margin:10px 0 16px}
+#lehrerstart .ls-ka-gr{min-width:0;display:flex;flex-direction:column;gap:7px}
+#lehrerstart .ls-ka-gr.ls-gr-n1{grid-column:span 2}
+#lehrerstart .ls-ka-gr.ls-gr-n2{grid-column:span 4}
+#lehrerstart .ls-ka-gr.ls-gr-n3{grid-column:span 6}
+#lehrerstart .ls-ka-gr-titel{margin:0 0 0 4px;font-size:14px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#5d6778;display:flex;align-items:center;gap:8px}
+#lehrerstart .ls-ka-gr-titel::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--gr-rand)}
+#lehrerstart .ls-ka-gr-kacheln{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;flex:1 1 auto}
+#lehrerstart .ls-gr-n2 .ls-ka-gr-kacheln{grid-template-columns:repeat(2,minmax(0,1fr))}
+#lehrerstart .ls-gr-n3 .ls-ka-gr-kacheln{grid-template-columns:repeat(3,minmax(0,1fr))}
+#lehrerstart .ls-gr-unterricht{--gr-bg:#eef5fb;--gr-rand:#8dbbe3;--gr-sym:#245f94;--gr-ico:#dcebf8}
+#lehrerstart .ls-gr-zuhause{--gr-bg:#fffbea;--gr-rand:#e7cb62;--gr-sym:#8a6a00;--gr-ico:#fbf0c4}
+#lehrerstart .ls-gr-pruefen{--gr-bg:#eff8f2;--gr-rand:#86c79f;--gr-sym:#216b43;--gr-ico:#d9eee1}
+#lehrerstart .ls-gr-verwalten{--gr-bg:#f3f5f7;--gr-rand:#b3bcc8;--gr-sym:#455264;--gr-ico:#e3e7ec}
+#lehrerstart .ls-ka-gr .ls-karte.ls-ka-k{flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;text-align:left;background:var(--gr-bg);border:1px solid rgba(31,46,64,.07);border-left:6px solid var(--gr-rand);border-radius:16px;padding:14px 16px;box-shadow:none;height:auto;min-height:0}
+#lehrerstart .ls-ka-gr .ls-karte.ls-ka-k:hover,#lehrerstart .ls-ka-gr .ls-karte.ls-ka-k:focus-visible{border-color:var(--gr-rand);box-shadow:0 6px 18px rgba(31,46,64,.12)}
+#lehrerstart .ls-ka-gr .ls-karte.ls-ka-k:focus-visible{outline:3px solid #1F4E79;outline-offset:2px}
+#lehrerstart .ls-ka-ico{flex:0 0 auto;width:56px;height:56px;border-radius:50%;background:var(--gr-ico);color:var(--gr-sym);display:flex;align-items:center;justify-content:center}
+#lehrerstart .ls-ka-sym{width:34px;height:34px;display:block}
+#lehrerstart .ls-ka-txt{display:block;min-width:0;flex:1 1 auto}
+#lehrerstart .ls-ka-txt h2{margin:0 0 3px}
+#lehrerstart .ls-ka-txt .ls-erkl{margin:0}
+#lehrerstart .ls-ka-txt .ls-ka-einh-liste{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#lehrerstart .ls-ka-gr .ls-karte.ls-ka-fort{padding:10px 14px;gap:10px}
+#lehrerstart .ls-ka-gr .ls-ka-fort .ls-ka-ico{width:40px;height:40px}
+#lehrerstart .ls-ka-gr .ls-ka-fort .ls-ka-sym{width:24px;height:24px}
+#bmstage #lehrerstart .ls-ka-gr .ls-ka-fort h2{font-size:19px !important}
+#bmstage #lehrerstart .ls-ka-gr .ls-ka-fort .ls-erkl{font-size:14px !important;line-height:1.3}
+@media (max-width:1100px){
+  #lehrerstart .ls-ka-modi.ls-ka-gruppen{grid-template-columns:1fr 1fr}
+  #lehrerstart .ls-ka-gr.ls-gr-n1{grid-column:span 1}
+  #lehrerstart .ls-ka-gr.ls-gr-n2,#lehrerstart .ls-ka-gr.ls-gr-n3{grid-column:span 2}
+}
+@media (max-width:500px){
+  #lehrerstart .ls-ka-modi.ls-ka-gruppen{grid-template-columns:1fr;gap:14px}
+  #lehrerstart .ls-ka-gr.ls-gr-n1,#lehrerstart .ls-ka-gr.ls-gr-n2,#lehrerstart .ls-ka-gr.ls-gr-n3{grid-column:span 1}
+  #lehrerstart .ls-ka-gr .ls-ka-gr-kacheln{grid-template-columns:minmax(0,1fr)}
+  #lehrerstart .ls-ka-ico{width:48px;height:48px}
+  #lehrerstart .ls-ka-sym{width:30px;height:30px}
+}
 #lehrerstart .ls-ka-leer{background:#fff;border:2px dashed #1F4E79;border-radius:18px;padding:18px 24px;margin:12px 0}
 #lehrerstart .ls-ka-leer h2{margin:0 0 6px;font-size:28px}
 #lehrerstart .ls-ka-leer p{margin:0 0 12px;font-size:18px;color:#3d4757}
@@ -1609,9 +1680,6 @@ body.ls-hub #lehrerstart.leb-schirm{overflow:auto}
 #lehrerstart .ls-modi{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
 #lehrerstart .ls-karte.ls-modus{align-items:flex-start;justify-content:flex-start;text-align:left;padding:16px 14px 14px}
 #lehrerstart .ls-karte.ls-modus h2{font-size:24px;line-height:1.2}
-#lehrerstart .ls-karte.ls-gemein{background:#eef5f8}
-#lehrerstart .ls-karte.ls-tempo{background:#fff6dc}
-#lehrerstart .ls-karte.ls-lzk{background:#e8f5ee}
 #lehrerstart .ls-lzk-wahl{padding:10px 28px 18px;box-sizing:border-box;height:100%;overflow:auto}
 #bmstage main.wrap:has(.ls-lzk-wahl),#bmstage #app:has(.ls-lzk-wahl){height:100%;overflow:auto}
 #lehrerstart .ls-lzk-wahl h1{margin:0 0 6px;font-size:30px}
@@ -1880,7 +1948,7 @@ body.bm-kompakt .buchung-kopf .kpnaben{min-height:36px;padding:2px 4px;font-size
 body.bm-kompakt .bm-neben-satz .bm-actions .btn, body.bm-kompakt .bm-unten .bm-actions .btn{min-height:44px;}
 body.bm-kompakt .bm-oben .bm-belegflaeche{max-width:none;padding:4px;}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026121512">
+<link rel="stylesheet" href="bf.css?v=2026121513">
 </head>
 <body class="beamer ls-hub bm-am-start">
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -1910,11 +1978,11 @@ body.bm-kompakt .bm-oben .bm-belegflaeche{max-width:none;padding:4px;}
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="kpview" id="kpview" hidden role="dialog" aria-modal="true" aria-labelledby="kptitel"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026121512"></script>
-<script src="bf.js?v=2026121512"></script>
-<script src="startlektion.js?v=2026121512"></script>
-<script src="lizenz-test.js?v=2026121512"></script>
-<script src="klassenwahl.js?v=2026121512"></script>
+<script src="konfig.js?v=2026121513"></script>
+<script src="bf.js?v=2026121513"></script>
+<script src="startlektion.js?v=2026121513"></script>
+<script src="lizenz-test.js?v=2026121513"></script>
+<script src="klassenwahl.js?v=2026121513"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -6380,47 +6448,54 @@ function lsKaCodeHtml(k) {
       <p><button type="button" class="ls-code-neu-klein" id="ls-ka-code-neu">Code neu erzeugen</button></p></div>
       ${qr ? `<img class="ls-ka-qr" id="ls-ka-qr" alt="QR-Code zum Einsteigen in die Klasse ${esc(k.name)}" src="${qr}">` : ""}</section>`;
 }
+/* Schalter für die Startseite der Klasse: Einheit (mit „+ Einheit bauen“) und „Gemeinsam üben“ sind in dieser Version ausgeblendet, der Code dahinter ist unverändert da.
+   Zum Wiedereinschalten einfach auf true setzen. */
+const LS_MODI_SICHTBAR = { einheit: false, gemeinsam: false };
+/* Schlichte Linien-Symbole (inline, 48 × 48, ohne externe Quellen) für die Kacheln der Klassenansicht */
+function lsKaSym(name) {
+  const pfade = {
+    solo: '<rect x="7" y="9" width="34" height="22" rx="3"/><path d="M24 31v7M16 38h16"/><path d="M21 15.5l8 4.5-8 4.5z"/>',
+    tempo: '<circle cx="24" cy="27" r="14"/><path d="M24 27l6-7M20 7h8M24 7v6"/>',
+    hue: '<path d="M7 23L24 8l17 15"/><path d="M12 20v20h24V20"/><path d="M20 40V29h8v11"/>',
+    lzk: '<rect x="10" y="8" width="28" height="33" rx="3"/><path d="M18 8V6h12v2"/><path d="M16 21l3 3 5-6M16 33l3 3 5-6M28 22h6M28 34h6"/>',
+    frei: '<rect x="10" y="22" width="28" height="19" rx="3"/><path d="M16 22v-6a8 8 0 0 1 15.5-2.8"/><path d="M24 29v6"/>',
+    fort: '<path d="M8 41h32"/><rect x="11" y="27" width="6" height="14" rx="1"/><rect x="21" y="19" width="6" height="22" rx="1"/><rect x="31" y="9" width="6" height="32" rx="1"/>',
+    gemein: '<circle cx="17" cy="17" r="5"/><circle cx="32" cy="19" r="4"/><path d="M7 38c0-6 4-10 10-10s10 4 10 10M29 29c5-1 11 2 11 9"/>',
+    einheit: '<rect x="8" y="9" width="32" height="8" rx="2"/><rect x="8" y="20" width="32" height="8" rx="2"/><rect x="8" y="31" width="32" height="8" rx="2"/>'
+  };
+  return `<svg class="ls-ka-sym" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${pfade[name] || ""}</svg>`;
+}
 function lsKaModiHtml(k) {
   const l = LS_EINH.liste(k.id);
   const einh = l.map(e => `<button type="button" class="ls-kl-chip ls-einh-chip" data-hub-einheit="${esc(e.id)}" title="${esc(e.themen.map(lebTitel).join(", "))}">${esc(e.name || "Einheit")}<small>${e.themen.length} ${e.themen.length === 1 ? "Thema" : "Themen"}</small></button>`).join("");
-  return `<div class="ls-modi-start ls-ka-modi" id="ls-modi" role="group" aria-label="Modi für die Klasse ${esc(k.name)}">
-      <div class="ls-karte ls-modus ls-ka-einheit" id="ls-kl-einh" role="group" aria-labelledby="ls-ka-einh-h">
-        <h2 id="ls-ka-einh-h">Einheit</h2>
+  const kachel = (id, name, titel, text, extra) => `<button type="button" class="ls-karte ls-modus ls-ka-k ${name === "tempo" ? "ls-tempo" : (name === "lzk" ? "ls-lzk" : "ls-ka-" + name)}" id="${id}">
+        <span class="ls-ka-ico">${lsKaSym(name)}</span>
+        <span class="ls-ka-txt"><h2>${titel}</h2><p class="ls-erkl"${extra || ""}>${text}</p></span>
+      </button>`;
+  const karte = {
+    einheit: `<div class="ls-karte ls-modus ls-ka-k ls-ka-einheit" id="ls-kl-einh" role="group" aria-labelledby="ls-ka-einh-h">
+        <span class="ls-ka-ico">${lsKaSym("einheit")}</span>
+        <span class="ls-ka-txt"><h2 id="ls-ka-einh-h">Einheit</h2>
         <p class="ls-erkl">Drei Stufen je Thema: Lehrvideo, gemeinsamer Beleg, eigenes Tempo.</p>
-        <div class="ls-ka-einh-liste">${einh}<button type="button" class="btn${l.length ? "" : " primary"}" id="ls-einh-neu">+ Einheit bauen</button></div>
-      </div>
-      <button type="button" class="ls-karte ls-modus ls-gemein" id="ls-gemein">
-        <span id="ls-modus-gemein" hidden></span>
-        <h2>Gemeinsam üben</h2>
-        <p class="ls-erkl">Ein Beleg für alle, am Beamer und auf den Schülergeräten.</p>
-      </button>
-      <button type="button" class="ls-karte ls-modus ls-tempo" id="ls-tempo">
-        <span id="ls-modus-tempo" hidden></span>
-        <h2>Im eigenen Tempo üben</h2>
-        <p class="ls-erkl">Du gibst Themen vor, jede(r) arbeitet im eigenen Tempo.</p>
-      </button>
-      <button type="button" class="ls-karte ls-modus ls-lzk" id="ls-lzk">
-        <span id="ls-modus-lzk" hidden></span>
-        <h2>Lernzielkontrolle</h2>
-        <p class="ls-erkl">Belege mit Sternen, ohne Musterlösung.</p>
-      </button>
-      <button type="button" class="ls-karte ls-modus ls-ka-hue" id="ls-ka-hue">
-        <h2>Hausübung</h2>
-        <p class="ls-erkl">Der Klasse geben und die Rückmeldung der Klasse ansehen: Prozent und Durchschnitt, ab 5 Abgaben. Mehrere Hausübungen, Abschließen und frühere Hausübungen.</p>
-      </button>
-      <button type="button" class="ls-karte ls-modus ls-ka-fort" id="ls-ka-fort">
-        <h2>Fortschritt</h2>
-        <p class="ls-erkl">Wie viele Geräte üben und wie viele Sterne, gelöste Belege und % richtig es im Schnitt sind, nur als Summen der Klasse ab 5 Geräten.</p>
-      </button>
-      <button type="button" class="ls-karte ls-modus ls-ka-frei" id="ls-kl-freigeben">
-        <h2>Themen freigeben</h2>
-        <p class="ls-erkl" id="ls-kl-frei-text">${esc(lsFreigabeText(k))}</p>
-      </button>
-      <button type="button" class="ls-karte ls-modus ls-ka-solo" id="ls-quick">
-        <span id="ls-modus-solo" hidden></span>
-        <h2>Lehrgerät solo</h2>
-        <p class="ls-erkl">Nur am Beamer, ohne Schülergeräte.</p>
-      </button>
+        <span class="ls-ka-einh-liste">${einh}<button type="button" class="btn${l.length ? "" : " primary"}" id="ls-einh-neu">+ Einheit bauen</button></span></span>
+      </div>`,
+    gemein: kachel("ls-gemein", "gemein", "Gemeinsam üben", "Ein Beleg für alle, am Beamer und auf den Schülergeräten.").replace("ls-ka-gemein", "ls-gemein"),
+    solo: kachel("ls-quick", "solo", "Lehrgerät solo", "Nur am Beamer, ohne Schülergeräte."),
+    tempo: kachel("ls-tempo", "tempo", "Im eigenen Tempo üben", "Du gibst Themen vor, jede(r) arbeitet im eigenen Tempo."),
+    hue: kachel("ls-ka-hue", "hue", "Hausübung", "Der Klasse geben und die Rückmeldung der Klasse ansehen: Prozent und Durchschnitt, ab 5 Abgaben. Mehrere Hausübungen, Abschließen und frühere Hausübungen."),
+    lzk: kachel("ls-lzk", "lzk", "Lernzielkontrolle", "Belege mit Sternen, ohne Musterlösung."),
+    frei: kachel("ls-kl-freigeben", "frei", "Themen freigeben", esc(lsFreigabeText(k)), ` id="ls-kl-frei-text"`),
+    fort: kachel("ls-ka-fort", "fort", "Fortschritt", "Wie viele Geräte üben und wie viele Sterne, gelöste Belege und % richtig es im Schnitt sind, nur als Summen der Klasse ab 5 Geräten.")
+  };
+  // Gruppen und Reihenfolge: Im Unterricht (Lehrgerät solo, Im eigenen Tempo), Zu Hause (Hausübung), Prüfen (Lernzielkontrolle), Verwalten (Themen freigeben, Fortschritt – klein, zuletzt)
+  const gruppen = [
+    { cls: "unterricht", titel: "Im Unterricht", n: [LS_MODI_SICHTBAR.einheit && "einheit", "solo", LS_MODI_SICHTBAR.gemeinsam && "gemein", "tempo"].filter(Boolean) },
+    { cls: "zuhause", titel: "Zu Hause", n: ["hue"] },
+    { cls: "pruefen", titel: "Prüfen", n: ["lzk"] },
+    { cls: "verwalten", titel: "Verwalten", n: ["frei", "fort"] }
+  ];
+  return `<div class="ls-modi-start ls-ka-modi ls-ka-gruppen" id="ls-modi" role="group" aria-label="Modi für die Klasse ${esc(k.name)}">
+      ${gruppen.map(g => `<section class="ls-ka-gr ls-gr-${g.cls} ls-gr-n${Math.min(g.n.length, 3)}" aria-label="${g.titel}"><p class="ls-ka-gr-titel">${g.titel}</p><div class="ls-ka-gr-kacheln">${g.n.map(n => karte[n]).join("")}</div></section>`).join("\n      ")}
     </div>`;
 }
 function lsKlassenansichtHtml() {
@@ -6446,6 +6521,7 @@ function lsHubInhaltHtml() { return lsHubHtml() + lsKlassenansichtHtml(); }
 /* Modi der Klassenansicht starten (gleicher Weg wie bisher, Klasse ist die oben gewählte) */
 function lsModiBinden() {
   const geheThemen = modus => {
+    if (modus === "live" && !LS_MODI_SICHTBAR.gemeinsam) return;
     const run = () => {
       S.lehrerModus = modus;
       S.lehrerScreen = "themen";
@@ -6462,7 +6538,7 @@ function lsModiBinden() {
   };
   const $m = id => document.getElementById(id);
   if ($m("ls-quick")) $m("ls-quick").onclick = () => geheThemen("solo");
-  if ($m("ls-gemein")) $m("ls-gemein").onclick = () => geheThemen("live");
+  if ($m("ls-gemein") && LS_MODI_SICHTBAR.gemeinsam) $m("ls-gemein").onclick = () => geheThemen("live");
   if ($m("ls-tempo")) $m("ls-tempo").onclick = () => geheThemen("tempo");
   if ($m("ls-lzk")) $m("ls-lzk").onclick = () => geheThemen("lzk");
   if ($m("ls-ka-fort")) $m("ls-ka-fort").onclick = () => { const k = lsHubKlasse(); if (k) lsFortschrittOeffnen({ id: k.id, name: k.name, hinweis: k.hinweis || "" }); };
@@ -7450,11 +7526,11 @@ function renderKlassenScreen() {
   let modi = "";
   if (liveOk && info) {
     modi = `<div class="ls-modi" id="ls-modi">
-      <button type="button" class="ls-karte ls-modus ls-gemein" id="ls-gemein">
+      ${LS_MODI_SICHTBAR.gemeinsam ? `<button type="button" class="ls-karte ls-modus ls-gemein" id="ls-gemein">
         ${lsSvgGemein()}
         <h2>Gemeinsam üben</h2>
         <p class="ls-erkl">${erklG}</p>
-      </button>
+      </button>` : ""}
       <button type="button" class="ls-karte ls-modus ls-tempo" id="ls-tempo">
         ${lsSvgTempo()}
         <h2>Im eigenen Tempo</h2>
@@ -7513,7 +7589,7 @@ function renderKlassenScreen() {
     else go();
   };
   const g = document.getElementById("ls-gemein");
-  if (g) g.onclick = () => startModus("live");
+  if (g && LS_MODI_SICHTBAR.gemeinsam) g.onclick = () => startModus("live");
   const tp = document.getElementById("ls-tempo");
   if (tp) tp.onclick = () => startModus("tempo");
   const lz = document.getElementById("ls-lzk");
@@ -7529,7 +7605,7 @@ function renderKlassenScreen() {
 window.addEventListener("load", () => {
   let m = "";
   try { const u = new URL(location.href); m = u.searchParams.get("lsmodus") || ""; if (m) { u.searchParams.delete("lsmodus"); history.replaceState({}, "", u.pathname + u.search + u.hash); } } catch (e) { m = ""; }
-  if (!["live", "tempo", "lzk"].includes(m)) return;
+  if (!["live", "tempo", "lzk"].includes(m) || (m === "live" && !LS_MODI_SICHTBAR.gemeinsam)) return;
   setTimeout(() => { if (document.body.classList.contains("ls-hub") && (!S.lehrerScreen || S.lehrerScreen === "hub")) { LS_HUB.t = 0; lsHubLaden(true); } }, 0);
 });
 renderStart = function () {
@@ -12855,7 +12931,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     if (!sitz) {
       o.innerHTML = `<div class="lk-kopf"><h2>Live-Stunde</h2><span class="sp"></span><button type="button" class="lk-b" id="lkzu">Schließen</button></div>
         <div class="lk-setup lk-karte" id="lksetup"><h3 style="margin-top:0">Live-Stunden starten in der Klasse</h3>
-          <p class="lk-klein">Tippe auf der Startseite oben auf deine Klasse und wähle dort „Gemeinsam üben“, „Im eigenen Tempo üben“ oder „Lernzielkontrolle“.</p>
+          <p class="lk-klein">Tippe auf der Startseite oben auf deine Klasse und wähle dort „Im eigenen Tempo üben“ oder „Lernzielkontrolle“.</p>
           <button type="button" class="lk-b prim" id="lkzurstart">Zur Startseite</button>
           <div class="lk-msg" id="lkmsg">${msgHtml()}</div></div>`;
       o.querySelector("#lkzu").onclick = schliessen;
@@ -13149,21 +13225,63 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
       </div>`;
     binden(o);
   }
+  /* Vorschau-Kachel: dieselbe Belegdarstellung wie am Beamer, nur verkleinert (kein extra Bild, keine externen Ressourcen). Ohne Beleg: Anfang der Aufgabe. */
+  function kachelHtml(f, i) {
+    const a = (typeof AUFG === "object" && AUFG[f]) || null;
+    let bild = "";
+    try {
+      if (a && typeof belegHtml === "function" && (a.beleg || a.zusatzbeleg)) {
+        const bel = a.beleg || a.zusatzbeleg;
+        const sym = a.beleg ? ((typeof belegSymbol === "function") ? belegSymbol(a.text) : "") : ((typeof zusatzSymbol === "function") ? zusatzSymbol(a.zusatzbeleg, a.text) : "");
+        bild = `<span class="lk-kachel-bild" aria-hidden="true"><span class="scaler">${belegHtml(bel, sym)}</span></span>`;
+      }
+    } catch (x) { bild = ""; }
+    if (!bild) {
+      const t = String((a && a.text) || "").replace(/\s+/g, " ").trim();
+      bild = `<span class="lk-kachel-text" aria-hidden="true">${e(t.length > 220 ? t.slice(0, 220) : t)}</span>`;
+    }
+    const zwei = a && a.beleg && a.zusatzbeleg ? `<span class="lk-kachel-zu">2 Belege</span>` : "";
+    return `<div class="lk-kachel" role="button" tabindex="0" data-zeige="${e(f)}" aria-label="Beleg ${e(f)} am Beamer zeigen">${bild}<span><span class="lk-kachel-nr">${i + 1}.</span><span class="lk-kachel-name">${e(f)}</span></span>${zwei}</div>`;
+  }
+  function passeKachelnAn(root, versuch) {
+    const o = root || document.getElementById("lkov"); if (!o) return;
+    let offen = false;
+    o.querySelectorAll(".lk-kachel-bild").forEach(fr => {
+      const sc = fr.querySelector(".scaler"); if (!sc) return;
+      const bw = fr.clientWidth, bh = fr.clientHeight; if (!bw || !bh) { offen = true; return; }
+      sc.style.transform = "none";
+      const w = Math.max(1, sc.scrollWidth), h = Math.max(1, sc.scrollHeight);
+      const s = Math.min(1, (bw - 12) / w, (bh - 12) / h);
+      sc.style.transform = `scale(${s})`;
+      sc.style.left = Math.max(0, Math.round((bw - w * s) / 2)) + "px";
+      sc.style.top = Math.max(0, Math.round((bh - h * s) / 2)) + "px";
+    });
+    // Ansicht noch nicht fertig angelegt (z. B. Handy): kurz später noch einmal anpassen
+    if (offen && (versuch || 0) < 8) setTimeout(() => { if (document.body.contains(o)) passeKachelnAn(o, (versuch || 0) + 1); }, 120 * ((versuch || 0) + 1));
+  }
+  let kachelResize = 0;
+  window.addEventListener("resize", () => { clearTimeout(kachelResize); kachelResize = setTimeout(() => { if (!ov().hidden) passeKachelnAn(); }, 120); });
   function renderTempo(o, n) {
     const faelle = (daten && (daten.reihe || daten.faelle)) || plan();
     o.innerHTML = kopf("Im eigenen Tempo", daten ? `${n} dabei` : "verbinde …", { titelZusatz: sitz.titel, keinKopfCode: true, ohneNav: true, endeText: "Einheit beenden", standText: "Einheit beendet" }) + `
-      <div class="lk-tempo" id="lktempo">
-        <div>${klassenKarte()}
-          <p class="lk-klein">Alle beginnen mit demselben ersten Beleg, danach zufällige Reihenfolge auf dem Gerät. Du siehst nur Summen der Klasse, ab 5 Geräten, keine Namen und keinen Stand je Gerät. Am Server wird nichts je Person gespeichert.</p>
+      <div class="lk-tempo lk-tempo-neu" id="lktempo">
+        <div class="lk-spalte">${klassenKarte()}
+          <p class="lk-klein lk-tempo-info">Alle beginnen mit demselben ersten Beleg, danach zufällige Reihenfolge auf dem Gerät. Du siehst nur Summen der Klasse, ab 5 Geräten, keine Namen und keinen Stand je Gerät. Am Server wird nichts je Person gespeichert.</p>
           <div class="lk-msg" id="lkmsg">${msgHtml()}</div>
         </div>
-        <div><div class="lk-karte" id="lkfortschritt">${summenHtml(faelle)}
-            <div class="lk-faelle-wahl" style="margin-top:10px"><span class="lk-klein" style="margin-right:8px">Beleg am Beamer:</span>${faelle.map(f => `<button type="button" class="lk-b" data-zeige="${e(f)}">${e(f)}</button>`).join("") || `<span class="lk-klein">Keine Belege.</span>`}</div>
-          </div>
+        <div class="lk-spalte">
+          <div class="lk-karte" id="lkbelege"><div class="lk-belege-kopf"><h3>Beleg am Beamer</h3><p class="lk-klein">Tippe auf einen Beleg, um ihn groß zu zeigen.</p></div>
+            ${faelle.length ? `<div class="lk-kacheln">${faelle.map(kachelHtml).join("")}</div>` : `<span class="lk-klein">Keine Belege.</span>`}</div>
+          <div class="lk-karte" id="lkfortschritt"><h3 class="lk-zahlen-kopf">Stand der Klasse</h3>${summenHtml(faelle)}</div>
         </div>
       </div>`;
     binden(o);
-    o.querySelectorAll("[data-zeige]").forEach(b => { b.onclick = () => { ansicht = "beamer"; zeigeFall(b.dataset.zeige); }; });
+    o.querySelectorAll("[data-zeige]").forEach(b => {
+      const los = () => { ansicht = "beamer"; zeigeFall(b.dataset.zeige); };
+      b.onclick = los;
+      b.onkeydown = ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); los(); } };
+    });
+    passeKachelnAn(o);
   }
   async function starten(opts) {
     opts = opts || {};
