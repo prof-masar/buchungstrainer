@@ -212,6 +212,7 @@
       ${S ? `<p class="small" id="eigene">Davon in deinen Klassen: ${L.eigene} · Klassen der Schule: ${kAnz} von ${L.max_klassen}</p>` : ""}
       ${voll ? vollText : ""}
       <p class="small muted">Gültig bis ${esc(datumAT(L.gueltig_bis))}${S ? "" : " · Schlüssel …-" + esc(L.hinweis) + (L.schule ? " · " + esc(L.schule) : "")}</p>
+      ${ZURUECK ? "" : '<p><a class="btn primary" id="zum-beamer" href="beamer.html">Weiter zur Lehreransicht (Präsentation am Beamer)</a></p>'}
       <div class="knoepfe"><a class="linkbtn" href="index.html">Zum Buchungstrainer</a>${S ? `<button type="button" class="linkbtn" id="pcodeneu">Neuen persönlichen Code erzeugen</button><a class="linkbtn" href="schule.html">Schul-Übersicht (Administration)</a>` : ""}<button type="button" class="linkbtn" id="abmelden">Abmelden</button><button type="button" class="linkbtn" id="lokalweg" aria-describedby="lokalhinweis">Lokale Daten löschen</button></div>${m}${LOKAL_HINWEIS}</section>
       ${daten.klassen.map(klasseHtml).join("")}
       <section class="card" aria-labelledby="nk"><h2 id="nk">Neue Klasse</h2>
