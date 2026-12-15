@@ -1479,31 +1479,50 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 #lehrerstart .ls-einstieg-text p{margin:0}
 #lehrerstart .ls-einstieg-label{font-size:16px;color:#3d4757;font-weight:600}
 #lehrerstart .ls-einstieg-label b{color:#1d2430;font-weight:800}
-#lehrerstart .ls-einstieg-code{margin:0 0 2px;font-size:42px;line-height:1.05;font-weight:800;letter-spacing:.08em;color:#1F4E79;font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+#lehrerstart .ls-einstieg-code{margin:0 0 2px;font-size:34px;line-height:1.05;font-weight:800;letter-spacing:.08em;color:#1F4E79;font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
 #lehrerstart .ls-einstieg-hilfe{font-size:16px;color:#3d4757}
 #lehrerstart .ls-einstieg-dabei{margin-top:2px;font-size:16px;font-weight:700;color:#1F4E79}
-#lehrerstart .ls-einstieg-qr{flex:0 0 auto;width:120px;height:120px;image-rendering:pixelated;border-radius:8px}
+#lehrerstart .ls-einstieg-qr{flex:0 0 auto;width:88px;height:88px;image-rendering:pixelated;border-radius:8px}
 #lehrerstart .ls-einstieg-kopf .btn{margin-top:6px;min-height:44px}
 @media (max-width:500px){
-  #lehrerstart .ls-einstieg-kopf{flex-direction:column;align-items:flex-start;padding:10px 12px}
-  #lehrerstart .ls-einstieg-code{font-size:32px}
-  #lehrerstart .ls-einstieg-qr{width:120px;height:120px}
+  #lehrerstart .ls-einstieg-kopf{gap:10px 12px;padding:8px 12px}
+  #lehrerstart .ls-einstieg-code{font-size:30px}
+  #lehrerstart .ls-einstieg-qr{width:88px;height:88px}
+}
+/* Klassencode groß für den Beamer: Tippen auf Code oder QR (Hub und Kopfkarte) */
+#lehrerstart [data-code-gross]{cursor:zoom-in}
+#lehrerstart [data-code-gross]:focus-visible{outline:3px solid #1f6feb;outline-offset:3px;border-radius:6px}
+#lehrerstart .ls-gross-hinweis{color:#5d6778}
+#ls-code-gross{position:fixed;inset:0;z-index:9900;background:#fff;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;cursor:pointer;overflow:auto}
+#ls-code-gross .lcg-x{position:fixed;top:12px;right:12px;width:48px;height:48px;border-radius:12px;border:2px solid #9aa7c0;background:#fff;color:#1d2430;font:700 24px/1 system-ui,sans-serif;cursor:pointer}
+#ls-code-gross .lcg-x:focus-visible{outline:3px solid #1f6feb;outline-offset:2px}
+#ls-code-gross .lcg-inhalt{display:flex;flex-direction:column;align-items:center;gap:2vh;text-align:center;max-width:100%}
+#ls-code-gross .lcg-label{margin:0;font-size:clamp(18px,3vw,32px);font-weight:600;color:#3d4757}
+#ls-code-gross .lcg-label b{color:#1d2430;font-weight:800}
+#ls-code-gross .lcg-zeile{display:flex;align-items:center;justify-content:center;gap:5vw}
+#ls-code-gross .lcg-code{margin:0;font-size:9vw;line-height:1.05;font-weight:800;letter-spacing:.08em;white-space:nowrap;color:#1F4E79;font-family:ui-monospace,Menlo,Consolas,monospace}
+#ls-code-gross .lcg-qr{display:block;width:min(60vh,30vw);height:min(60vh,30vw);image-rendering:pixelated}
+#ls-code-gross .lcg-hinweis{margin:0;font-size:clamp(16px,2vw,24px);color:#5d6778}
+@media (orientation:portrait){
+  #ls-code-gross .lcg-zeile{flex-direction:column;gap:3vh}
+  #ls-code-gross .lcg-code{font-size:13.5vw}
+  #ls-code-gross .lcg-qr{width:min(80vw,42vh);height:min(80vw,42vh)}
 }
 /* Klassenansicht (30.11.2026): Klassencode groß und am Beamer gut lesbar, Modi der Klasse darunter */
 #lehrerstart .ls-hub-inhalt{flex:0 0 auto}
-#lehrerstart .ls-ka-code{display:flex;align-items:center;gap:16px 28px;background:#fff;border:2px solid #1F4E79;border-radius:18px;padding:12px 22px;margin:10px 0 4px;box-shadow:0 4px 16px rgba(31,46,64,.08)}
+#lehrerstart .ls-ka-code{display:flex;align-items:center;gap:12px 20px;background:#fff;border:2px solid #1F4E79;border-radius:14px;padding:8px 16px;margin:8px 0 4px;box-shadow:0 4px 16px rgba(31,46,64,.08)}
 #lehrerstart .ls-ka-text{flex:1 1 auto;min-width:0}
 #lehrerstart .ls-ka-text p{margin:0}
-#lehrerstart .ls-ka-label{font-size:20px;color:#3d4757;font-weight:600}
+#lehrerstart .ls-ka-label{font-size:16px;color:#3d4757;font-weight:600}
 #lehrerstart .ls-ka-label b{color:#1d2430;font-weight:800}
-#lehrerstart .ls-ka-text .ls-ka-wert{margin:2px 0 6px;font-size:76px;line-height:1.05;font-weight:800;letter-spacing:.08em;color:#1F4E79;font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+#lehrerstart .ls-ka-text .ls-ka-wert{margin:0 0 2px;font-size:40px;line-height:1.1;font-weight:800;letter-spacing:.08em;color:#1F4E79;font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
 #lehrerstart .ls-ka-text .ls-ka-wert.ls-ka-teil{font-size:40px;color:#5d6778}
-#lehrerstart .ls-ka-hilfe{font-size:18px;color:#3d4757;max-width:62ch;line-height:1.35}
+#lehrerstart .ls-ka-hilfe{font-size:15px;color:#3d4757;max-width:62ch;line-height:1.3}
 #lehrerstart .ls-code-neu-klein{display:inline;margin:2px 0 0;padding:4px 0;border:0;background:none;font:inherit;font-size:14px;font-weight:500;color:#5d6778;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 #lehrerstart .ls-code-neu-klein:focus-visible{outline:3px solid #1f6feb;outline-offset:2px}
-#lehrerstart .ls-ka-text .ls-ka-meta{margin-top:6px;font-size:16px;color:#5d6778}
+#lehrerstart .ls-ka-text .ls-ka-meta{margin-top:2px;font-size:14px;color:#5d6778}
 #lehrerstart .ls-ka-text .btn{margin-top:8px;min-height:44px}
-#lehrerstart .ls-ka-qr{flex:0 0 auto;width:190px;height:190px;image-rendering:pixelated;border-radius:8px}
+#lehrerstart .ls-ka-qr{flex:0 0 auto;width:96px;height:96px;image-rendering:pixelated;border-radius:8px}
 #lehrerstart .ls-ka-modi{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:6px}
 #lehrerstart .ls-ka-modi .ls-karte.ls-modus{min-height:0}
 #lehrerstart .ls-ka-einheit{grid-column:span 2;cursor:default}
@@ -1628,9 +1647,10 @@ body.ls-hub #lehrerstart.leb-schirm{overflow:auto}
   #lehrerstart .ls-ka-modi{grid-template-columns:1fr 1fr}
 }
 @media (max-width:500px){
-  #lehrerstart .ls-ka-code{flex-direction:column;align-items:flex-start;padding:12px 14px}
-  #lehrerstart .ls-ka-text .ls-ka-wert{font-size:42px;letter-spacing:.05em}
-  #lehrerstart .ls-ka-qr{width:150px;height:150px}
+  #lehrerstart .ls-ka-code{gap:10px 12px;padding:8px 12px}
+  #lehrerstart .ls-ka-label{font-size:15px}
+  #lehrerstart .ls-ka-text .ls-ka-wert{font-size:30px;letter-spacing:.05em}
+  #lehrerstart .ls-ka-qr{width:84px;height:84px}
   #lehrerstart .ls-ka-modi{grid-template-columns:1fr}
   #lehrerstart .ls-ka-einheit{grid-column:auto}
 }
@@ -6480,12 +6500,56 @@ function lsEinstiegKopfHtml(k) {
   }
   return `<aside class="ls-einstieg-kopf" id="ls-einstieg" aria-label="Klassencode der Klasse ${esc(k.name)}"><div class="ls-einstieg-text">
       <p class="ls-einstieg-label">Klasse <b>${esc(k.name)}</b></p>
-      <p class="ls-einstieg-code" id="ls-einstieg-code">${esc(code)}</p>
+      <p class="ls-einstieg-code" id="ls-einstieg-code" data-code-gross tabindex="0" role="button" aria-label="Klassencode ${esc(code)} groß zeigen">${esc(code)}</p>
       <p class="ls-einstieg-hilfe">${lsEinstiegSatz()}</p>
       <p class="ls-einstieg-dabei" id="ls-einstieg-dabei">${esc(lsGeraeteText(k))}</p>
       </div>
-      ${qr ? `<img class="ls-einstieg-qr" id="ls-einstieg-qr" alt="QR-Code zum Einsteigen in die Klasse ${esc(k.name)}" src="${qr}">` : ""}</aside>`;
+      ${qr ? `<img class="ls-einstieg-qr" id="ls-einstieg-qr" data-code-gross tabindex="0" role="button" alt="QR-Code zum Einsteigen in die Klasse ${esc(k.name)}. Groß zeigen" src="${qr}">` : ""}</aside>`;
 }
+/* Klassencode + QR groß für den Beamer (Vollbild): Tippen/Klicken auf Code oder QR; Schließen per Klick, X oder Esc. */
+let lsCodeGrossAusloeser = null;
+function lsCodeGrossSchliessen() {
+  const o = document.getElementById("ls-code-gross"); if (!o) return;
+  o.remove();
+  const a = lsCodeGrossAusloeser; lsCodeGrossAusloeser = null;
+  if (a && document.contains(a)) { try { a.focus({ preventScroll: true }); } catch (x) {} }
+}
+function lsCodeGrossOeffnen(ausloeser) {
+  const box = ausloeser && ausloeser.closest ? ausloeser.closest("#ls-ka-code, #ls-einstieg") : null; if (!box) return;
+  const codeEl = box.querySelector("#ls-ka-wert, #ls-einstieg-code");
+  const code = codeEl ? codeEl.textContent.trim() : ""; if (!code) return;
+  const qrEl = box.querySelector("img.ls-ka-qr, img.ls-einstieg-qr");
+  const nameEl = box.querySelector("b");
+  lsCodeGrossSchliessen();
+  lsCodeGrossAusloeser = ausloeser;
+  const o = document.createElement("div"); o.id = "ls-code-gross";
+  o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", "Klassencode groß");
+  const x = document.createElement("button"); x.type = "button"; x.className = "lcg-x"; x.setAttribute("aria-label", "Schließen"); x.textContent = "✕";
+  const inh = document.createElement("div"); inh.className = "lcg-inhalt";
+  const lab = document.createElement("p"); lab.className = "lcg-label";
+  lab.append("Klasse "); const b = document.createElement("b"); b.textContent = nameEl ? nameEl.textContent : ""; lab.append(b, " · Klassencode");
+  const zeile = document.createElement("div"); zeile.className = "lcg-zeile";
+  const c = document.createElement("p"); c.className = "lcg-code"; c.textContent = code; zeile.append(c);
+  if (qrEl && qrEl.getAttribute("src")) { const q = document.createElement("img"); q.className = "lcg-qr"; q.alt = "QR-Code zum Einsteigen in die Klasse"; q.src = qrEl.getAttribute("src"); zeile.append(q); }
+  const h = document.createElement("p"); h.className = "lcg-hinweis"; h.textContent = lsEinstiegSatz() + " Zum Schließen antippen.";
+  inh.append(lab, zeile, h); o.append(x, inh);
+  o.addEventListener("click", () => lsCodeGrossSchliessen());
+  document.body.append(o);
+  x.focus({ preventScroll: true });
+}
+document.addEventListener("click", ev => {
+  const t = ev.target && ev.target.closest ? ev.target.closest("[data-code-gross]") : null;
+  if (t && !document.getElementById("ls-code-gross")) lsCodeGrossOeffnen(t);
+});
+document.addEventListener("keydown", ev => {
+  const o = document.getElementById("ls-code-gross");
+  if (o) {
+    if (ev.key === "Escape" || ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); ev.stopImmediatePropagation(); lsCodeGrossSchliessen(); }
+    else if (ev.key === "Tab") { ev.preventDefault(); const x = o.querySelector(".lcg-x"); if (x) x.focus(); }
+    return;
+  }
+  if ((ev.key === "Enter" || ev.key === " ") && ev.target && ev.target.matches && ev.target.matches("[data-code-gross]")) { ev.preventDefault(); lsCodeGrossOeffnen(ev.target); }
+}, true);
 /* „Lizenz und Abmelden“ (Leiste oben rechts): Link zur Lizenzseite und „Klassencode neu erzeugen“ (vorher im Klassencode-Bereich). Funktion und Sicherheitsfrage unverändert. */
 function lsLizenzBereichHtml() {
   let k = null; try { k = typeof lsHubKlasse === "function" ? lsHubKlasse() : null; } catch (x) { k = null; }
@@ -6509,11 +6573,11 @@ function lsKaCodeHtml(k) {
   const qr = lsEinstiegQr(code);
   return `<section class="ls-ka-code" id="ls-ka-code" aria-label="Klassencode der Klasse ${esc(k.name)}"><div class="ls-ka-text">
       <p class="ls-ka-label">Klasse <b id="ls-ka-name">${esc(k.name)}</b> · Klassencode</p>
-      <p class="ls-ka-wert" id="ls-ka-wert">${esc(code)}</p>
-      <p class="ls-ka-hilfe">Mit Klassencode oder QR-Code einsteigen.</p>
+      <p class="ls-ka-wert" id="ls-ka-wert" data-code-gross tabindex="0" role="button" aria-label="Klassencode ${esc(code)} groß zeigen">${esc(code)}</p>
+      <p class="ls-ka-hilfe">Mit Klassencode oder QR-Code einsteigen. <span class="ls-gross-hinweis">Zum Vergrößern antippen.</span></p>
       ${meta}
       </div>
-      ${qr ? `<img class="ls-ka-qr" id="ls-ka-qr" alt="QR-Code zum Einsteigen in die Klasse ${esc(k.name)}" src="${qr}">` : ""}</section>`;
+      ${qr ? `<img class="ls-ka-qr" id="ls-ka-qr" data-code-gross tabindex="0" role="button" alt="QR-Code zum Einsteigen in die Klasse ${esc(k.name)}. Groß zeigen" src="${qr}">` : ""}</section>`;
 }
 /* Schalter für die Startseite der Klasse: Einheit (mit „+ Einheit bauen“) und „Gemeinsam üben“ sind in dieser Version ausgeblendet, der Code dahinter ist unverändert da.
    Zum Wiedereinschalten einfach auf true setzen. */
