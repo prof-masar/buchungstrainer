@@ -634,6 +634,7 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 .lauf-auf{margin:6px 0 0;text-align:center;color:#1d5a35}
 .qs-kachel.zu .qs-zu svg{flex:none;width:14px;height:14px}
 .thf .fgdemo{margin:0 0 8px}
+@media (max-width:520px){.thf .fgdemo{font-size:.85rem;line-height:1.35}}
 .qs-kachel p{margin:4px 0 0;font-size:13px;color:#5d6778}
 .qs-kachel p.qs-fort{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;margin:3px 0 0;color:#4a5465}
 .qs-fort .sterne{margin:0;gap:1px;color:#8a5a00}
@@ -3803,8 +3804,8 @@ const FG = (() => {
     }
     if (status === "laden") return `<div class="card thf" id="fg"><h2>Deine Klasse</h2><p>Der Klassencode wird geprüft.</p></div>`;
     if (lehrkraftOhneKlasse() && !offen) return msg ? `<div class="card thf" id="fg"><div class="thfmsg" id="fgmsg" role="status">${esc(msg)}</div></div>` : "";
-    if (demo()) return `<div class="card thf fgfeld" id="fg"><h2>Klassencode</h2><p class="fgdemo">Ohne Klassencode übst du die Demo: die ersten 4 Themen. Alle anderen Themen schaltest du mit dem Klassencode deiner Lehrkraft frei.</p><p>Gib den Klassencode ein (8 Zeichen, z. B. ABCD-EFGH).</p>${formHtml()}</div>`;
-    return `<div class="card thf fgfeld" id="fg"><h2>Klassencode</h2><p>Gib den Klassencode deiner Lehrkraft ein (8 Zeichen, z. B. ABCD-EFGH).</p>${formHtml()}</div>`;
+    if (demo()) return `<div class="card thf fgfeld" id="fg"><h2>Willkommen!</h2><p class="fgdemo">Gib den Klassencode deiner Lehrkraft ein. Ohne Code kannst du gleich die ersten 4 Themen üben.</p>${formHtml()}</div>`;
+    return `<div class="card thf fgfeld" id="fg"><h2>Willkommen!</h2><p>Gib den Klassencode deiner Lehrkraft ein.</p>${formHtml()}</div>`;
   }
   /** Klein und unauffällig ganz unten: Klasse wechseln erst nach Tippen, mit Bestätigung. */
   function htmlUnten() {
