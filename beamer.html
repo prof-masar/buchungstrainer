@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
-<!-- cache-buster ?v=2026121513 -->
+<!-- cache-buster ?v=2026121518 -->
 <title>Buchungstrainer · Präsentationsansicht</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f73'/%3E%3Cpath d='M18 22h28M18 32h20M18 42h24' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
@@ -1578,6 +1578,27 @@ body.ls-hub #lehrerstart.leb-schirm{overflow:auto}
 #lehrerstart .ls-kh-themen{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:4px 16px}
 #lehrerstart .ls-kh-stufe h3{margin:8px 0 4px;font-size:16px}
 #lehrerstart .ls-kh-stufe label{display:flex;align-items:center;gap:8px;min-height:36px;font-size:16px}
+#lehrerstart .sa-karte{max-width:62rem}
+#lehrerstart .sa-themen{border:0;padding:0;margin:0 0 10px;min-width:0}
+#lehrerstart .sa-themen legend{font-size:18px;font-weight:700;padding:0;margin:0 0 4px}
+#lehrerstart .sa-stufe{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:6px 14px;margin:0 0 6px}
+#lehrerstart .sa-stufe h3{grid-column:1/-1;margin:10px 0 2px;font-size:16px;color:#216b43}
+#lehrerstart .sa-zeile{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:4px 8px 4px 12px;border:1px solid rgba(31,46,64,.1);border-left:6px solid #d5dbe2;border-radius:12px;background:#fff}
+#lehrerstart .sa-zeile.sa-aktiv{background:#eff8f2;border-left-color:#86c79f}
+#lehrerstart .sa-name{font-size:16px;font-weight:600;min-width:0}
+#lehrerstart .sa-schritt{display:flex;align-items:center;gap:6px;flex:none}
+#lehrerstart .sa-b{width:44px;height:44px;border-radius:50%;border:1px solid #9aa6b5;background:#fff;color:#1F2E40;font-size:24px;line-height:1;cursor:pointer;padding:0}
+#lehrerstart .sa-b:focus-visible{outline:3px solid #1F4E79;outline-offset:2px}
+#lehrerstart .sa-n{min-width:2ch;text-align:center;font-size:20px;font-weight:700}
+#lehrerstart .sa-opt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:12px 0 4px}
+#lehrerstart .sa-opt label{font-weight:600}
+#lehrerstart .sa-opt select,#lehrerstart .sa-opt input{font-size:16px;min-height:44px;padding:4px 8px;border-radius:8px;border:1px solid #9aa6b5}
+#lehrerstart .sa-opt input{width:5rem}
+#lehrerstart .sa-je{display:inline-flex;align-items:center;gap:8px}
+#lehrerstart .sa-je[hidden]{display:none}
+#lehrerstart .sa-name{overflow-wrap:anywhere;hyphens:auto}
+#lehrerstart .sa-summe{margin:8px 0;font-size:16px;font-weight:600}
+.ls-modi-start>.ls-karte>svg.ls-ka-sym{width:64px;height:64px;color:#216b43;margin-bottom:6px}
 #lehrerstart .lsfg-seite{background:#fff;border-radius:16px;padding:16px 18px;margin:0 0 16px;box-shadow:0 4px 16px rgba(31,46,64,.08)}
 #lehrerstart .lsfg-seite .lsfg-schnell{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
 #lehrerstart .lsfg-seite .lsfg-liste{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:6px 16px}
@@ -1948,7 +1969,7 @@ body.bm-kompakt .buchung-kopf .kpnaben{min-height:36px;padding:2px 4px;font-size
 body.bm-kompakt .bm-neben-satz .bm-actions .btn, body.bm-kompakt .bm-unten .bm-actions .btn{min-height:44px;}
 body.bm-kompakt .bm-oben .bm-belegflaeche{max-width:none;padding:4px;}
 </style>
-<link rel="stylesheet" href="bf.css?v=2026121513">
+<link rel="stylesheet" href="bf.css?v=2026121518">
 </head>
 <body class="beamer ls-hub bm-am-start">
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
@@ -1978,11 +1999,11 @@ body.bm-kompakt .bm-oben .bm-belegflaeche{max-width:none;padding:4px;}
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="kpview" id="kpview" hidden role="dialog" aria-modal="true" aria-labelledby="kptitel"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026121513"></script>
-<script src="bf.js?v=2026121513"></script>
-<script src="startlektion.js?v=2026121513"></script>
-<script src="lizenz-test.js?v=2026121513"></script>
-<script src="klassenwahl.js?v=2026121513"></script>
+<script src="konfig.js?v=2026121518"></script>
+<script src="bf.js?v=2026121518"></script>
+<script src="startlektion.js?v=2026121518"></script>
+<script src="lizenz-test.js?v=2026121518"></script>
+<script src="klassenwahl.js?v=2026121518"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -6461,6 +6482,7 @@ function lsKaSym(name) {
     frei: '<rect x="10" y="22" width="28" height="19" rx="3"/><path d="M16 22v-6a8 8 0 0 1 15.5-2.8"/><path d="M24 29v6"/>',
     fort: '<path d="M8 41h32"/><rect x="11" y="27" width="6" height="14" rx="1"/><rect x="21" y="19" width="6" height="22" rx="1"/><rect x="31" y="9" width="6" height="32" rx="1"/>',
     gemein: '<circle cx="17" cy="17" r="5"/><circle cx="32" cy="19" r="4"/><path d="M7 38c0-6 4-10 10-10s10 4 10 10M29 29c5-1 11 2 11 9"/>',
+    sa: '<path d="M11 6h18l9 9v27H11z"/><path d="M29 6v9h9"/><path d="M17 24h15M17 30h15M17 36h9"/>',
     einheit: '<rect x="8" y="9" width="32" height="8" rx="2"/><rect x="8" y="20" width="32" height="8" rx="2"/><rect x="8" y="31" width="32" height="8" rx="2"/>'
   };
   return `<svg class="ls-ka-sym" viewBox="0 0 48 48" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${pfade[name] || ""}</svg>`;
@@ -6484,6 +6506,7 @@ function lsKaModiHtml(k) {
     tempo: kachel("ls-tempo", "tempo", "Im eigenen Tempo üben", "Du gibst Themen vor, jede(r) arbeitet im eigenen Tempo."),
     hue: kachel("ls-ka-hue", "hue", "Hausübung", "Der Klasse geben und die Rückmeldung der Klasse ansehen: Prozent und Durchschnitt, ab 5 Abgaben. Mehrere Hausübungen, Abschließen und frühere Hausübungen."),
     lzk: kachel("ls-lzk", "lzk", "Lernzielkontrolle", "Belege mit Sternen, ohne Musterlösung."),
+    sa: kachel("ls-sa", "sa", "Schularbeiten-Generator", "Themen und Anzahl der Belege wählen, Angabe und Lösung als Word-Dokumente laden."),
     frei: kachel("ls-kl-freigeben", "frei", "Themen freigeben", esc(lsFreigabeText(k)), ` id="ls-kl-frei-text"`),
     fort: kachel("ls-ka-fort", "fort", "Fortschritt", "Wie viele Geräte üben und wie viele Sterne, gelöste Belege und % richtig es im Schnitt sind, nur als Summen der Klasse ab 5 Geräten.")
   };
@@ -6491,11 +6514,11 @@ function lsKaModiHtml(k) {
   const gruppen = [
     { cls: "unterricht", titel: "Im Unterricht", n: [LS_MODI_SICHTBAR.einheit && "einheit", "solo", LS_MODI_SICHTBAR.gemeinsam && "gemein", "tempo"].filter(Boolean) },
     { cls: "zuhause", titel: "Zu Hause", n: ["hue"] },
-    { cls: "pruefen", titel: "Prüfen", n: ["lzk"] },
+    { cls: "pruefen", titel: "Prüfen", n: ["lzk", "sa"], breite: 1 },
     { cls: "verwalten", titel: "Verwalten", n: ["frei", "fort"] }
   ];
   return `<div class="ls-modi-start ls-ka-modi ls-ka-gruppen" id="ls-modi" role="group" aria-label="Modi für die Klasse ${esc(k.name)}">
-      ${gruppen.map(g => `<section class="ls-ka-gr ls-gr-${g.cls} ls-gr-n${Math.min(g.n.length, 3)}" aria-label="${g.titel}"><p class="ls-ka-gr-titel">${g.titel}</p><div class="ls-ka-gr-kacheln">${g.n.map(n => karte[n]).join("")}</div></section>`).join("\n      ")}
+      ${gruppen.map(g => `<section class="ls-ka-gr ls-gr-${g.cls} ls-gr-n${g.breite || Math.min(g.n.length, 3)}" aria-label="${g.titel}"><p class="ls-ka-gr-titel">${g.titel}</p><div class="ls-ka-gr-kacheln">${g.n.map(n => karte[n]).join("")}</div></section>`).join("\n      ")}
     </div>`;
 }
 function lsKlassenansichtHtml() {
@@ -6511,11 +6534,14 @@ function lsKlassenansichtHtml() {
   }
   if (h.status === "laden" || h.status === "") return "";
   // Ohne Anmeldung oder ohne Verbindung gibt es keine Klassen: nur das Lehrgerät allein (keine Schülergeräte)
-  return `<p class="ls-lead" id="ls-hub-lead">Ohne Klasse geht nur das Lehrgerät allein.</p>
+  return `<p class="ls-lead" id="ls-hub-lead">Ohne Klasse gehen das Lehrgerät allein und der Schularbeiten-Generator.</p>
     <div class="ls-modi-start" id="ls-modi"><button type="button" class="ls-karte ls-modus" id="ls-quick">
       <span id="ls-modus-solo" hidden></span>${lsSvgPlay()}
       <h2>Lehrgerät solo</h2>
-      <p class="ls-erkl">Nur am Beamer, ohne Schülergeräte.</p></button></div>`;
+      <p class="ls-erkl">Nur am Beamer, ohne Schülergeräte.</p></button>
+    <button type="button" class="ls-karte ls-modus" id="ls-sa">${lsKaSym("sa")}
+      <h2>Schularbeiten-Generator</h2>
+      <p class="ls-erkl">Themen und Anzahl der Belege wählen, Angabe und Lösung als Word-Dokumente laden.</p></button></div>`;
 }
 function lsHubInhaltHtml() { return lsHubHtml() + lsKlassenansichtHtml(); }
 /* Modi der Klassenansicht starten (gleicher Weg wie bisher, Klasse ist die oben gewählte) */
@@ -6541,6 +6567,7 @@ function lsModiBinden() {
   if ($m("ls-gemein") && LS_MODI_SICHTBAR.gemeinsam) $m("ls-gemein").onclick = () => geheThemen("live");
   if ($m("ls-tempo")) $m("ls-tempo").onclick = () => geheThemen("tempo");
   if ($m("ls-lzk")) $m("ls-lzk").onclick = () => geheThemen("lzk");
+  if ($m("ls-sa")) $m("ls-sa").onclick = () => lsSchularbeitOeffnen();
   if ($m("ls-ka-fort")) $m("ls-ka-fort").onclick = () => { const k = lsHubKlasse(); if (k) lsFortschrittOeffnen({ id: k.id, name: k.name, hinweis: k.hinweis || "" }); };
   if ($m("ls-ka-hue")) $m("ls-ka-hue").onclick = () => { const k = lsHubKlasse(); if (k) lsKlasseHueOeffnen({ id: k.id, name: k.name, hinweis: k.hinweis || "" }); };
   if ($m("ls-ka-plus")) $m("ls-ka-plus").onclick = () => { LS_HUB.form = true; LS_HUB.msg = ""; LS_HUB.bad = false; lsHubNeu("#ls-kl-name"); };
@@ -7278,6 +7305,111 @@ function renderKlasseHue() {
 }
 
 
+/* ---------- Schularbeiten-Generator: Themen und Anzahl der Belege wählen, Angabe und Lösung als zwei Word-Dokumente (Sie-Form, gleicher Aufbau). Ohne Klasse und ohne Anmeldung nutzbar, alles im Browser ---------- */
+const LS_SA_MAX_JE = 10, LS_SA_MAX_GESAMT = 20;
+function lsSaThemen() {
+  return LEB_THEMEN().map(k => {
+    const ids = [];
+    (k.faelle || []).forEach(f => {
+      const m = window.BEMA && typeof AUFG === "object" && AUFG[f] ? BEMA.typIdFuerAufgabe(AUFG[f]) : null;
+      if (m && m.typId && !m.verboten && !m.luecke && ids.indexOf(m.typId) < 0) ids.push(m.typId);
+    });
+    return { id: k.id, titel: k.titel, stufe: k.stufe, typIds: ids };
+  });
+}
+function lsSchularbeitOeffnen() {
+  S.lsSA = S.lsSA || { n: {}, punkte: "vorschlag", je: 3 };
+  S.lehrerScreen = "schularbeit";
+  renderSchularbeit();
+}
+function lsSaGesamt() { const se = S.lsSA; return Object.keys(se.n).reduce((a, id) => a + (se.n[id] || 0), 0); }
+function renderSchularbeit() {
+  const se = S.lsSA; if (!se) { S.lehrerScreen = "hub"; return renderLehrerHub(); }
+  lsSetHubClass(true);
+  if (typeof bmChromeMitteSetzen === "function") bmChromeMitteSetzen("");
+  const alle = lsSaThemen();
+  const nutzbar = alle.filter(t => t.typIds.length);
+  const fehlt = alle.filter(t => !t.typIds.length).map(t => t.titel);
+  const stufen = (typeof QS_STUFEN !== "undefined" ? QS_STUFEN.slice().sort((a, b) => a.reihenfolge - b.reihenfolge) : [{ id: "", titel: "Themen" }]).map(st => {
+    const l = nutzbar.filter(t => !st.id || t.stufe === st.id);
+    if (!l.length) return "";
+    return `<div class="sa-stufe"><h3>${esc(st.titel)}</h3>${l.map(t => `<div class="sa-zeile" data-sa="${esc(t.id)}">
+        <span class="sa-name" id="sa-n-${esc(t.id)}">${esc(t.titel)}</span>
+        <span class="sa-schritt"><button type="button" class="sa-b sa-minus" data-sa-d="-1" aria-label="${esc(t.titel)}: ein Beleg weniger">−</button><output class="sa-n" aria-labelledby="sa-n-${esc(t.id)}">0</output><button type="button" class="sa-b sa-plus" data-sa-d="1" aria-label="${esc(t.titel)}: ein Beleg mehr">+</button></span></div>`).join("")}</div>`;
+  }).join("");
+  const k = lsHubKlasse();
+  app().innerHTML = `<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh ls-sa-schirm">
+    <div class="ls-kopf"><h1>Schularbeiten-Generator</h1>
+      <p class="ls-lead">Wähle die Themen und wie viele Belege je Thema. Du bekommst die <b>Angabe</b> und die <b>Lösung</b> als zwei Word-Dokumente mit gleichem Aufbau; die Aufträge stehen in der Sie-Form. Bei jedem Klick entstehen neue Belege.</p>
+      <div class="leb-aktionen"><button type="button" class="btn" id="sa-zurueck">${k ? "Zurück zur Klasse" : "Zurück"}</button></div></div>
+    <section class="leb-karte sa-karte" id="sa-karte">
+      <fieldset class="sa-themen"><legend>Themen und Anzahl der Belege</legend>${stufen}</fieldset>
+      ${fehlt.length ? `<p class="ls-mini-hinweis">Nicht dabei: ${esc(fehlt.join(", "))}. Dafür gibt es keine erzeugten Belege.</p>` : ""}
+      <div class="sa-opt">
+        <label for="sa-punkte">Punkte</label>
+        <select id="sa-punkte"><option value="vorschlag">Nach Aufwand (Vorschlag)</option><option value="jefall">Gleich viele je Beleg</option><option value="frei">Ohne Punkte</option></select>
+        <span class="sa-je" id="sa-je-wrap" hidden><label for="sa-je">Punkte je Beleg</label><input type="number" id="sa-je" min="1" max="10" step="1" value="${se.je}" inputmode="numeric"></span>
+      </div>
+      <p class="sa-summe" id="sa-summe" aria-live="polite"></p>
+      <p class="ls-fehler" id="sa-msg" role="alert" hidden></p>
+      <div class="leb-aktionen"><button type="button" class="btn primary" id="sa-los">Word-Dokumente herunterladen</button></div>
+      <p class="ls-mini-hinweis" id="sa-status" role="status" aria-live="polite"></p>
+    </section>
+  </div>`;
+  const $i = id => document.getElementById(id);
+  $i("sa-zurueck").onclick = () => { S.lehrerScreen = "hub"; renderLehrerHub(); };
+  $i("sa-punkte").value = se.punkte;
+  const melden = t => { const m = $i("sa-msg"); m.hidden = !t; m.textContent = t || ""; };
+  const zeigen = () => {
+    document.querySelectorAll(".sa-zeile").forEach(z => {
+      const n = se.n[z.dataset.sa] || 0;
+      z.querySelector(".sa-n").textContent = String(n);
+      z.classList.toggle("sa-aktiv", n > 0);
+    });
+    const g = lsSaGesamt();
+    $i("sa-summe").textContent = g ? `Gesamt: ${g} ${g === 1 ? "Beleg" : "Belege"} (höchstens ${LS_SA_MAX_GESAMT}, je Thema höchstens ${LS_SA_MAX_JE})` : `Noch kein Beleg gewählt (höchstens ${LS_SA_MAX_GESAMT} insgesamt, je Thema höchstens ${LS_SA_MAX_JE}).`;
+    $i("sa-je-wrap").hidden = se.punkte !== "jefall";
+  };
+  document.querySelectorAll(".sa-zeile .sa-b").forEach(b => {
+    b.onclick = () => {
+      const id = b.closest(".sa-zeile").dataset.sa, d = +b.dataset.saD, alt = se.n[id] || 0;
+      let neu = Math.max(0, alt + d);
+      melden("");
+      if (neu > LS_SA_MAX_JE) { neu = LS_SA_MAX_JE; melden(`Je Thema sind höchstens ${LS_SA_MAX_JE} Belege möglich.`); }
+      else if (d > 0 && lsSaGesamt() - alt + neu > LS_SA_MAX_GESAMT) { neu = alt; melden(`Insgesamt sind höchstens ${LS_SA_MAX_GESAMT} Belege möglich.`); }
+      se.n[id] = neu; zeigen();
+    };
+  });
+  $i("sa-punkte").onchange = () => { se.punkte = $i("sa-punkte").value; zeigen(); };
+  $i("sa-je").oninput = () => { const v = parseInt($i("sa-je").value, 10); if (v >= 1 && v <= 10) se.je = v; };
+  $i("sa-los").onclick = () => {
+    melden(""); $i("sa-status").textContent = "";
+    const themen = nutzbar.filter(t => se.n[t.id] > 0).map(t => ({ id: t.id, titel: t.titel, n: se.n[t.id], typIds: t.typIds }));
+    if (!themen.length) return melden("Bitte wähle mindestens ein Thema mit mindestens einem Beleg.");
+    if (!window.BEMA || !window.BEMA_DOCX || !BEMA.schularbeitErzeugen) return melden("Das Word-Werkzeug ist nicht geladen. Bitte lade die Seite neu.");
+    const je = parseInt($i("sa-je").value, 10);
+    if (se.punkte === "jefall" && !(je >= 1 && je <= 10)) return melden("Punkte je Beleg: bitte eine ganze Zahl von 1 bis 10.");
+    const titel = themen.map(t => t.titel).join(", ");
+    const d = new Date(), p2 = x => String(x).padStart(2, "0");
+    const pack = BEMA.schularbeitErzeugen({
+      themen, seed: Date.now() % 1e9, punkteModus: se.punkte, punkteJeFall: je,
+      themaText: titel.length > 80 ? titel.slice(0, 77).replace(/[,\s]+\S*$/, "") + " u. a." : titel,
+      dateiname: `Schularbeit_${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`
+    });
+    if (!pack.ok) return melden(pack.fehler);
+    $i("sa-status").textContent = "Belege werden erstellt …";
+    BEMA_DOCX.whDocsAsync(pack).then(docs => {
+      const x = docs[0];
+      BEMA_DOCX.downloadQueue([
+        { filename: x.angabe.filename, bytes: x.angabe.bytes, label: "Angabe" },
+        { filename: x.loesung.filename, bytes: x.loesung.bytes, label: "Lösung" }
+      ], $i("sa-status"));
+    }).catch(() => { $i("sa-status").textContent = ""; melden("Das Word-Dokument konnte nicht erstellt werden. Bitte versuche es noch einmal."); });
+  };
+  zeigen();
+  if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
+}
+
 /* ---------- Fortschritt der Geräte (Update 12): Sterne, gelöste Belege, % richtig je Nr. Keine Namen, nur für die Lehrkraft dieser Klasse ---------- */
 let lsFortTimer = 0;
 function lsFortschrittOeffnen(klasse) {
@@ -7619,6 +7751,7 @@ renderStart = function () {
   if (sc === "einheit-bauen") return renderEinheitBauen();
   if (sc === "klassen-hue") return renderKlasseHue();
   if (sc === "klassen-fort") return renderFortschritt();
+  if (sc === "schularbeit") return renderSchularbeit();
   if (sc === "liste") return renderKlassenListe();
   if (sc === "anlegen") return renderKlasseAnlegen();
   return renderLehrerHub();
@@ -10650,11 +10783,84 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     return Object.keys(typen).sort().map(function (k) { return typen[k]; });
   }
 
+  /* Schularbeiten-Generator: Themen mit je n Belegen; die Belege kommen aus den Geschäftstypen der Themen (derselbe Pool wie bei Hausübung und Schriftlicher Wiederholung) */
+  const SA_MAX_JE_THEMA = 10, SA_MAX_GESAMT = 20;
+  function schularbeitErzeugen(opts) {
+    opts = opts || {};
+    const themen = (opts.themen || []).filter(function (t) { return t && t.n > 0 && t.typIds && t.typIds.length; });
+    if (!themen.length) return { ok: false, fehler: "Bitte wähle mindestens ein Thema mit mindestens einem Beleg." };
+    let gesamt = 0;
+    for (let i = 0; i < themen.length; i++) {
+      if (themen[i].n > SA_MAX_JE_THEMA) return { ok: false, fehler: "Je Thema sind höchstens " + SA_MAX_JE_THEMA + " Belege möglich." };
+      gesamt += themen[i].n;
+    }
+    if (gesamt > SA_MAX_GESAMT) return { ok: false, fehler: "Insgesamt sind höchstens " + SA_MAX_GESAMT + " Belege möglich." };
+    const seed0 = opts.seed || 20261215;
+    const rng = mulberry(seed0);
+    const plan = [];
+    themen.forEach(function (t) {
+      const reihe = shuffled(rng, t.typIds);
+      for (let i = 0; i < t.n; i++) plan.push({ id: reihe[i % reihe.length], thema: t.id });
+    });
+    const ids = Array.from(new Set(plan.map(function (x) { return x.id; })));
+    const wir = wirFuerTypen(ids, opts.wir, rng);
+    const nummern = new Set();
+    const vermeideB = [], vermeideP = [], vermeideDat = [];
+    const faelle = [];
+    const belegt = new Set();
+    for (let i = 0; i < plan.length; i++) {
+      let gen = null, letzterFehler = "";
+      for (let versuch = 0; versuch < 12 && !gen; versuch++) {
+        const g = generate(plan[i].id, {
+          seed: seed0 + i * 911 + 3 + versuch * 7919,
+          twist: false,
+          wir: wir,
+          vermeideBetrag: vermeideB.slice(),
+          vermeidePartner: vermeideP.slice(),
+          vermeideDatum: vermeideDat.slice(),
+          nummern: nummern,
+          haelfte: /E11_/.test(plan[i].id) ? (i % 2 ? "B" : "K") : undefined
+        });
+        if (!g.ok) { letzterFehler = g.fehler; continue; }
+        const e = pruefeFall(g.fall);
+        if (e.length) { letzterFehler = e.join("; "); continue; }
+        const sig = g.fall.datum + "|" + (g.fall.brutto || g.fall.netto);
+        if (belegt.has(sig)) { letzterFehler = "gleicher Beleg zweimal"; continue; }
+        gen = g;
+        belegt.add(sig);
+      }
+      if (!gen) return { ok: false, fehler: "Beleg " + (i + 1) + " konnte nicht erzeugt werden: " + letzterFehler };
+      gen.punkte = punkteDesFalls(gen.fall);
+      vermeideB.push(gen.fall.netto || gen.fall.brutto);
+      if (gen.fall.partner && gen.fall.partner.konto) vermeideP.push(gen.fall.partner.konto);
+      vermeideDat.push(gen.fall.datum);
+      faelle.push(gen);
+    }
+    const modusIn = opts.punkteModus;
+    const modus = modusIn === "jefall" ? "jefall" : (modusIn === "frei" ? "frei" : "vorschlag");
+    const je = Math.round(Number(opts.punkteJeFall));
+    if (modus === "jefall" && !(je >= 1 && je <= 10)) return { ok: false, fehler: "Punkte je Beleg müssen eine ganze Zahl von 1 bis 10 sein." };
+    faelle.forEach(function (f) {
+      f.punkteVergeben = modus === "jefall" ? je : (modus === "vorschlag" ? f.punkte.summe : null);
+    });
+    const summe = modus === "frei" ? null : faelle.reduce(function (a, f) { return a + f.punkteVergeben; }, 0);
+    const einheiten = Array.from(new Set(faelle.map(function (f) { return f.fall.einheit; }))).sort(function (a, b) { return a - b; });
+    return {
+      ok: true, profil: "SA", einheiten: einheiten, thema: opts.themaText || "Buchhaltung",
+      gruppen: [{ name: "A", faelle: faelle, fragen: [], punkte: summe, punkteModus: modus, punkteSumme: summe, wir: wir, wirSatz: faelle[0] && faelle[0].fall.wirSatz }],
+      punkteModus: modus, mitDauer: false, notenschluessel: null, faelleN: faelle.length,
+      titel: "Schularbeit", anweisung: "Verbuchen Sie die Geschäftsfälle mit Kontonummer und Kontenbezeichnung sowie korrekter Vorsteuer bzw. Umsatzsteuer.", generator: true,
+      ohnePunkte: modus === "frei", dateiname: opts.dateiname || "Schularbeit",
+      buchungen: faelle.map(function (f) { return { id: f.fall.geschaeftstyp_id, einheit: f.fall.einheit }; }),
+      anzahlJeThema: themen.map(function (t) { return { id: t.id, n: t.n }; })
+    };
+  }
+
   global.BEMA = {
     r2: r2, cents: cents, euro: euro, kontoName: kontoName,
     typIdFuerAufgabe: typIdFuerAufgabe, typById: typById,
     generate: generate, pruefeFall: pruefeFall, vieleGenerieren: vieleGenerieren,
-    hausuebungErzeugen: hausuebungErzeugen, schriftlicheWH: schriftlicheWH,
+    hausuebungErzeugen: hausuebungErzeugen, schriftlicheWH: schriftlicheWH, schularbeitErzeugen: schularbeitErzeugen,
     punkteDesFalls: punkteDesFalls, fragenDerEinheit: fragenDerEinheit,
     denkfragenFuerAufgabe: denkfragenFuerAufgabe, belegtypDerAufgabe: belegtypDerAufgabe,
     typenOhneDenkfragen: typenOhneDenkfragen, aufgabenOhneDenkfragen: aufgabenOhneDenkfragen, aufgabenMitLeererStufe: aufgabenMitLeererStufe, hatDenkfragenBlock: hatDenkfragenBlock, denkfragePasst: denkfragePasst, typIdFuerDenkfragen: typIdFuerDenkfragen,
@@ -10769,6 +10975,40 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     return (key ? (key + " ") : "") + name;
   }
 
+  /* Schularbeiten-Generator: volle Kontenbezeichnung wie im Kontenplan RW_FW_3_2024 (keine Kürzel, keine Auslassung) */
+  function ktoVoll(nr, bezeichnung) {
+    const key = (nr != null && nr !== "") ? String(nr) : "";
+    const name = String(bezeichnung || ((global.BEMA && BEMA.kontoName) ? BEMA.kontoName(nr) : "") || "").replace(/\s+/g, " ").trim();
+    return (key ? (key + " ") : "") + name;
+  }
+  /* Leerzeilen zum Buchen (Angabe des Generators): n leere Zeilen ohne vorgedrucktes Soll/Haben */
+  function leerzeilenZumBuchen(n) {
+    /* Schreiblinien: Tabelle ohne Außenrahmen, je Zeile ein dünner (0,5 pt) hellgrauer unterer Zellrand in voller Breite */
+    let rows = "";
+    for (let i = 0; i < n; i++) {
+      rows += "<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val=\"440\" w:hRule=\"exact\"/></w:trPr>" +
+        "<w:tc><w:tcPr><w:tcW w:w=\"5000\" w:type=\"pct\"/>" +
+        "<w:tcBorders><w:top w:val=\"nil\"/><w:left w:val=\"nil\"/><w:bottom w:val=\"single\" w:sz=\"4\" w:space=\"0\" w:color=\"BFBFBF\"/><w:right w:val=\"nil\"/></w:tcBorders></w:tcPr>" +
+        "<w:p><w:pPr>" + (i === 0 ? "<w:keepNext/>" : "") + "<w:spacing w:before=\"0\" w:after=\"0\" w:line=\"240\" w:lineRule=\"auto\"/></w:pPr>" +
+        "<w:r><w:rPr>" + rPr({ size: 11 }) + "</w:rPr>" + T("\u00a0") + "</w:r></w:p></w:tc></w:tr>";
+    }
+    return "<w:tbl><w:tblPr><w:tblW w:w=\"5000\" w:type=\"pct\"/><w:tblLayout w:type=\"fixed\"/>" +
+      "<w:tblBorders><w:top w:val=\"nil\"/><w:left w:val=\"nil\"/><w:bottom w:val=\"nil\"/><w:right w:val=\"nil\"/><w:insideH w:val=\"nil\"/><w:insideV w:val=\"nil\"/></w:tblBorders>" +
+      "<w:tblCellMar><w:left w:w=\"0\" w:type=\"dxa\"/><w:right w:w=\"0\" w:type=\"dxa\"/></w:tblCellMar></w:tblPr>" +
+      "<w:tblGrid><w:gridCol w:w=\"9638\"/></w:tblGrid>" + rows + "</w:tbl>";
+  }
+  function personennummerZeilen(loesung) {
+    let x = "";
+    const gesehen = {};
+    (loesung || []).forEach(function (l) {
+      const nr = String((l && l.konto) || "");
+      if (!/^(20|33)\d{3}$/.test(nr) || gesehen[nr]) return;
+      gesehen[nr] = true;
+      x += P((nr.slice(0, 2) === "33" ? "Lieferantennummer: " : "Kundennummer: ") + nr, { size: 10.5, before: 20, after: 40, keepNext: true, keepLines: true });
+    });
+    return x;
+  }
+
   function borderEl(side, b) {
     if (!b || b.val === "nil") return "<w:" + side + " w:val=\"nil\"/>";
     return "<w:" + side + " w:val=\"" + (b.val || "single") + "\" w:sz=\"" + (b.sz || "8") + "\" w:space=\"" + (b.space || "0") + "\" w:color=\"" + (b.color || "000000") + "\"/>";
@@ -10793,7 +11033,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     rows.forEach(function (row, ri) {
       let tr = "<w:tr><w:trPr>";
       if (opt.keep !== false) tr += "<w:cantSplit/>";
-      if (opt.rowH) tr += "<w:trHeight w:val=\"" + opt.rowH + "\" w:hRule=\"atLeast\"/>";
+      if (opt.rowH) tr += "<w:trHeight w:val=\"" + opt.rowH + "\" w:hRule=\"" + (opt.rowExakt ? "exact" : "atLeast") + "\"/>";
       tr += "</w:trPr>";
       row.forEach(function (cell, ci) {
         const c = (cell && typeof cell === "object") ? cell : { text: cell };
@@ -10822,6 +11062,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
             align: c.align,
             after: c.after != null ? c.after : (opt.paraAfter != null ? opt.paraAfter : 0),
             before: c.before != null ? c.before : (opt.paraBefore != null ? opt.paraBefore : 0),
+            line: c.line,
             keepNext: keep
           });
         }
@@ -10994,7 +11235,10 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     s += P(opts.titel || "", { size: 14, bold: true, color: C_ACC, after: 40, before: 0, keepNext: true });
     let sub = "Rechnungswesen  ·  " + (opts.thema || "Buchhaltung");
     if (!opts.loesung) sub += "  ·  Datum: ________";
-    s += P(sub, { size: 10, color: C_GREY, after: 80, keepNext: true });
+    if (opts.loesung && opts.gleicheKopfhoehe) {
+      /* Generator: unsichtbarer Datumsteil (weiß), damit die Kopfzeile in Angabe und Lösung gleich umbricht */
+      s += Pparts([[sub, {}], ["  ·  Datum: ________", { color: "FFFFFF" }]], { size: 10, color: C_GREY, after: 80, keepNext: true });
+    } else s += P(sub, { size: 10, color: C_GREY, after: 80, keepNext: true });
     if (!opts.loesung) {
       if (opts.nameTable !== false) s += nameTable(opts.summe, { ohnePunkte: !!opts.ohnePunkte });
       if (opts.dauer) s += P("Dauer: ________ Min.", { size: 10, color: C_GREY, after: 80, keepNext: true });
@@ -11195,16 +11439,18 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     return s;
   }
 
-  function aufgabeKopf(label, punkte, first) {
-    const before = first ? 120 : BEFORE_H;
+  function aufgabeKopf(label, punkte, first, ov) {
+    const before = ov ? ov.before : (first ? 120 : BEFORE_H);
+    const afterH = ov ? 120 : AFTER_H;
+    const pbr = !!(ov && ov.pb);
     const left = String(label || "");
     if (punkte != null && punkte !== "") {
       return Pparts([
         [left, { bold: true, size: 11, color: C_ACC }],
         ["\t(" + punkte + " P)", { bold: true, size: 11, color: C_ACC }]
-      ], { before: before, after: AFTER_H, keepNext: true, keepLines: true, rightTab: TEXTW });
+      ], { before: before, after: afterH, keepNext: true, keepLines: true, rightTab: TEXTW, pageBreak: pbr });
     }
-    return P(left, { bold: true, size: 11, color: C_ACC, before: before, after: AFTER_H, keepNext: true, keepLines: true });
+    return P(left, { bold: true, size: 11, color: C_ACC, before: before, after: afterH, keepNext: true, keepLines: true, pageBreak: pbr });
   }
 
   function zeilenDerLoesung(loesung) {
@@ -11224,26 +11470,28 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
   /* RW-Vorgabe 21.11.2026: 6 Spalten ohne Linien, „an“ eigene Spalte; Basis booking() in build_wh3_v3.py ohne tcBorders/left. */
   function bookingTable(loesung, opts) {
     opts = opts || {};
-    if (!opts.fuellen) return schreibplatz(loesung);
+    if (!opts.fuellen) return opts.leerzeilen ? leerzeilenZumBuchen(Math.max(zeilenDerLoesung(loesung) + 1, 3)) : schreibplatz(loesung);
+    const kto = opts.voll ? ktoVoll : ktoKurz;
     const soll = (loesung || []).filter(function (l) { return l.seite !== "Haben"; });
     const haben = (loesung || []).filter(function (l) { return l.seite === "Haben"; });
-    const n = Math.max(soll.length, haben.length, 1);
+    const n = Math.max(soll.length, haben.length, 1, opts.padTo || 0);
     const color = C_SOL;
-    const sp = { size: 10, color: color, before: 60, after: 60 };
+    const sp = { size: 10, color: color, before: opts.paraPad != null ? opts.paraPad : 60, after: opts.paraPad != null ? opts.paraPad : 60 };
     const rows = [];
     for (let i = 0; i < n; i++) {
-      const sk = soll[i] ? ktoKurz(soll[i].konto, soll[i].bezeichnung) : "";
+      const sk = soll[i] ? kto(soll[i].konto, soll[i].bezeichnung) : "";
       const sa = soll[i] && soll[i].betrag != null ? num(soll[i].betrag) : "";
-      const hk = haben[i] ? ktoKurz(haben[i].konto, haben[i].bezeichnung) : "";
+      const hk = haben[i] ? kto(haben[i].konto, haben[i].bezeichnung) : "";
       const ha = haben[i] && haben[i].betrag != null ? num(haben[i].betrag) : "";
       const nr = (i === 0 && opts.nr) ? opts.nr : "";
       const an = (i === 0) ? "an" : "";
+      const lang = opts.rowExakt ? { size: 8, before: 0, after: 0, line: 240 } : {};
       rows.push([
         Object.assign({ text: nr }, sp),
-        Object.assign({ text: sk }, sp),
+        Object.assign({ text: sk }, sp, (sk.length > 31 || hk.length > 31) ? lang : {}),
         Object.assign({ text: sa, align: "right" }, sp),
         Object.assign({ text: an, align: "center" }, sp),
-        Object.assign({ text: hk }, sp),
+        Object.assign({ text: hk }, sp, (sk.length > 31 || hk.length > 31) ? lang : {}),
         Object.assign({ text: ha, align: "right" }, sp)
       ]);
     }
@@ -11252,9 +11500,11 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       keep: true,
       cellMargins: [20, 20, 30, 30],
       vAlign: "center",
-      paraBefore: 60,
-      paraAfter: 60
-    }) + spacer(80);
+      paraBefore: opts.paraPad != null ? opts.paraPad : 60,
+      paraAfter: opts.paraPad != null ? opts.paraPad : 60,
+      rowH: opts.rowH,
+      rowExakt: opts.rowExakt
+    }) + (opts.keinSpacer ? "" : spacer(80));
   }
 
   function belegAlsText(b, color, size) {
@@ -11372,7 +11622,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     const a = normFall(raw);
     a.punkteVergeben = raw && raw.punkteVergeben;
     const pkt = punkteDes(a, i, pack);
-    let s = aufgabeKopf(label || labelsFuerFaelle([raw])[0] || ("Fall " + (i + 1)), pkt, first);
+    const plan = pack && pack.generator && pack.plan ? pack.plan[i] : null;
+    let s = aufgabeKopf(label || labelsFuerFaelle([raw])[0] || ("Fall " + (i + 1)), pkt, first, plan ? { before: plan.before + (loesung ? plan.loesungExtra || 0 : 0), pb: plan.pb } : null);
     const hatBeleg = !!(mitBeleg && a.beleg);
     const txt = mitPersonenkonten(textOhneBuche(a.text || ""), a.loesung);
     if (txt && !hatBeleg) s += P(txt, { size: 10.5, after: 80, keepNext: true, keepLines: true });
@@ -11383,13 +11634,23 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
         const nr = imagesOut.length + 1;
         const relId = "rIdImg" + nr;
         imagesOut.push({ relId: relId, name: "image" + nr + ".png", bytes: u8, w: mass.w || bild.w, h: mass.h || bild.h });
-        const maxHcm = 18;
-        let wcm = 16;
+        const gen = !!(pack && pack.generator);
+        const maxHcm = gen ? 13 : 18;
+        let wcm = gen ? 14 : 16;
         if (mass.w && mass.h && (wcm * mass.h / mass.w) > maxHcm) wcm = maxHcm * mass.w / mass.h;
+        if (plan && plan.w) wcm = plan.w;
         s += bildAbsatz(relId, mass.w || bild.w, mass.h || bild.h, wcm);
       } else {
         s += belegRahmen(belegAlsText(a.beleg, "000000", 10));
       }
+    }
+    if (pack && pack.generator) {
+      /* Generator: Nummer des Personenkontos als Text unter dem Beleg, Leerzeilen zum Buchen (Lösung: gleiche Höhe, mit Buchung), keine Begründungszeile, eine Leerzeile zwischen den Aufgaben */
+      s += personennummerZeilen(a.loesung);
+      s += bookingTable(a.loesung, { fuellen: loesung, nr: "1.", voll: true, leerzeilen: true, padTo: Math.max(zeilenDerLoesung(a.loesung) + 1, 3), rowH: 440, rowExakt: true, paraPad: 30, keinSpacer: true });
+      /* Leerzeile zwischen zwei Aufgaben einer Seite; am Seitenende nur ein winziger Absatz, damit nichts auf eine leere Folgeseite rutscht */
+      s += P("\u00a0", plan && !plan.sep ? { size: 2, before: 0, after: 0, line: 240 } : { size: 8, before: 0, after: 0 });
+      return s;
     }
     s += bookingTable(a.loesung, { fuellen: loesung, nr: "1." });
     if (loesung) s += begruendungZeile((a.gedankengang && a.gedankengang.begruendung) || "");
@@ -11437,6 +11698,63 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     return teil;
   }
 
+  /* Seitenplan des Generators: Seite 1 trägt die Kopfzeile und einen Beleg; danach kommen zwei Belege je Seite, wenn beide ohne starkes Verkleinern
+     (mind. MIN_S der Normalgröße) samt Schreiblinien bzw. Buchung auf eine Seite passen, sonst steht der Beleg allein. Angabe und Lösung nutzen denselben Plan. */
+  const GEN_PAGE = 27.1, GEN_SAFE = 0.9, GEN_HEAD1 = 6.2, GEN_DPC = 80, GEN_WMAX = 14, GEN_MIN_S = 0.62, GEN_ZEILE = 0.776;
+  function generatorPlan(faelle, bilder) {
+    const items = faelle.map(function (raw, i) {
+      const a = normFall(raw);
+      const l = a.loesung || [];
+      const pers = {};
+      l.forEach(function (x) { const nr = String((x && x.konto) || ""); if (/^(20|33)\d{3}$/.test(nr)) pers[nr] = true; });
+      const n = Math.max(zeilenDerLoesung(l) + 1, 3);
+      const k = Object.keys(pers).length;
+      /* Zeilen der Lösung mit langem Kontonamen können in der Lösung zweizeilig werden: Platz dafür vorhalten */
+      const soll = l.filter(function (x) { return x.seite !== "Haben"; });
+      const haben = l.filter(function (x) { return x.seite === "Haben"; });
+      let umbr = 0;
+      for (let z = 0; z < Math.max(soll.length, haben.length); z++) {
+        const t1 = soll[z] ? ktoVoll(soll[z].konto, soll[z].bezeichnung).length : 0;
+        const t2 = haben[z] ? ktoVoll(haben[z].konto, haben[z].bezeichnung).length : 0;
+        if (t1 > 30 || t2 > 30) umbr++;
+      }
+      const b = bilder && bilder[i];
+      const u8 = b && b.dataUrl ? dataUrlZuU8(b.dataUrl) : null;
+      const mass = u8 ? pngMasse(u8) : null;
+      let w = 0, h = 9;
+      if (mass && mass.w && mass.h) { w = Math.min(GEN_WMAX, mass.w / GEN_DPC); h = w * mass.h / mass.w; }
+      return { n: n, k: k, w: w, h: h, img: w > 0, umbr: umbr };
+    });
+    function ov(it, zweiter) { return (zweiter ? 0.35 : 0) + 0.7 + 0.14 + 0.6 * it.k + it.n * GEN_ZEILE + 0.4; }
+    const out = [];
+    let i = 0;
+    while (i < items.length) {
+      const it = items[i];
+      if (i === 0) {
+        const maxH = Math.min(GEN_PAGE - GEN_HEAD1 - ov(it, false) - GEN_SAFE, 20);
+        const sc = it.img ? Math.min(1, maxH / it.h) : 1;
+        out[i] = { pb: false, before: 120, w: it.w * sc, h: it.h * sc, loesungExtra: 660, solo: true };
+        i++; continue;
+      }
+      const nx = items[i + 1];
+      if (nx && it.img && nx.img) {
+        const budget = GEN_PAGE - GEN_SAFE - ov(it, false) - ov(nx, true);
+        const s = budget / (it.h + nx.h);
+        if (s >= GEN_MIN_S) {
+          const sc = Math.min(1, s);
+          out[i] = { pb: true, before: 0, w: it.w * sc, h: it.h * sc, solo: false, sep: true };
+          out[i + 1] = { pb: false, before: 200, w: nx.w * sc, h: nx.h * sc, solo: false };
+          i += 2; continue;
+        }
+      }
+      const maxH = Math.min(GEN_PAGE - GEN_SAFE - ov(it, false), 20);
+      const sc = it.img ? Math.min(1, maxH / it.h) : 1;
+      out[i] = { pb: true, before: 0, w: it.w * sc, h: it.h * sc, solo: true };
+      i++;
+    }
+    return out;
+  }
+
   function whBodies(packW, gruppe, bilder) {
     const loesungFaelle = packW.faelle || packW.buchungen || [];
     const fragen = packW.fragen || [];
@@ -11447,15 +11765,19 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     const dauer = !!(packW.mitDauer || packW.dauer);
     const ns = packW.notenschluessel;
     const labels = labelsFuerFaelle(loesungFaelle);
+    if (packW.generator) packW.plan = generatorPlan(loesungFaelle, bilder);
     function body(istLoesung) {
       const images = [];
       let s = kopf({
         loesung: istLoesung,
-        titel: "Schriftliche Wiederholung",
+        titel: packW.titel || "Schriftliche Wiederholung",
         thema: thema,
         summe: summe,
         dauer: dauer,
-        wirSatz: wirSatz
+        ohnePunkte: !!packW.ohnePunkte,
+        anweisung: packW.anweisung,
+        wirSatz: wirSatz,
+        gleicheKopfhoehe: !!packW.generator
       });
       loesungFaelle.forEach(function (a, i) {
         s += buchungsFall(a, i, istLoesung, packW, i === 0, !!belegDesFalls(a), labels[i], (bilder || [])[i], images);
@@ -11469,12 +11791,14 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     const angabe = body(false);
     const loesung = body(true);
     const tag = stem(packW) + (gruppe ? "_Gruppe" + gruppe : "");
+    const dn = packW.dateiname || ("WH_" + tag);
+    const tt = packW.titel || "Schriftliche Wiederholung";
     return {
       angabeBody: angabe.xml,
       loesungBody: loesung.xml,
-      angabe: pack("WH_" + tag + "_Angabe.docx", angabe.xml, { title: "Schriftliche Wiederholung – Angabe", images: angabe.images }),
-      loesung: pack("WH_" + tag + "_Loesung.docx", loesung.xml, { title: "Schriftliche Wiederholung – Lösung", images: loesung.images }),
-      kombi: kombiDoc(angabe.xml, loesung.xml, "WH_" + tag + "_Angabe_und_Loesung.docx", "Schriftliche Wiederholung – Angabe und Lösung", angabe.images)
+      angabe: pack(dn + "_Angabe.docx", angabe.xml, { title: tt + " – Angabe", images: angabe.images, marginTbCm: packW.generator ? 1.3 : undefined }),
+      loesung: pack(dn + "_Loesung.docx", loesung.xml, { title: tt + " – Lösung", images: loesung.images, marginTbCm: packW.generator ? 1.3 : undefined }),
+      kombi: kombiDoc(angabe.xml, loesung.xml, dn + "_Angabe_und_Loesung.docx", tt + " – Angabe und Lösung", angabe.images)
     };
   }
 
