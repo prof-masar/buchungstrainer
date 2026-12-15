@@ -1427,7 +1427,13 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 /* ===== Klassenleiste oben im Lehrer-Start: kleine Knöpfe je Klasse, „+“ für eine neue Klasse, Themen freigeben ===== */
 #lehrerstart .ls-klassen{flex:0 0 auto;margin:0 0 8px;display:flex;flex-direction:column;gap:6px}
 #lehrerstart .ls-kl-leiste{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-#lehrerstart .ls-lizenz-link{margin-left:auto;padding:6px 4px;font-size:14px;font-weight:500;color:#5d6778;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+#lehrerstart .ls-lizenz{margin-left:auto;position:relative}
+#lehrerstart .ls-lizenz>summary{list-style:none;cursor:pointer}#lehrerstart .ls-lizenz>summary::-webkit-details-marker{display:none}
+#lehrerstart .ls-lizenz>summary::after{content:" ▾";text-decoration:none;display:inline-block;margin-left:2px}
+#lehrerstart .ls-lizenz-panel{position:absolute;right:0;top:100%;z-index:50;width:min(320px,86vw);margin-top:4px;padding:10px 12px;border:1px solid #c9d2dc;border-radius:10px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.12);display:flex;flex-direction:column;gap:8px;font-size:14px}
+#lehrerstart .ls-lizenz-seite{color:#1d2430;text-decoration:underline;text-underline-offset:3px}
+#lehrerstart .ls-lizenz-hinweis{margin:2px 0 0;color:#5d6778;font-size:13px;line-height:1.35}
+#lehrerstart .ls-lizenz-link{padding:6px 4px;font-size:14px;font-weight:500;color:#5d6778;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 #lehrerstart .ls-kl-titel{font-size:15px;font-weight:700;color:#5d6778;margin-right:4px}
 #lehrerstart .ls-kl-chip{appearance:none;min-height:44px;min-width:44px;padding:6px 14px;border:2px solid #c9d1db;border-radius:999px;background:#fff;color:#1d2430;font:inherit;font-size:16px;font-weight:700;font-synthesis:none;cursor:pointer;line-height:1.1;display:inline-flex;align-items:center;gap:6px}
 #lehrerstart .ls-kl-chip:hover{border-color:var(--accent)}
@@ -6395,7 +6401,7 @@ function lsHubHtml() {
       <button type="button" class="btn" id="ls-kl-abbrechen">Abbrechen</button>
       <span class="ls-kl-info">Bitte keine Namen von Schülerinnen und Schülern.</span></form>` : "";
   return `<section class="ls-klassen" id="ls-klassen" aria-label="Deine Klassen">
-    <div class="ls-kl-leiste" role="group" aria-label="Klasse wählen"><span class="ls-kl-titel">Klasse:</span>${chips}${plus}${leer}${vollTxt}<a class="ls-lizenz-link" id="ls-lizenz-link" href="lehrkraft.html?lizenz=1">Lizenz und Abmelden</a></div>
+    <div class="ls-kl-leiste" role="group" aria-label="Klasse wählen"><span class="ls-kl-titel">Klasse:</span>${chips}${plus}${leer}${vollTxt}${lsLizenzBereichHtml()}</div>
     ${form}${msg}</section>`;
 }
 function lsHubNeu(fokusSel) {
@@ -6459,11 +6465,11 @@ function lsEinstiegKopfHtml(k) {
   const qr = code ? lsEinstiegQr(code) : "";
   if (!code) {
     const txt = k.hinweis
-      ? `<p class="ls-einstieg-hilfe">Klassencode noch nicht auf diesem Gerät. „Code neu erzeugen“ zeigt einen neuen; Geräte in der Klasse bleiben drin.</p>`
+      ? `<p class="ls-einstieg-hilfe">Klassencode noch nicht auf diesem Gerät. Einen neuen gibt es unter „Lizenz und Abmelden“; Geräte in der Klasse bleiben drin.</p>`
       : `<p class="ls-einstieg-hilfe">Diese Klasse hat noch keinen Klassencode.</p>`;
     return `<aside class="ls-einstieg-kopf" id="ls-einstieg" aria-label="Klassencode der Klasse ${esc(k.name)}"><div class="ls-einstieg-text">
       <p class="ls-einstieg-label">Klasse <b>${esc(k.name)}</b></p>${txt}
-      <p><button type="button" class="btn primary" id="ls-ka-code-neu">${k.hinweis ? "Neuen Klassencode erzeugen" : "Klassencode erzeugen"}</button></p>
+      ${k.hinweis ? "" : `<p><button type="button" class="btn primary" id="ls-ka-code-neu">Klassencode erzeugen</button></p>`}
       <p class="ls-einstieg-dabei" id="ls-einstieg-dabei">${esc(lsGeraeteText(k))}</p></div></aside>`;
   }
   return `<aside class="ls-einstieg-kopf" id="ls-einstieg" aria-label="Klassencode der Klasse ${esc(k.name)}"><div class="ls-einstieg-text">
@@ -6471,8 +6477,16 @@ function lsEinstiegKopfHtml(k) {
       <p class="ls-einstieg-code" id="ls-einstieg-code">${esc(code)}</p>
       <p class="ls-einstieg-hilfe">${lsEinstiegSatz()}</p>
       <p class="ls-einstieg-dabei" id="ls-einstieg-dabei">${esc(lsGeraeteText(k))}</p>
-      <p><button type="button" class="ls-code-neu-klein" id="ls-ka-code-neu">Code neu erzeugen</button></p></div>
+      </div>
       ${qr ? `<img class="ls-einstieg-qr" id="ls-einstieg-qr" alt="QR-Code zum Einsteigen in die Klasse ${esc(k.name)}" src="${qr}">` : ""}</aside>`;
+}
+/* „Lizenz und Abmelden“ (Leiste oben rechts): Link zur Lizenzseite und „Klassencode neu erzeugen“ (vorher im Klassencode-Bereich). Funktion und Sicherheitsfrage unverändert. */
+function lsLizenzBereichHtml() {
+  let k = null; try { k = typeof lsHubKlasse === "function" ? lsHubKlasse() : null; } catch (x) { k = null; }
+  const neu = k && k.hinweis ? `<div class="ls-lizenz-code"><button type="button" class="ls-code-neu-klein" id="ls-lz-code-neu">Klassencode neu erzeugen</button>
+        <p class="ls-lizenz-hinweis">Wenn der Code nach außen gelangt ist. Wer schon in der Klasse ist, bleibt drin.</p></div>` : "";
+  return `<details class="ls-lizenz" id="ls-lizenz"><summary class="ls-lizenz-link" id="ls-lizenz-link">Lizenz und Abmelden</summary>
+      <div class="ls-lizenz-panel"><a class="ls-lizenz-seite" href="lehrkraft.html?lizenz=1">Lizenzseite öffnen (Lizenz, Klassen, Abmelden)</a>${neu}</div></details>`;
 }
 function lsKaCodeHtml(k) {
   const code = lsKlassenCode(k);
@@ -6480,11 +6494,11 @@ function lsKaCodeHtml(k) {
   const meta = `<p class="ls-ka-meta" id="ls-ka-meta"><span id="ls-ka-dabei">${esc(lsGeraeteText(k))}</span> · ${esc(lsFreigabeText(k))}</p>`;
   if (!code) {
     const txt = k.hinweis
-      ? `<p class="ls-ka-hilfe" id="ls-ka-wert">Klassencode noch nicht auf diesem Gerät. „Code neu erzeugen“ zeigt einen neuen; Geräte in der Klasse bleiben drin.</p>`
+      ? `<p class="ls-ka-hilfe" id="ls-ka-wert">Klassencode noch nicht auf diesem Gerät. Einen neuen gibt es unter „Lizenz und Abmelden“; Geräte in der Klasse bleiben drin.</p>`
       : `<p class="ls-ka-hilfe" id="ls-ka-wert">Diese Klasse hat noch keinen Klassencode.</p>`;
     return `<section class="ls-ka-code" id="ls-ka-code" aria-label="Klassencode der Klasse ${esc(k.name)}"><div class="ls-ka-text">
       <p class="ls-ka-label">Klasse <b id="ls-ka-name">${esc(k.name)}</b> · Klassencode</p>${txt}
-      <p><button type="button" class="btn primary" id="ls-ka-code-neu">${k.hinweis ? "Neuen Klassencode erzeugen" : "Klassencode erzeugen"}</button></p>${meta}</div></section>`;
+      ${k.hinweis ? "" : `<p><button type="button" class="btn primary" id="ls-ka-code-neu">Klassencode erzeugen</button></p>`}${meta}</div></section>`;
   }
   const qr = lsEinstiegQr(code);
   return `<section class="ls-ka-code" id="ls-ka-code" aria-label="Klassencode der Klasse ${esc(k.name)}"><div class="ls-ka-text">
@@ -6492,7 +6506,7 @@ function lsKaCodeHtml(k) {
       <p class="ls-ka-wert" id="ls-ka-wert">${esc(code)}</p>
       <p class="ls-ka-hilfe">Mit Klassencode oder QR-Code einsteigen.</p>
       ${meta}
-      <p><button type="button" class="ls-code-neu-klein" id="ls-ka-code-neu">Code neu erzeugen</button></p></div>
+      </div>
       ${qr ? `<img class="ls-ka-qr" id="ls-ka-qr" alt="QR-Code zum Einsteigen in die Klasse ${esc(k.name)}" src="${qr}">` : ""}</section>`;
 }
 /* Schalter für die Startseite der Klasse: Einheit (mit „+ Einheit bauen“) und „Gemeinsam üben“ sind in dieser Version ausgeblendet, der Code dahinter ist unverändert da.
@@ -6675,8 +6689,8 @@ function lsModiBinden() {
   if ($m("ls-ka-fort")) $m("ls-ka-fort").onclick = () => { const k = lsHubKlasse(); if (k) lsFortschrittOeffnen({ id: k.id, name: k.name, hinweis: k.hinweis || "" }); };
   if ($m("ls-ka-hue")) $m("ls-ka-hue").onclick = () => { const k = lsHubKlasse(); if (k) lsKlasseHueOeffnen({ id: k.id, name: k.name, hinweis: k.hinweis || "" }); };
   if ($m("ls-ka-plus")) $m("ls-ka-plus").onclick = () => { LS_HUB.form = true; LS_HUB.msg = ""; LS_HUB.bad = false; lsHubNeu("#ls-kl-name"); };
-  const cn = $m("ls-ka-code-neu");
-  if (cn) cn.onclick = async () => {
+  const cn = $m("ls-ka-code-neu"), cnLz = $m("ls-lz-code-neu");
+  const codeNeu = async () => {
     const k = lsHubKlasse(); if (!k) return;
     if (k.hinweis && !confirm(`Neuen Klassencode für „${k.name}“ erzeugen? Der alte Code gilt dann nicht mehr. Geräte, die schon in der Klasse sind, bleiben drin.`)) return;
     LS_HUB.msg = "Einen Moment …"; LS_HUB.bad = false; lsHubNeu();
@@ -6690,6 +6704,8 @@ function lsModiBinden() {
     }
     lsHubNeu("#ls-ka-code");
   };
+  if (cn) cn.onclick = codeNeu;
+  if (cnLz) cnLz.onclick = codeNeu;
 }
 function lsHubBinden() {
   const h = LS_HUB, $h = id => document.getElementById(id);
@@ -7095,7 +7111,7 @@ function renderEinheitBauen() {
     if (!confirm(`„${e.name}“ von diesem Gerät löschen?`)) return;
     LS_EINH.loeschen(eb.klasse.id, e.id); S.lsEB = null; S.lsEinheit = null; S.lehrerScreen = "hub"; renderLehrerHub();
   };
-  const cn = document.getElementById("ls-ka-code-neu");
+  const cn = document.getElementById("ls-ka-code-neu") || document.getElementById("ls-lz-code-neu");
   if (cn && typeof lsModiBinden === "function") lsModiBinden();
   lsEinstiegBeobachten(true);
 }
