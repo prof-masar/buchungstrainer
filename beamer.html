@@ -2020,7 +2020,7 @@ body.bm-kompakt .bm-oben .bm-belegflaeche{max-width:none;padding:4px;}
 <script src="bf.js?v=2026121521"></script>
 <script src="kopf.js?v=2026121522"></script>
 <script src="tastatur.js?v=2026121521"></script>
-<script src="startlektion.js?v=2026121521"></script>
+<script src="startlektion.js?v=2026121523"></script>
 <script src="lizenz-test.js?v=2026121521"></script>
 <script src="klassenwahl.js?v=2026121521"></script>
 <script>
@@ -2729,7 +2729,7 @@ function nochmalVersuchen() {
   if (typeof drawAufgabe === "function") drawAufgabe();
 }
 function bindAufgabe() {
-  $("#ende").onclick = () => { if (S.ergebnisse.length === 0 || confirm("Übung beenden und Auswertung anzeigen?")) renderAuswertung(); };
+  const endeK = $("#ende"); if (endeK) endeK.onclick = () => { if (S.ergebnisse.length === 0 || confirm("Übung beenden und Auswertung anzeigen?")) renderAuswertung(); };
   app().querySelectorAll("[data-pick]").forEach(b => b.onclick = () => { const row = b.closest(".brow"); openSheet(row.dataset.seite, +row.dataset.i, b.dataset.pick); });
   app().querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { const row = b.closest(".brow"); S.cur.rows[row.dataset.seite].splice(+row.dataset.i, 1); drawKeepScroll(); });
   app().querySelectorAll("[data-add]").forEach(b => b.onclick = () => { const s = b.dataset.add; S.cur.rows[s].push(neueZeile()); drawKeepScroll(); openSheet(s, S.cur.rows[s].length - 1, "konto"); });
@@ -4019,7 +4019,6 @@ drawAufgabe = function () {
         <button type="button" class="btn bm-nav" id="zurueck" ${S.idx === 0 ? "disabled" : ""}>← Zurück</button>
         <button type="button" class="btn bm-nav" id="vor" ${S.idx + 1 >= S.queue.length ? "disabled" : ""}>Vor →</button>
       </div>
-      <button class="linkbtn" id="ende">Beenden</button>
     </div>
     <div class="bm-main">
       <div class="bm-links ${hatBeleg ? "" : "ohne-beleg"}">${belegTeil}${leisteHtml(a)}</div>
@@ -4525,6 +4524,13 @@ window.btBeenden = function () {
   try { if (kpOffen) schliesseKontenplan(); } catch (e) { }
   try { schliesseVideo(); } catch (e) { }
   if (bmAmStart()) { const p = document.getElementById("bmport"); if (p) p.scrollTop = 0; window.scrollTo(0, 0); return; }
+  /* Übung am Lehrgerät (z. B. Lehrgerät solo) mit gelösten Aufgaben: wie das frühere mittlere „Beenden“ in der Leiste —
+     nachfragen, dann Auswertung: Stunde als letzte Stunde merken, Gratulation, zurück zur Kachelübersicht. Ohne gelöste Aufgabe direkt zur Kachelübersicht. */
+  const live = !!(window.LIVE && LIVE.sitzung && LIVE.sitzung.code);
+  if (!live && S.cur && document.getElementById("aufgabe") && S.ergebnisse && S.ergebnisse.length) {
+    if (!confirm("Übung beenden und Auswertung anzeigen?")) return;
+    S.cur = null; renderAuswertung(); return;
+  }
   bmGeheZurStartansicht();
 };
 window.btEscZurueck = function () { if (!bmAmStart()) window.btBeenden(); };
@@ -8240,8 +8246,7 @@ drawAufgabe = function () {
       <div class="bm-navbox">
         <button type="button" class="btn bm-nav" id="zurueck" ${S.idx === 0 ? "disabled" : ""}><span class="lang">← Zurück</span><span class="kurz">Zurück</span></button>
         <button type="button" class="btn bm-nav" id="vor" ${S.idx + 1 >= S.queue.length ? "disabled" : ""}><span class="lang">Vor →</span><span class="kurz">Vor</span></button>
-      </div>
-      <button class="linkbtn" id="ende">Beenden</button>`);
+      </div>`);
   app().innerHTML = `<div class="bm bm-einspalt${neben ? " bm-neben" : ""}" id="aufgabe" data-id="${esc(a.id)}" data-modus="${esc(S.bmModus)}" data-satz="${mit ? satzLage() : "ohne"}">
     ${neben
       ? `<div class="bm-flow bm-flow-neben">

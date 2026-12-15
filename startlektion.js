@@ -465,7 +465,6 @@
             <button type="button" class="btn bm-nav" id="zurueck" ${S.idx === 0 ? "disabled" : ""}>← Zurück</button>
             <button type="button" class="btn bm-nav" id="vor" ${S.idx + 1 >= S.queue.length ? "disabled" : ""}>Vor →</button>
           </div>
-          <button class="linkbtn" id="ende">Beenden</button>
         </div>
         <div class="bm-main">
           <div class="bm-links"><div class="bm-belegflaeche" style="flex-direction:column;align-items:center;justify-content:center;gap:26px;overflow:auto;padding:10px 24px">
