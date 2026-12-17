@@ -108,8 +108,8 @@
       box.innerHTML = `<div class="bt-tour-fang"></div><div class="bt-tour-ring" aria-hidden="true"></div>
         <div class="tourin" role="dialog" aria-modal="true" aria-labelledby="bt-tour-h" aria-describedby="bt-tour-t">
           <div class="tourk"><span class="bt-tour-nr"></span><button type="button" class="bt-tour-zu" id="bt-tour-zu">Schließen</button></div>
-          <h2 id="bt-tour-h"></h2><p id="bt-tour-t"></p>
-          <div class="tdots" aria-hidden="true"></div>
+          <div class="bt-tour-scroll"><h2 id="bt-tour-h"></h2><p id="bt-tour-t"></p>
+          <div class="tdots" aria-hidden="true"></div></div>
           <div class="btnrow"><button type="button" class="btn" id="bt-tour-zurueck">Zurück</button><button type="button" class="btn primary" id="bt-tour-weiter">Weiter</button></div>
         </div>`;
       document.body.appendChild(box);
