@@ -1135,7 +1135,7 @@ h1.kopf-marke .kopf-name{font-size:1.15rem;line-height:1.2;font-weight:700;white
 <div class="kpview" id="kpview" hidden role="dialog" aria-modal="true" aria-labelledby="kptitel"></div>
 <div class="vidmodal" id="vidmodal"></div>
 <script src="konfig.js?v=2026121521"></script>
-<script src="bf.js?v=2026121521"></script>
+<script src="bf.js?v=2026121703"></script>
 <script src="kopf.js?v=2026121522"></script>
 <script src="tastatur.js?v=2026121521"></script>
 <script src="bema-gen.js?v=2026121622"></script>
@@ -2923,9 +2923,9 @@ function impressumKontaktHtml() {
     + '<p class="ik-gruss">Hallo! Ich bin Stefan, Rechnungswesen-Lehrer in Wien. Ich möchte, dass Buchen, Lernen und Unterrichten mehr Spaß machen. Hast du eine Idee, einen Wunsch oder ist dir ein Fehler aufgefallen? Schreib mir gern, ich freue mich über jede Nachricht.</p>'
     + '<p><a class="btn primary ik-mail" id="ik-mail" href="mailto:' + KONTAKT_MAIL + '?subject=' + encodeURIComponent(betreff) + '">Nachricht schreiben</a></p>'
     + '<h3>Impressum</h3>'
-    + '<p class="ik-klein">Offenlegung nach § 25 Mediengesetz</p>'
-    + '<p>Medieninhaber und Betreiber: Stefan Masar<br>Adresse: Auhofstraße 14/2/6, 1130 Wien, Österreich<br>E-Mail: <a href="mailto:' + KONTAKT_MAIL + '">' + KONTAKT_MAIL + '</a></p>'
-    + '<p class="ik-klein">Grundlegende Richtung: Praxisnahe Übungen und Apps für Rechnungswesen, Betriebswirtschaft und Recht.</p>'
+    + '<p class="ik-klein">Angaben nach § 5 ECG und §§ 24, 25 Mediengesetz</p>'
+    + '<p>Medieninhaber und Betreiber: Stefan Masar (Neuer Selbständiger)<br>Adresse: Auhofstraße 14/2/6, 1130 Wien, Österreich<br>Unternehmensgegenstand: Entwicklung und Bereitstellung digitaler Lernanwendungen und Unterrichtsmaterialien<br>Kontakt: <a href="mailto:' + KONTAKT_MAIL + '">' + KONTAKT_MAIL + '</a></p>'
+    + '<p class="ik-klein">Grundlegende Richtung (§ 25 Abs. 4 MedienG): Praxisnahe Übungen und Apps für Rechnungswesen, Betriebswirtschaft und Recht.</p>'
     + '<p class="ik-klein">Alle Unternehmen, Personen und Belege in den Übungsbeispielen sind frei erfunden.</p>'
     + '<h3>Datenschutz</h3>'
     + '<p>Der Buchungstrainer speichert keine Schülerdaten auf einem Server. Es gibt kein Tracking und keine Werbung. Dein Lernstand bleibt nur in deinem Browser.</p>'
@@ -4838,6 +4838,7 @@ const FB = (() => {
   function pruefen() { }   // früher: automatische Frage nach 3 Einheiten. Entfällt (kein Merker im Browser); Feedback über den Link in der Fußzeile.
   function footerHtml() {
     if (!aktiv) return "";
+    return "";   // 17.12.2026: kein "Feedback geben" mehr in der Fußzeile; Kontakt über "Impressum & Kontakt".
     return lade() === "gesendet" ? `<br><span class="fbfoot" id="fbdank">Danke für dein Feedback</span>` : `<br><button type="button" class="linkbtn fbfoot" id="fblink">Feedback geben</button>`;
   }
   function bindFooter() { const l = document.getElementById("fblink"); if (l) l.onclick = () => zeige(); }

@@ -300,12 +300,14 @@
     var vm = document.getElementById("vidmodal"); if (vm && vm.classList.contains("open")) videoAnpassen(vm);
   }
   function linksHtml() {
+    /* Startseite der App (index.html): dort steht schon der Knopf „Impressum & Kontakt“ – kein zweites „Impressum“ und kein „Support“ daneben. */
+    var nurEinImpressum = !istBeamer && !!document.getElementById("app") && /\/(index\.html)?$/.test(location.pathname);
     return '<button type="button" class="bf-linkknopf bf-oeffnen">Barrierefreiheit einstellen</button> · ' +
-      '<a href="' + LINKS.impressum + '">Impressum</a> · ' +
+      (nurEinImpressum ? '' : '<a href="' + LINKS.impressum + '">Impressum</a> · ') +
       '<a href="' + LINKS.datenschutz + '">Datenschutz</a> · ' +
       '<a href="' + LINKS.produkt + '">Bedingungen</a> · ' +
       '<a href="' + LINKS.erklaerung + '">Barrierefreiheit</a> · ' +
-      '<a href="mailto:' + LINKS.kontakt + '">Support: ' + LINKS.kontakt + '</a>';
+      (nurEinImpressum ? '' : ' · <a href="mailto:' + LINKS.kontakt + '">Support: ' + LINKS.kontakt + '</a>');
   }
   /* Links stehen nur im Fuß, nicht im Kopf (Kopf: Titel, Name, Schalter). */
   function menueFuellen() {
