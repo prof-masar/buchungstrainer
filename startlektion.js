@@ -7,6 +7,43 @@
 (function (g) {
   "use strict";
 
+/* „Wir sind“-Schild (Vorschau 17.12.2026). a.wir bleibt intern unverändert („Name, Branche“), nur die Anzeige wird gekürzt. */
+function wirTeile(wir) {
+  const s = String(wir == null ? "" : wir).trim();
+  const i = s.indexOf(",");
+  const name = (i < 0 ? s : s.slice(0, i)).trim();
+  const branche = (i < 0 ? "" : s.slice(i + 1)).trim();
+  const norm = x => x.toLowerCase().replace(/ö/g, "oe").replace(/ä/g, "ae").replace(/ü/g, "ue").replace(/ß/g, "ss");
+  const stamm = w => norm(w).replace(/[^a-z]/g, "").slice(0, 5);
+  const nw = name.split(/[\s\-]+/).map(stamm).filter(w => w.length >= 4);
+  const bw = branche.split(/[\s\-(),]+/).map(stamm).filter(w => w.length >= 4);
+  const doppelt = !branche || bw.some(b => nw.includes(b));
+  return { name, branche: doppelt ? "" : branche };
+}
+
+/* Überschrift im Firmenschild: zentrale Stelle (Stand 17.12.2026: "Wir sind", angezeigt in Großbuchstaben "WIR SIND"). */
+const WIR_SCHILD_TITEL = "Wir sind";
+/* Kleine Firmen-Symbole (nur das Symbol aus dem Beleg-Logo, ohne Wortmarke). */
+const WIR_SYMBOLE = {
+  "Ohmreich Elektrofachhandel GmbH": "<svg viewBox=\"0 0 104 104\" width=\"40\" height=\"40\" aria-hidden=\"true\" focusable=\"false\"><g transform=\"translate(2,2)\"><path d=\"M14 6 H86 L96 16 V84 L86 94 H14 L4 84 V16 Z\" fill=\"#0F5C63\"/><path d=\"M12 50 H24 L28 38 L36 62 L44 38 L52 62 L60 38 L68 62 L72 50 H88\" fill=\"none\" stroke=\"#8FDCCF\" stroke-width=\"7\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><rect x=\"8\" y=\"45\" width=\"10\" height=\"10\" fill=\"#ffffff\"/><rect x=\"82\" y=\"45\" width=\"10\" height=\"10\" fill=\"#ffffff\"/></g></svg>",
+  "Gipfelgriff Sport e.U.": "<svg viewBox=\"0 0 104 104\" width=\"40\" height=\"40\" aria-hidden=\"true\" focusable=\"false\"><g transform=\"translate(2,2)\"><path d=\"M6 90 L50 10 L94 90 Z\" fill=\"#1B5E20\"/><path d=\"M38 34 L50 12 L62 34 L56 30 L50 40 L44 30 Z\" fill=\"#F5F1E6\"/><path d=\"M50 52 v16 a9 9 0 1 1 -12 8\" fill=\"none\" stroke=\"#F5F1E6\" stroke-width=\"6\" stroke-linecap=\"round\"/></g></svg>",
+  "Innquell Möbelmanufaktur GmbH": "<svg viewBox=\"0 0 104 104\" width=\"40\" height=\"40\" aria-hidden=\"true\" focusable=\"false\"><g transform=\"translate(2,2)\"><ellipse cx=\"50\" cy=\"52\" rx=\"44\" ry=\"40\" fill=\"none\" stroke=\"#7B4B2A\" stroke-width=\"3.5\"/><ellipse cx=\"50\" cy=\"52\" rx=\"35\" ry=\"32\" fill=\"none\" stroke=\"#7B4B2A\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"52\" rx=\"26\" ry=\"24\" fill=\"none\" stroke=\"#7B4B2A\" stroke-width=\"3.5\"/><ellipse cx=\"50\" cy=\"52\" rx=\"17\" ry=\"16\" fill=\"none\" stroke=\"#7B4B2A\" stroke-width=\"2\"/><path d=\"M50 30 C50 30 36 48 36 57 A14 14 0 0 0 64 57 C64 48 50 30 50 30 Z\" fill=\"#7B4B2A\"/><path d=\"M44 58 a7 7 0 0 0 6 7\" fill=\"none\" stroke=\"#D9C7A3\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></g></svg>"
+};
+function wirSchildHtml(wir) {
+  const e = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const t = wirTeile(wir);
+  const sym = WIR_SYMBOLE[t.name] ? `<span class="wir-ico">${WIR_SYMBOLE[t.name]}</span>` : "";
+  return sym + `<span class="wir-txt"><span class="wir-klein">${e(WIR_SCHILD_TITEL)}</span><span class="wir-name">${e(t.name).replace(/ (GmbH|e\.U\.|AG)$/, "\u00a0$1")}</span>` + (t.branche ? `<span class="wir-art">${e(t.branche)}</span>` : "") + `</span>`;
+}
+g.wirSchildHtml = wirSchildHtml; g.wirTeile = wirTeile; g.wirSatzKurz = wirSatzKurz;
+function wirSatzKurz(satz) {
+  const m = /^Wir sind\s+(.*?)\.?\s*$/.exec(String(satz || ""));
+  if (!m) return satz;
+  const t = wirTeile(m[1]);
+  const x = t.name + (t.branche ? ", " + t.branche : "");
+  return "Wir sind " + x + (/\.$/.test(x) ? "" : ".");
+}
+
   /* ---------- Stammdaten (nur Kontenplan Buchungstrainer v3 und Firmen aus dem Partnerpool) ---------- */
   const WIR = "Ohmreich Elektrofachhandel GmbH, Elektronikhandel";
   const WIR_KURZ = "Ohmreich";
@@ -470,7 +507,7 @@
           <div class="bm-links"><div class="bm-belegflaeche" style="flex-direction:column;align-items:center;justify-content:center;gap:26px;overflow:auto;padding:10px 24px">
             <div class="qs0-bm-frage">${esc(a.frage)}</div>${beleg}</div></div>
           <div class="bm-rechts">
-            <div class="card bm-meta"><div class="wir">Wir sind: <b>${esc(a.wir)}</b></div>${tippHtml(c, host)}</div>
+            <div class="card bm-meta"><div class="wir">${wirSchildHtml(a.wir)}</div>${tippHtml(c, host)}</div>
             <div class="card" id="qs0-antwort">${antwortHtml(c, host)}<div id="fb">${c.geprueft ? feedbackHtml(c, host) : ""}</div></div>
             <div class="bm-actions">${aktionen(c, host)}</div>
           </div></div></div>`;
@@ -480,8 +517,8 @@
         <div class="progress"><i style="width:${(S.idx / S.queue.length) * 100}%"></i></div>
         ${serie}
         <div class="card" id="aufgabe" data-id="${esc(a.id)}" data-qs0="1">
-          <div class="einheit-tag">${kopfTag}</div>
-          <div class="wir" style="margin-top:8px">Wir sind: <b>${esc(a.wir)}</b></div>
+          <div class="wir" style="margin-top:8px">${wirSchildHtml(a.wir)}</div>
+          <div class="einheit-tag" style="margin-top:10px">${kopfTag}</div>
           <div class="fall">${esc(a.frage)}</div>
           ${beleg}
           ${tippHtml(c, host)}

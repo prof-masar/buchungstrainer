@@ -184,7 +184,7 @@
   },
   {
    "nummer": "8321",
-   "name": "Mahnspesen"
+   "name": "Mahnspesenaufwand"
   },
   {
    "nummer": "9600",
@@ -329,7 +329,7 @@
    "kernsaetze": [
     "Mahnspesen und Verzugszinsen haben keine Umsatzsteuer.",
     "Wir mahnen einen Kunden: Kunde an 4890 Mahnspesenvergütungen.",
-    "Ein Lieferant mahnt uns: 8321 Mahnspesen an Lieferant.",
+    "Ein Lieferant mahnt uns: 8321 Mahnspesenaufwand an Lieferant.",
     "Verzugszinsen an einen Kunden: Kunde an 8055 Verzugszinsenerträge.",
     "Verzugszinsen von einem Lieferanten: 8320 Verzugszinsenaufwand an Lieferant."
    ]
@@ -5673,7 +5673,7 @@
      "betrag": 12.0
     }
    ],
-   "erklaerung": "Soll: Mahnspesen (8321) sind für uns ein Aufwand. Haben: Unsere Schuld bei Nadelstrom (33010) wird größer.",
+   "erklaerung": "Soll: Mahnspesenaufwand (8321) sind für uns ein Aufwand. Haben: Unsere Schuld bei Nadelstrom (33010) wird größer.",
    "ablenker": [
     "2500",
     "4890",
@@ -5890,7 +5890,7 @@
      "betrag": 20.0
     }
    ],
-   "erklaerung": "Soll: Mahnspesen (8321) und Verzugszinsenaufwand (8320) sind für uns Aufwand. Haben: Unsere Schuld bei Nadelstrom (33010) wird größer.",
+   "erklaerung": "Soll: Mahnspesenaufwand (8321) und Verzugszinsenaufwand (8320) sind für uns Aufwand. Haben: Unsere Schuld bei Nadelstrom (33010) wird größer.",
    "ablenker": [
     "4890",
     "8055",

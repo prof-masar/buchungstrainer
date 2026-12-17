@@ -1026,10 +1026,104 @@ html.bf-ruhig #app .sd-stn.sd-neu .sd-dot{animation:none}
 @keyframes hueRein{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @keyframes huePop{from{transform:scale(.3)}to{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.hue-fertig,.hue-fertig-haken{animation:none;transition:none}#hue .hb-det{transition:none}}
+
+/* „Wir sind“ als Firmenschild wie im Beleg-Detektiv (Vorschau 17.12.2026): blassgelbes Schild, blauer Rahmen links stärker, kleines Label „WIR SIND“, Firmenname groß in Blau.
+   Die Branche nach dem Komma wird nur angezeigt, wenn sie nicht schon im Firmennamen steht. */
+.wir, .bm-wirzeile .wir{display:inline-flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1px;box-sizing:border-box;max-width:100%;background:#FFF6D6!important;border:2px solid #0B5ED7!important;border-left:8px solid #0B5ED7!important;border-radius:12px!important;padding:6px 12px 7px!important;margin-top:8px;line-height:1.2;font-weight:400;color:#1b1b1b;text-align:left;vertical-align:middle}
+.wir .wir-klein{display:block;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#0B5ED7;line-height:1.2}
+.wir .wir-name{display:block;font-weight:700;font-size:1.2rem;color:#0B5ED7;line-height:1.2;overflow-wrap:anywhere;hyphens:manual}
+.wir .wir-art{display:block;font-size:.95rem;color:#1b1b1b}
+.ul-layout.mit-beleg .wir{margin-top:6px!important;padding:6px 12px 7px!important}
+@media (max-width:480px){.wir, .bm-wirzeile .wir, .ul-layout.mit-beleg .wir{padding:5px 8px 6px!important}.wir .wir-name{font-size:1.05rem}}
+@media (max-width:340px){.wir .wir-name{font-size:.98rem}}
+
+/* Kurze UI-Einführungstour (Vorschau 17.12.2026): gelber Rahmen um das erklärte Element, kompakte Schritt-Karte */
+#bt-tour{display:none}
+#bt-tour.open{display:block}
+#bt-tour .bt-tour-fang{position:fixed;inset:0;z-index:9000;background:rgba(15,20,30,.28)}
+#bt-tour .bt-tour-ring{position:fixed;z-index:9001;border:3px solid #f2b134;border-radius:14px;box-shadow:0 0 0 3px rgba(242,177,52,.35),0 0 18px rgba(242,177,52,.55);pointer-events:none;box-sizing:border-box}
+#bt-tour .tourin{position:fixed;z-index:9002;left:10px;right:10px;margin:0 auto;max-width:440px;box-sizing:border-box;background:#fff;border:2px solid #f2b134;border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.28);padding:10px 14px 12px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);overflow:auto}
+#bt-tour .tourin.unten{bottom:calc(var(--bt-unten,0px) + 10px + env(safe-area-inset-bottom,0px))}
+#bt-tour .tourin.oben{top:calc(10px + env(safe-area-inset-top,0px))}
+#bt-tour .tourk{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.85rem;color:var(--muted)}
+#bt-tour .bt-tour-zu{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;text-decoration:underline;min-height:44px;padding:4px 2px;cursor:pointer}
+#bt-tour .tourin h2{margin:2px 0 4px;font-size:1.1rem;color:#0B5ED7;line-height:1.25}
+#bt-tour .tourin p{margin:0 0 8px;font-size:.98rem;line-height:1.4}
+#bt-tour .tdots{display:flex;gap:6px;margin:0 0 8px}
+#bt-tour .tdots i{width:9px;height:9px;border-radius:50%;background:#d5dbe3}
+#bt-tour .tdots i.on{background:#f2b134}
+#bt-tour .btnrow{display:flex;gap:8px}
+#bt-tour .btnrow .btn{flex:1;min-height:44px}
+#bt-tour .btnrow .btn:disabled{opacity:.45}
+@media (min-width:1000px){#bt-tour .tourin.rechts{left:auto;right:24px;margin:0;width:420px}#bt-tour .tourin.links{right:auto;left:24px;margin:0;width:420px}}
+.bt-tour-hl{position:relative}
+.hilfzeile .sogehts-knopf .sg-ico{flex:0 0 auto;font-size:1.05rem;line-height:1}
+
+/* „Neu hier?“ bei 0 Sternen (Vorschau 17.12.2026): Sprechblase über „So geht’s“, Knopf leuchtet ruhig */
+.hilfzeile.mit-neu{align-items:flex-end}
+.sg-neu-wrap{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.sg-neu-wrap .sogehts-knopf{width:100%}
+.hilfzeile.mit-neu > .tippmore{flex:1 1 0}
+.neu-hier{position:relative;align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;min-height:36px;margin:0 0 2px 6px;padding:6px 14px;border-radius:12px;border:2px solid #2f6b3c;background:#fff;color:#2f6b3c;font:inherit;font-weight:800;font-size:1rem;line-height:1.2;cursor:pointer;box-shadow:0 2px 8px rgba(47,107,60,.18);white-space:nowrap;max-width:100%}
+.neu-hier::after{content:"";position:absolute;left:22px;bottom:-8px;width:12px;height:12px;background:#fff;border-right:2px solid #2f6b3c;border-bottom:2px solid #2f6b3c;transform:rotate(45deg)}
+.neu-hier:focus-visible{outline:3px solid #2f6b3c;outline-offset:2px}
+@keyframes sgLeuchten{0%,100%{box-shadow:0 0 0 0 rgba(76,160,90,0)}50%{box-shadow:0 0 0 5px rgba(76,160,90,.38),0 0 18px 4px rgba(76,160,90,.45)}}
+.sogehts-knopf.leuchtet{animation:sgLeuchten 1.8s ease-in-out infinite;border-color:#4ca05a}
+@media (prefers-reduced-motion:reduce){.sogehts-knopf.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(76,160,90,.45)}}
+html.bf-ruhig .sogehts-knopf.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(76,160,90,.45)}
+
+/* Schwierigkeitsgrade (Vorschau 17.12.2026) */
+.stufen-wahl{display:flex;align-items:center;gap:8px;margin:8px 0;max-width:100%;box-sizing:border-box}
+.stufen-lab{font-size:.8rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.stufen-knoepfe{display:flex;flex:1 1 auto;min-width:0;border:1px solid #c9d2dc;border-radius:10px;overflow:hidden;background:#fff}
+.stufen-btn{flex:1 1 0;min-width:0;min-height:40px;border:0;border-left:1px solid #c9d2dc;background:#fff;color:#1d2430;font:inherit;font-size:.95rem;font-weight:600;padding:4px 6px;cursor:pointer}
+.stufen-btn:first-child{border-left:0}
+.stufen-btn.an{background:#0B5ED7;color:#fff}
+.stufen-btn:focus-visible{outline:3px solid #f2b134;outline-offset:-3px}
+.stufen-aufgabe{margin:0 0 8px}
+.stufen-start{margin:10px 0 4px}
+body[data-stufe="schwer"] [data-tipp],body[data-stufe="schwer"] #tipps{display:none!important}
+.einheit-tag[hidden]{display:none!important}
+body[data-stufe="schwer"] .bl .stempel{display:none!important}
+/* Firmenschild vollbreit über der weißen Aufgaben-Karte */
+.wir, .bm-wirzeile .wir{flex-direction:row!important;align-items:center!important;gap:10px}
+.wir.wir-aussen{display:flex;flex-direction:row;align-items:center;gap:10px;width:100%;max-width:100%;margin:8px 0 8px!important;padding:6px 12px 6px 10px!important}
+.wir .wir-ico{flex:0 0 auto;display:block;line-height:0}
+.wir .wir-ico svg{display:block;width:38px;height:38px}
+.wir .wir-txt{display:flex;flex-direction:column;min-width:0;gap:1px}
+.ul-layout.mit-beleg .wir{margin-top:8px!important}
+@media (max-width:480px){.wir.wir-aussen{padding:5px 10px 5px 8px!important;gap:8px}.wir .wir-ico svg{width:36px;height:36px}}
+@media (min-width:1000px){.wir.wir-aussen{max-width:100%}}
+/* Hersteller-Kopfzeile */
+h1.kopf-marke{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:nowrap}
+h1.kopf-marke .kopf-logo{display:block;height:26px;width:104px;flex:0 0 auto;object-fit:contain}
+h1.kopf-marke .kopf-name{font-size:1.15rem;line-height:1.2;font-weight:700;white-space:nowrap}
+@media (max-width:520px){h1.kopf-marke .kopf-logo{height:22px;width:88px}h1.kopf-marke .kopf-name{font-size:1.05rem}body.kb-an:not(.qs-start-sicht) header.top h1.kopf-marke{font-size:1.05rem}}
+
+/* Impressum & Kontakt, Fehler melden */
+.ik-fusszeile{margin-top:6px}
+.ik-fuss{border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:6px 4px;min-height:32px}
+.ik-bg{position:fixed;inset:0;background:rgba(15,20,30,.45);z-index:9500}
+.ik-modal{position:fixed;z-index:9501;left:10px;right:10px;top:calc(12px + env(safe-area-inset-top,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));margin:0 auto;max-width:560px;background:#fff;border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.28);display:flex;flex-direction:column;padding:12px 16px 14px;box-sizing:border-box}
+.ik-bg[hidden],.ik-modal[hidden]{display:none!important}
+.ik-kopf{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ik-kopf h2{margin:0;font-size:1.2rem;color:#0B5ED7}
+.ik-inhalt{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1 1 auto;min-height:0;padding:4px 2px}
+.ik-inhalt h3{margin:14px 0 4px;font-size:1.02rem}
+.ik-inhalt p{margin:6px 0;line-height:1.45}
+.ik-gruss{background:#FFF6D6;border-left:6px solid #0B5ED7;border-radius:10px;padding:10px 12px}
+.ik-klein{font-size:.9rem;color:var(--muted)}
+.ik-modal .ik-zu{min-height:44px}
+.fehler-melden{text-align:right;margin:6px 2px 0;font-size:.82rem}
+.fehler-melden a{color:var(--muted);text-decoration:underline}
+
+/* Kopfzeile am Handy in der Aufgabe: Logo + „Buchungstrainer“ müssen neben Barrierefreiheit und „Beenden“ passen */
+@media (max-width:520px){body:not(.qs-start-sicht) header.top h1.kopf-marke{gap:6px}body:not(.qs-start-sicht) h1.kopf-marke .kopf-logo{height:17px;width:68px}body:not(.qs-start-sicht) header.top h1.kopf-marke .kopf-name, body:not(.qs-start-sicht) h1.kopf-marke .kopf-name{font-size:.92rem}}
 </style>
 <link rel="stylesheet" href="bf.css?v=2026121521">
 </head>
 <body>
+<div id="bt-splash" role="status" aria-live="polite"><div class="bt-splash-in"><svg class="bt-splash-logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 591.572 147.872"> <g transform="translate(22.144 100.672)"> <path d="M5.856 19.2V-52.224H17.664V-41.856L16.512 -44.448Q19.2 -48.672 23.808 -51.024Q28.416 -53.376 34.464 -53.376Q41.856 -53.376 47.808 -49.728Q53.76 -46.08 57.264 -39.936Q60.768 -33.792 60.768 -26.112Q60.768 -18.528 57.312 -12.288Q53.856 -6.048 47.904 -2.448Q41.952 1.152 34.368 1.152Q28.704 1.152 23.952 -1.104Q19.2 -3.36 16.416 -7.584L18.432 -10.08V19.2ZM32.928 -10.368Q37.248 -10.368 40.608 -12.384Q43.968 -14.4 45.84 -17.952Q47.712 -21.504 47.712 -26.112Q47.712 -30.72 45.84 -34.224Q43.968 -37.728 40.608 -39.792Q37.248 -41.856 32.928 -41.856Q28.8 -41.856 25.488 -39.84Q22.176 -37.824 20.304 -34.224Q18.432 -30.624 18.432 -26.112Q18.432 -21.504 20.304 -17.952Q22.176 -14.4 25.488 -12.384Q28.8 -10.368 32.928 -10.368Z" fill="#2F6F73"/> <path d="M67.008 0V-52.224H78.816V-40.608L77.856 -42.336Q79.68 -48.192 83.568 -50.496Q87.456 -52.8 92.928 -52.8H96V-41.664H91.488Q86.112 -41.664 82.848 -38.352Q79.584 -35.04 79.584 -29.088V0Z" fill="#2F6F73"/> <path d="M123.168 1.152Q115.488 1.152 109.2 -2.4Q102.912 -5.952 99.216 -12.096Q95.52 -18.24 95.52 -26.112Q95.52 -33.984 99.216 -40.128Q102.912 -46.272 109.152 -49.824Q115.392 -53.376 123.168 -53.376Q130.848 -53.376 137.088 -49.824Q143.328 -46.272 147.024 -40.176Q150.72 -34.08 150.72 -26.112Q150.72 -18.24 146.976 -12.096Q143.232 -5.952 136.992 -2.4Q130.752 1.152 123.168 1.152ZM123.168 -10.368Q127.392 -10.368 130.608 -12.384Q133.824 -14.4 135.696 -18Q137.568 -21.6 137.568 -26.112Q137.568 -30.72 135.696 -34.224Q133.824 -37.728 130.608 -39.792Q127.392 -41.856 123.168 -41.856Q118.848 -41.856 115.584 -39.792Q112.32 -37.728 110.448 -34.224Q108.576 -30.72 108.576 -26.112Q108.576 -21.6 110.448 -18Q112.32 -14.4 115.584 -12.384Q118.848 -10.368 123.168 -10.368Z" fill="#2F6F73"/> <path d="M161.952 0V-40.992H152.736V-52.224H161.952V-53.952Q161.952 -59.904 164.4 -64.08Q166.848 -68.256 171.264 -70.464Q175.68 -72.672 181.728 -72.672Q182.88 -72.672 184.272 -72.528Q185.664 -72.384 186.624 -72.192V-61.344Q185.664 -61.536 184.848 -61.584Q184.032 -61.632 183.36 -61.632Q179.136 -61.632 176.832 -59.76Q174.528 -57.888 174.528 -53.952V-52.224H186.144V-40.992H174.528V0Z" fill="#2F6F73"/> <path d="M189.504 0V-52.416H202.944V-39.648L201.504 -41.76Q202.656 -47.808 207.072 -50.688Q211.488 -53.568 217.632 -53.568Q224.16 -53.568 229.104 -50.256Q234.048 -46.944 235.296 -41.376L231.168 -40.992Q233.76 -47.424 238.56 -50.496Q243.36 -53.568 249.792 -53.568Q255.456 -53.568 259.824 -51.072Q264.192 -48.576 266.688 -44.112Q269.184 -39.648 269.184 -33.696V0H254.784V-30.624Q254.784 -33.696 253.68 -35.904Q252.576 -38.112 250.56 -39.36Q248.544 -40.608 245.664 -40.608Q242.88 -40.608 240.816 -39.36Q238.752 -38.112 237.648 -35.904Q236.544 -33.696 236.544 -30.624V0H222.144V-30.624Q222.144 -33.696 221.04 -35.904Q219.936 -38.112 217.92 -39.36Q215.904 -40.608 213.024 -40.608Q210.24 -40.608 208.176 -39.36Q206.112 -38.112 205.008 -35.904Q203.904 -33.696 203.904 -30.624V0Z" fill="#1D2430"/> <path d="M290.592 1.152Q284.928 1.152 280.8 -0.672Q276.672 -2.496 274.464 -5.904Q272.256 -9.312 272.256 -14.016Q272.256 -18.432 274.272 -21.84Q276.288 -25.248 280.464 -27.552Q284.64 -29.856 290.88 -30.816L306.912 -33.408V-22.848L293.472 -20.448Q290.4 -19.872 288.768 -18.48Q287.136 -17.088 287.136 -14.496Q287.136 -12.096 288.96 -10.752Q290.784 -9.408 293.472 -9.408Q297.024 -9.408 299.712 -10.944Q302.4 -12.48 303.888 -15.12Q305.376 -17.76 305.376 -20.928V-34.56Q305.376 -37.536 303.024 -39.552Q300.672 -41.568 296.64 -41.568Q292.8 -41.568 289.872 -39.456Q286.944 -37.344 285.6 -33.888L274.08 -39.36Q275.616 -43.776 278.976 -46.944Q282.336 -50.112 287.04 -51.84Q291.744 -53.568 297.312 -53.568Q303.936 -53.568 309.024 -51.168Q314.112 -48.768 316.944 -44.496Q319.776 -40.224 319.776 -34.56V0H306.336V-8.448L309.6 -9.024Q307.296 -5.568 304.512 -3.312Q301.728 -1.056 298.272 0.048Q294.816 1.152 290.592 1.152Z" fill="#1D2430"/> <path d="M347.52 1.152Q338.88 1.152 332.496 -2.928Q326.112 -7.008 323.808 -13.92L334.368 -18.912Q336.384 -14.688 339.84 -12.288Q343.296 -9.888 347.52 -9.888Q350.592 -9.888 352.224 -11.136Q353.856 -12.384 353.856 -14.592Q353.856 -15.744 353.28 -16.56Q352.704 -17.376 351.552 -18.048Q350.4 -18.72 348.672 -19.2L339.744 -21.696Q333.312 -23.52 329.856 -27.6Q326.4 -31.68 326.4 -37.248Q326.4 -42.144 328.896 -45.792Q331.392 -49.44 335.904 -51.504Q340.416 -53.568 346.272 -53.568Q353.952 -53.568 359.76 -49.968Q365.568 -46.368 367.968 -39.84L357.312 -34.848Q356.16 -38.112 353.136 -40.08Q350.112 -42.048 346.272 -42.048Q343.488 -42.048 341.904 -40.896Q340.32 -39.744 340.32 -37.728Q340.32 -36.672 340.896 -35.808Q341.472 -34.944 342.768 -34.272Q344.064 -33.6 345.984 -33.024L354.336 -30.528Q360.864 -28.608 364.32 -24.72Q367.776 -20.832 367.776 -15.168Q367.776 -10.272 365.232 -6.624Q362.688 -2.976 358.176 -0.912Q353.664 1.152 347.52 1.152Z" fill="#1D2430"/> <path d="M389.28 1.152Q383.616 1.152 379.488 -0.672Q375.36 -2.496 373.152 -5.904Q370.944 -9.312 370.944 -14.016Q370.944 -18.432 372.96 -21.84Q374.976 -25.248 379.152 -27.552Q383.328 -29.856 389.568 -30.816L405.6 -33.408V-22.848L392.16 -20.448Q389.088 -19.872 387.456 -18.48Q385.824 -17.088 385.824 -14.496Q385.824 -12.096 387.648 -10.752Q389.472 -9.408 392.16 -9.408Q395.712 -9.408 398.4 -10.944Q401.088 -12.48 402.576 -15.12Q404.064 -17.76 404.064 -20.928V-34.56Q404.064 -37.536 401.712 -39.552Q399.36 -41.568 395.328 -41.568Q391.488 -41.568 388.56 -39.456Q385.632 -37.344 384.288 -33.888L372.768 -39.36Q374.304 -43.776 377.664 -46.944Q381.024 -50.112 385.728 -51.84Q390.432 -53.568 396 -53.568Q402.624 -53.568 407.712 -51.168Q412.8 -48.768 415.632 -44.496Q418.464 -40.224 418.464 -34.56V0H405.024V-8.448L408.288 -9.024Q405.984 -5.568 403.2 -3.312Q400.416 -1.056 396.96 0.048Q393.504 1.152 389.28 1.152Z" fill="#1D2430"/> <path d="M423.744 0V-52.416H437.184V-39.84L436.224 -41.664Q437.952 -48.288 441.936 -50.64Q445.92 -52.992 451.392 -52.992H454.464V-40.512H449.952Q444.672 -40.512 441.408 -37.296Q438.144 -34.08 438.144 -28.224V0Z" fill="#1D2430"/> <path d="M451.999 0V-11.29H462.643V0Z" fill="#2F6F73"/> <path d="M485.142 0.968Q480.545 0.968 477.158 -0.564Q473.772 -2.097 471.917 -4.959Q470.062 -7.822 470.062 -11.612Q470.062 -15.241 471.675 -18.104Q473.288 -20.966 476.675 -22.902Q480.061 -24.837 485.222 -25.644L499.576 -27.982V-19.918L487.238 -17.821Q484.093 -17.257 482.561 -15.805Q481.029 -14.354 481.029 -12.015Q481.029 -9.757 482.763 -8.427Q484.497 -7.096 487.077 -7.096Q490.383 -7.096 492.924 -8.508Q495.464 -9.919 496.875 -12.419Q498.286 -14.918 498.286 -17.902V-29.192Q498.286 -32.014 496.068 -33.909Q493.851 -35.804 490.222 -35.804Q486.835 -35.804 484.214 -33.99Q481.594 -32.175 480.384 -29.192L471.756 -33.385Q473.046 -36.852 475.828 -39.393Q478.61 -41.933 482.4 -43.384Q486.19 -44.836 490.625 -44.836Q496.028 -44.836 500.141 -42.86Q504.253 -40.884 506.552 -37.377Q508.85 -33.869 508.85 -29.192V0H498.851V-7.5L501.108 -7.661Q499.415 -4.838 497.076 -2.943Q494.738 -1.048 491.754 -0.04Q488.771 0.968 485.142 0.968Z" fill="#2F6F73"/> <path d="M536.187 0.484Q528.768 0.484 524.696 -3.588Q520.623 -7.661 520.623 -15.08V-34.433H513.043V-43.868H513.85Q517.075 -43.868 518.849 -45.562Q520.623 -47.255 520.623 -50.481V-53.868H531.187V-43.868H541.267V-34.433H531.187V-15.644Q531.187 -13.467 531.953 -11.935Q532.719 -10.403 534.372 -9.596Q536.026 -8.79 538.606 -8.79Q539.171 -8.79 539.937 -8.87Q540.703 -8.951 541.428 -9.032V0Q540.3 0.161 538.848 0.323Q537.396 0.484 536.187 0.484Z" fill="#2F6F73"/> </g> </svg><div class="bt-splash-titel">Buchungstrainer</div><div class="bt-splash-text">Schön, dass du da bist – der Buchungstrainer wird geladen …</div></div></div><style>#bt-splash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#f4f6f8;transition:opacity .25s ease}#bt-splash.weg{opacity:0;pointer-events:none}#bt-splash .bt-splash-in{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px;text-align:center}#bt-splash .bt-splash-logo{display:block;width:170px;height:auto}#bt-splash .bt-splash-titel{font:700 1.5rem/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#1d2430}#bt-splash .bt-splash-text{font:400 1rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#4a5563}@media (prefers-reduced-motion:reduce){#bt-splash{transition:none}}</style><script>(function(){function weg(){var s=document.getElementById("bt-splash");if(!s||s.dataset.weg)return;s.dataset.weg="1";s.classList.add("weg");setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},300);}window.btSplashWeg=weg;setTimeout(weg,4000);})();</script>
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
 <div class="qs-scroll">
 <header class="top"><div class="wrap"><div class="top-zeile"><div class="top-titel"><h1 id="titel">Buchungstrainer Rechnungswesen</h1><div class="sub" id="untertitel"></div></div></div></div></header>
@@ -1044,7 +1138,7 @@ html.bf-ruhig #app .sd-stn.sd-neu .sd-dot{animation:none}
 <script src="kopf.js?v=2026121522"></script>
 <script src="tastatur.js?v=2026121521"></script>
 <script src="bema-gen.js?v=2026121622"></script>
-<script src="startlektion.js?v=2026121523"></script>
+<script src="startlektion.js?v=2026121702"></script>
 <script src="lizenz-test.js?v=2026121521"></script>
 <script>
 /* =====================================================================
@@ -2460,7 +2554,7 @@ function renderStart(opt) {
   // Ohne Klasse: Feld für den Klassencode ganz oben (Wunsch 15.12.). In einer Klasse bleibt die Klassenkarte unter „Klasse, Schlüssel und Kontenplan“.
   const fgGanzOben = !!fgOben && !(typeof FG === "object" && FG.stand);
   let h = testHinweis() + laufEndeHtml() + (fgGanzOben ? fgOben : "") + klZeile + klOben + SDV.kopfHtml(sdAkt, sdGr) + HUE.html()
-    + (typeof FG === "object" ? FG.wahlHtml() : "") + SDV.themenHtml(sdGr, sdAkt, sdNeu) + SD.mehrHtml(fgGanzOben ? "" : fgOben, lernOben);
+    + (typeof FG === "object" ? FG.wahlHtml() : "") + stufenWahlHtml("start") + SDV.themenHtml(sdGr, sdAkt, sdNeu) + SD.mehrHtml(fgGanzOben ? "" : fgOben, lernOben);
   h += fuss + (typeof LZ === "object" ? LZ.html() : "") + (typeof FG === "object" && FG.htmlUnten ? FG.htmlUnten() : "");
   qsStartLeisteWeg();
   app().innerHTML = h;
@@ -2468,6 +2562,7 @@ function renderStart(opt) {
   app().querySelectorAll("[data-qs-zu]").forEach(b => { b.onclick = () => FG.zuKlick(); });
   app().querySelectorAll("[data-qs-kette]").forEach(b => { b.onclick = () => { const t = b.closest(".qs-kachel"); if (!t) return; t.classList.remove("hinweis"); void t.offsetWidth; t.classList.add("hinweis"); }; });
   belegWahlBinden();
+  stufenBinden();
   qsVideoKnoepfeBinden(app());
   const nochmal = document.getElementById("lauf-nochmal");
   if (nochmal && nochmal.dataset.thema) nochmal.onclick = () => starteThema(nochmal.dataset.thema);
@@ -2722,7 +2817,7 @@ function renderAufgabe() {
     drawAufgabe();
     return;
   }
-  S.cur = { a, rows: { Soll: [neueZeile()], Haben: [neueZeile()] }, konten: kontenFuer(a), betraege: betraegeFuer(a), geprueft: false, res: null, tipps: 0, tippZu: {}, lzkFehl: 0, versuch: 1,
+  S.cur = { a, rows: { Soll: [neueZeile()], Haben: [neueZeile()] }, konten: stufenKonten(a), betraege: betraegeFuer(a), geprueft: false, res: null, tipps: 0, tippZu: {}, lzkFehl: 0, versuch: 1,
     rz: a.rechenzeile ? { vz: null, wert: "", art: null, fertig: false, versuche: 0, hilfe: false, msg: null } : null };
   window.scrollTo(0, 0);
   if (typeof qsStartLeisteWeg === "function") qsStartLeisteWeg();
@@ -2732,6 +2827,139 @@ function zielPillHtml() {   // Tagesziel während des Übens (lokal, MOT)
   const n = MOT.tagHeute(), z = MOT.ZIEL, v = Math.min(n, z);
   return `<span class="pill zielpill ${n >= z ? "voll" : ""}" id="zielpill" data-heute="${n}" title="Tagesziel: ${v} von ${z} richtigen Buchungen heute"><span class="zt">Ziel</span><span class="zb" aria-hidden="true"><i style="width:${Math.round(v / z * 100)}%"></i></span>${v}/${z}</span>`;
 }
+/* ---------- Schwierigkeitsgrade Leicht / Mittel / Schwer (Vorschau 17.12.2026, nur lokal gespeichert) ---------- */
+const STUFEN_KEY = "btStufe";
+const STUFEN = [["leicht", "Leicht"], ["mittel", "Mittel"], ["schwer", "Schwer"]];
+function stufeLesen() {
+  let w = null;
+  try { w = localStorage.getItem(STUFEN_KEY); } catch (e) { w = null; }
+  return (w === "leicht" || w === "schwer") ? w : "mittel";
+}
+function stufeSetzen(w) {
+  if (!STUFEN.some(x => x[0] === w)) return;
+  try { localStorage.setItem(STUFEN_KEY, w); } catch (e) { }
+  stufeAnwenden();
+}
+function stufeAnwenden() { document.body.dataset.stufe = stufeLesen(); }
+stufeAnwenden();
+/* Twist-Pkw als Kontoauszug (Generator): nur das Themen-Label „Pkw-Kosten“ sagt, dass es um den Pkw geht. */
+function stufenTwistPkw(a) {
+  return !!(a && a.bema && a.bema.geschaeftstyp_id === "E14_pkw_betrieb" && a.beleg && a.beleg.typ === "Kontoauszug");
+}
+function stufenThemaZeigen(a) {
+  const st = stufeLesen();
+  if (st === "leicht") return true;
+  return stufenTwistPkw(a);
+}
+/* Schwer: Begleittext bei Belegfällen „Buche diesen Beleg.“, ohne Belegsymbol-Klammer.
+   Reine Textfälle bleiben immer vollständig. Zusatzinfos, die zum Lösen nötig sind, bleiben stehen. */
+function stufenText(a) {
+  const t = String((a && a.text) || "");
+  if (stufeLesen() !== "schwer" || !(a.beleg || a.zusatzbeleg)) return t;
+  const m = /^Buche diesen Beleg \([A-Z]{1,2} \d+\)\.(.*)$/.exec(t);
+  if (!m) return t;
+  const rest = m[1].trim();
+  return rest ? "Buche diesen Beleg. " + rest : "Buche diesen Beleg.";
+}
+/* Leicht: Lösungskonten + 3 bis 4 Ablenker (nach Kontonummer wie im Kontenplan). Mittel/Schwer: alle Konten. */
+function stufenKonten(a) {
+  if (stufeLesen() !== "leicht") return DATA.konten.map(k => k.nummer);
+  const loes = [...new Set(a.loesung.map(l => l.konto))].filter(k => KONTO[k]);
+  const abl = [...new Set(a.ablenker || [])].filter(k => KONTO[k] && !loes.includes(k));
+  if (abl.length < 3) {
+    const pool = new Map();
+    DATA.aufgaben.filter(x => x.einheit === a.einheit).forEach(x => {
+      x.loesung.forEach(l => pool.set(l.konto, (pool.get(l.konto) || 0) + 2));
+      (x.ablenker || []).forEach(k => pool.set(k, (pool.get(k) || 0) + 1));
+    });
+    const kandidaten = [...pool.keys()].sort((x, y) => pool.get(y) - pool.get(x) || kontoSort(x, y))
+      .concat(DATA.konten.map(k => k.nummer));
+    for (const k of kandidaten) { if (abl.length >= 3) break; if (KONTO[k] && !loes.includes(k) && !abl.includes(k)) abl.push(k); }
+  }
+  return loes.concat(abl.slice(0, 4)).sort(kontoSort);
+}
+function stufenWahlHtml(ort) {
+  const st = stufeLesen();
+  return '<div class="stufen-wahl stufen-' + ort + '" role="radiogroup" aria-label="Schwierigkeit"><span class="stufen-lab">Schwierigkeit</span><span class="stufen-knoepfe">'
+    + STUFEN.map(([w, t]) => '<button type="button" class="stufen-btn' + (w === st ? " an" : "") + '" role="radio" aria-checked="' + (w === st) + '" data-stufe="' + w + '">' + t + '</button>').join("")
+    + '</span></div>';
+}
+function stufenBinden() {
+  document.querySelectorAll(".stufen-btn").forEach(b => b.onclick = () => {
+    const w = b.dataset.stufe;
+    if (w === stufeLesen()) return;
+    stufeSetzen(w);
+    if (S.cur && !S.cur.qs0) { S.cur.konten = stufenKonten(S.cur.a); if (stufeLesen() === "schwer") S.cur.tipps = 0; drawKeepScroll(); }
+    else if (app().classList.contains("qs-start")) renderStart();
+    else stufenBinden();
+    const neu = document.querySelector('.stufen-btn[data-stufe="' + w + '"]');
+    if (neu && b.closest(".stufen-aufgabe") === null) { try { neu.focus({ preventScroll: true }); } catch (e) { } }
+  });
+}
+/* Hersteller-Kopfzeile: Prof.-Masar-Logo + „Buchungstrainer“, ohne Link (Vorschau 17.12.2026). */
+function kopfMarkeSetzen() {
+  const t = $("#titel");
+  t.innerHTML = '<img class="kopf-logo" src="profmasar_logo.svg" alt="profmasar.at" width="118" height="30"><span class="kopf-name">Buchungstrainer</span>';
+  t.classList.add("kopf-marke");
+}
+/* ---------- Impressum & Kontakt (Modal) und „Fehler melden“ (nur mailto, kein Server) – Vorschau 17.12.2026 ---------- */
+const KONTAKT_MAIL = "kontakt@profmasar.at";
+function stufenName() { const s = stufeLesen(); return s === "leicht" ? "Leicht" : s === "schwer" ? "Schwer" : "Mittel"; }
+function fehlerMeldenHtml() {
+  const c = S.cur, a = c && c.a; if (!a) return "";
+  const sym = belegSymbol(a.text).replace(/\u00a0/g, " ");
+  const kennung = sym ? sym + ", " + a.id : a.id;
+  const betreff = "Buchungstrainer – Fehler melden (" + kennung + ", " + stufenName() + ")";
+  const text = "Hallo Stefan,\n\nmir ist ein Fehler aufgefallen.\n\nAufgabe: " + a.id + (sym ? " (Beleg " + sym + ")" : "") + "\nStufe: " + stufenName() + "\n\nWas ist falsch?\n";
+  return '<p class="fehler-melden"><a href="mailto:' + KONTAKT_MAIL + '?subject=' + encodeURIComponent(betreff) + '&body=' + encodeURIComponent(text) + '">Fehler melden</a></p>';
+}
+let ikVorher = null;
+function impressumKontaktHtml() {
+  const betreff = "Feedback zum Buchungstrainer";
+  return '<div class="ik-bg" id="ik-bg" hidden></div>'
+    + '<div class="ik-modal" id="ik-modal" role="dialog" aria-modal="true" aria-labelledby="ik-titel" hidden><div class="ik-kopf"><h2 id="ik-titel">Impressum &amp; Kontakt</h2><button type="button" class="btn ghost ik-zu" id="ik-zu-oben">Schließen</button></div>'
+    + '<div class="ik-inhalt">'
+    + '<p class="ik-gruss">Hallo! Ich bin Stefan, Rechnungswesen-Lehrer in Wien. Ich möchte, dass Buchen, Lernen und Unterrichten mehr Spaß machen. Hast du eine Idee, einen Wunsch oder ist dir ein Fehler aufgefallen? Schreib mir gern, ich freue mich über jede Nachricht.</p>'
+    + '<p><a class="btn primary ik-mail" id="ik-mail" href="mailto:' + KONTAKT_MAIL + '?subject=' + encodeURIComponent(betreff) + '">Nachricht schreiben</a></p>'
+    + '<h3>Impressum</h3>'
+    + '<p class="ik-klein">Offenlegung nach § 25 Mediengesetz</p>'
+    + '<p>Medieninhaber und Betreiber: Stefan Masar<br>Adresse: Auhofstraße 14/2/6, 1130 Wien, Österreich<br>E-Mail: <a href="mailto:' + KONTAKT_MAIL + '">' + KONTAKT_MAIL + '</a></p>'
+    + '<p class="ik-klein">Grundlegende Richtung: Praxisnahe Übungen und Apps für Rechnungswesen, Betriebswirtschaft und Recht. Alle Materialien sind kostenlos.</p>'
+    + '<p class="ik-klein">Alle Unternehmen, Personen und Belege in den Übungsbeispielen sind frei erfunden.</p>'
+    + '<h3>Datenschutz</h3>'
+    + '<p>Der Buchungstrainer speichert keine Schülerdaten auf einem Server. Es gibt kein Tracking und keine Werbung. Dein Lernstand bleibt nur in deinem Browser.</p>'
+    + '</div><button type="button" class="btn block ghost ik-zu" id="ik-zu">Schließen</button></div>';
+}
+function impressumKontaktOeffnen(von) {
+  ikVorher = von || document.activeElement;
+  let bg = document.getElementById("ik-bg");
+  if (!bg) { const w = document.createElement("div"); w.innerHTML = impressumKontaktHtml(); while (w.firstChild) document.body.appendChild(w.firstChild); }
+  document.getElementById("ik-bg").hidden = false;
+  const m = document.getElementById("ik-modal"); m.hidden = false; m.scrollTop = 0;
+  document.getElementById("ik-bg").onclick = impressumKontaktSchliessen;
+  document.getElementById("ik-zu").onclick = impressumKontaktSchliessen;
+  document.getElementById("ik-zu-oben").onclick = impressumKontaktSchliessen;
+  try { document.getElementById("ik-zu-oben").focus({ preventScroll: true }); } catch (e) { }
+}
+function impressumKontaktSchliessen() {
+  const bg = document.getElementById("ik-bg"), m = document.getElementById("ik-modal");
+  if (!m || m.hidden) return;
+  bg.hidden = true; m.hidden = true;
+  try { if (ikVorher && document.contains(ikVorher)) ikVorher.focus({ preventScroll: true }); } catch (e) { }
+}
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") impressumKontaktSchliessen(); });
+function impressumKontaktFuss() {
+  document.querySelectorAll("footer.foot").forEach(f => {
+    if (f.querySelector(".ik-fuss")) return;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "ik-fuss"; b.textContent = "Impressum & Kontakt";
+    b.onclick = () => impressumKontaktOeffnen(b);
+    const nav = f.querySelector(".bf-rlinks");
+    const zeile = document.createElement("div"); zeile.className = "ik-fusszeile"; zeile.appendChild(b);
+    if (nav) f.insertBefore(zeile, nav); else f.appendChild(zeile);
+  });
+}
+new MutationObserver(() => impressumKontaktFuss()).observe(document.getElementById("app"), { childList: true, subtree: true });
 function drawAufgabe() {
   if (S.cur && S.cur.qs0 && typeof QS0 === "object") { QS0.zeige(qs0Host()); return; }
   const c = S.cur, a = c.a, e = EINHEITEN.find(x => x.nr === a.einheit), L = S.lauf, LK = L ? qsKachel(laufThema(L, a.id)) : null;
@@ -2741,13 +2969,14 @@ function drawAufgabe() {
         : `<span class="pill">${typeof KL === "object" && KL.pillText && KL.pillText() ? KL.pillText() : `Aufgabe ${S.idx + 1} von ${S.queue.length}`}</span><span class="pill" id="punkte" title="Punkte">${typeof KL === "object" && KL.lzkPunkteText && KL.lzkPunkteText() ? KL.lzkPunkteText() : punkteTxt(punkte) + " P."}</span>${typeof KL === "object" && KL.pillText && KL.pillText() && typeof FG === "object" && FG.klassenName && FG.klassenName() ? `<span class="pill kl-klasse-pill" id="kl-klasse">Klasse ${esc(FG.klassenName())}</span>` : ""}`}${zielPillHtml()}</div>
     <div class="progress"><i style="width:${(S.idx / S.queue.length) * 100}%"></i></div>${typeof KL === "object" && KL.lzkBanner ? KL.lzkBanner() : ""}${typeof KL === "object" ? KL.endeHtml(c) : ""}
     <div class="serie ${S.serie ? "" : "leer"}" id="serie" data-serie="${S.serie}">${S.serie ? `${FLAMME}<span>${S.serie} richtig in Folge</span>` : ""}</div>
+    <div class="wir wir-aussen" id="wir-aussen">${wirSchildHtml(a.wir)}</div>
+    ${stufenWahlHtml("aufgabe")}
     <div class="ul-layout${(a.beleg || a.zusatzbeleg) ? " mit-beleg" : ""}">
     <div class="card" id="aufgabe" data-id="${esc(a.id)}"><div class="ul-angabe">
-      <div class="einheit-tag">${L && L.hue ? "Hausübung · " : ""}${LK ? esc(LK.titel) : esc(fallThemaTitel(a))}</div>
       ${hilfeObenHtml(c)}
       ${belegErsatzHinweis(L, a) ? `<p class="bw-ersatz" id="bw-ersatz">${esc(belegErsatzHinweis(L, a))}</p>` : ""}
-      <div class="wir" style="margin-top:8px">Wir sind: <b>${esc(a.wir)}</b></div>
-      <div class="fall">${nbsp(esc(a.text)).replace(/\(([A-Z]{1,2}) (\d+)\)/g, "($1\u00a0$2)")}</div>
+      <div class="einheit-tag" style="margin-top:10px"${stufenThemaZeigen(a) ? "" : " hidden"}>${L && L.hue ? "Hausübung · " : ""}${LK ? esc(LK.titel) : esc(fallThemaTitel(a))}</div>
+      <div class="fall">${nbsp(esc(stufenText(a))).replace(/\(([A-Z]{1,2}) (\d+)\)/g, "($1\u00a0$2)")}</div>
       ${typeof LZ === "object" && LZ.lehrkraft() ? `<details class="lklsg" id="lklsg"><summary>Lösung anzeigen (Lehrkraft)</summary><div class="loesung">${loesungHtml(a)}</div>${a.erklaerung ? `<div class="erkl"><b>Erklärung:</b> ${esc(a.erklaerung)}</div>` : ""}</details>` : ""}
     </div>
       <div class="ul-belege">
@@ -2761,7 +2990,7 @@ function drawAufgabe() {
       ${seiteHtml("Soll")}${seiteHtml("Haben")}
       <div id="fb"></div>
     </div>`}${typeof KL === "object" && KL.ruheHtml ? KL.ruheHtml(c) : ""}
-    </div>`;
+    </div>${fehlerMeldenHtml()}`;
   h += `<div class="sticky"><div class="inner">${typeof KL === "object" && KL.sticky(c) ? KL.sticky(c) : c.rz && !c.rz.fertig
       ? `<button class="btn tippbtn" data-tipp ${c.tipps >= 3 ? "disabled" : ""} aria-label="Tipp anzeigen">${BULB}<span>${c.tipps === 0 ? "Tipp" : c.tipps < 3 ? "Tipp " + (c.tipps + 1) : "Tipps"}</span></button><button class="btn primary" id="rzpruefen" ${rzBereit() ? "" : "disabled"}>Rechnung prüfen</button>`
       : c.geprueft
@@ -2773,6 +3002,7 @@ function drawAufgabe() {
     $("#fb").innerHTML = lzkFb || feedbackHtml();
   }
   bindAufgabe();
+  stufenBinden();
   fitBelege();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBelege);
   app().querySelectorAll(".beleg-frame img").forEach(img => img.addEventListener("load", fitBelege));
@@ -2947,13 +3177,13 @@ function soGehtsSichtbar(c) {
 const SOGEHTS_TEXT = "Lies zuerst den Beleg. Tippe bei Soll und bei Haben auf „Konto wählen“, suche das Konto und dann den Betrag. Wenn beide Seiten fertig sind, tippe auf „Prüfen“.";
 function soGehtsKnopfHtml(c) {
   if (!soGehtsSichtbar(c)) return "";
-  return `<button type="button" class="hilfknopf sogehts-knopf" id="sogehts-knopf" aria-expanded="${soGehtsOffen ? "true" : "false"}" aria-controls="sogehts"><span>So geht’s</span><span class="hk-pfeil" aria-hidden="true"></span></button>`;
+  return `<button type="button" class="hilfknopf sogehts-knopf" id="sogehts-knopf" aria-haspopup="dialog"><svg class="sg-ico" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 18V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M6 3.5h9.5l-2.6 3.5 2.6 3.5H6z" fill="currentColor"/></svg><span>So geht’s</span></button>`;
 }
 function tippKnopfHtml() {
   const c = S.cur, n = c.tipps;
   if (c.geprueft || n >= 3) return "";
   const lzk = typeof KL === "object" && KL.imLzk && KL.imLzk();
-  const hinweis = lzk ? (n === 0 ? "Jeder Tipp kostet 1 Punkt (von 3 in diesem Fall)." : "Noch ein Tipp kostet wieder 1 Punkt.") : (n === 0 ? (S.lauf ? "Ein Tipp kostet keinen Stern." : "Richtig mit Tipp = ½ Punkt") : "");
+  const hinweis = lzk ? (n === 0 ? "Jeder Tipp kostet 1 Punkt (von 3 in diesem Fall)." : "Noch ein Tipp kostet wieder 1 Punkt.") : (n === 0 && !S.lauf ? "Richtig mit Tipp = ½ Punkt" : "");
   return `<button type="button" class="hilfknopf tippmore" data-tipp><span class="hk-haupt">${BULB}<span>${n === 0 ? "Tipp anzeigen" : `Nächster Tipp (${n + 1} von 3)`}</span></span>${hinweis ? `<span class="small muted">${hinweis}</span>` : ""}</button>`;
 }
 function tippListeHtml() {
@@ -2982,13 +3212,13 @@ function soGehtsText() {
 }
 function hilfeObenHtml(c) {
   const knoepfe = soGehtsKnopfHtml(c) + tippKnopfHtml();
-  const sg = soGehtsSichtbar(c) && soGehtsOffen ? `<div class="sogehts" id="sogehts"><p>${soGehtsText()}</p></div>` : "";
+  const sg = "";   // kein Aufklappfeld mehr: „So geht’s“ startet die kurze Tour (tour.js)
   const tipps = tippListeHtml();
   return `${knoepfe ? `<div class="hilfzeile" id="hilfzeile">${knoepfe}</div>` : ""}${sg}${tipps ? `<div id="tipps">${tipps}</div>` : ""}`;
 }
 function soGehtsBinden() {
   const k = $("#sogehts-knopf");
-  if (k) k.onclick = () => { soGehtsOffen = !soGehtsOffen; drawKeepScroll(); const n = $("#sogehts-knopf"); if (n) n.focus({ preventScroll: true }); };
+  /* Tipp auf „So geht’s“ startet die Aufgaben-Tour (tour.js). */
 }
 
 /* ---------- Auswahl-Sheet ---------- */
@@ -3630,8 +3860,8 @@ const HUE = (() => {
 /* ---------- Start ---------- */
 function init() {
   document.title = CONFIG.titel + (CONFIG.klasse ? " – " + CONFIG.klasse : "");
-  $("#titel").textContent = CONFIG.titel;
-  const sub = [CONFIG.untertitel, CONFIG.klasse ? "Klasse " + CONFIG.klasse : "", CONFIG.lehrer].filter(Boolean).join(" · ");
+  kopfMarkeSetzen();
+  const sub = [CONFIG.untertitel, CONFIG.klasse ? "Klasse " + CONFIG.klasse : ""].filter(Boolean).join(" · ");
   $("#untertitel").textContent = sub; $("#untertitel").hidden = !sub;
   $("#sheetbg").onclick = closeSheet;
   document.addEventListener("keydown", ev => { if (ev.key === "Escape") { closeSheet(); schliesseVideo(); } });
@@ -4682,9 +4912,11 @@ const FB = (() => {
   return { aktiv, pruefen, lade, zeige, footerHtml, bindFooter, NACH };
 })();
 
-window.BT = { DATA, S, zusatzSymbol, oeffneKachelVideo, schliesseVideo, starteThema, laufPlan, kontenFuer, betraegeFuer, belegHtml, eur, starte, MOT, rzZahl, FB: typeof FB === "object" ? FB : null, oeffneKontenplan, schliesseKontenplan };
+window.BT = { MOT: typeof MOT === "object" ? MOT : null, DATA, S, zusatzSymbol, oeffneKachelVideo, schliesseVideo, starteThema, laufPlan, kontenFuer, betraegeFuer, belegHtml, eur, starte, MOT, rzZahl, FB: typeof FB === "object" ? FB : null, oeffneKontenplan, schliesseKontenplan };
 init();
+try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplashWeg(); }); } catch (e) { if (window.btSplashWeg) window.btSplashWeg(); }
 
 </script>
+<script src="tour.js?v=2026121704"></script>
 </body>
 </html>
