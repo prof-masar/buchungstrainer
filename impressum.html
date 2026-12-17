@@ -37,6 +37,22 @@ footer nav{display:flex;flex-wrap:wrap;gap:8px 14px}
 footer a{color:inherit;font-weight:600}
 .small{font-size:.92rem;color:var(--muted)}
 @media (min-width:700px){article.doc{padding:32px 36px 36px}}
+
+.kf{margin:14px 0 4px}
+.kf label{display:block;font-weight:600;margin:10px 0 4px;font-size:.95rem}
+.kf .kf-opt{font-weight:400;color:var(--muted,#5d6778)}
+.kf input[type=text],.kf input[type=email],.kf textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1px solid #c9d0da;border-radius:10px;background:#fff;color:inherit}
+.kf textarea{min-height:110px;resize:vertical}
+.kf input:focus-visible,.kf textarea:focus-visible{outline:3px solid #2f6f73;outline-offset:1px}
+.kf .kf-hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+.kf .kf-hinweis{font-size:.86rem;color:var(--muted,#5d6778);margin:8px 0}
+.kf .kf-senden{margin-top:6px;min-height:46px}
+.kf .kf-status{margin:8px 0 0;min-height:1.2em}
+.kf .kf-status.ok{color:#1d6b3a;font-weight:600}
+.kf .kf-status.fehler{color:#9b2c2c}
+.kf .kf-direkt{font-size:.92rem;margin:8px 0 0}
+.kf button.kf-senden{font:inherit;font-weight:600;padding:12px 18px;border-radius:12px;border:1px solid #2f6f73;background:#2f6f73;color:#fff;cursor:pointer}
+.kf button.kf-senden[disabled]{opacity:.7}
 </style>
 <link rel="stylesheet" href="bf.css?v=2026120910">
 </head>
@@ -59,11 +75,15 @@ footer a{color:inherit;font-weight:600}
 
   <h2>Impressum</h2>
   <address>
-    <strong>Medieninhaber und Betreiber:</strong> Stefan Masar (Neuer Selbständiger)<br>
+    <strong>Medieninhaber und Betreiber:</strong> Stefan Masar<br>
     <strong>Adresse:</strong> Auhofstraße 14/2/6, 1130 Wien, Österreich<br>
     <strong>Unternehmensgegenstand:</strong> Entwicklung und Bereitstellung digitaler Lernanwendungen und Unterrichtsmaterialien<br>
     <strong>Kontakt:</strong> <a href="mailto:kontakt@profmasar.at">kontakt@profmasar.at</a>
   </address>
+
+  <h2>Kontaktformular</h2>
+  <p>Du hast eine Idee, einen Wunsch oder ist dir ein Fehler aufgefallen? Schreib mir gern.</p>
+  <form class="kf" id="kfs-form" novalidate><label for="kfs-nachricht">Deine Nachricht</label><textarea id="kfs-nachricht" name="nachricht" maxlength="3000" required aria-required="true" placeholder="Idee, Wunsch oder Fehler – schreib einfach drauflos."></textarea><label for="kfs-name">Dein Name <span class="kf-opt">(freiwillig)</span></label><input type="text" id="kfs-name" name="name" maxlength="100" autocomplete="name"><label for="kfs-email">Deine E-Mail-Adresse für eine Rückantwort <span class="kf-opt">(freiwillig)</span></label><input type="email" id="kfs-email" name="email" maxlength="254" autocomplete="email" inputmode="email"><div class="kf-hp" aria-hidden="true"><label for="kfs-website">Bitte leer lassen</label><input type="text" id="kfs-website" name="website" tabindex="-1" autocomplete="off"></div><p class="kf-hinweis">Deine Nachricht wird nur zur Bearbeitung per E-Mail an kontakt@profmasar.at geschickt und nicht am Server gespeichert.</p><button type="submit" class="btn primary kf-senden" id="kfs-senden">Nachricht senden</button><p class="kf-status" id="kfs-status" role="status" aria-live="polite"></p><p class="kf-direkt">Oder direkt per E-Mail an <a href="mailto:kontakt@profmasar.at?subject=Feedback%20zum%20Buchungstrainer">kontakt@profmasar.at</a></p></form>
 
   <h2>Offenlegung nach § 25 Mediengesetz</h2>
   <p><strong>Grundlegende Richtung (§ 25 Abs. 4 MedienG):</strong> Praxisnahe Übungen und Apps für Rechnungswesen, Betriebswirtschaft und Recht.</p>
@@ -80,11 +100,42 @@ footer a{color:inherit;font-weight:600}
       <a href="index.html">Zurück zum Buchungstrainer</a>
       <a href="datenschutz.html">Datenschutz</a>
       <a href="barrierefreiheit.html">Barrierefreiheit</a>
-      <a href="mailto:kontakt@profmasar.at">Kontakt: kontakt@profmasar.at</a>
     </nav>
     <span>Keine Anmeldung, keine Namen, keine Werbe- oder Analyse-Tracker.</span>
   </div>
 </footer>
+<script>
+(function(){
+  var f = document.getElementById("kfs-form"); if (!f || f.dataset.gebunden) return; f.dataset.gebunden = "1";
+  var st = document.getElementById("kfs-status"), btn = document.getElementById("kfs-senden");
+  var MAIL = '<a href="mailto:kontakt@profmasar.at?subject=Feedback%20zum%20Buchungstrainer">kontakt@profmasar.at</a>';
+  function zeige(txt, art, html){ st.className = "kf-status" + (art ? " " + art : ""); if (html) st.innerHTML = txt; else st.textContent = txt; }
+  f.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var n = document.getElementById("kfs-nachricht"), e = document.getElementById("kfs-email"), nm = document.getElementById("kfs-name");
+    var nachricht = n.value.trim(), email = e.value.trim();
+    if (nachricht.length < 3) { zeige("Bitte schreib zuerst eine Nachricht.", "fehler"); n.focus(); return; }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { zeige("Bitte prüf die E-Mail-Adresse für die Rückantwort – oder lass das Feld leer.", "fehler"); e.focus(); return; }
+    btn.disabled = true; var alt = btn.textContent; btn.textContent = "Wird gesendet …"; zeige("Wird gesendet …", "");
+    var fertig = function(){ btn.disabled = false; btn.textContent = alt; };
+    var fehler = function(zusatz){ fertig(); zeige("Das Senden hat leider nicht geklappt" + (zusatz || "") + ". Du kannst mir direkt an " + MAIL + " schreiben. Deine Nachricht bleibt hier stehen.", "fehler", true); };
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var uhr = ctrl ? setTimeout(function(){ ctrl.abort(); }, 15000) : null;
+    fetch("https://profmasar.at/live/kontakt.php", { method: "POST", mode: "cors", credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store",
+        headers: { "Content-Type": "text/plain;charset=UTF-8" }, signal: ctrl ? ctrl.signal : undefined,
+        body: JSON.stringify({ nachricht: nachricht, name: nm.value.trim(), email: email, website: document.getElementById("kfs-website").value }) })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return { r: r, j: j }; }); })
+      .then(function(x){
+        if (uhr) clearTimeout(uhr);
+        if (x.r.ok && x.j && x.j.ok) { fertig(); f.reset(); zeige("Danke! Deine Nachricht wurde gesendet.", "ok"); return; }
+        if (x.r.status === 429) { fertig(); zeige("Es wurden gerade viele Nachrichten geschickt. Bitte versuch es in ein paar Minuten noch einmal – oder schreib direkt an " + MAIL + ".", "fehler", true); return; }
+        if (x.j && x.j.fehler === "email_ungueltig") { fertig(); zeige("Bitte prüf die E-Mail-Adresse für die Rückantwort – oder lass das Feld leer.", "fehler"); return; }
+        fehler("");
+      })
+      .catch(function(){ if (uhr) clearTimeout(uhr); fehler(""); });
+  });
+})();
+</script>
 <script src="konfig.js?v=2026120910"></script>
 <script src="bf.js?v=2026120910"></script>
 </body>
