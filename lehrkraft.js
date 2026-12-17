@@ -217,7 +217,7 @@
     }
     if (!daten) {
       app.innerHTML = banner + `<section class="card willkommen" aria-labelledby="anm"><p class="hallo" aria-hidden="true">Schön, dass du da bist</p><h2 id="anm">Willkommen im Buchungstrainer</h2>
-        <p class="lead">Mit deinem Schlüssel kommst du gleich zur Lehreransicht. Dort legst du deine Klassen an und siehst bei jeder Aufgabe die Lösung. Für dich als Lehrkraft ist das kostenlos.</p>
+        <p class="lead">Mit deinem Schlüssel kommst du gleich zur Lehreransicht. Dort legst du deine Klassen an und siehst bei jeder Aufgabe die Lösung.</p>
         <form id="anmform" novalidate><div class="zeile"><label class="feld">Dein Lizenzschlüssel oder persönlicher Code<input id="schluessel" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30" placeholder="BT-XXXX-XXXX-XXXX-XXXX" value="${esc(eingabe || "")}"></label>
         <button class="btn primary gross" id="anmok" type="submit">Anmelden</button></div>${m}</form>
         <p class="small muted schulhinweis">Hat deine Schule eine Schullizenz? Dann gib den Schulschlüssel ein (nur beim ersten Mal) oder deinen persönlichen Code.</p>
