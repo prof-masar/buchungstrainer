@@ -53,7 +53,7 @@
       { ziel: () => erstes([".wir-aussen", "#aufgabe .wir"]), titel: "Wir sind", text: "Dieses Schild zeigt, aus wessen Sicht du buchst. Das ist dein eigener Betrieb." },
       beleg
         ? { ziel: () => erstes([".ul-belege .beleg-frame", "#aufgabe .beleg-frame"]), titel: "Beleg lesen", text: "Lies zuerst die Angabe und den Beleg. Tippe auf den Beleg, um ihn größer zu sehen." }
-        : { ziel: () => erstes(["#aufgabe .fall"]), titel: "Angabe lesen", text: "Lies zuerst die Angabe genau durch." },
+        : { ziel: () => erstes(["#bs-auftrag .fall", "#aufgabe .fall"]), titel: "Angabe lesen", text: "Lies zuerst die Angabe genau durch." },
       { ziel: () => erstes(["#hilfzeile .tippmore", ".sticky .tippbtn"]), titel: "Tipp anzeigen", text: "Wenn du nicht weiterweißt, tippe auf „Tipp anzeigen“.", },
       { ziel: () => erstes(["#buchung"]), titel: "Soll und Haben", text: "Tippe bei Soll und bei Haben auf „Konto wählen“ und dann auf „Betrag“. Wähle jeweils das Konto und den Betrag." },
       { ziel: () => erstes(["#pruefen", "#rzpruefen", ".sticky"]), titel: "Prüfen", text: "Wenn beide Seiten fertig sind, tippe unten auf „Prüfen“. Du siehst sofort, ob es stimmt, und danach die Lösung." }

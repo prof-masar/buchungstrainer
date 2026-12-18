@@ -1080,6 +1080,7 @@ html.bf-ruhig .sogehts-knopf.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(7
 
 /* Schwierigkeitsgrade (Vorschau 17.12.2026) */
 .stufen-wahl{display:flex;align-items:center;gap:8px;margin:8px 0;max-width:100%;box-sizing:border-box}
+.stufen-vorgabe .stufen-fest{display:inline-flex;align-items:center;padding:6px 12px;border:1px solid #c9d2dc;border-radius:10px;background:#F6F9FC;color:#1d2430;font-size:.95rem}
 .stufen-lab{font-size:.8rem;font-weight:700;color:var(--muted);white-space:nowrap}
 .stufen-knoepfe{display:flex;flex:1 1 auto;min-width:0;border:1px solid #c9d2dc;border-radius:10px;overflow:hidden;background:#fff}
 .stufen-btn{flex:1 1 0;min-width:0;min-height:40px;border:0;border-left:1px solid #c9d2dc;background:#fff;color:#1d2430;font:inherit;font-size:.95rem;font-weight:600;padding:4px 6px;cursor:pointer}
@@ -1141,6 +1142,17 @@ h1.kopf-marke .kopf-name{font-size:1.15rem;line-height:1.2;font-weight:700;white
 
 /* Kopfzeile am Handy in der Aufgabe: Logo + „Buchungstrainer“ müssen neben Barrierefreiheit und „Beenden“ passen */
 @media (max-width:520px){body:not(.qs-start-sicht) header.top h1.kopf-marke{gap:6px}body:not(.qs-start-sicht) h1.kopf-marke .kopf-logo{height:17px;width:68px}body:not(.qs-start-sicht) header.top h1.kopf-marke .kopf-name, body:not(.qs-start-sicht) h1.kopf-marke .kopf-name{font-size:.92rem}}
+
+/* Aufgabenblock oben im Buchungssatz-Kasten (Vorschau 18.12.2026) */
+.bs-auftrag{margin:0 0 12px;padding:2px 0 12px;border-bottom:1px solid #E2E8F0}
+.bs-auftrag .einheit-tag{margin:0 0 4px}
+.bs-auftrag .fall{margin:0;line-height:1.5}
+.bs-auftrag .lklsg{margin-top:8px}
+#buchung > .bs-auftrag + .buchung-kopf{margin-top:0}
+.bs-auftrag-karte{padding:12px 14px}
+.bs-auftrag-karte .bs-auftrag{margin:0;padding:0;border-bottom:0}
+.ul-angabe:not(:has(.hilfzeile, #tipps:not(:empty), .bw-ersatz, .sogehts)){display:none}
+@media (min-width:1000px){body.ul-an .ul-layout.mit-beleg #buchung > .bs-auftrag{margin-bottom:10px;padding-bottom:10px}}
 </style>
 <link rel="stylesheet" href="bf.css?v=2026121521">
 </head>
@@ -2547,6 +2559,7 @@ const SDV = (() => {
 const testHinweis = () => (typeof LZ === "object" && LZ.test && window.BT_TESTSERVER) ? window.BT_TESTSERVER.bannerHtml(true) : "";
 const testHinweisBinden = () => { if (typeof LZ === "object" && LZ.test && window.BT_TESTSERVER) window.BT_TESTSERVER.bannerBinden(); };
 function renderStart(opt) {
+  if (typeof stufeAnwenden === "function") stufeAnwenden();
   // Scrollposition bleibt, wenn die Startseite nur neu gezeichnet wird (Thema wählen, Fallzahl, Code-Antwort).
   // Nach oben nur, wenn man von einer anderen Seite kommt oder zwischen Themen- und Einheitenansicht wechselt.
   const warStart = !!(app() && app().classList.contains("qs-start") && document.getElementById("qs-regel")) && !(opt && opt.oben);
@@ -2839,6 +2852,7 @@ function qs0Host() {
     geheZu: i => { if (i >= 0 && i < S.queue.length) { S.idx = i; renderAufgabe(); } } };
 }
 function renderAufgabe() {
+  stufeAnwenden();
   soGehtsOffen = false;   // So geht’s bei jedem neuen Beleg eingeklappt
   const a = AUFG[S.queue[S.idx]];
   if (a && a.typ === "qs0" && typeof QS0 === "object") {
@@ -2861,7 +2875,13 @@ function zielPillHtml() {   // Tagesziel während des Übens (lokal, MOT)
 /* ---------- Schwierigkeitsgrade Leicht / Mittel / Schwer (Vorschau 17.12.2026, nur lokal gespeichert) ---------- */
 const STUFEN_KEY = "btStufe";
 const STUFEN = [["leicht", "Leicht"], ["mittel", "Mittel"], ["schwer", "Schwer"]];
+function stufeVorgabe() {   // Hausübung mit vorgegebener Schwierigkeit: gilt nur während dieser Hausübung
+  const L = S && S.lauf;
+  return (L && L.hue && hueStufeOk(L.hueStufe)) || "";
+}
 function stufeLesen() {
+  const v = stufeVorgabe();
+  if (v) return v;
   let w = null;
   try { w = localStorage.getItem(STUFEN_KEY); } catch (e) { w = null; }
   return (w === "leicht" || w === "schwer") ? w : "mittel";
@@ -2910,6 +2930,8 @@ function stufenKonten(a) {
   return loes.concat(abl.slice(0, 4)).sort(kontoSort);
 }
 function stufenWahlHtml(ort) {
+  const vg = stufeVorgabe();
+  if (vg) return '<div class="stufen-wahl stufen-' + ort + ' stufen-vorgabe" id="stufen-vorgabe" role="status"><span class="stufen-lab">Schwierigkeit</span><span class="stufen-fest"><b>' + (vg === "leicht" ? "Leicht" : vg === "schwer" ? "Schwer" : "Mittel") + '</b> · von deiner Lehrkraft vorgegeben</span></div>';
   const st = stufeLesen();
   return '<div class="stufen-wahl stufen-' + ort + '" role="radiogroup" aria-label="Schwierigkeit"><span class="stufen-lab">Schwierigkeit</span><span class="stufen-knoepfe">'
     + STUFEN.map(([w, t]) => '<button type="button" class="stufen-btn' + (w === st ? " an" : "") + '" role="radio" aria-checked="' + (w === st) + '" data-stufe="' + w + '">' + t + '</button>').join("")
@@ -3066,6 +3088,10 @@ function drawAufgabe() {
   if (S.cur && S.cur.qs0 && typeof QS0 === "object") { QS0.zeige(qs0Host()); return; }
   const c = S.cur, a = c.a, e = EINHEITEN.find(x => x.nr === a.einheit), L = S.lauf, LK = L ? qsKachel(laufThema(L, a.id)) : null;
   const punkte = S.ergebnisse.reduce((s, r) => s + r.punkte, 0);
+  /* Aufgabenblock (Thema + Arbeitsauftrag) steht oben im weißen Buchungssatz-Kasten (Vorschau 18.12.2026); bei „Schritt 1: Zuerst rechnen“ in einer eigenen Karte darüber. */
+  const auftragHtml = `<div class="bs-auftrag" id="bs-auftrag"><div class="einheit-tag"${stufenThemaZeigen(a) ? "" : " hidden"}>${L && L.hue ? "Hausübung · " : ""}${LK ? esc(LK.titel) : esc(fallThemaTitel(a))}</div>
+      <div class="fall">${nbsp(esc(stufenText(a))).replace(/\(([A-Z]{1,2}) (\d+)\)/g, "($1\u00a0$2)")}</div>
+      ${typeof LZ === "object" && LZ.lehrkraft() ? `<details class="lklsg" id="lklsg"><summary>Lösung anzeigen (Lehrkraft)</summary><div class="loesung">${loesungHtml(a)}</div>${a.erklaerung ? `<div class="erkl"><b>Erklärung:</b> ${esc(a.erklaerung)}</div>` : ""}</details>` : ""}</div>`;
   let h = `<div class="bar" style="margin-top:4px"><button class="linkbtn" id="ende"><span aria-hidden="true">✕</span> Beenden</button>
       ${L ? `<span class="pill" id="belegpill">${lw(L).e} ${S.idx + 1} von ${L.n}</span>${L.n === LAUF_BELEGE ? `<span class="pill laufpill" id="laufsterne" data-sterne="${L.richtig}" title="Sterne in diesem Durchlauf">${MOT.sterneKlein(L.richtig, L.n)}</span>` : `<span class="pill laufpill" id="laufsterne" data-richtig="${L.richtig}">${L.richtig} richtig</span>`}`
         : `<span class="pill">${typeof KL === "object" && KL.pillText && KL.pillText() ? KL.pillText() : `Aufgabe ${S.idx + 1} von ${S.queue.length}`}</span><span class="pill" id="punkte" title="Punkte">${typeof KL === "object" && KL.lzkPunkteText && KL.lzkPunkteText() ? KL.lzkPunkteText() : punkteTxt(punkte) + " P."}</span>${typeof KL === "object" && KL.pillText && KL.pillText() && typeof FG === "object" && FG.klassenName && FG.klassenName() ? `<span class="pill kl-klasse-pill" id="kl-klasse">Klasse ${esc(FG.klassenName())}</span>` : ""}`}${zielPillHtml()}</div>
@@ -3077,9 +3103,6 @@ function drawAufgabe() {
     <div class="card" id="aufgabe" data-id="${esc(a.id)}"><div class="ul-angabe">
       ${hilfeObenHtml(c)}
       ${belegErsatzHinweis(L, a) ? `<p class="bw-ersatz" id="bw-ersatz">${esc(belegErsatzHinweis(L, a))}</p>` : ""}
-      <div class="einheit-tag" style="margin-top:10px"${stufenThemaZeigen(a) ? "" : " hidden"}>${L && L.hue ? "Hausübung · " : ""}${LK ? esc(LK.titel) : esc(fallThemaTitel(a))}</div>
-      <div class="fall">${nbsp(esc(stufenText(a))).replace(/\(([A-Z]{1,2}) (\d+)\)/g, "($1\u00a0$2)")}</div>
-      ${typeof LZ === "object" && LZ.lehrkraft() ? `<details class="lklsg" id="lklsg"><summary>Lösung anzeigen (Lehrkraft)</summary><div class="loesung">${loesungHtml(a)}</div>${a.erklaerung ? `<div class="erkl"><b>Erklärung:</b> ${esc(a.erklaerung)}</div>` : ""}</details>` : ""}
     </div>
       <div class="ul-belege">
       <div class="bz" id="belegzoom" role="group" aria-label="Beleg-Zoom"><button type="button" class="bz-btn" id="bz-minus" aria-label="Beleg verkleinern">−</button><button type="button" class="bz-btn bz-ganz" id="bz-ganz" aria-label="Ganzen Beleg zeigen">Ganz zeigen</button><button type="button" class="bz-btn" id="bz-plus" aria-label="Beleg vergrößern">+</button></div>
@@ -3087,8 +3110,9 @@ function drawAufgabe() {
       ${a.beleg ? `<div class="beleg-frame" id="belegframe"><div class="scaler">${belegHtml(a.beleg, belegSymbol(a.text))}</div></div>` : ""}
       </div>
     </div>
+    ${c.rz && !c.rz.fertig ? `<div class="card bs-auftrag-karte" id="bs-auftrag-karte">${auftragHtml}</div>` : ""}
     ${c.rz ? rechenzeileHtml() : ""}
-    ${c.rz && !c.rz.fertig ? "" : `<div class="card" id="buchung"><div class="buchung-kopf"><div style="font-weight:700">${c.rz ? "Schritt 2: Dein Buchungssatz" : "Dein Buchungssatz"}</div><button type="button" class="linkbtn kpnaben" id="buchungkp">Kontenplan</button></div>
+    ${c.rz && !c.rz.fertig ? "" : `<div class="card" id="buchung">${auftragHtml}<div class="buchung-kopf"><div style="font-weight:700">${c.rz ? "Schritt 2: Dein Buchungssatz" : "Dein Buchungssatz"}</div><button type="button" class="linkbtn kpnaben" id="buchungkp">Kontenplan</button></div>
       ${seiteHtml("Soll")}${seiteHtml("Haben")}
       <div id="fb"></div>
     </div>`}${typeof KL === "object" && KL.ruheHtml ? KL.ruheHtml(c) : ""}
@@ -3708,6 +3732,18 @@ function renderAuswertung() {
    Über den Klassencode (Lehrer-Modus): Die Lehrkraft gibt die Hausübung in beamer.html an ihre Klasse, das Gerät bekommt sie beim Abgleich (FG → ausKlasse).
    Das Ergebnis (richtige Belege von n) geht nur als Summe an den Lizenzserver: Die Lehrkraft sieht je Klasse „X % haben die Hausübung gemacht“ und den
    Durchschnitt, erst ab 5 Abgaben. Eigene Sterne, eigene Punkte und der eigene Platz bleiben auf diesem Gerät. */
+/* Hausübung: „Je Thema 1 Beleg“ und vorgegebene Schwierigkeit (Vorschau 18.12.2026).
+   Link: eigene Angaben hj=1 und hs=leicht|mittel|schwer. Klasse: unsichtbare Kennung am Ende des Namens (U+2063 + h + j/g + x/l/m/s),
+   weil der Lizenzserver nur n, themen und titel speichert. */
+const HUE_MARK = "⁣";
+function hueDekodieren(roh) {
+  const s = String(roh || "");
+  const i = s.indexOf(HUE_MARK);
+  if (i < 0) return { titel: s, je: false, stufe: "" };
+  const m = /^h([jg])([xlms])([xmo])?/.exec(s.slice(i + 1));
+  return { titel: s.slice(0, i).trim(), je: !!(m && m[1] === "j"), stufe: m ? ({ l: "leicht", m: "mittel", s: "schwer" }[m[2]] || "") : "", art: m ? ({ m: "mit", o: "ohne" }[m[3]] || "") : "" };
+}
+const hueStufeOk = w => (w === "leicht" || w === "mittel" || w === "schwer") ? w : "";
 const HUE = (() => {
   const KEY = SKEY + ":hausuebung", MAX_LINK = 5, MAX_KLASSE = 20, NMAX = 10;
   const ok = x => x && typeof x.id === "string" && (!x.klasse || /^[0-9a-f]{10}$/.test(x.hue || "")) && Number.isInteger(x.n) && x.n >= 1 && x.n <= NMAX && Array.isArray(x.themen) && x.themen.length > 0 && x.themen.every(id => qsKachel(id));
@@ -3719,19 +3755,23 @@ const HUE = (() => {
   function laden() { let l = null; try { l = JSON.parse(localStorage.getItem(KEY)); } catch (e) { l = null; } return Array.isArray(l) ? kappen(l.filter(ok)) : []; }
   let L = laden(), neuId = "", msg = "";
   function speichern() { try { L.length ? localStorage.setItem(KEY, JSON.stringify(L)) : localStorage.removeItem(KEY); } catch (e) { } }
-  function lesen(roh, titel) {
+  function lesen(roh, titel, opt) {
     const t = String(roh || "").split(".");
     const n = parseInt(t[0], 10);
     const themen = [...new Set(t.slice(1))].filter(id => { const k = qsKachel(id); return k && k.typ !== "auswahl"; });
     if (!(n >= 1 && n <= NMAX) || !themen.length) return null;
-    const ti = String(titel || "").replace(/\s+/g, " ").trim().slice(0, 60);
-    return { id: n + "." + themen.join(".") + "|" + ti, n, themen, titel: ti, s: null, r: 0, am: new Date().toISOString().slice(0, 10) };
+    const d = hueDekodieren(titel);
+    const ti = String(d.titel || "").replace(/\s+/g, " ").trim().slice(0, 60);
+    const je = d.je || !!(opt && opt.je);
+    const stufe = d.stufe || hueStufeOk(opt && opt.stufe);
+    const bart = d.art || ((opt && (opt.art === "mit" || opt.art === "ohne")) ? opt.art : "");
+    return { id: n + "." + themen.join(".") + "|" + ti + (je ? "|je" : "") + (stufe ? "|" + stufe : "") + (bart ? "|" + bart : ""), n: je ? themen.length : n, themen, titel: ti, je, stufe, bart, s: null, r: 0, am: new Date().toISOString().slice(0, 10) };
   }
   (function ausLink() {
     let u; try { u = new URL(location.href); } catch (e) { return; }
     if (!u.searchParams.has("hue")) return;
-    const a = lesen(u.searchParams.get("hue"), u.searchParams.get("hn"));
-    u.searchParams.delete("hue"); u.searchParams.delete("hn");
+    const a = lesen(u.searchParams.get("hue"), u.searchParams.get("hn"), { je: u.searchParams.get("hj") === "1", stufe: u.searchParams.get("hs"), art: u.searchParams.get("hb") });
+    u.searchParams.delete("hue"); u.searchParams.delete("hn"); u.searchParams.delete("hj"); u.searchParams.delete("hs"); u.searchParams.delete("hb");
     try { history.replaceState(null, "", u.pathname + u.search + u.hash); } catch (e) { }
     if (!a) { msg = "Dieser Hausübungs-Link ist unvollständig. Bitte frag deine Lehrkraft nach dem Link."; return; }
     const alt = L.find(x => x.id === a.id);
@@ -3745,7 +3785,11 @@ const HUE = (() => {
     const themen = gut ? [...new Set(h.themen)].filter(id => { const k = qsKachel(id); return k && k.typ !== "auswahl"; }) : [];
     if (!(gut && themen.length)) return null;
     const status = h.status === "abgeschlossen" ? "abgeschlossen" : "offen";
-    return { id: "k:" + h.id, klasse: true, hue: h.id, n: h.n, themen, titel: String(h.titel || "").replace(/\s+/g, " ").trim().slice(0, 60), status };
+    const d = hueDekodieren(h.titel);
+    const je = d.je || h.jeThema === true || h.modus === "je";
+    const stufe = d.stufe || hueStufeOk(h.stufe);
+    const bart = d.art || ((h.belegart === "mit" || h.belegart === "ohne") ? h.belegart : "");
+    return { id: "k:" + h.id, klasse: true, hue: h.id, n: je ? themen.length : h.n, themen, titel: String(d.titel || "").replace(/\s+/g, " ").trim().slice(0, 60), je, stufe, bart, status };
   }
   function ausKlasse(eingabe) {
     const roh = Array.isArray(eingabe) ? eingabe : (eingabe && typeof eingabe === "object" ? [eingabe] : []);
@@ -3756,8 +3800,8 @@ const HUE = (() => {
     L = L.filter(x => !x.klasse || ids.has(x.id));
     liste.forEach(h => {
       const alt = finde(h.id);
-      if (!alt) L.unshift({ id: h.id, klasse: true, hue: h.hue, n: h.n, themen: h.themen, titel: h.titel, status: h.status, s: null, r: 0, am: new Date().toISOString().slice(0, 10), offen: false, gesendet: false });
-      else { alt.status = h.status; alt.titel = h.titel; alt.n = h.n; alt.themen = h.themen; }
+      if (!alt) L.unshift({ id: h.id, klasse: true, hue: h.hue, n: h.n, themen: h.themen, titel: h.titel, je: !!h.je, stufe: h.stufe || "", bart: h.bart || "", status: h.status, s: null, r: 0, am: new Date().toISOString().slice(0, 10), offen: false, gesendet: false });
+      else { alt.status = h.status; alt.titel = h.titel; alt.n = h.n; alt.themen = h.themen; alt.je = !!h.je; alt.stufe = h.stufe || ""; alt.bart = h.bart || ""; }
     });
     L = kappen(L);
     const neu = vor !== L.map(merker).join(";");
@@ -3790,7 +3834,21 @@ const HUE = (() => {
     if (!frei.length) return null;
     const reihe = qsShuffle(frei.slice());
     /* Belegwahl wie im freien Üben (Standard: nur mit Beleg). Ersatz = Aufgaben der anderen Art, wenn ein Thema zu wenige der gewählten Art hat. */
-    const art = belegArtLesen();
+    /* Von der Lehrkraft vorgegeben: „mit“ oder „ohne“. Sonst wie bisher die eigene Wahl im freien Üben. */
+    const art = (a.bart === "mit" || a.bart === "ohne") ? a.bart : belegArtLesen();
+    if (a.je) {
+      /* Je Thema 1 Beleg: genau ein Beleg aus jedem (freigegebenen) Thema. */
+      const ids = [], von = {}, ersatz = [];
+      reihe.forEach(id => {
+        const r = laufPlanArt(id, 2, art);
+        const x = (r.ids || []).find(y => !von[y]);
+        if (!x) return;
+        von[x] = id; ids.push(x);
+        if ((r.ersatz || []).indexOf(x) >= 0) ersatz.push(x);
+      });
+      const wort = (art === "mit" && !ersatz.length) ? "Beleg" : "Aufgabe";
+      return ids.length ? { ids, von, ersatz, art, wort, gesperrt: a.themen.length - frei.length } : null;
+    }
     const plaene = reihe.map(id => laufPlanArt(id, Math.ceil(a.n / reihe.length) + 1, art));
     /* Zuerst nur Aufgaben der gewählten Art (abwechselnd aus den Themen), Ersatz-Aufgaben nur, wenn es sonst zu wenige sind. */
     const ersatzAlle = new Set(); plaene.forEach(r => (r.ersatz || []).forEach(x => ersatzAlle.add(x)));
@@ -3816,7 +3874,7 @@ const HUE = (() => {
     const p = plan(a);
     if (!p) { if (typeof FG === "object") FG.zuKlick(); return; }
     S.laufEnde = null; neuId = "";
-    starte(p.ids, true, { hue: a.id, thema: "", themaVon: p.von, n: p.ids.length, richtig: 0, ohneTipp: true, belegart: p.art, ersatz: p.ersatz, wort: p.wort });
+    starte(p.ids, true, { hue: a.id, hueStufe: hueStufeOk(a.stufe), thema: "", themaVon: p.von, n: p.ids.length, richtig: 0, ohneTipp: true, belegart: p.art, ersatz: p.ersatz, wort: p.wort });
   }
   function fertig(id, sterne, richtig, n, fehler) {
     const a = finde(id); if (!a) return { beste: sterne };
@@ -3885,7 +3943,8 @@ const HUE = (() => {
     const knopf = abgeschlossen ? "" : !erledigt ? `<button type="button" class="btn primary" data-hue-start="${esc(a.id)}">${esc(gezeigtB(a))} starten</button>`
       : a.s !== 3 ? `<button type="button" class="btn" data-hue-start="${esc(a.id)}">Nochmal: ${esc(gezeigtB(a))}</button>` : "";
     const stand = erledigt ? `${MOT.sterneKlein(a.s, 3)} <b>${esc(gezeigtB(a))}</b> · ${a.r} von ${a.n} Belegen richtig` : abgeschlossen ? `<b>${esc(gezeigtB(a))}</b> · abgeschlossen, nicht gemacht` : `<b>${esc(gezeigtB(a))}</b> · noch offen · ${a.n} ${a.n === 1 ? "Beleg" : "Belege"}`;
-    const hin = [a.themen.length > 1 ? `Themen: ${themenText(a)}` : "", !erledigt && !abgeschlossen ? "Je Beleg hast du einen Versuch." : "", hinweis(a)].filter(Boolean);
+    const vorgabe = [a.je ? "Je Thema 1 Beleg" : "", a.stufe ? "Schwierigkeit: " + ({ leicht: "Leicht", mittel: "Mittel", schwer: "Schwer" }[a.stufe] || "") + " (von deiner Lehrkraft)" : "", a.bart === "ohne" ? "Geschäftsfälle ohne Belege" : a.bart === "mit" ? "Mit Belegen" : ""].filter(Boolean).join(" · ");
+    const hin = [a.themen.length > 1 ? `Themen: ${themenText(a)}` : "", vorgabe, !erledigt && !abgeschlossen ? "Je Beleg hast du einen Versuch." : "", hinweis(a)].filter(Boolean);
     return `<div class="hue-auftrag hb-auf" data-hue="${esc(a.id)}" data-erledigt="${erledigt}"${abgeschlossen ? ' data-status="abgeschlossen"' : ""}>
       <p class="hue-stand small">${stand}${abgeschlossen ? ` <span class="pill hs-pill">Abgeschlossen</span>` : ""}</p>
       ${hin.map(x => `<p class="small muted">${esc(x)}</p>`).join("")}${lernHtml(a)}

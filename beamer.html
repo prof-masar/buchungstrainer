@@ -2033,6 +2033,68 @@ body.bm-kompakt .bm-wirzeile .wir{padding:3px 10px 4px!important}
 body.bm-kompakt .bm-wirzeile .wir .wir-name{font-size:1rem!important}
 body.bm-kompakt .bm-wirzeile .wir .wir-klein{font-size:.68rem!important}
 body.bm-kompakt .bm-neben-satz .bm-wirzeile{display:flex;-webkit-line-clamp:unset;overflow:visible}
+/* ===== Hausübung der Klasse: aufgeräumte Seite (Vorschau 18.12.2026) ===== */
+#lehrerstart.kh .kh-kopf{display:flow-root !important;text-align:left !important;}
+#lehrerstart.kh .kh-kopf>div{margin:0 !important;text-align:left !important}
+#lehrerstart.kh .kh-kopf>#ls-kh-zurueck{float:right;margin:0 0 6px 6px}
+#lehrerstart.kh .kh-kopf h1{text-align:left !important;margin-left:0 !important;margin-right:0 !important}
+#lehrerstart.kh .kh-kopf{margin-bottom:12px}
+#lehrerstart.kh .kh-kopf h1{margin-bottom:2px}
+#lehrerstart.kh .kh-kopf .ls-lead{margin:0}
+#lehrerstart.kh .leb-karte{background:#fff;border:1px solid #D5DFEC;border-radius:16px;padding:20px 24px;box-shadow:none}
+#lehrerstart.kh .kh-neu h2{margin:0 0 14px;font-size:1.2rem;color:#0F172A}
+#lehrerstart.kh .kh-form{display:flex;flex-direction:column;gap:18px;align-items:stretch;flex-wrap:nowrap}
+#lehrerstart.kh .kh-zeile{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#lehrerstart.kh .kh-lab{font-weight:600;color:#334155;font-size:.98rem}
+#lehrerstart.kh #leb-hue-name{font:inherit;padding:8px 12px;border:1px solid #CBD5E1;border-radius:10px;min-width:16rem;max-width:100%;background:#fff}
+#lehrerstart.kh .kh-block{border-top:1px solid #E2E8F0;padding-top:14px}
+#lehrerstart.kh .kh-block-kopf{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px}
+#lehrerstart.kh .kh-block-kopf h3{margin:0;font-size:1.02rem;color:#0F172A}
+#lehrerstart.kh .kh-hinweis{color:#64748B;font-size:.9rem}
+#lehrerstart.kh .kh-chips{display:flex;flex-wrap:wrap;gap:8px}
+#lehrerstart.kh .kh-chip{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border:1px solid #D5DFEC;border-radius:999px;background:#F8FAFC;color:#1E293B;font-weight:500;cursor:pointer;user-select:none}
+#lehrerstart.kh .kh-chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+#lehrerstart.kh .kh-chip:has(input:checked){background:#E8F0FB;border-color:#1E3A5F;color:#0F2A4A;font-weight:600;box-shadow:inset 0 0 0 1px #1E3A5F}
+#lehrerstart.kh .kh-chip:has(input:checked) span::before{content:"✓ ";}
+#lehrerstart.kh .kh-chip:has(input:focus-visible){outline:3px solid #f2b134;outline-offset:2px}
+#lehrerstart.kh .kh-chip:hover{border-color:#94A3B8}
+#lehrerstart.kh button.kh-frei{font:inherit;font-weight:500;background:#fff;border-style:dashed;color:#334155}
+#lehrerstart.kh button.kh-frei span{color:#1E3A5F;font-weight:700}
+#lehrerstart.kh button.kh-frei:disabled{opacity:.6}
+#lehrerstart.kh .kh-leer{margin:0;padding:10px 14px;border:1px dashed #CBD5E1;border-radius:10px;color:#475569;background:#F8FAFC}
+#lehrerstart.kh .kh-weitere{margin-top:12px}
+#lehrerstart.kh .kh-weitere>summary{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;border:1px solid #D5DFEC;border-radius:10px;background:#fff;color:#1E3A5F;font-weight:600;cursor:pointer;list-style:none}
+#lehrerstart.kh .kh-weitere>summary::-webkit-details-marker{display:none}
+#lehrerstart.kh .kh-weitere>summary::before{content:"+";font-weight:700}
+#lehrerstart.kh .kh-weitere[open]>summary::before{content:"−"}
+#lehrerstart.kh .kh-weitere>summary:focus-visible{outline:3px solid #f2b134;outline-offset:2px}
+#lehrerstart.kh .kh-zahl{display:inline-block;min-width:1.6em;padding:0 6px;border-radius:999px;background:#EEF2F7;color:#475569;font-size:.85rem;text-align:center}
+#lehrerstart.kh .kh-weitere-liste{margin-top:10px}
+#lehrerstart.kh .kh-ok{margin:10px 0 0;color:#1d6b3a;font-weight:600;font-size:.95rem}
+#lehrerstart.kh .kh-opts{display:flex;flex-wrap:wrap;gap:8px}
+#lehrerstart.kh .kh-opt{position:relative;display:inline-flex;cursor:pointer}
+#lehrerstart.kh .kh-opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+#lehrerstart.kh .kh-opt span{display:inline-flex;align-items:center;min-height:42px;padding:6px 16px;border:1px solid #D5DFEC;border-radius:10px;background:#fff;color:#1E293B;font-weight:600}
+#lehrerstart.kh .kh-opt input:checked+span{background:#1E3A5F;border-color:#1E3A5F;color:#fff}
+#lehrerstart.kh .kh-opt input:focus-visible+span{outline:3px solid #f2b134;outline-offset:2px}
+#lehrerstart.kh .kh-gesamt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+#lehrerstart.kh .kh-schnellwahl{display:inline-flex;flex-wrap:wrap;gap:6px}
+#lehrerstart.kh .kh-schnell{min-width:42px;min-height:42px;border:1px solid #D5DFEC;border-radius:10px;background:#fff;color:#1E293B;font:inherit;font-weight:600;cursor:pointer}
+#lehrerstart.kh .kh-schnell.an{background:#E8F0FB;border-color:#1E3A5F;color:#0F2A4A;box-shadow:inset 0 0 0 1px #1E3A5F}
+#lehrerstart.kh .leb-hue-form input[type=number]{width:4.5em;font:inherit;padding:8px 10px;border:1px solid #CBD5E1;border-radius:10px}
+#lehrerstart.kh .kh-ergebnis-zahl{margin:10px 0 0;color:#475569}
+#lehrerstart.kh .kh-aktionen{display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid #E2E8F0;padding-top:16px}
+#lehrerstart.kh .kh-aktionen .btn{min-height:46px}
+#lehrerstart.kh .kh-stand .leb-hue-rueck{margin-top:0;border-top:0;padding-top:0}
+#lehrerstart.kh .kh-stand h3{margin-top:0}
+@media (max-width:600px){
+  #lehrerstart.kh .leb-karte{padding:16px 14px}
+  #lehrerstart.kh #leb-hue-name{min-width:0;flex:1 1 12rem}
+  #lehrerstart.kh .kh-opt{flex:1 1 auto}
+  #lehrerstart.kh .kh-opt span{width:100%;justify-content:center}
+  #lehrerstart.kh .kh-aktionen .btn{flex:1 1 100%}
+  #lehrerstart.kh .kh-kopf .btn{width:100%}
+}
 </style>
 <link rel="stylesheet" href="bf.css?v=2026121521">
 </head>
@@ -7255,10 +7317,13 @@ function lsEinheitLive(modus, themen, zahl) {
   };
   if (typeof bmWennNeueStunde === "function") bmWennNeueStunde(run); else run();
 }
-function lsHueLink(n, themen, titel) {
+function lsHueLink(n, themen, titel, opt) {
   const u = new URL("index.html", location.href); u.search = ""; u.hash = "";
   u.searchParams.set("hue", n + "." + themen.join("."));
   if (titel) u.searchParams.set("hn", titel);
+  if (opt && opt.je) u.searchParams.set("hj", "1");
+  if (opt && opt.stufe && ["leicht", "mittel", "schwer"].indexOf(opt.stufe) >= 0) u.searchParams.set("hs", opt.stufe);
+  if (opt && (opt.art === "mit" || opt.art === "ohne")) u.searchParams.set("hb", opt.art);
   return u.href;
 }
 function lsQrBild(text) {
@@ -7413,7 +7478,9 @@ async function lebHueRueck(se, info) {
     return `<p${id("leb-hue-zahl")} class="ls-mini-hinweis">Noch zu wenige Abgaben. Zahlen zeige ich erst, wenn genug Abgaben da sind. So bleibt niemand einzeln erkennbar.</p>`;
   };
   const block = (h, istOffen, erstes) => {
-    const titel = String(h.titel || "Hausübung");
+    const hd = hueDekodieren(h.titel || "Hausübung");
+    const titel = hd.titel || "Hausübung";
+    const zusatz = [hd.je ? "je Thema 1 Beleg" : "", hd.stufe ? "Schwierigkeit: " + HUE_STUFE_TEXT[hd.stufe] : "", hd.art === "ohne" ? "ohne Belege" : hd.art === "mit" ? "mit Belegen" : ""].filter(Boolean).join(" · ");
     const kopf = istOffen && erstes ? `Hausübung der Klasse ${esc(se.klasse.name)}` : esc(titel);
     const themen = esc((h.themen || []).map(lebTitel).join(", "));
     let stand = "";
@@ -7423,7 +7490,7 @@ async function lebHueRueck(se, info) {
     const aktionen = istOffen ? `<div class="leb-aktionen leb-hue-selten"><button type="button" class="btn" data-hue-abschluss="${esc(h.id)}">Hausübung abschließen</button><button type="button" class="linkbtn leb-hue-weg-klein"${wegId} data-hue-weg="${esc(h.id)}">Hausübung zurückziehen</button></div>` : "";
     return `<article class="leb-hue-block" data-hue-id="${esc(h.id)}" data-status="${esc(h.status || "offen")}">
       <h3>${kopf}</h3>
-      <p><b>${+h.n} ${+h.n === 1 ? "Beleg" : "Belege"}</b> aus ${themen}${istOffen && erstes && titel !== "Hausübung" ? ` — ${esc(titel)}` : ""}</p>
+      <p><b>${+h.n} ${+h.n === 1 ? "Beleg" : "Belege"}</b> aus ${themen}${istOffen && erstes && titel !== "Hausübung" ? ` — ${esc(titel)}` : ""}${zusatz ? ` · ${esc(zusatz)}` : ""}</p>
       ${h.status !== "zurueckgezogen" ? zahlHtml(h, istOffen && erstes) : ""}
       ${stand}${aktionen}</article>`;
   };
@@ -7455,68 +7522,182 @@ async function lebHueRueck(se, info) {
   });
 }
 
-/* ---------- Hausübung der Klasse (Klassenansicht): beliebige Themen, Rückmeldung nur als Klassensumme (ab 5 Abgaben), sonst Link und QR-Code ---------- */
+/* ---------- Hausübung der Klasse (Klassenansicht): beliebige Themen, Rückmeldung nur als Klassensumme (ab 5 Abgaben), sonst Link und QR-Code ----------
+   Vorschau 18.12.2026: aufgeräumte Seite. Nur freigegebene Themen zur Auswahl, weitere direkt freischaltbar.
+   „Je Thema 1 Beleg“ und Schwierigkeit (Leicht/Mittel/Schwer/Schüler wählt selbst) gehen im Link als eigene Angaben mit,
+   bei der Klasse im Namen der Hausübung als unsichtbare Kennung (der Lizenzserver speichert nur n, themen, titel). */
+const HUE_MARK = "\u2063";
+function hueKodieren(titel, je, stufe) {
+  const t = String(titel || "Hausübung").split(HUE_MARK).join("").trim() || "Hausübung";
+  const s = { leicht: "l", mittel: "m", schwer: "s" }[stufe] || "x";
+  const b = { mit: "m", ohne: "o" }[arguments[3]] || "x";
+  if (!je && s === "x" && b === "x") return t;
+  return t + HUE_MARK + "h" + (je ? "j" : "g") + s + b;
+}
+function hueDekodieren(roh) {
+  const s = String(roh || "");
+  const i = s.indexOf(HUE_MARK);
+  if (i < 0) return { titel: s, je: false, stufe: "" };
+  const m = /^h([jg])([xlms])([xmo])?/.exec(s.slice(i + 1));
+  return { titel: s.slice(0, i).trim() || "Hausübung", je: !!(m && m[1] === "j"), stufe: m ? ({ l: "leicht", m: "mittel", s: "schwer" }[m[2]] || "") : "", art: m ? ({ m: "mit", o: "ohne" }[m[3]] || "") : "" };
+}
+const HUE_STUFE_TEXT = { leicht: "Leicht", mittel: "Mittel", schwer: "Schwer" };
 function lsKlasseHueOeffnen(klasse) {
-  S.lsKH = { klasse, hue: null, name: "Hausübung", themen: [], n: 3 };
+  S.lsKH = { klasse, hue: null, name: "Hausübung", themen: [], n: 3, art: "gesamt", stufe: "selbst", bart: "mit", weitereAuf: false, freiMsg: "" };
   S.lehrerScreen = "klassen-hue";
   renderKlasseHue();
+}
+function khKlasse(se) {
+  const k = typeof lsHubKlasse === "function" ? lsHubKlasse() : null;
+  return (k && se.klasse && k.id === se.klasse.id) ? k : se.klasse;
+}
+function khFreigegeben(k) {
+  const alle = LEB_THEMEN();
+  if (!k || k.themen === null || k.themen === undefined) return alle.map(t => t.id);
+  return alle.filter(t => k.themen.indexOf(t.id) >= 0).map(t => t.id);
 }
 function renderKlasseHue() {
   const se = S.lsKH; if (!se) { S.lehrerScreen = "hub"; return renderLehrerHub(); }
   lsSetHubClass(true);
   if (typeof bmChromeMitteSetzen === "function") bmChromeMitteSetzen("");
   const klHue = !!(window.LS_KW && LS_KW.angemeldet() && Number.isInteger(+se.klasse.id) && se.hueKlasse !== "nicht_unterstuetzt");
-  const h = se.hue || { n: se.n, themen: se.themen, link: "" };
-  const stufen = (typeof QS_STUFEN !== "undefined" ? QS_STUFEN.slice().sort((a, b) => a.reihenfolge - b.reihenfolge) : [{ id: "", titel: "Themen" }]).map(st => {
-    const l = LEB_THEMEN().filter(k => !st.id || k.stufe === st.id);
-    if (!l.length) return "";
-    return `<div class="ls-kh-stufe"><h3>${esc(st.titel)}</h3>${l.map(t => `<label><input type="checkbox" name="leb-hue-thema" value="${esc(t.id)}"${h.themen.indexOf(t.id) >= 0 ? " checked" : ""}> ${esc(t.titel)}</label>`).join("")}</div>`;
-  }).join("");
-  app().innerHTML = `<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh">
+  const k = khKlasse(se);
+  const kannFrei = !!(window.LS_KW && LS_KW.angemeldet() && Number.isInteger(+se.klasse.id));
+  const alle = LEB_THEMEN();
+  const freiIds = khFreigegeben(k);
+  const frei = alle.filter(t => freiIds.indexOf(t.id) >= 0);
+  const weitere = alle.filter(t => freiIds.indexOf(t.id) < 0);
+  se.themen = (se.themen || []).filter(id => freiIds.indexOf(id) >= 0);
+  const gew = se.themen;
+  const je = se.art === "je";
+  const h = se.hue;
+  const kasten = (name, wert, text, an) => `<label class="kh-opt"><input type="radio" name="${name}" value="${wert}"${an ? " checked" : ""}><span>${text}</span></label>`;
+  const themenHtml = frei.length
+    ? `<div class="kh-chips" id="kh-themen">${frei.map(t => `<label class="kh-chip"><input type="checkbox" name="leb-hue-thema" value="${esc(t.id)}"${gew.indexOf(t.id) >= 0 ? " checked" : ""}><span>${esc(t.titel)}</span></label>`).join("")}</div>`
+    : `<p class="kh-leer" id="kh-keine-frei">Für diese Klasse ist noch kein Thema freigegeben.${weitere.length && kannFrei ? " Schalte unten ein Thema frei." : ""}</p>`;
+  const weitereHtml = weitere.length ? `<details class="kh-weitere" id="kh-weitere"${se.weitereAuf || !frei.length ? " open" : ""}>
+      <summary id="kh-weitere-knopf">Weitere Themen freischalten <span class="kh-zahl">${weitere.length}</span></summary>
+      ${kannFrei ? `<div class="kh-chips kh-weitere-liste">${weitere.map(t => `<button type="button" class="kh-chip kh-frei" data-kh-frei="${esc(t.id)}" aria-label="${esc(t.titel)} für die Klasse freischalten"><span aria-hidden="true">+</span> ${esc(t.titel)}</button>`).join("")}</div>`
+        : `<p class="kh-hinweis">Dafür melde dich bitte als Lehrkraft an.</p>`}
+    </details>` : "";
+  const schnell = [1, 2, 3, 4, 5, 6, 8, 10].map(z => `<button type="button" class="kh-schnell${se.n === z ? " an" : ""}" data-kh-n="${z}" aria-pressed="${se.n === z}">${z}</button>`).join("");
+  app().innerHTML = `<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh kh">
     ${lsEinstiegKopfHtml(se.klasse)}
-    <div class="ls-kopf"><h1>Hausübung</h1><p class="ls-lead">Klasse ${esc(se.klasse.name)}</p>
-      <div class="leb-aktionen"><button type="button" class="btn" id="ls-kh-zurueck">Zurück zur Klasse</button></div></div>
-    <section class="leb-karte leb-hue" id="leb-hue">
-      ${klHue ? `<div class="leb-hue-rueck" id="leb-hue-rueck" aria-live="polite"><p class="ls-mini-hinweis">Hausübung der Klasse wird geladen …</p></div>` : ""}
+    <div class="ls-kopf kh-kopf"><div><h1>Hausübung</h1><p class="ls-lead">Klasse ${esc(se.klasse.name)}</p></div>
+      <button type="button" class="btn" id="ls-kh-zurueck">Zurück zur Klasse</button></div>
+    <section class="leb-karte leb-hue kh-neu" id="leb-hue">
       <h2>Neue Hausübung</h2>
-      <p class="ls-mini-hinweis">Die Hausübung erscheint im Buchungstrainer als eigener Auftrag, getrennt vom freien Üben. Sterne wie beim Üben.
-        ${klHue ? `Gibst du sie der Klasse ${esc(se.klasse.name)}, bekommen sie alle Geräte der Klasse. Du siehst nur Prozent der Klasse und Durchschnitt, nichts je Gerät. Eine neue Hausübung kommt dazu, offene bleiben sichtbar. Nach dem Abschließen werden keine neuen Ergebnisse mehr angenommen. Zurückziehen macht man selten: Sie verschwindet bei den Geräten, ihre Summen werden gelöscht. Die Summen werden 30 Tage nach der letzten Abgabe gelöscht; die Übersicht (Name, Themen, Status) bleibt an der Klasse, bis die Klasse gelöscht wird.` : ""}
-        Über Link oder QR-Code wird nichts an dich zurückgemeldet.</p>
-      <div class="leb-hue-form">
-        <label for="leb-hue-name">Name</label><input id="leb-hue-name" maxlength="40" value="${esc(se.name)}" autocomplete="off" spellcheck="false">
-        <label for="leb-hue-n">Wie viele Belege?</label><input type="number" id="leb-hue-n" min="1" max="10" step="1" value="${h.n}" inputmode="numeric">
-        <fieldset class="leb-hue-themen ls-kh-themen"><legend>Erlaubte Themen</legend>${stufen}</fieldset>
-        ${klHue ? `<button type="button" class="btn primary" id="leb-hue-klasse">Der Klasse ${esc(se.klasse.name)} geben</button>` : ""}
-        <button type="button" class="btn${klHue ? "" : " primary"}" id="leb-hue-link">${klHue ? "Nur Link und QR-Code" : "Hausübung erstellen"}</button></div>
+      <div class="leb-hue-form kh-form">
+        <div class="kh-zeile kh-name-zeile"><label class="kh-lab" for="leb-hue-name">Name</label><input id="leb-hue-name" maxlength="40" value="${esc(se.name)}" autocomplete="off" spellcheck="false"></div>
+
+        <div class="kh-block" id="kh-themen-block">
+          <div class="kh-block-kopf"><h3>Themen</h3><span class="kh-hinweis" id="kh-themen-zahl">${gew.length ? `${gew.length} gewählt` : "Freigegebene Themen"}</span></div>
+          ${themenHtml}
+          ${weitereHtml}
+          ${se.freiMsg ? `<p class="kh-ok" id="kh-frei-msg" role="status">${esc(se.freiMsg)}</p>` : ""}
+        </div>
+
+        <div class="kh-block" id="kh-anzahl">
+          <div class="kh-block-kopf"><h3>Anzahl der Belege</h3></div>
+          <div class="kh-opts" role="radiogroup" aria-label="Anzahl der Belege">
+            ${kasten("kh-art", "je", "Je Thema 1 Beleg", je)}
+            ${kasten("kh-art", "gesamt", "Gesamtanzahl frei wählen", !je)}
+          </div>
+          ${je ? `<p class="kh-ergebnis-zahl" id="kh-je-zahl">${gew.length ? `${gew.length} ${gew.length === 1 ? "Beleg" : "Belege"} · je 1 aus jedem gewählten Thema` : "Wähle oben die Themen. Je Thema kommt 1 Beleg."}</p>`
+            : `<div class="kh-gesamt" id="kh-gesamt"><div class="kh-schnellwahl" role="group" aria-label="Schnellwahl">${schnell}</div>
+               <label class="kh-lab" for="leb-hue-n">Anzahl</label><input type="number" id="leb-hue-n" min="1" max="10" step="1" value="${se.n}" inputmode="numeric"></div>`}
+        </div>
+
+        <div class="kh-block" id="kh-stufe">
+          <div class="kh-block-kopf"><h3>Schwierigkeit</h3></div>
+          <div class="kh-opts" role="radiogroup" aria-label="Schwierigkeit">
+            ${kasten("kh-stufe", "leicht", "Leicht", se.stufe === "leicht")}
+            ${kasten("kh-stufe", "mittel", "Mittel", se.stufe === "mittel")}
+            ${kasten("kh-stufe", "schwer", "Schwer", se.stufe === "schwer")}
+            ${kasten("kh-stufe", "selbst", "Schüler wählt selbst", se.stufe === "selbst")}
+          </div>
+        </div>
+
+        <div class="kh-block" id="kh-belege">
+          <div class="kh-block-kopf"><h3>Belege</h3></div>
+          <div class="kh-opts" role="radiogroup" aria-label="Belege">
+            ${kasten("kh-bart", "mit", "Mit Belegen", se.bart !== "ohne")}
+            ${kasten("kh-bart", "ohne", "Geschäftsfälle ohne Belege", se.bart === "ohne")}
+          </div>
+        </div>
+
+        <div class="kh-aktionen" id="kh-aktionen">
+          ${klHue ? `<button type="button" class="btn primary" id="leb-hue-klasse">Der Klasse ${esc(se.klasse.name)} geben</button>` : ""}
+          <button type="button" class="btn${klHue ? "" : " primary"}" id="leb-hue-link">${klHue ? "Nur Link und QR-Code" : "Hausübung erstellen"}</button>
+        </div>
+      </div>
       <p class="ls-fehler" id="leb-hue-msg" role="alert" hidden></p>
-      ${h.link ? `<div class="leb-hue-ergebnis" id="leb-hue-ergebnis">${lsQrBild(h.link) ? `<img class="leb-hue-qr" id="leb-hue-qr" alt="QR-Code zur Hausübung" src="${lsQrBild(h.link)}">` : ""}
-        <div><p><b>${h.n} ${h.n === 1 ? "Beleg" : "Belege"}</b> aus ${esc(h.themen.map(lebTitel).join(", "))}</p>
+      ${h && h.link ? `<div class="leb-hue-ergebnis" id="leb-hue-ergebnis">${lsQrBild(h.link) ? `<img class="leb-hue-qr" id="leb-hue-qr" alt="QR-Code zur Hausübung" src="${lsQrBild(h.link)}">` : ""}
+        <div><p><b>${esc(h.titel)}</b> · ${h.n} ${h.n === 1 ? "Beleg" : "Belege"}${h.je ? " (je Thema 1)" : ""} · Schwierigkeit: ${h.stufe ? HUE_STUFE_TEXT[h.stufe] : "Schüler wählt selbst"} · ${h.bart === "ohne" ? "Geschäftsfälle ohne Belege" : "Mit Belegen"}</p>
+        <p class="kh-hinweis">${esc(h.themen.map(lebTitel).join(", "))}</p>
         <input class="leb-hue-url" id="leb-hue-url" readonly value="${esc(h.link)}" aria-label="Link zur Hausübung">
         <button type="button" class="btn" id="leb-hue-kopieren">Link kopieren</button><span class="ls-mini-hinweis" id="leb-hue-kopiert" role="status"></span></div></div>` : ""}
     </section>
+    ${klHue ? `<section class="leb-karte kh-stand" aria-label="Hausübungen der Klasse"><div class="leb-hue-rueck" id="leb-hue-rueck" aria-live="polite"><p class="ls-mini-hinweis">Hausübung der Klasse wird geladen …</p></div></section>` : ""}
   </div>`;
   const $i = id => document.getElementById(id);
   $i("ls-kh-zurueck").onclick = () => { S.lsKH = null; S.lehrerScreen = "hub"; renderLehrerHub(); };
   if (typeof lsModiBinden === "function") lsModiBinden();
   lsEinstiegBeobachten(true);
-  const wahl = () => {
-    se.name = String($i("leb-hue-name").value || "").replace(/\s+/g, " ").trim().slice(0, 40) || "Hausübung";
-    se.n = Math.max(1, Math.min(10, parseInt($i("leb-hue-n").value, 10) || 0));
+  const merken = () => {
+    se.name = String(($i("leb-hue-name") || {}).value || "").replace(/\s+/g, " ").trim().slice(0, 40) || "Hausübung";
+    const nf = $i("leb-hue-n"); if (nf) se.n = Math.max(1, Math.min(10, parseInt(nf.value, 10) || 1));
     se.themen = [...app().querySelectorAll('input[name="leb-hue-thema"]:checked')].map(x => x.value);
+  };
+  app().querySelectorAll('input[name="leb-hue-thema"]').forEach(c => { c.onchange = () => { merken(); se.freiMsg = ""; renderKlasseHue(); }; });
+  app().querySelectorAll('input[name="kh-art"]').forEach(r => { r.onchange = () => { merken(); se.art = r.value; renderKlasseHue(); }; });
+  app().querySelectorAll('input[name="kh-bart"]').forEach(r => { r.onchange = () => { merken(); se.bart = r.value; renderKlasseHue(); }; });
+  app().querySelectorAll('input[name="kh-stufe"]').forEach(r => { r.onchange = () => { merken(); se.stufe = r.value; renderKlasseHue(); }; });
+  app().querySelectorAll("[data-kh-n]").forEach(b => { b.onclick = () => { merken(); se.n = +b.dataset.khN; renderKlasseHue(); }; });
+  const nf = $i("leb-hue-n"); if (nf) nf.onchange = () => { merken(); renderKlasseHue(); };
+  const wd = $i("kh-weitere"); if (wd) wd.ontoggle = () => { se.weitereAuf = wd.open; };
+  app().querySelectorAll("[data-kh-frei]").forEach(b => {
+    b.onclick = async () => {
+      merken();
+      const id = b.dataset.khFrei;
+      const kk = khKlasse(se);
+      const bisher = kk && Array.isArray(kk.themen) ? kk.themen.slice() : [];
+      const neuListe = [...new Set(bisher.concat([id]))];
+      const themen = neuListe.length >= alle.length ? null : neuListe;
+      b.disabled = true;
+      const r = await LS_KW.freigeben(+se.klasse.id, themen);
+      if (S.lsKH !== se) return;
+      if (!r.ok) { b.disabled = false; const m = $i("leb-hue-msg"); m.hidden = false; m.textContent = r.fehler === "nicht_verfuegbar" ? "Keine Verbindung zum Lizenzserver. Bitte versuche es gleich noch einmal." : "Das Freischalten hat nicht geklappt. Bitte melde dich auf der Lizenzseite neu an."; return; }
+      if (r.klassen && r.klassen.length && typeof LS_HUB === "object") LS_HUB.klassen = r.klassen;
+      else if (kk) kk.themen = themen;
+      if (se.klasse && se.klasse !== kk) se.klasse.themen = themen;
+      if (se.themen.indexOf(id) < 0) se.themen.push(id);
+      se.weitereAuf = true;
+      se.freiMsg = `„${lebTitel(id)}“ ist für ${se.klasse.name} freigeschaltet und ausgewählt.`;
+      renderKlasseHue();
+    };
+  });
+  const wahl = () => {
+    merken();
     const m = $i("leb-hue-msg");
-    if (!se.themen.length) { m.hidden = false; m.textContent = "Wähle mindestens ein Thema für die Hausübung."; return null; }
-    m.hidden = true; return { n: se.n, themen: se.themen.slice(), titel: se.name };
+    const fehler = t => { m.hidden = false; m.textContent = t; return null; };
+    if (!se.themen.length) return fehler("Wähle mindestens ein Thema für die Hausübung.");
+    const jeT = se.art === "je";
+    const n = jeT ? se.themen.length : se.n;
+    if (jeT && n > 10) return fehler("„Je Thema 1 Beleg“ geht mit höchstens 10 Themen. Wähle weniger Themen oder eine feste Gesamtanzahl.");
+    m.hidden = true;
+    return { n, themen: se.themen.slice(), titel: hueKodieren(se.name, jeT, se.stufe, se.bart), je: jeT, stufe: se.stufe === "selbst" ? "" : se.stufe, bart: se.bart === "ohne" ? "ohne" : "mit", name: se.name };
   };
   $i("leb-hue-link").onclick = () => {
     const w = wahl(); if (!w) return;
-    se.hue = { n: w.n, themen: w.themen, link: lsHueLink(w.n, w.themen, w.titel) };
+    se.hue = { n: w.n, themen: w.themen, titel: w.name, je: w.je, stufe: w.stufe, bart: w.bart, link: lsHueLink(w.n, w.themen, w.titel, { je: w.je, stufe: w.stufe, art: w.bart }) };
     renderKlasseHue();
     const z = $i("leb-hue-ergebnis"); if (z) z.scrollIntoView({ block: "center" });
   };
   if ($i("leb-hue-klasse")) $i("leb-hue-klasse").onclick = async () => {
     const w = wahl(); if (!w) return;
     const b = $i("leb-hue-klasse"); b.textContent = "Wird gesendet …";
-    const r = await LS_KW.hausuebungSetzen(+se.klasse.id, w);
+    const r = await LS_KW.hausuebungSetzen(+se.klasse.id, { n: w.n, themen: w.themen, titel: w.titel });
     if (S.lsKH !== se) return;
     b.textContent = `Der Klasse ${se.klasse.name} geben`;
     if (!r.ok) return lebHueFehler(r.fehler);
@@ -14483,6 +14664,159 @@ html.bf-ruhig .bt-neu-hier.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(76,
     pfeil.style.left = Math.round(rein(r.left + r.width / 2 - left - 6, 12, w - 24)) + "px";
   }
 
+  /* ---------- Kontextsensitive Untermenü-Touren (Vorschau 18.12.2026) ----------
+     „Neu hier?“ erklärt genau die Ansicht, die gerade offen ist. Auf der Startseite bleibt die bewährte 4-Schritte-Tour.
+     Jeder Schritt nennt mögliche Ziele; das erste wirklich sichtbare wird hervorgehoben. Ist keines sichtbar, wird der Schritt übersprungen. */
+  const sichtbarRoh = el => {
+    if (!el || !el.isConnected) return false;
+    const st = getComputedStyle(el);
+    if (el.offsetParent === null && st.position !== "fixed") return false;
+    if (typeof el.checkVisibility === "function" && !el.checkVisibility({ checkVisibilityCSS: true, contentVisibilityAuto: true, visibilityProperty: true })) return false;
+    for (let d = el.parentElement; d; d = d.parentElement) {
+      if (d.tagName === "DETAILS" && !d.open && !(el.closest("summary") && el.closest("summary").parentElement === d)) return false;
+    }
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  };
+  const vvBox = () => {
+    const vv = window.visualViewport;
+    const vw = (vv && vv.width) || window.innerWidth, vh = (vv && vv.height) || window.innerHeight;
+    return { l: vv ? (vv.offsetLeft || 0) : 0, t: vv ? (vv.offsetTop || 0) : 0, vw, vh };
+  };
+  // Sichtbarer Anteil eines Elements (0 … 1), bezogen auf den sichtbaren Bereich und alle scrollenden/abschneidenden Bereiche darum.
+  function sichtAnteil(el) {
+    if (!sichtbarRoh(el)) return 0;
+    const r = el.getBoundingClientRect(), v = vvBox();
+    let l = Math.max(r.left, v.l), t = Math.max(r.top, v.t), rr = Math.min(r.right, v.l + v.vw), bb = Math.min(r.bottom, v.t + v.vh);
+    for (let d = el.parentElement; d && d !== document.body && d !== document.documentElement; d = d.parentElement) {
+      const cs = getComputedStyle(d);
+      if (/(auto|scroll|hidden|clip)/.test(cs.overflowY + " " + cs.overflowX)) {
+        const p = d.getBoundingClientRect();
+        l = Math.max(l, p.left); t = Math.max(t, p.top); rr = Math.min(rr, p.right); bb = Math.min(bb, p.bottom);
+      }
+    }
+    // Bezug: Elementfläche, bei sehr großen Bereichen aber höchstens der sichtbare Bereich (sonst gälte ein großer Themenbereich nie als sichtbar)
+    const fl = Math.min(r.width, v.vw) * Math.min(r.height, v.vh);
+    return fl > 0 ? Math.max(0, rr - l) * Math.max(0, bb - t) / fl : 0;
+  }
+  const scrollbar = d => /(auto|scroll)/.test(getComputedStyle(d).overflowY) && d.scrollHeight > d.clientHeight + 2;
+  // Ziel in die Mitte seiner scrollbaren Bereiche holen (auch wenn die Seite während der Tour gesperrt ist).
+  function insBild(el) {
+    if (!el) return;
+    for (let d = el.parentElement; d && d !== document.body; d = d.parentElement) {
+      if (!scrollbar(d)) continue;
+      const r = el.getBoundingClientRect(), p = d.getBoundingClientRect();
+      if (r.height >= p.height - 24) d.scrollTop += (r.top - p.top) - 12;
+      else d.scrollTop += (r.top + r.height / 2) - (p.top + p.height / 2);
+    }
+    try {
+      const r = el.getBoundingClientRect(), v = vvBox();
+      const soll = r.top - (v.t + Math.max(60, (v.vh - Math.min(r.height, v.vh)) / 2));
+      if (Math.abs(soll) < 2 || (r.top >= v.t && r.bottom <= v.t + v.vh)) return;
+      if (sperre && document.body.style.position === "fixed") {
+        // Seite ist während der Tour gesperrt: statt zu scrollen die Seite über body.top verschieben
+        const cur = parseFloat(document.body.style.top) || 0;
+        const maxHoch = Math.max(0, document.body.scrollHeight - v.vh);
+        const neu = Math.max(-maxHoch, Math.min(0, cur - soll));
+        document.body.style.top = Math.round(neu) + "px";
+      } else window.scrollBy(0, soll);
+    } catch (e) { }
+  }
+  const zielVon = s => {
+    if (!s) return null;
+    if (s.fest) return (T && T.ziel && document.contains(T.ziel)) ? T.ziel : null;
+    const sels = s.ziele || [];
+    // Reihenfolge = Vorzug: erstes Ziel, das sichtbar ist oder sich ins Bild holen lässt; erst danach das nächste (Ersatz-)Ziel
+    for (const sel of sels) {
+      const els = [...document.querySelectorAll(sel)].filter(sichtbarRoh);
+      for (const el of els) if (sichtAnteil(el) >= 0.55) return el;
+      for (const el of els) { insBild(el); if (sichtAnteil(el) >= 0.3) return el; }
+    }
+    return null;
+  };
+  const vorhanden = sel => { for (const el of document.querySelectorAll(sel)) if (sichtbarRoh(el)) return true; return false; };
+
+  function kontext() {
+    const ov = document.getElementById("lkov");
+    if (ov && !ov.hidden && sichtbarRoh(ov)) {
+      if (vorhanden("#lkov #lktempo")) return "live-tempo";
+      if (vorhanden("#lkov #lklzk")) return "live-lzk";
+      if (vorhanden("#lkov #lklobby")) return "live-lobby";
+      return "live";
+    }
+    if (vorhanden("#aufgabe")) return "aufgabe";
+    if (vorhanden("#sa-karte")) return "sa";
+    if (vorhanden("#leb-hue")) return "hue";
+    if (vorhanden("#lsfg-form")) return "freigabe";
+    if (vorhanden("#lsf-karte")) return "fortschritt";
+    if (vorhanden("#ls-themen")) {
+      const h = ((document.querySelector("#lehrerstart h1") || {}).textContent || "") + " " + ((document.getElementById("bmchrome-mitte") || {}).textContent || "");
+      if (/lernzielkontrolle/i.test(h)) return "themen-lzk";
+      if (/tempo/i.test(h)) return "themen-tempo";
+      if (/gemeinsam/i.test(h)) return "themen-gemeinsam";
+      return "themen-solo";
+    }
+    return "start";
+  }
+
+  function kontextSchritte(k) {
+    const themen = { ziele: ["#ls-themen"], titel: "Themen wählen", text: "Tippe ein oder mehrere Themen an. Noch einmal tippen nimmt ein Thema wieder heraus." };
+    const anzahl = { ziele: [".ls-zahl"], titel: "Wie viele Geschäftsfälle?", text: "Mit Plus und Minus legst du fest, wie viele Belege kommen." };
+    switch (k) {
+      case "themen-solo": return [themen, anzahl,
+        { ziele: ["#ls-los"], titel: "Starten", text: "Mit „Starten“ geht es los. Die Belege erscheinen groß an der Wand, und du führst die Klasse Schritt für Schritt durch." }];
+      case "themen-tempo": return [
+        { ziele: ["#ls-live-code"], titel: "Klasse einsteigen lassen", text: "Hier stehen Klassencode und QR-Code zum Einsteigen. Daneben siehst du, wie viele Geräte schon dabei sind." },
+        { ziele: ["#ls-themen"], titel: "Themen wählen", text: "Wähle die Themen, die im eigenen Tempo geübt werden sollen." },
+        { ziele: ["#ls-los"], titel: "Starten", text: "Mit „Starten“ beginnt die Übung. Danach arbeitet jede Schülerin und jeder Schüler auf dem eigenen Gerät." },
+        { ziele: [".ls-zahl"], ersatz: true, titel: "Anzahl und Start", text: "Hier legst du fest, wie viele Geschäftsfälle kommen. Direkt darunter startest du die Übung für die Klasse." }];
+      case "themen-lzk": return [
+        { ziele: ["#ls-live-code"], titel: "Klasse einsteigen lassen", text: "Hier stehen Klassencode und QR-Code zum Einsteigen. Daneben siehst du, wie viele Geräte schon dabei sind." },
+        { ziele: ["#ls-themen"], titel: "Themen wählen", text: "Wähle die Themen für die Lernzielkontrolle. Die Schülerinnen und Schüler buchen ohne Musterlösung und sammeln Sterne." },
+        { ziele: ["#ls-los"], titel: "Starten", text: "Mit „Starten“ beginnt die Lernzielkontrolle. Du siehst danach nur Summen der Klasse, keine Namen." },
+        { ziele: [".ls-zahl"], ersatz: true, titel: "Anzahl und Start", text: "Hier legst du fest, wie viele Belege kommen. Direkt darunter startest du die Lernzielkontrolle." }];
+      case "themen-gemeinsam": return [themen, anzahl,
+        { ziele: ["#ls-los"], titel: "Starten", text: "Mit „Starten“ öffnest du die gemeinsame Stunde. Die Klasse bucht mit dir denselben Beleg." }];
+      case "aufgabe": return [
+        { ziele: ["#belegframe", ".bm-belegflaeche"], titel: "Der Beleg", text: "Hier steht der Beleg groß für die ganze Klasse. Lies ihn gemeinsam mit den Schülerinnen und Schülern." },
+        { ziele: ["#buchung"], titel: "Der Buchungssatz", text: "Hier tragt ihr gemeinsam Soll und Haben ein. Mit „Prüfen“ seht ihr, ob der Satz stimmt, mit „Tipp“ gibt es eine kleine Hilfe." },
+        { ziele: ["#bmchrome-mitte", "#vor", "#bmchrome"], titel: "Weiter und zurück", text: "Hier siehst du, bei welcher Aufgabe ihr seid. Mit „Vor“ und „Zurück“ blätterst du durch die Belege." }];
+      case "sa": return [
+        { ziele: [".sa-themen"], titel: "Themen und Anzahl", text: "Wähle mit Plus und Minus, wie viele Belege du je Thema haben möchtest." },
+        { ziele: [".sa-opt", "#sa-summe"], titel: "Punkte festlegen", text: "Hier legst du fest, wie viele Punkte es je Beleg gibt." },
+        { ziele: ["#sa-los"], titel: "Angabe und Lösung", text: "Mit diesem Knopf bekommst du Angabe und Lösung als zwei Word-Dokumente." }];
+      case "hue": return [
+        { ziele: ["#kh-themen-block"], titel: "Themen wählen", text: "Hier stehen die für deine Klasse freigegebenen Themen. Unter „Weitere Themen freischalten“ gibst du direkt ein weiteres Thema frei." },
+        { ziele: ["#kh-anzahl", "#kh-stufe", "#kh-belege"], titel: "Anzahl, Schwierigkeit und Belege", text: "Wähle „Je Thema 1 Beleg“ oder eine Gesamtanzahl. Dazu legst du die Schwierigkeit fest und ob die Geschäftsfälle mit oder ohne Beleg kommen." },
+        { ziele: ["#leb-hue-klasse", "#leb-hue-link"], titel: "Hausübung geben", text: "Mit diesem Knopf gibst du die Hausübung deiner Klasse. Sie erscheint bei den Schülerinnen und Schülern als eigener Auftrag." }];
+      case "freigabe": return [
+        { ziele: ["#lsfg-liste"], titel: "Themen auswählen", text: "Hake die Themen an, die deine Klasse sehen soll. Freies Lernen bleibt trotzdem möglich." },
+        { ziele: [".lsfg-schnell"], titel: "Schnell auswählen", text: "Mit „Alle wählen“ oder „Keine wählen“ setzt du alle Häkchen auf einmal." },
+        { ziele: ["#lsfg-ok"], titel: "Freigabe speichern", text: "Mit „Freigabe speichern“ gilt deine Auswahl für die Klasse." }];
+      case "fortschritt": return [
+        { ziele: ["#ls-einstieg"], titel: "Deine Klasse", text: "Hier siehst du den Klassencode und wie viele Geräte dabei sind." },
+        { ziele: ["#lsf-karte"], titel: "Fortschritt der Klasse", text: "Hier siehst du, wie die Klasse übt. Aus Datenschutzgründen nur als Summen, ohne Namen." }];
+      case "live-tempo": return [
+        { ziele: ["#lkov .lk-klassenkarte", "#lkov #lkklassecode"], titel: "Klasse einsteigen lassen", text: "Hier stehen Klassencode und QR-Code. Daneben siehst du, wie viele Geräte dabei sind." },
+        { ziele: ["#lkbelege"], titel: "Beleg am Beamer", text: "Tippe auf einen Beleg, um ihn groß an der Wand zu zeigen und gemeinsam zu besprechen." },
+        { ziele: ["#lkfortschritt"], titel: "Stand der Klasse", text: "Hier siehst du, wie weit die Klasse ist. Nur Summen, keine Namen." }];
+      case "live-lzk": return [
+        { ziele: ["#lkov .lk-klassenkarte", "#lkov #lkklassecode"], titel: "Klasse einsteigen lassen", text: "Hier stehen Klassencode und QR-Code für die Lernzielkontrolle." },
+        { ziele: ["#lkov #lkfortschritt", "#lkov #lksummen", "#lkov .lk-karte"], titel: "Stand der Klasse", text: "Hier siehst du, wie weit die Klasse ist. Nur Summen, keine Namen." }];
+      case "live-lobby": return [
+        { ziele: ["#lkov .lk-klassenkarte", "#lkov #lkklassecode"], titel: "Klasse einsteigen lassen", text: "Hier stehen Klassencode und QR-Code. Daneben siehst du, wer schon dabei ist." },
+        { ziele: ["#lkov #lklobby"], titel: "Gemeinsam starten", text: "Wenn die Klasse bereit ist, startest du hier den ersten Beleg für alle." }];
+      case "live": return [
+        { ziele: ["#lkov .lk-kopf"], titel: "Live-Stunde", text: "Hier siehst du den Stand der Stunde. Mit „Schließen“ kommst du zurück." }];
+      default: return null;
+    }
+  }
+  // Schritte ohne sichtbares Ziel fallen weg; bleibt keiner übrig, erklärt ein Schritt ohne Markierung die Startseite nicht falsch, sondern zeigt die Karte mittig.
+  function gefiltert(liste) {
+    const bleibt = liste.map(s => !s.ziele || !!zielVon(s));
+    return liste.filter((s, i) => bleibt[i] && !(s.ersatz && i > 0 && bleibt[i - 1])).map(s => Object.assign({}, s, { ziel: s.ziele ? () => zielVon(s) : null }));
+  }
+
   /* ---------- Schritte (neu 17.12.2026: zuerst die Schülerversion, dann die Lehrerversion) ---------- */
   function schritte() {
     return [
@@ -14690,7 +15024,7 @@ html.bf-ruhig .bt-neu-hier.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(76,
     T.i = i;
     const s = T.schritte[i];
     const box = huelle();
-    T.ziel = s.ziel ? s.ziel() : null;
+    T.ziel = s.ziele ? zielVon(s) : (s.ziel ? s.ziel() : null);
     const n = T.schritte.length;
     box.querySelector(".bt-btour-nr").textContent = "Neu hier? · Schritt " + (i + 1) + " von " + n;
     box.querySelector("#bt-btour-h").textContent = s.titel;
@@ -14726,21 +15060,31 @@ html.bf-ruhig .bt-neu-hier.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(76,
   function start() {
     if (T) ende(true);
     merken();
-    T = { schritte: schritte(), i: 0, ziel: null, vorher: document.activeElement };
+    const scrollVorher = scrollStand();
+    let k = kontext();
+    let liste = k === "start" ? null : kontextSchritte(k);
+    if (liste) liste = gefiltert(liste);
+    if (!liste || !liste.length) { liste = schritte().map(x => Object.assign({}, x, { fest: true })); k = "start"; }
+    T = { schritte: liste, i: 0, ziel: null, vorher: document.activeElement, kontext: k, scroll: scrollVorher };
     sperren();
     document.body.classList.add("bt-btour-an");
     hinweisPruefen();
     zeigen(0);
   }
+  let T_scroll = null;
+  function scrollStand() { const a = []; for (const d of document.querySelectorAll("*")) if (d.scrollTop || d.scrollLeft) a.push([d, d.scrollTop, d.scrollLeft]); a.push([window, window.scrollY, window.scrollX]); return a; }
+  function scrollZurueck(a) { if (!a) return; for (const [d, t, l] of a) { try { if (d === window) window.scrollTo(l, t); else { d.scrollTop = t; d.scrollLeft = l; } } catch (e) { } } }
   function ende() {
     if (!T) return;
     const vorher = T.vorher;
+    T_scroll = T.scroll;
     T = null;
     merken();
     const box = document.getElementById("bt-btour"); if (box) box.classList.remove("open");
     if (box) adZeigerWeg(box, "bt-btour-zeiger");
     document.body.classList.remove("bt-btour-an");
     entsperren();
+    scrollZurueck(T_scroll);
     hinweisPruefen();
     try { const b = document.getElementById("bt-neu-hier"); if (b && sichtbar(b)) b.focus({ preventScroll: true }); else if (vorher && vorher.focus) vorher.focus({ preventScroll: true }); } catch (e) { }
   }
@@ -14768,7 +15112,7 @@ html.bf-ruhig .bt-neu-hier.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(76,
     knopf();
     if (T) {
       const s = T.schritte[T.i];
-      if (s && (!T.ziel || !document.contains(T.ziel) || !sichtbar(T.ziel))) T.ziel = s.ziel ? s.ziel() : null;
+      if (s && (!T.ziel || !document.contains(T.ziel) || !sichtbar(T.ziel))) T.ziel = s.ziele ? zielVon(s) : (s.ziel ? s.ziel() : null);
       platzieren();
     }
     hinweisPruefen();
@@ -14777,7 +15121,7 @@ html.bf-ruhig .bt-neu-hier.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(76,
   new MutationObserver(planen).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden", "style"] });
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", planen); else planen();
   setTimeout(pruefen, 800); setTimeout(pruefen, 2500); setTimeout(pruefen, 4500);
-  window.BT_BTOUR = { start, ende, aktiv: () => !!T };
+  window.BT_BTOUR = { start, ende, aktiv: () => !!T, kontext: () => T ? T.kontext : kontext() };
 })();
 </script>
 </body>
