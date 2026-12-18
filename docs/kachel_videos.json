@@ -1,5 +1,5 @@
 {
-  "hinweis": "Erklärvideos je Quick-Start-Kachel, passend zu den 34 Kacheln aus QuickStart_Themen_v2 (qs-00 „So funktioniert Buchen“ plus 33 Übungskacheln). Dateien liegen unter videos/erklaervideo_*_fiktiv_v2.mp4 (mit passendem Vorschaubild .jpg). Ein Film kann mehreren Kacheln zugeordnet sein. Das Feld video ist {\"src\":\"videos/erklaervideo_….mp4\",\"titel\":\"…\",\"dauer\":\"3:09\",\"vorschaubild\":\"videos/….jpg\"}. Das Video „Kfz-Kauf“ (kacheln leer) steht nur in CONFIG.erklaervideos für die Einheitenansicht E15, nicht auf einer Kachel. Keine alten Einheiten-Videos und keine Aufnahmen mit echten Firmen verwenden. Ist video null, zeigt die App keinen Knopf, keinen Platzhalter und keinen Hinweis „kommt bald“. Platzhalter qs-00 (Startlektion): video ist null, bis das Startvideo da ist. Danach nur den Eintrag füllen, z. B. {\"src\":\"videos/erklaervideo_startlektion_fiktiv_v2.mp4\",\"titel\":\"So funktioniert Buchen\",\"dauer\":\"2:30\",\"vorschaubild\":\"videos/erklaervideo_startlektion_fiktiv_v2.jpg\"}: der Video-Knopf erscheint dann auf der Kachel in Schüler- und Lehreransicht, ohne Änderung am Code.",
+  "hinweis": "Erklärvideos je Quick-Start-Kachel, passend zu den 34 Kacheln aus QuickStart_Themen_v2 (qs-00 „So funktioniert Buchen“ plus 33 Übungskacheln). Dateien liegen unter videos/NN_*_2d_v1.mp4 (mit passendem Frame-0-Vorschaubild .jpg), je Kachel ein eigener Film. Das Feld video ist {\"src\":\"videos/erklaervideo_….mp4\",\"titel\":\"…\",\"dauer\":\"3:09\",\"vorschaubild\":\"videos/….jpg\"}. Das Video „Kfz-Kauf“ (kacheln leer) steht nur in CONFIG.erklaervideos für die Einheitenansicht E15, nicht auf einer Kachel. Keine alten Einheiten-Videos und keine Aufnahmen mit echten Firmen verwenden. Ist video null, zeigt die App keinen Knopf, keinen Platzhalter und keinen Hinweis „kommt bald“. Platzhalter qs-00 (Startlektion): video ist null, bis das Startvideo da ist. Danach nur den Eintrag füllen, z. B. {\"src\":\"videos/erklaervideo_startlektion_fiktiv_v2.mp4\",\"titel\":\"So funktioniert Buchen\",\"dauer\":\"2:30\",\"vorschaubild\":\"videos/erklaervideo_startlektion_fiktiv_v2.jpg\"}: der Video-Knopf erscheint dann auf der Kachel in Schüler- und Lehreransicht, ohne Änderung am Code.",
   "kacheln": [
     {
       "nr": 0,
@@ -12,10 +12,10 @@
       "id": "qs-01",
       "titel": "Wareneinkauf",
       "video": {
-        "src": "videos/erklaervideo_wareneinkauf_fiktiv_v2.mp4",
+        "src": "videos/01_wareneinkauf_2d_v1.mp4",
         "titel": "Wareneinkauf",
-        "dauer": "3:09",
-        "vorschaubild": "videos/erklaervideo_wareneinkauf_fiktiv_v2.jpg"
+        "dauer": "2:54",
+        "vorschaubild": "videos/01_wareneinkauf_2d_v1.jpg"
       }
     },
     {
@@ -23,10 +23,10 @@
       "id": "qs-02",
       "titel": "Rücksendung Einkauf",
       "video": {
-        "src": "videos/erklaervideo_einkauf_ruecksendung_zahlung_fiktiv_v2.mp4",
-        "titel": "Einkauf: Rücksendung und Zahlung",
-        "dauer": "1:30",
-        "vorschaubild": "videos/erklaervideo_einkauf_ruecksendung_zahlung_fiktiv_v2.jpg"
+        "src": "videos/02_einkauf_ruecksendung_zahlung_2d_v1.mp4",
+        "titel": "Rücksendung Einkauf",
+        "dauer": "1:15",
+        "vorschaubild": "videos/02_einkauf_ruecksendung_zahlung_2d_v1.jpg"
       }
     },
     {
@@ -34,10 +34,10 @@
       "id": "qs-03",
       "titel": "Warenverkauf",
       "video": {
-        "src": "videos/erklaervideo_warenverkauf_fiktiv_v2.mp4",
+        "src": "videos/03_warenverkauf_2d_v1.mp4",
         "titel": "Warenverkauf",
-        "dauer": "2:49",
-        "vorschaubild": "videos/erklaervideo_warenverkauf_fiktiv_v2.jpg"
+        "dauer": "2:43",
+        "vorschaubild": "videos/03_warenverkauf_2d_v1.jpg"
       }
     },
     {
@@ -45,10 +45,10 @@
       "id": "qs-04",
       "titel": "Rücksendung Verkauf",
       "video": {
-        "src": "videos/erklaervideo_verkauf_ruecksendung_privatentnahme_fiktiv_v2.mp4",
-        "titel": "Verkauf: Rücksendung und Privatentnahme",
-        "dauer": "1:49",
-        "vorschaubild": "videos/erklaervideo_verkauf_ruecksendung_privatentnahme_fiktiv_v2.jpg"
+        "src": "videos/04_ruecksendung_verkauf_2d_v1.mp4",
+        "titel": "Rücksendung Verkauf",
+        "dauer": "0:56",
+        "vorschaubild": "videos/04_ruecksendung_verkauf_2d_v1.jpg"
       }
     },
     {
@@ -56,10 +56,10 @@
       "id": "qs-05",
       "titel": "Privatentnahme Waren",
       "video": {
-        "src": "videos/erklaervideo_verkauf_ruecksendung_privatentnahme_fiktiv_v2.mp4",
-        "titel": "Verkauf: Rücksendung und Privatentnahme",
-        "dauer": "1:49",
-        "vorschaubild": "videos/erklaervideo_verkauf_ruecksendung_privatentnahme_fiktiv_v2.jpg"
+        "src": "videos/05_privatentnahme_waren_2d_v1.mp4",
+        "titel": "Privatentnahme Waren",
+        "dauer": "1:01",
+        "vorschaubild": "videos/05_privatentnahme_waren_2d_v1.jpg"
       }
     },
     {
@@ -67,10 +67,10 @@
       "id": "qs-06",
       "titel": "Bezugskosten",
       "video": {
-        "src": "videos/erklaervideo_bezugskosten_fiktiv_v2.mp4",
+        "src": "videos/06_bezugskosten_2d_v1.mp4",
         "titel": "Bezugskosten",
-        "dauer": "3:55",
-        "vorschaubild": "videos/erklaervideo_bezugskosten_fiktiv_v2.jpg"
+        "dauer": "3:18",
+        "vorschaubild": "videos/06_bezugskosten_2d_v1.jpg"
       }
     },
     {
@@ -78,10 +78,10 @@
       "id": "qs-07",
       "titel": "Ausgangsfrachten",
       "video": {
-        "src": "videos/erklaervideo_ausgangsfrachten_fiktiv_v2.mp4",
-        "titel": "Versandkosten: Ausgangsfrachten",
-        "dauer": "2:17",
-        "vorschaubild": "videos/erklaervideo_ausgangsfrachten_fiktiv_v2.jpg"
+        "src": "videos/07_ausgangsfrachten_2d_v1.mp4",
+        "titel": "Ausgangsfrachten",
+        "dauer": "1:58",
+        "vorschaubild": "videos/07_ausgangsfrachten_2d_v1.jpg"
       }
     },
     {
@@ -89,10 +89,10 @@
       "id": "qs-08",
       "titel": "Paketgebühren",
       "video": {
-        "src": "videos/erklaervideo_paketgebuehren_fiktiv_v2.mp4",
-        "titel": "Versandkosten: Paketgebühren",
-        "dauer": "1:45",
-        "vorschaubild": "videos/erklaervideo_paketgebuehren_fiktiv_v2.jpg"
+        "src": "videos/08_paketgebuehren_2d_v1.mp4",
+        "titel": "Paketgebühren",
+        "dauer": "1:40",
+        "vorschaubild": "videos/08_paketgebuehren_2d_v1.jpg"
       }
     },
     {
@@ -100,10 +100,10 @@
       "id": "qs-09",
       "titel": "Sofortrabatt",
       "video": {
-        "src": "videos/erklaervideo_sofortrabatt_fiktiv_v2.mp4",
-        "titel": "Rabatte: Sofortrabatt",
-        "dauer": "1:58",
-        "vorschaubild": "videos/erklaervideo_sofortrabatt_fiktiv_v2.jpg"
+        "src": "videos/09_sofortrabatt_2d_v1.mp4",
+        "titel": "Sofortrabatt",
+        "dauer": "1:45",
+        "vorschaubild": "videos/09_sofortrabatt_2d_v1.jpg"
       }
     },
     {
@@ -111,10 +111,10 @@
       "id": "qs-10",
       "titel": "Lieferantenrabatt",
       "video": {
-        "src": "videos/erklaervideo_lieferantenrabatt_fiktiv_v2.mp4",
-        "titel": "Rabatte: Lieferantenrabatt",
-        "dauer": "1:15",
-        "vorschaubild": "videos/erklaervideo_lieferantenrabatt_fiktiv_v2.jpg"
+        "src": "videos/10_lieferantenrabatt_2d_v1.mp4",
+        "titel": "Lieferantenrabatt",
+        "dauer": "1:35",
+        "vorschaubild": "videos/10_lieferantenrabatt_2d_v1.jpg"
       }
     },
     {
@@ -122,10 +122,10 @@
       "id": "qs-11",
       "titel": "Kunden-Nachlässe",
       "video": {
-        "src": "videos/erklaervideo_kunden_nachlaesse_fiktiv_v2.mp4",
-        "titel": "Rabatte: Nachlass an Kunden",
-        "dauer": "1:42",
-        "vorschaubild": "videos/erklaervideo_kunden_nachlaesse_fiktiv_v2.jpg"
+        "src": "videos/11_kunden_nachlaesse_2d_v1.mp4",
+        "titel": "Kunden-Nachlässe",
+        "dauer": "1:52",
+        "vorschaubild": "videos/11_kunden_nachlaesse_2d_v1.jpg"
       }
     },
     {
@@ -133,10 +133,10 @@
       "id": "qs-12",
       "titel": "Zahlung Lieferant",
       "video": {
-        "src": "videos/erklaervideo_bankueberweisung_fiktiv_v2.mp4",
-        "titel": "Zahlung per Banküberweisung",
-        "dauer": "1:52",
-        "vorschaubild": "videos/erklaervideo_bankueberweisung_fiktiv_v2.jpg"
+        "src": "videos/12_zahlung_lieferant_2d_v1.mp4",
+        "titel": "Zahlung Lieferant",
+        "dauer": "1:36",
+        "vorschaubild": "videos/12_zahlung_lieferant_2d_v1.jpg"
       }
     },
     {
@@ -144,10 +144,10 @@
       "id": "qs-13",
       "titel": "Zahlung Kunde",
       "video": {
-        "src": "videos/erklaervideo_bankueberweisung_fiktiv_v2.mp4",
-        "titel": "Zahlung per Banküberweisung",
-        "dauer": "1:52",
-        "vorschaubild": "videos/erklaervideo_bankueberweisung_fiktiv_v2.jpg"
+        "src": "videos/13_zahlung_kunde_2d_v1.mp4",
+        "titel": "Zahlung Kunde",
+        "dauer": "1:37",
+        "vorschaubild": "videos/13_zahlung_kunde_2d_v1.jpg"
       }
     },
     {
@@ -155,10 +155,10 @@
       "id": "qs-14",
       "titel": "Kartenzahlung Kunden",
       "video": {
-        "src": "videos/erklaervideo_kartenzahlung_kunde_fiktiv_v2.mp4",
-        "titel": "Kartenzahlung: Kunde zahlt mit Karte",
-        "dauer": "2:57",
-        "vorschaubild": "videos/erklaervideo_kartenzahlung_kunde_fiktiv_v2.jpg"
+        "src": "videos/14_kartenzahlung_kunden_2d_v1.mp4",
+        "titel": "Kartenzahlung Kunden",
+        "dauer": "2:21",
+        "vorschaubild": "videos/14_kartenzahlung_kunden_2d_v1.jpg"
       }
     },
     {
@@ -166,10 +166,10 @@
       "id": "qs-15",
       "titel": "Kartengutschrift",
       "video": {
-        "src": "videos/erklaervideo_kartenzahlung_kunde_fiktiv_v2.mp4",
-        "titel": "Kartenzahlung: Kunde zahlt mit Karte",
-        "dauer": "2:57",
-        "vorschaubild": "videos/erklaervideo_kartenzahlung_kunde_fiktiv_v2.jpg"
+        "src": "videos/15_kartengutschrift_2d_v1.mp4",
+        "titel": "Kartengutschrift",
+        "dauer": "1:50",
+        "vorschaubild": "videos/15_kartengutschrift_2d_v1.jpg"
       }
     },
     {
@@ -177,10 +177,10 @@
       "id": "qs-16",
       "titel": "Firmenkarte",
       "video": {
-        "src": "videos/erklaervideo_kartenzahlung_firmenkarte_fiktiv_v2.mp4",
-        "titel": "Kartenzahlung: Firmenkarte",
-        "dauer": "2:00",
-        "vorschaubild": "videos/erklaervideo_kartenzahlung_firmenkarte_fiktiv_v2.jpg"
+        "src": "videos/16_firmenkarte_2d_v1.mp4",
+        "titel": "Firmenkarte",
+        "dauer": "2:29",
+        "vorschaubild": "videos/16_firmenkarte_2d_v1.jpg"
       }
     },
     {
@@ -188,10 +188,10 @@
       "id": "qs-17",
       "titel": "Lieferantenskonto",
       "video": {
-        "src": "videos/erklaervideo_lieferantenskonto_fiktiv_v2.mp4",
+        "src": "videos/17_lieferantenskonto_2d_v1.mp4",
         "titel": "Lieferantenskonto",
-        "dauer": "3:11",
-        "vorschaubild": "videos/erklaervideo_lieferantenskonto_fiktiv_v2.jpg"
+        "dauer": "2:06",
+        "vorschaubild": "videos/17_lieferantenskonto_2d_v1.jpg"
       }
     },
     {
@@ -199,10 +199,10 @@
       "id": "qs-18",
       "titel": "Kundenskonto",
       "video": {
-        "src": "videos/erklaervideo_kundenskonto_fiktiv_v2.mp4",
+        "src": "videos/18_kundenskonto_2d_v1.mp4",
         "titel": "Kundenskonto",
-        "dauer": "1:23",
-        "vorschaubild": "videos/erklaervideo_kundenskonto_fiktiv_v2.jpg"
+        "dauer": "1:47",
+        "vorschaubild": "videos/18_kundenskonto_2d_v1.jpg"
       }
     },
     {
@@ -210,10 +210,10 @@
       "id": "qs-19",
       "titel": "Mahnspesen",
       "video": {
-        "src": "videos/erklaervideo_verzugszinsen_mahnspesen_fiktiv_v2.mp4",
-        "titel": "Verzugszinsen und Mahnspesen",
-        "dauer": "3:48",
-        "vorschaubild": "videos/erklaervideo_verzugszinsen_mahnspesen_fiktiv_v2.jpg"
+        "src": "videos/19_mahnspesen_2d_v1.mp4",
+        "titel": "Mahnspesen",
+        "dauer": "1:41",
+        "vorschaubild": "videos/19_mahnspesen_2d_v1.jpg"
       }
     },
     {
@@ -221,10 +221,10 @@
       "id": "qs-20",
       "titel": "Verzugszinsen",
       "video": {
-        "src": "videos/erklaervideo_verzugszinsen_mahnspesen_fiktiv_v2.mp4",
-        "titel": "Verzugszinsen und Mahnspesen",
-        "dauer": "3:48",
-        "vorschaubild": "videos/erklaervideo_verzugszinsen_mahnspesen_fiktiv_v2.jpg"
+        "src": "videos/20_verzugszinsen_2d_v1.mp4",
+        "titel": "Verzugszinsen",
+        "dauer": "1:36",
+        "vorschaubild": "videos/20_verzugszinsen_2d_v1.jpg"
       }
     },
     {
@@ -232,10 +232,10 @@
       "id": "qs-22",
       "titel": "Bareinzahlung",
       "video": {
-        "src": "videos/erklaervideo_bareinzahlung_fiktiv_v2.mp4",
-        "titel": "Barverkehr: Bareinzahlung",
-        "dauer": "3:04",
-        "vorschaubild": "videos/erklaervideo_bareinzahlung_fiktiv_v2.jpg"
+        "src": "videos/22_bareinzahlung_2d_v1.mp4",
+        "titel": "Bareinzahlung",
+        "dauer": "1:49",
+        "vorschaubild": "videos/22_bareinzahlung_2d_v1.jpg"
       }
     },
     {
@@ -243,10 +243,10 @@
       "id": "qs-23",
       "titel": "Barbehebung",
       "video": {
-        "src": "videos/erklaervideo_barbehebung_fiktiv_v2.mp4",
-        "titel": "Barverkehr: Barbehebung",
-        "dauer": "1:38",
-        "vorschaubild": "videos/erklaervideo_barbehebung_fiktiv_v2.jpg"
+        "src": "videos/23_barbehebung_2d_v1.mp4",
+        "titel": "Barbehebung",
+        "dauer": "1:49",
+        "vorschaubild": "videos/23_barbehebung_2d_v1.jpg"
       }
     },
     {
@@ -254,10 +254,10 @@
       "id": "qs-24",
       "titel": "Habenzinsen",
       "video": {
-        "src": "videos/erklaervideo_bankabschluss_habenzinsen_kest_fiktiv_v2.mp4",
-        "titel": "Bankabschluss: Habenzinsen und KESt",
-        "dauer": "2:17",
-        "vorschaubild": "videos/erklaervideo_bankabschluss_habenzinsen_kest_fiktiv_v2.jpg"
+        "src": "videos/24_habenzinsen_2d_v1.mp4",
+        "titel": "Habenzinsen",
+        "dauer": "2:15",
+        "vorschaubild": "videos/24_habenzinsen_2d_v1.jpg"
       }
     },
     {
@@ -265,10 +265,10 @@
       "id": "qs-25",
       "titel": "Bankaufwand",
       "video": {
-        "src": "videos/erklaervideo_bankabschluss_sollzinsen_spesen_fiktiv_v2.mp4",
-        "titel": "Bankabschluss: Sollzinsen und Spesen",
-        "dauer": "2:29",
-        "vorschaubild": "videos/erklaervideo_bankabschluss_sollzinsen_spesen_fiktiv_v2.jpg"
+        "src": "videos/25_bankaufwand_2d_v1.mp4",
+        "titel": "Bankaufwand",
+        "dauer": "2:15",
+        "vorschaubild": "videos/25_bankaufwand_2d_v1.jpg"
       }
     },
     {
@@ -276,10 +276,10 @@
       "id": "qs-26",
       "titel": "Betriebssteuern",
       "video": {
-        "src": "videos/erklaervideo_betriebssteuern_fiktiv_v2.mp4",
-        "titel": "Steuern: Betriebssteuern",
-        "dauer": "1:45",
-        "vorschaubild": "videos/erklaervideo_betriebssteuern_fiktiv_v2.jpg"
+        "src": "videos/26_betriebssteuern_2d_v1.mp4",
+        "titel": "Betriebssteuern",
+        "dauer": "1:35",
+        "vorschaubild": "videos/26_betriebssteuern_2d_v1.jpg"
       }
     },
     {
@@ -287,10 +287,10 @@
       "id": "qs-27",
       "titel": "Privatsteuern",
       "video": {
-        "src": "videos/erklaervideo_privatsteuern_zahllast_fiktiv_v2.mp4",
-        "titel": "Steuern: Privatsteuern und USt-Zahllast",
-        "dauer": "1:34",
-        "vorschaubild": "videos/erklaervideo_privatsteuern_zahllast_fiktiv_v2.jpg"
+        "src": "videos/27_privatsteuern_2d_v1.mp4",
+        "titel": "Privatsteuern",
+        "dauer": "1:23",
+        "vorschaubild": "videos/27_privatsteuern_2d_v1.jpg"
       }
     },
     {
@@ -298,10 +298,10 @@
       "id": "qs-28",
       "titel": "USt-Zahllast",
       "video": {
-        "src": "videos/erklaervideo_privatsteuern_zahllast_fiktiv_v2.mp4",
-        "titel": "Steuern: Privatsteuern und USt-Zahllast",
-        "dauer": "1:34",
-        "vorschaubild": "videos/erklaervideo_privatsteuern_zahllast_fiktiv_v2.jpg"
+        "src": "videos/28_ust_zahllast_2d_v1.mp4",
+        "titel": "USt-Zahllast",
+        "dauer": "1:56",
+        "vorschaubild": "videos/28_ust_zahllast_2d_v1.jpg"
       }
     },
     {
@@ -309,10 +309,10 @@
       "id": "qs-29",
       "titel": "Grundstückkauf",
       "video": {
-        "src": "videos/erklaervideo_grundstueckkauf_fiktiv_v2.mp4",
-        "titel": "Steuern: Grundstückkauf",
-        "dauer": "1:32",
-        "vorschaubild": "videos/erklaervideo_grundstueckkauf_fiktiv_v2.jpg"
+        "src": "videos/29_grundstueckkauf_2d_v1.mp4",
+        "titel": "Grundstückkauf",
+        "dauer": "1:43",
+        "vorschaubild": "videos/29_grundstueckkauf_2d_v1.jpg"
       }
     },
     {
@@ -320,10 +320,10 @@
       "id": "qs-30",
       "titel": "Pkw-Kosten",
       "video": {
-        "src": "videos/erklaervideo_kfz_betriebskosten_pkw_fiktiv_v2.mp4",
-        "titel": "Kfz-Betriebskosten: Pkw",
-        "dauer": "2:00",
-        "vorschaubild": "videos/erklaervideo_kfz_betriebskosten_pkw_fiktiv_v2.jpg"
+        "src": "videos/30_pkw_kosten_2d_v1.mp4",
+        "titel": "Pkw-Kosten",
+        "dauer": "2:10",
+        "vorschaubild": "videos/30_pkw_kosten_2d_v1.jpg"
       }
     },
     {
@@ -331,10 +331,10 @@
       "id": "qs-31",
       "titel": "Lkw-Kosten",
       "video": {
-        "src": "videos/erklaervideo_kfz_betriebskosten_lkw_fiktiv_v2.mp4",
-        "titel": "Kfz-Betriebskosten: Lkw",
-        "dauer": "1:21",
-        "vorschaubild": "videos/erklaervideo_kfz_betriebskosten_lkw_fiktiv_v2.jpg"
+        "src": "videos/31_lkw_kosten_2d_v1.mp4",
+        "titel": "Lkw-Kosten",
+        "dauer": "2:08",
+        "vorschaubild": "videos/31_lkw_kosten_2d_v1.jpg"
       }
     },
     {
@@ -342,10 +342,10 @@
       "id": "qs-32",
       "titel": "Lkw-Kauf",
       "video": {
-        "src": "videos/erklaervideo_lkw_kauf_fiktiv_v2.mp4",
+        "src": "videos/32_lkw_kauf_2d_v1.mp4",
         "titel": "Lkw-Kauf",
-        "dauer": "0:57",
-        "vorschaubild": "videos/erklaervideo_lkw_kauf_fiktiv_v2.jpg"
+        "dauer": "1:36",
+        "vorschaubild": "videos/32_lkw_kauf_2d_v1.jpg"
       }
     },
     {
@@ -353,10 +353,10 @@
       "id": "qs-33",
       "titel": "Materialverbrauch",
       "video": {
-        "src": "videos/erklaervideo_sonstiges_material_kauf_fiktiv_v2.mp4",
-        "titel": "Kauf sonstiges Material",
+        "src": "videos/33_materialverbrauch_2d_v1.mp4",
+        "titel": "Materialverbrauch",
         "dauer": "2:34",
-        "vorschaubild": "videos/erklaervideo_sonstiges_material_kauf_fiktiv_v2.jpg"
+        "vorschaubild": "videos/33_materialverbrauch_2d_v1.jpg"
       }
     },
     {
@@ -364,10 +364,10 @@
       "id": "qs-34",
       "titel": "Bestandsveränderung",
       "video": {
-        "src": "videos/erklaervideo_sonstiges_material_inventur_fiktiv_v2.mp4",
-        "titel": "Inventur und Bestandsveränderung",
-        "dauer": "2:23",
-        "vorschaubild": "videos/erklaervideo_sonstiges_material_inventur_fiktiv_v2.jpg"
+        "src": "videos/34_bestandsveraenderung_2d_v1.mp4",
+        "titel": "Bestandsveränderung",
+        "dauer": "2:30",
+        "vorschaubild": "videos/34_bestandsveraenderung_2d_v1.jpg"
       }
     }
   ]
