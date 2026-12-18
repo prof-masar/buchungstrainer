@@ -2095,6 +2095,57 @@ body.bm-kompakt .bm-neben-satz .bm-wirzeile{display:flex;-webkit-line-clamp:unse
   #lehrerstart.kh .kh-aktionen .btn{flex:1 1 100%}
   #lehrerstart.kh .kh-kopf .btn{width:100%}
 }
+
+/* ---------- Avatar-Pseudonym-Fortschritt (Lehreransicht) ---------- */
+.lsf-av-karte{margin-bottom:16px}
+.lsf-av-kopf{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.lsf-av-titel{display:flex;flex-direction:column;gap:3px;min-width:0}
+.lsf-av-titel h2{margin:0;font-size:1.12rem;color:#1d2430}
+.lsf-av-ds{margin:0;font-size:.84rem;color:#5d6778;line-height:1.35}
+.lsf-sw{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-weight:700;font-size:.92rem;color:#1d2430;min-height:44px;user-select:none}
+.lsf-sw input{position:absolute;opacity:0;width:1px;height:1px}
+.lsf-sw-spur{position:relative;width:48px;height:28px;border-radius:999px;background:#cbd5e1;transition:background .18s;flex:none}
+.lsf-sw-spur::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.22);transition:transform .18s}
+.lsf-sw input:checked + .lsf-sw-spur{background:#2f6f73}
+.lsf-sw input:checked + .lsf-sw-spur::after{transform:translateX(20px)}
+.lsf-sw input:focus-visible + .lsf-sw-spur{outline:3px solid #2f6f73;outline-offset:2px}
+.lsf-av-status{margin:8px 0 0;font-size:.86rem;color:#2f5d60}
+.lsf-av-leiste{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 0 12px}
+.lsf-av-tabs{display:inline-flex;gap:4px;padding:4px;background:#eef3f6;border-radius:12px;max-width:100%}
+.lsf-av-tab{border:0;background:transparent;color:#3b4656;font:inherit;font-size:.88rem;font-weight:700;padding:8px 13px;border-radius:9px;cursor:pointer;min-height:38px;display:inline-flex;align-items:center;gap:6px}
+.lsf-av-tab.an{background:#fff;color:#1b494c;box-shadow:0 1px 3px rgba(20,30,45,.1)}
+.lsf-av-tab:focus-visible{outline:3px solid #2f6f73;outline-offset:1px}
+.lsf-av-cnt{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#dce8ea;color:#1f4b4e;font-size:.76rem;font-weight:800}
+.lsf-av-tab.an .lsf-av-cnt{background:#e3f3f3}
+.lsf-av-aktionen{display:flex;gap:8px;flex-wrap:wrap}
+.lsf-av-tabwrap{width:100%;overflow:hidden}
+.lsf-av-tbl{width:100%;border-collapse:collapse;font-size:.93rem}
+.lsf-av-tbl th{text-align:left;font-size:.78rem;text-transform:uppercase;letter-spacing:.03em;color:#5d6778;padding:8px 10px;border-bottom:1px solid #dfe6ee;font-weight:700}
+.lsf-av-tbl td{padding:10px;border-bottom:1px solid #edf1f5;vertical-align:middle;color:#1d2430}
+.lsf-av-tbl tr:last-child td{border-bottom:0}
+.lsf-av-tbl tr.hilfe{background:#fff9eb}
+.lsf-av-name{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.lsf-av-ico{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.lsf-av-ico .av-svg{display:block;border-radius:50%}
+.lsf-av-stufe{display:inline-block;padding:3px 9px;border-radius:999px;font-size:.8rem;font-weight:700;background:#eef3f6;color:#2e3a4a}
+.lsf-av-stufe.leicht{background:#e8f6ee;color:#1b6a3e}
+.lsf-av-stufe.mittel{background:#eaf2fb;color:#1f4f8a}
+.lsf-av-stufe.schwer{background:#f5ecfa;color:#5e2d82}
+.lsf-av-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:.8rem;font-weight:700}
+.lsf-av-badge.warn{background:#fef0c7;color:#92400e;border:1px solid #f7d58b}
+.lsf-av-badge.ok{background:#edf7f2;color:#1e6b43}
+.lsf-av-tipp{font-size:.8rem;color:#5d6778;margin-left:6px}
+.lsf-av-mobil{display:none}
+@media (max-width:640px){
+  .lsf-av-tbl{display:none}
+  .lsf-av-mobil{display:flex;flex-direction:column;gap:8px}
+  .lsf-av-card{border:1px solid #e1e8ef;border-radius:12px;padding:10px 12px;background:#fff}
+  .lsf-av-card.hilfe{background:#fff9eb;border-color:#f3d285}
+  .lsf-av-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .lsf-av-card-meta{display:flex;gap:12px;flex-wrap:wrap;font-size:.86rem;color:#3d4858}
+  .lsf-av-tabs{width:100%}
+  .lsf-av-tab{flex:1 1 0;justify-content:center;padding:8px 8px;font-size:.84rem}
+}
 </style>
 <link rel="stylesheet" href="bf.css?v=2026121521">
 </head>
@@ -2127,13 +2178,14 @@ body.bm-kompakt .bm-neben-satz .bm-wirzeile{display:flex;-webkit-line-clamp:unse
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="kpview" id="kpview" hidden role="dialog" aria-modal="true" aria-labelledby="kptitel"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026121521"></script>
+<script src="konfig.js?v=2026121801"></script>
+<script src="avatar-liste.js?v=2026121803"></script>
 <script src="bf.js?v=2026121521"></script>
 <script src="kopf.js?v=2026121522"></script>
 <script src="tastatur.js?v=2026121521"></script>
 <script src="startlektion.js?v=2026121704"></script>
 <script src="lizenz-test.js?v=2026121521"></script>
-<script src="klassenwahl.js?v=2026121521"></script>
+<script src="klassenwahl.js?v=2026121801"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -7365,7 +7417,7 @@ function renderEinheit() {
       <p class="ls-mini-hinweis">Die Hausübung erscheint im Buchungstrainer als eigener Auftrag, getrennt vom freien Üben. Sterne wie beim Üben.
         ${klHue ? `Gibst du sie der Klasse ${esc(se.klasse.name)}, bekommen sie alle Geräte mit dem Klassencode. Du siehst nur, wie viel Prozent der Klasse sie gemacht haben und den Durchschnitt. Am Server werden nur Summen gespeichert, nichts je Gerät. Eine neue Hausübung kommt dazu, offene bleiben sichtbar, abschließen kannst du jede einzeln. Die Summen werden 30 Tage nach der letzten Abgabe gelöscht.` : ""}
         Über Link oder QR-Code wird nichts an dich zurückgemeldet.</p>
-      <div class="leb-hue-form"><label for="leb-hue-n">Wie viele Belege?</label><input type="number" id="leb-hue-n" min="1" max="10" step="1" value="${h.n}" inputmode="numeric">
+      <div class="leb-hue-form"><label for="leb-hue-n">Wie viele Belege?</label><input type="number" id="leb-hue-n" min="1" max="35" step="1" value="${h.n}" inputmode="numeric">
         <fieldset class="leb-hue-themen"><legend>Erlaubte Themen</legend>${alleThemen.map(t => `<label><input type="checkbox" name="leb-hue-thema" value="${esc(t)}"${h.themen.indexOf(t) >= 0 ? " checked" : ""}> ${esc(lebTitel(t))}</label>`).join("")}</fieldset>
         ${klHue ? `<button type="button" class="btn primary" id="leb-hue-klasse">Der Klasse ${esc(se.klasse.name)} geben</button>` : ""}
         <button type="button" class="btn${klHue ? "" : " primary"}" id="leb-hue-link">${klHue ? "Nur Link und QR-Code" : "Hausübung erstellen"}</button></div>
@@ -7399,7 +7451,7 @@ function renderEinheit() {
   app().querySelectorAll("[data-leb-tempo]").forEach(b => { b.onclick = () => { lsEinheitPhase(e, b.dataset.lebTempo, 3); lsEinheitLive("tempo", [b.dataset.lebTempo], 4); }; });
   const nFeld = $i("leb-hue-n");
   $i("leb-hue-link").onclick = () => {
-    const n = Math.max(1, Math.min(10, parseInt(nFeld.value, 10) || 0));
+    const n = Math.max(1, Math.min(35, parseInt(nFeld.value, 10) || 0));
     const themen = [...app().querySelectorAll('input[name="leb-hue-thema"]:checked')].map(x => x.value);
     const m = $i("leb-hue-msg");
     if (!themen.length) { m.hidden = false; m.textContent = "Wähle mindestens ein Thema für die Hausübung."; return; }
@@ -7408,7 +7460,7 @@ function renderEinheit() {
     const z = $i("leb-hue"); if (z) z.scrollIntoView({ block: "start" });
   };
   const hueWahl = () => {
-    const n = Math.max(1, Math.min(10, parseInt(nFeld.value, 10) || 0));
+    const n = Math.max(1, Math.min(35, parseInt(nFeld.value, 10) || 0));
     const themen = [...app().querySelectorAll('input[name="leb-hue-thema"]:checked')].map(x => x.value);
     const m = $i("leb-hue-msg");
     if (!themen.length) { m.hidden = false; m.textContent = "Wähle mindestens ein Thema für die Hausübung."; return null; }
@@ -7580,7 +7632,7 @@ function renderKlasseHue() {
       ${kannFrei ? `<div class="kh-chips kh-weitere-liste">${weitere.map(t => `<button type="button" class="kh-chip kh-frei" data-kh-frei="${esc(t.id)}" aria-label="${esc(t.titel)} für die Klasse freischalten"><span aria-hidden="true">+</span> ${esc(t.titel)}</button>`).join("")}</div>`
         : `<p class="kh-hinweis">Dafür melde dich bitte als Lehrkraft an.</p>`}
     </details>` : "";
-  const schnell = [1, 2, 3, 4, 5, 6, 8, 10].map(z => `<button type="button" class="kh-schnell${se.n === z ? " an" : ""}" data-kh-n="${z}" aria-pressed="${se.n === z}">${z}</button>`).join("");
+  const schnell = [2, 3, 5, 8, 10, 15, 20].map(z => `<button type="button" class="kh-schnell${se.n === z ? " an" : ""}" data-kh-n="${z}" aria-pressed="${se.n === z}">${z}</button>`).join("");
   app().innerHTML = `<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh kh">
     ${lsEinstiegKopfHtml(se.klasse)}
     <div class="ls-kopf kh-kopf"><div><h1>Hausübung</h1><p class="ls-lead">Klasse ${esc(se.klasse.name)}</p></div>
@@ -7605,7 +7657,7 @@ function renderKlasseHue() {
           </div>
           ${je ? `<p class="kh-ergebnis-zahl" id="kh-je-zahl">${gew.length ? `${gew.length} ${gew.length === 1 ? "Beleg" : "Belege"} · je 1 aus jedem gewählten Thema` : "Wähle oben die Themen. Je Thema kommt 1 Beleg."}</p>`
             : `<div class="kh-gesamt" id="kh-gesamt"><div class="kh-schnellwahl" role="group" aria-label="Schnellwahl">${schnell}</div>
-               <label class="kh-lab" for="leb-hue-n">Anzahl</label><input type="number" id="leb-hue-n" min="1" max="10" step="1" value="${se.n}" inputmode="numeric"></div>`}
+               <label class="kh-lab" for="leb-hue-n">Anzahl</label><input type="number" id="leb-hue-n" min="1" max="35" step="1" value="${se.n}" inputmode="numeric"></div>`}
         </div>
 
         <div class="kh-block" id="kh-stufe">
@@ -7646,7 +7698,7 @@ function renderKlasseHue() {
   lsEinstiegBeobachten(true);
   const merken = () => {
     se.name = String(($i("leb-hue-name") || {}).value || "").replace(/\s+/g, " ").trim().slice(0, 40) || "Hausübung";
-    const nf = $i("leb-hue-n"); if (nf) se.n = Math.max(1, Math.min(10, parseInt(nf.value, 10) || 1));
+    const nf = $i("leb-hue-n"); if (nf) se.n = Math.max(1, Math.min(35, parseInt(nf.value, 10) || 1));
     se.themen = [...app().querySelectorAll('input[name="leb-hue-thema"]:checked')].map(x => x.value);
   };
   app().querySelectorAll('input[name="leb-hue-thema"]').forEach(c => { c.onchange = () => { merken(); se.freiMsg = ""; renderKlasseHue(); }; });
@@ -7684,7 +7736,7 @@ function renderKlasseHue() {
     if (!se.themen.length) return fehler("Wähle mindestens ein Thema für die Hausübung.");
     const jeT = se.art === "je";
     const n = jeT ? se.themen.length : se.n;
-    if (jeT && n > 10) return fehler("„Je Thema 1 Beleg“ geht mit höchstens 10 Themen. Wähle weniger Themen oder eine feste Gesamtanzahl.");
+    if (jeT && n > 35) return fehler("„Je Thema 1 Beleg“ geht mit höchstens 35 Themen. Wähle weniger Themen oder eine feste Gesamtanzahl.");
     m.hidden = true;
     return { n, themen: se.themen.slice(), titel: hueKodieren(se.name, jeT, se.stufe, se.bart), je: jeT, stufe: se.stufe === "selbst" ? "" : se.stufe, bart: se.bart === "ohne" ? "ohne" : "mit", name: se.name };
   };
@@ -7824,19 +7876,110 @@ function renderSchularbeit() {
 }
 
 /* ---------- Fortschritt der Geräte (Update 12): Sterne, gelöste Belege, % richtig je Nr. Keine Namen, nur für die Lehrkraft dieser Klasse ---------- */
-let lsFortTimer = 0;
+let lsFortTimer = 0, lsAvTimer = 0;
 function lsFortschrittOeffnen(klasse) {
-  S.lsFort = { klasse, daten: null, fehler: "" };
+  S.lsFort = { klasse, daten: null, fehler: "", av: { geladen: false, aktiv: false, tempo: [], hausuebung: [], tab: "tempo", fehler: "", hinweis: "", laeuft: false } };
   S.lehrerScreen = "klassen-fort";
   renderFortschritt();
 }
 function lsFortBeobachten(an, se) {
   if (lsFortTimer) { clearInterval(lsFortTimer); lsFortTimer = 0; }
+  if (lsAvTimer) { clearInterval(lsAvTimer); lsAvTimer = 0; }
   if (!an) return;
   lsFortTimer = setInterval(() => {
     if (S.lsFort !== se || S.lehrerScreen !== "klassen-fort" || !document.getElementById("lsf-karte")) { clearInterval(lsFortTimer); lsFortTimer = 0; return; }
     lsFortLaden(se);
   }, 20000);
+  lsAvTimer = setInterval(() => {
+    if (S.lsFort !== se || S.lehrerScreen !== "klassen-fort" || !document.getElementById("lsf-avatar-karte")) { clearInterval(lsAvTimer); lsAvTimer = 0; return; }
+    if (se.av && se.av.aktiv && !se.av.laeuft) lsAvLaden(se);
+  }, 15000);
+}
+async function lsAvLaden(se) {
+  const av = se.av; if (!av) return;
+  const r = window.LS_KW && LS_KW.avatarAbrufen ? await LS_KW.avatarAbrufen(+se.klasse.id) : { ok: false, fehler: "nicht_verfuegbar" };
+  if (S.lsFort !== se || !document.getElementById("lsf-avatar-karte")) return;
+  av.geladen = true;
+  if (r && r.ok) {
+    av.aktiv = !!r.aktiv;
+    av.tempo = Array.isArray(r.tempo) ? r.tempo : [];
+    av.hausuebung = Array.isArray(r.hausuebung) ? r.hausuebung : [];
+    av.fehler = "";
+  } else {
+    av.fehler = r && r.fehler === "nicht_verfuegbar" ? "Keine Verbindung zum Server. Bitte versuche es gleich noch einmal." : "Avatar-Fortschritt konnte nicht geladen werden.";
+  }
+  lsAvZeichnen(se);
+}
+function lsAvSort(liste) {
+  return (liste || []).slice().sort((a, b) =>
+    (b.hilfebedarf ? 1 : 0) - (a.hilfebedarf ? 1 : 0)
+    || ((+b.fehler || 0) - (+a.fehler || 0))
+    || ((+b.geloest || 0) - (+a.geloest || 0))
+    || String(a.avatar || "").localeCompare(String(b.avatar || ""))
+  );
+}
+function lsAvZeichnen(se) {
+  const host = document.getElementById("lsf-avatar-karte"); if (!host || !se.av) return;
+  const av = se.av;
+  const info = id => (window.BT_AVATARE && window.BT_AVATARE.nachId) ? window.BT_AVATARE.nachId(id) : { id, name: id };
+  const avSvg = (id, sz) => (window.BT_AVATARE && window.BT_AVATARE.svg) ? window.BT_AVATARE.svg(id, sz) : "";
+  const stufeTxt = s => (window.BT_AVATARE && window.BT_AVATARE.stufeText) ? window.BT_AVATARE.stufeText(s) : (s || "Mittel");
+  const kopf = '<div class="lsf-av-kopf"><div class="lsf-av-titel"><h2>Fortschritt nach Avatar</h2><p class="lsf-av-ds">Feste Pseudonyme ohne Klarnamen · Speicherung nur im Arbeitsspeicher · automatische Löschung.</p></div><label class="lsf-sw" id="lsf-av-toggle-wrap"><input type="checkbox" role="switch" id="lsf-av-toggle"' + (av.aktiv ? ' checked' : '') + (av.laeuft ? ' disabled' : '') + '><span class="lsf-sw-spur" aria-hidden="true"></span><span>Fortschritt nach Avatar anzeigen</span></label></div>';
+  let body = "";
+  if (av.fehler) body += '<p class="ls-fehler" id="lsf-av-fehler" role="alert">' + esc(av.fehler) + '</p>';
+  if (av.hinweis) body += '<p class="lsf-av-status" id="lsf-av-hinweis" role="status">' + esc(av.hinweis) + '</p>';
+  if (!av.geladen) {
+    body += '<p class="ls-mini-hinweis">Avatar-Status wird geladen …</p>';
+  } else if (av.aktiv) {
+    const tab = av.tab === "hausuebung" ? "hausuebung" : "tempo";
+    const liste = lsAvSort(tab === "hausuebung" ? av.hausuebung : av.tempo);
+    body += '<div class="lsf-av-leiste"><div class="lsf-av-tabs" id="lsf-av-tabs" role="tablist" aria-label="Übungsbereich"><button type="button" class="lsf-av-tab' + (tab === "tempo" ? ' an' : '') + '" role="tab" aria-selected="' + (tab === "tempo") + '" data-av-tab="tempo">Im eigenen Tempo üben <span class="lsf-av-cnt">' + av.tempo.length + '</span></button><button type="button" class="lsf-av-tab' + (tab === "hausuebung" ? ' an' : '') + '" role="tab" aria-selected="' + (tab === "hausuebung") + '" data-av-tab="hausuebung">Hausübung <span class="lsf-av-cnt">' + av.hausuebung.length + '</span></button></div><div class="lsf-av-aktionen"><button type="button" class="btn" id="lsf-av-neu"' + (av.laeuft ? ' disabled' : '') + '>Aktualisieren</button><button type="button" class="btn" id="lsf-av-leeren"' + (av.laeuft ? ' disabled' : '') + '>Daten jetzt leeren</button></div></div>';
+    if (!liste.length) {
+      body += '<p class="ls-mini-hinweis" id="lsf-av-leer">Noch keine Meldungen in diesem Bereich. Sobald Schülerinnen und Schüler einen Avatar wählen und üben, erscheint ihr Stand hier.</p>';
+    } else {
+      const zeilen = liste.map(e => {
+        const a = info(e.avatar), st = e.stufe === "leicht" || e.stufe === "schwer" ? e.stufe : "mittel", braucht = !!e.hilfebedarf, tipps = +e.hilfe || 0;
+        const badge = braucht ? '<span class="lsf-av-badge warn">Braucht Hilfe</span>' + (tipps ? '<span class="lsf-av-tipp">' + tipps + (tipps === 1 ? ' Tipp' : ' Tipps') + '</span>' : '') : '<span class="lsf-av-badge ok">Läuft</span>' + (tipps ? '<span class="lsf-av-tipp">' + tipps + (tipps === 1 ? ' Tipp' : ' Tipps') + '</span>' : '');
+        return '<tr class="' + (braucht ? 'hilfe' : '') + '"><td><span class="lsf-av-name"><span class="lsf-av-ico" aria-hidden="true">' + avSvg(a.id, 38) + '</span><span>' + esc(a.name) + '</span></span></td><td><span class="lsf-av-stufe ' + st + '">' + esc(stufeTxt(st)) + '</span></td><td><b>' + (+e.geloest || 0) + '</b></td><td>' + (+e.fehler || 0) + '</td><td>' + badge + '</td></tr>';
+      }).join("");
+      const karten = liste.map(e => {
+        const a = info(e.avatar), st = e.stufe === "leicht" || e.stufe === "schwer" ? e.stufe : "mittel", braucht = !!e.hilfebedarf, tipps = +e.hilfe || 0;
+        const badge = braucht ? '<span class="lsf-av-badge warn">Braucht Hilfe</span>' : '<span class="lsf-av-badge ok">Läuft</span>';
+        return '<div class="lsf-av-card' + (braucht ? ' hilfe' : '') + '"><div class="lsf-av-card-top"><span class="lsf-av-name"><span class="lsf-av-ico" aria-hidden="true">' + avSvg(a.id, 38) + '</span><span>' + esc(a.name) + '</span></span>' + badge + '</div><div class="lsf-av-card-meta"><span>Stufe: <b>' + esc(stufeTxt(st)) + '</b></span><span>Gelöst: <b>' + (+e.geloest || 0) + '</b></span><span>Fehler: <b>' + (+e.fehler || 0) + '</b></span>' + (tipps ? '<span>Tipps: <b>' + tipps + '</b></span>' : '') + '</div></div>';
+      }).join("");
+      body += '<div class="lsf-av-tabwrap"><table class="lsf-av-tbl" id="lsf-av-tbl"><thead><tr><th>Avatar</th><th>Stufe</th><th>Gelöst</th><th>Fehler</th><th>Hilfebedarf</th></tr></thead><tbody>' + zeilen + '</tbody></table><div class="lsf-av-mobil">' + karten + '</div></div>';
+    }
+  }
+  host.innerHTML = kopf + body;
+  const sw = document.getElementById("lsf-av-toggle");
+  if (sw) sw.onchange = async () => {
+    const ziel = !!sw.checked;
+    av.laeuft = true; av.fehler = ""; av.hinweis = "";
+    lsAvZeichnen(se);
+    const r = window.LS_KW && LS_KW.avatarToggle ? await LS_KW.avatarToggle(+se.klasse.id, ziel) : { ok: false, fehler: "nicht_verfuegbar" };
+    if (S.lsFort !== se || !document.getElementById("lsf-avatar-karte")) return;
+    av.laeuft = false;
+    if (r && r.ok) {
+      av.aktiv = !!r.aktiv;
+      av.tempo = Array.isArray(r.tempo) ? r.tempo : [];
+      av.hausuebung = Array.isArray(r.hausuebung) ? r.hausuebung : [];
+      av.hinweis = av.aktiv ? "Eingeschaltet – Schülerinnen und Schüler können jetzt einen festen Avatar wählen." : "Ausgeschaltet – alle zwischengespeicherten Avatar-Daten dieser Klasse wurden sofort gelöscht.";
+    } else { av.fehler = "Umschalten hat nicht geklappt. Bitte versuche es gleich noch einmal."; }
+    lsAvZeichnen(se);
+  };
+  host.querySelectorAll("[data-av-tab]").forEach(b => { b.onclick = () => { av.tab = b.dataset.avTab === "hausuebung" ? "hausuebung" : "tempo"; lsAvZeichnen(se); }; });
+  const neu = document.getElementById("lsf-av-neu"); if (neu) neu.onclick = () => { av.hinweis = ""; lsAvLaden(se); };
+  const leer = document.getElementById("lsf-av-leeren");
+  if (leer) leer.onclick = async () => {
+    av.laeuft = true; av.fehler = ""; av.hinweis = "";
+    lsAvZeichnen(se);
+    const r = window.LS_KW && LS_KW.avatarLeeren ? await LS_KW.avatarLeeren(+se.klasse.id) : { ok: false, fehler: "nicht_verfuegbar" };
+    if (S.lsFort !== se || !document.getElementById("lsf-avatar-karte")) return;
+    av.laeuft = false;
+    if (r && r.ok) { av.aktiv = !!r.aktiv; av.tempo = Array.isArray(r.tempo) ? r.tempo : []; av.hausuebung = Array.isArray(r.hausuebung) ? r.hausuebung : []; av.hinweis = "Zwischengespeicherte Avatar-Daten dieser Klasse wurden geleert."; }
+    else { av.fehler = "Leeren hat nicht geklappt. Bitte versuche es gleich noch einmal."; }
+    lsAvZeichnen(se);
+  };
 }
 async function lsFortLaden(se) {
   const r = window.LS_KW ? await LS_KW.fortschritt(+se.klasse.id) : { ok: false, fehler: "nicht_verfuegbar" };
@@ -7884,11 +8027,14 @@ function renderFortschritt() {
     ${lsEinstiegKopfHtml(se.klasse)}
     <div class="ls-kopf"><h1>Fortschritt</h1><p class="ls-lead">Klasse ${esc(se.klasse.name)}</p>
       <div class="leb-aktionen"><button type="button" class="btn" id="ls-kf-zurueck">Zurück zur Klasse</button></div></div>
+    <section class="lsf-karte lsf-av-karte" id="lsf-avatar-karte" aria-live="polite"></section>
     <section class="lsf-karte" id="lsf-karte" aria-live="polite"></section>
   </div>`;
   document.getElementById("ls-kf-zurueck").onclick = () => { lsFortBeobachten(false); S.lsFort = null; S.lehrerScreen = "hub"; renderLehrerHub(); };
   if (typeof lsModiBinden === "function") lsModiBinden();
   lsEinstiegBeobachten(true);
+  lsAvZeichnen(se);
+  lsAvLaden(se);
   lsFortZeichnen(se);
   lsFortLaden(se);
   lsFortBeobachten(true, se);
@@ -14795,7 +14941,8 @@ html.bf-ruhig .bt-neu-hier.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(76,
         { ziele: ["#lsfg-ok"], titel: "Freigabe speichern", text: "Mit „Freigabe speichern“ gilt deine Auswahl für die Klasse." }];
       case "fortschritt": return [
         { ziele: ["#ls-einstieg"], titel: "Deine Klasse", text: "Hier siehst du den Klassencode und wie viele Geräte dabei sind." },
-        { ziele: ["#lsf-karte"], titel: "Fortschritt der Klasse", text: "Hier siehst du, wie die Klasse übt. Aus Datenschutzgründen nur als Summen, ohne Namen." }];
+        { ziele: ["#lsf-avatar-karte"], titel: "Fortschritt nach Avatar", text: "Hier schaltest du bei Bedarf den Fortschritt nach festen Tier-Avataren ein – ohne Namen und nur im Arbeitsspeicher. Beim Ausschalten werden die Daten sofort gelöscht." },
+        { ziele: ["#lsf-karte"], titel: "Summen der Klasse", text: "Darunter siehst du den Gesamtstand der Klasse als Summen, ohne einzelne Geräte." }];
       case "live-tempo": return [
         { ziele: ["#lkov .lk-klassenkarte", "#lkov #lkklassecode"], titel: "Klasse einsteigen lassen", text: "Hier stehen Klassencode und QR-Code. Daneben siehst du, wie viele Geräte dabei sind." },
         { ziele: ["#lkbelege"], titel: "Beleg am Beamer", text: "Tippe auf einen Beleg, um ihn groß an der Wand zu zeigen und gemeinsam zu besprechen." },

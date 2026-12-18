@@ -1153,6 +1153,29 @@ h1.kopf-marke .kopf-name{font-size:1.15rem;line-height:1.2;font-weight:700;white
 .bs-auftrag-karte .bs-auftrag{margin:0;padding:0;border-bottom:0}
 .ul-angabe:not(:has(.hilfzeile, #tipps:not(:empty), .bw-ersatz, .sogehts)){display:none}
 @media (min-width:1000px){body.ul-an .ul-layout.mit-beleg #buchung > .bs-auftrag{margin-bottom:10px;padding-bottom:10px}}
+
+/* ---------- Feste Avatar-Pseudonyme (nur sichtbar bei aktivem Klassen-Toggle) ---------- */
+.av-karte{background:#fff;border:1px solid #d7e4e4;border-radius:16px;padding:14px 16px;margin:8px 0 14px;box-shadow:0 2px 10px rgba(24,42,58,.05)}
+.av-kopf{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+.av-kopf h2{margin:0;font-size:1.05rem;line-height:1.25;color:#1d2430}
+.av-sub{margin:3px 0 0;font-size:.86rem;line-height:1.35;color:var(--muted,#5d6778)}
+.av-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+@media (min-width:900px){.av-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (max-width:520px){.av-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
+.av-opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:92px;padding:10px 6px 9px;border:1.5px solid #d7e0ea;border-radius:14px;background:#fafcfe;color:#1d2430;font:inherit;font-size:.82rem;font-weight:700;text-align:center;line-height:1.2;cursor:pointer;transition:border-color .15s,background .15s,transform .12s;min-width:0}
+.av-opt:hover{border-color:var(--accent,#2f6f73);background:#f0f7f7;transform:translateY(-1px)}
+.av-opt:focus-visible{outline:3px solid var(--accent,#2f6f73);outline-offset:2px}
+.av-opt.an{border-color:var(--accent,#2f6f73);background:var(--accent-soft,#e7f3f3);color:#143d40;box-shadow:0 0 0 2px rgba(47,111,115,.16)}
+.av-opt .av-ico,.av-chip .av-ico{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.av-svg{display:block;border-radius:50%;flex:none}
+.av-opt .av-nm{width:100%;overflow-wrap:break-word}
+.av-chip-zeile{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#f3f8f8;border:1px solid #d3e5e5;border-radius:14px;padding:8px 12px;margin:6px 0 12px}
+.av-chip{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.94rem;color:#1b3b3e}
+.av-chip .av-ico{font-size:1.15rem;line-height:1}
+.av-chip-hinweis{font-size:.82rem;color:var(--muted,#5d6778);font-weight:400}
+.av-wechsel-btn{border:1px solid #c6dada;background:#fff;color:#214f52;border-radius:999px;padding:6px 12px;min-height:36px;font:inherit;font-size:.84rem;font-weight:600;cursor:pointer}
+.av-wechsel-btn:hover{background:#eaf4f4}
+.av-wechsel-btn:focus-visible{outline:3px solid var(--accent,#2f6f73);outline-offset:2px}
 </style>
 <link rel="stylesheet" href="bf.css?v=2026121521">
 </head>
@@ -1167,7 +1190,8 @@ h1.kopf-marke .kopf-name{font-size:1.15rem;line-height:1.2;font-weight:700;white
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="kpview" id="kpview" hidden role="dialog" aria-modal="true" aria-labelledby="kptitel"></div>
 <div class="vidmodal" id="vidmodal"></div>
-<script src="konfig.js?v=2026121521"></script>
+<script src="konfig.js?v=2026121801"></script>
+<script src="avatar-liste.js?v=2026121803"></script>
 <script src="bf.js?v=2026121703"></script>
 <script src="kopf.js?v=2026121522"></script>
 <script src="tastatur.js?v=2026121521"></script>
@@ -1529,6 +1553,7 @@ const LZ = (() => {
       if (altTok && alt && alt.cid !== zustand.cid && alt.rol !== "lehrer") post("/api/release.php", { token: altTok, geraet: geraet() });
       if (j.klasse && zustand.kl) ksMerken(zustand.kl, j.klasse.ks);
       meldung = null; zaehleAufruf();
+      if (typeof AV === "object" && AV.statusPruefen) AV.statusPruefen(true);
       return { ok: true, klasse: j.klasse || { name: "", themen: null, stand: 0 }, rolle: zustand.rol, bis: zustand.bis };
     }
     return { ok: false, fehler: j.ok ? "nicht_verfuegbar" : (j.fehler || "nicht_verfuegbar"), plaetze: j.plaetze, gueltig_bis: j.gueltig_bis };
@@ -1623,11 +1648,151 @@ const LZ = (() => {
     if (dr <= 0 && da === 0) return Promise.resolve({ ok: true });   // nicht besser als das schon gemeldete Ergebnis: nichts zu senden
     return post("/api/hausuebung.php", { ks, hue, n, dr: Math.max(0, dr), da });
   }
-  const bereit = pruefen().then(() => { if (meldung || zustand) neuZeichnen(); });
+  function hatKlasse() { return !!(zustand && zustand.kl && ksLesen(zustand.kl)); }
+  function klasseId() { return zustand && zustand.kl ? String(zustand.kl) : ""; }
+  function avatarStatus() {
+    const ks = zustand && zustand.kl ? ksLesen(zustand.kl) : null;
+    if (!ks) return Promise.resolve({ ok: false, aktiv: false });
+    return post("/api/avatar.php", { aktion: "status", ks });
+  }
+  function avatarMelden(daten) {
+    const ks = zustand && zustand.kl ? ksLesen(zustand.kl) : null;
+    if (!ks) return Promise.resolve({ ok: false, fehler: "nicht_verfuegbar" });
+    return post("/api/avatar.php", Object.assign({ aktion: "melden", ks }, daten || {}));
+  }
+  const bereit = pruefen().then(() => { if (meldung || zustand) neuZeichnen(); if (typeof AV === "object" && AV.statusPruefen) AV.statusPruefen(true); });
   window.BT_LZ = { bereit, status: () => (bewerten(), zustand), demoGezaehlt: () => demoListe().length, _verifyJS: verifyJS, _tokenLesen: tokenLesen };
   return { aktiv: true, pflicht: !!C.pflicht, test: !!C.test, html, lernHtml, bind, status: () => zustand, darfBuchen, gebucht, hinweis,
     lehrkraft: () => !!(zustand && zustand.rol === "lehrer" && (bewerten(), !zustand.gesperrt)),
-    klasseBeitreten, klasseAktualisieren, fortschrittMelden, abmelden, datumAT, hausuebungMelden };
+    klasseBeitreten, klasseAktualisieren, fortschrittMelden, abmelden, datumAT, hausuebungMelden, hatKlasse, klasseId, avatarStatus, avatarMelden };
+})();
+
+/* ---------- Feste Avatar-Pseudonyme (nur aktiv bei eingeschaltetem Klassen-Toggle) ---------- */
+const AV = (() => {
+  const K_PRE = "buchungstrainer:avatar:", K_STAT = "buchungstrainer:avstat:";
+  let aktiv = false, geprueftKl = "", letztePruefung = 0, wahlOffen = false, prueft = false;
+  const liste = () => (window.BT_AVATARE && Array.isArray(window.BT_AVATARE.LISTE)) ? window.BT_AVATARE.LISTE : [];
+  const gueltig = id => !!(window.BT_AVATARE && window.BT_AVATARE.gueltig && window.BT_AVATARE.gueltig(id));
+  const nachId = id => (window.BT_AVATARE && window.BT_AVATARE.nachId) ? window.BT_AVATARE.nachId(id) : { id, name: id };
+  const svg = (id, sz) => (window.BT_AVATARE && window.BT_AVATARE.svg) ? window.BT_AVATARE.svg(id, sz) : "";
+  const klId = () => (typeof LZ === "object" && LZ.hatKlasse && LZ.hatKlasse()) ? LZ.klasseId() : "";
+  function gelesen(kl) {
+    if (!kl) return "";
+    try { const v = localStorage.getItem(K_PRE + kl) || ""; return gueltig(v) ? v : ""; } catch (e) { return ""; }
+  }
+  function speichern(kl, id) {
+    if (!kl || !gueltig(id)) return;
+    try { localStorage.setItem(K_PRE + kl, id); } catch (e) { }
+  }
+  function statKey(kl, id, modus, hueId) { return K_STAT + kl + "|" + id + "|" + modus + "|" + (hueId || ""); }
+  function statLesen(kl, id, modus, hueId) {
+    try {
+      const o = JSON.parse(sessionStorage.getItem(statKey(kl, id, modus, hueId)) || "null");
+      if (o && typeof o === "object") return {
+        geloest: Math.max(0, +o.geloest || 0),
+        fehler: Math.max(0, +o.fehler || 0),
+        hilfe: Math.max(0, +o.hilfe || 0),
+        aktuellFehl: Math.max(0, +o.aktuellFehl || 0),
+        aktuellHilfe: !!o.aktuellHilfe,
+        letzterBeleg: String(o.letzterBeleg || ""),
+        hilfebedarf: !!o.hilfebedarf
+      };
+    } catch (e) { }
+    return { geloest: 0, fehler: 0, hilfe: 0, aktuellFehl: 0, aktuellHilfe: false, letzterBeleg: "", hilfebedarf: false };
+  }
+  function statSpeichern(kl, id, modus, hueId, st) {
+    try { sessionStorage.setItem(statKey(kl, id, modus, hueId), JSON.stringify(st)); } catch (e) { }
+  }
+  function kontext() {
+    const L = S && S.lauf;
+    const istHue = !!(L && L.hue);
+    const modus = istHue ? "hausuebung" : "tempo";
+    const rawHue = istHue && L.hue && typeof L.hue.hue === "string" ? L.hue.hue : "";
+    const hueId = (istHue && /^[0-9a-f]{10}$/.test(rawHue)) ? rawHue : null;
+    const stufe = (typeof stufeVorgabe === "function" && stufeVorgabe()) || (typeof stufeLesen === "function" ? stufeLesen() : "mittel");
+    const belegId = S && S.cur && S.cur.a ? String(S.cur.a.id || "") : "";
+    return { modus, hueId, stufe, belegId };
+  }
+  async function statusPruefen(sofort) {
+    const kl = klId();
+    if (!kl) {
+      const war = aktiv; aktiv = false; geprueftKl = ""; wahlOffen = false;
+      if (war && app() && app().classList.contains("qs-start")) renderStart();
+      return false;
+    }
+    if (!sofort && geprueftKl === kl && Date.now() - letztePruefung < 25000) return aktiv;
+    if (prueft) return aktiv;
+    prueft = true;
+    try {
+      const r = await LZ.avatarStatus();
+      if (klId() !== kl) return false;
+      letztePruefung = Date.now(); geprueftKl = kl;
+      const neu = !!(r && r.ok && r.aktiv);
+      const geaendert = neu !== aktiv;
+      aktiv = neu;
+      if (!aktiv) wahlOffen = false;
+      if (geaendert && app() && app().classList.contains("qs-start")) renderStart();
+      return aktiv;
+    } catch (e) { return aktiv; } finally { prueft = false; }
+  }
+  function senden(st, ctx, kl, id) {
+    if (!aktiv || !kl || !id) return;
+    const payload = { avatar: id, modus: ctx.modus, stufe: ctx.stufe, geloest: Math.min(500, st.geloest), fehler: Math.min(500, st.fehler), hilfe: Math.min(500, st.hilfe), hilfebedarf: !!st.hilfebedarf };
+    if (ctx.modus === "hausuebung" && ctx.hueId) payload.hue_id = ctx.hueId;
+    LZ.avatarMelden(payload).then(r => {
+      if (r && r.fehler === "avatar_inaktiv") {
+        aktiv = false; wahlOffen = false;
+        if (app() && app().classList.contains("qs-start")) renderStart();
+      }
+    }).catch(() => { });
+  }
+  function nachPruefen(alles, mitTipp) {
+    const kl = klId(); if (!aktiv || !kl) return;
+    const id = gelesen(kl); if (!id) return;
+    const ctx = kontext();
+    const st = statLesen(kl, id, ctx.modus, ctx.hueId);
+    if (ctx.belegId && st.letzterBeleg !== ctx.belegId) { st.letzterBeleg = ctx.belegId; st.aktuellFehl = 0; st.aktuellHilfe = !!mitTipp; }
+    if (alles) { st.geloest++; st.aktuellFehl = 0; st.aktuellHilfe = false; st.hilfebedarf = false; }
+    else { st.fehler++; st.aktuellFehl++; if (mitTipp) st.aktuellHilfe = true; st.hilfebedarf = st.aktuellFehl >= 2 || st.aktuellHilfe; }
+    statSpeichern(kl, id, ctx.modus, ctx.hueId, st);
+    senden(st, ctx, kl, id);
+  }
+  function nachTipp() {
+    const kl = klId(); if (!aktiv || !kl) return;
+    const id = gelesen(kl); if (!id) return;
+    const ctx = kontext();
+    const st = statLesen(kl, id, ctx.modus, ctx.hueId);
+    if (ctx.belegId && st.letzterBeleg !== ctx.belegId) { st.letzterBeleg = ctx.belegId; st.aktuellFehl = 0; st.aktuellHilfe = false; }
+    st.hilfe++; st.aktuellHilfe = true;
+    st.hilfebedarf = st.aktuellFehl >= 1 || st.hilfe >= 2;
+    statSpeichern(kl, id, ctx.modus, ctx.hueId, st);
+    senden(st, ctx, kl, id);
+  }
+  function html() {
+    const kl = klId();
+    if (!aktiv || !kl) return "";
+    const cur = gelesen(kl);
+    const items = liste();
+    if (!items.length) return "";
+    if (!cur || wahlOffen) {
+      const btns = items.map(a => '<button type="button" class="av-opt' + (cur === a.id ? ' an' : '') + '" data-av-id="' + esc(a.id) + '" aria-pressed="' + (cur === a.id) + '"><span class="av-ico" aria-hidden="true">' + svg(a.id, 52) + '</span><span class="av-nm">' + esc(a.name) + '</span></button>').join("");
+      return '<section class="av-karte" id="av-karte" aria-label="Avatar auswählen"><div class="av-kopf"><div><h2>' + (cur ? 'Avatar wechseln' : 'Wähle deinen Avatar für diese Klasse') + '</h2><p class="av-sub">Deine Lehrkraft sieht deinen Übungsstand nur unter diesem Symbol – ohne deinen Namen.</p></div>' + (cur ? '<button type="button" class="av-wechsel-btn" id="av-zu">Schließen</button>' : '') + '</div><div class="av-grid" id="av-grid" role="group" aria-label="Vorgegebene Avatare">' + btns + '</div></section>';
+    }
+    const a = nachId(cur);
+    return '<div class="av-chip-zeile" id="av-chip-zeile"><span class="av-chip" id="av-chip"><span class="av-ico" aria-hidden="true">' + svg(a.id, 28) + '</span><span>' + esc(a.name) + '</span><span class="av-chip-hinweis">· dein Avatar</span></span><button type="button" class="av-wechsel-btn" id="av-wechseln">Avatar wechseln</button></div>';
+  }
+  function bind() {
+    const kl = klId();
+    if (!kl) return;
+    statusPruefen(false);
+    if (!aktiv) return;
+    document.querySelectorAll("[data-av-id]").forEach(b => {
+      b.onclick = () => { const id = b.dataset.avId; if (!gueltig(id)) return; speichern(kl, id); wahlOffen = false; renderStart(); };
+    });
+    const w = document.getElementById("av-wechseln"); if (w) w.onclick = () => { wahlOffen = true; renderStart(); };
+    const z = document.getElementById("av-zu"); if (z) z.onclick = () => { wahlOffen = false; renderStart(); };
+  }
+  return { statusPruefen, html, bind, nachPruefen, nachTipp, istAktiv: () => aktiv, gewaehlt: () => gelesen(klId()) };
 })();
 const r2 = x => Math.round(x * 100) / 100;
 const cents = x => Math.round(x * 100);
@@ -2597,7 +2762,7 @@ function renderStart(opt) {
   const klZeile = knStart && klOben.indexOf('id="kl-klasse"') < 0 ? `<div class="kl-klassenzeile"><span class="kl-klasse" id="kl-klasse">Klasse ${esc(knStart)}</span></div>` : "";
   // Ohne Klasse: Feld für den Klassencode ganz oben (Wunsch 15.12.). In einer Klasse bleibt die Klassenkarte unter „Klasse, Schlüssel und Kontenplan“.
   const fgGanzOben = !!fgOben && !(typeof FG === "object" && FG.stand);
-  let h = testHinweis() + laufEndeHtml() + (fgGanzOben ? fgOben : "") + klZeile + klOben + SDV.kopfHtml(sdAkt, sdGr) + HUE.html()
+  let h = testHinweis() + laufEndeHtml() + (fgGanzOben ? fgOben : "") + klZeile + (typeof AV === "object" ? AV.html() : "") + klOben + SDV.kopfHtml(sdAkt, sdGr) + HUE.html()
     + (typeof FG === "object" ? FG.wahlHtml() : "") + stufenWahlHtml("start") + SDV.themenHtml(sdGr, sdAkt, sdNeu) + SD.mehrHtml(fgGanzOben ? "" : fgOben, lernOben);
   h += fuss + (typeof LZ === "object" ? LZ.html() : "") + (typeof FG === "object" && FG.htmlUnten ? FG.htmlUnten() : "");
   qsStartLeisteWeg();
@@ -2619,6 +2784,7 @@ function renderStart(opt) {
   if (typeof FB === "object") FB.bindFooter();
   MOT.bind();
   if (typeof FG === "object") FG.bind();
+  if (typeof AV === "object") AV.bind();
   if (typeof KL === "object") KL.bind();
   if (typeof LZ === "object") LZ.bind();
   testHinweisBinden();
@@ -3286,6 +3452,7 @@ function bereit() {
 function naechsterTipp() {
   const c = S.cur; if (c.geprueft || c.tipps >= 3) return;
   c.tipps++;
+  if (typeof AV === "object" && AV.nachTipp) AV.nachTipp();
   if (typeof KL === "object" && KL.imLzk && KL.imLzk()) KL.versuch(c.a.id, "tipp", false, "");
   drawKeepScroll();
   if (typeof KL === "object") KL.tippZahl(c);   // nur im Klassenfall: „X von Y haben diesen Fall schon geschafft“
@@ -3532,6 +3699,7 @@ function pruefen() {
   merke(a.id, alles);
   c.zielNeu = MOT.buchung(a.id, alles, tp, S.serie, teilerfolg);   // Sterne, Tagesziel, beste Serie (lokal)
   if (typeof KL === "object" && KL.imLzk && KL.imLzk() && !alles) c.lzkFehl = (c.lzkFehl || 0) + (teilerfolg ? 0.5 : 1);
+  if (typeof AV === "object" && AV.nachPruefen) AV.nachPruefen(alles, tp > 0);
   if (typeof KL === "object") {
     const fd = (!alles && KL.fehlerDetail) ? KL.fehlerDetail(res, a) : { art: alles ? "" : (KL.fehlerart ? KL.fehlerart(res) : "sonst"), d: "" };
     KL.versuch(a.id, "buchung", alles, fd.art, fd.d);
@@ -3745,7 +3913,7 @@ function hueDekodieren(roh) {
 }
 const hueStufeOk = w => (w === "leicht" || w === "mittel" || w === "schwer") ? w : "";
 const HUE = (() => {
-  const KEY = SKEY + ":hausuebung", MAX_LINK = 5, MAX_KLASSE = 20, NMAX = 10;
+  const KEY = SKEY + ":hausuebung", MAX_LINK = 5, MAX_KLASSE = 20, NMAX = 35;
   const ok = x => x && typeof x.id === "string" && (!x.klasse || /^[0-9a-f]{10}$/.test(x.hue || "")) && Number.isInteger(x.n) && x.n >= 1 && x.n <= NMAX && Array.isArray(x.themen) && x.themen.length > 0 && x.themen.every(id => qsKachel(id));
   function kappen(l) {
     const kl = l.filter(x => x.klasse).slice(0, MAX_KLASSE);

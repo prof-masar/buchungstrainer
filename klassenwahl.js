@@ -122,5 +122,10 @@ window.LS_KW = (function () {
   const hausuebungErgebnisse = async id => hueAntwort(await lehrer("hausuebung_ergebnisse", { id }));
   /* Fortschritt je Geräteplatz (Update 12): Sterne, gelöste Belege, geprüft, richtig, %, letztes Üben. Keine Namen. fehler „nicht_unterstuetzt“: Lizenzserver ohne Update 12. */
   const fortschritt = async id => hueAntwort(await lehrer("fortschritt", { id }));
-  return { angemeldet, klassen, anlegen, klassencode, codeNeu, binden, freigeben, hausuebungSetzen, hausuebungAbschliessen, hausuebungErgebnisse, fortschritt };
+  /* Avatar-Pseudonym-Fortschritt (rein im RAM am Server, keine Namen, keine Access-Logs) */
+  const avatarPost = (aktion, x) => post("/api/avatar.php", Object.assign({ token: ls.get(K_TOK), geraet: ls.get(K_GER), aktion }, x || {}));
+  const avatarAbrufen = async id => hueAntwort(await avatarPost("abrufen", { klasse_id: +id }));
+  const avatarToggle = async (id, aktiv) => hueAntwort(await avatarPost("toggle", { klasse_id: +id, aktiv: !!aktiv }));
+  const avatarLeeren = async id => hueAntwort(await avatarPost("leeren", { klasse_id: +id }));
+  return { angemeldet, klassen, anlegen, klassencode, codeNeu, binden, freigeben, hausuebungSetzen, hausuebungAbschliessen, hausuebungErgebnisse, fortschritt, avatarAbrufen, avatarToggle, avatarLeeren };
 })();
