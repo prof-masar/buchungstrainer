@@ -256,7 +256,7 @@
 
   function autoStart() {
     autoGeplant = false;
-    if (T || gesehen() || imKlassenmodus() || !startseiteDa()) return;
+    if (T || gesehen() || imKlassenmodus() || !startseiteDa() || document.getElementById("av-geschenk-ov")) return;
     if (document.querySelector(".sheet.open, .kpview:not([hidden]), #vidmodal.open")) return;
     start("start");
   }

@@ -2179,7 +2179,7 @@ body.bm-kompakt .bm-neben-satz .bm-wirzeile{display:flex;-webkit-line-clamp:unse
 <div class="kpview" id="kpview" hidden role="dialog" aria-modal="true" aria-labelledby="kptitel"></div>
 <div class="vidmodal" id="vidmodal"></div>
 <script src="konfig.js?v=2026121801"></script>
-<script src="avatar-liste.js?v=2026121803"></script>
+<script src="avatar-liste.js?v=2026121804"></script>
 <script src="bf.js?v=2026121521"></script>
 <script src="kopf.js?v=2026121522"></script>
 <script src="tastatur.js?v=2026121521"></script>
@@ -7963,7 +7963,7 @@ function lsAvZeichnen(se) {
       av.aktiv = !!r.aktiv;
       av.tempo = Array.isArray(r.tempo) ? r.tempo : [];
       av.hausuebung = Array.isArray(r.hausuebung) ? r.hausuebung : [];
-      av.hinweis = av.aktiv ? "Eingeschaltet – Schülerinnen und Schüler können jetzt einen festen Avatar wählen." : "Ausgeschaltet – alle zwischengespeicherten Avatar-Daten dieser Klasse wurden sofort gelöscht.";
+      av.hinweis = av.aktiv ? "Eingeschaltet – Schülerinnen und Schüler erhalten jetzt automatisch einen zufälligen, eindeutigen Avatar." : "Ausgeschaltet – alle zwischengespeicherten Avatar-Daten dieser Klasse wurden sofort gelöscht.";
     } else { av.fehler = "Umschalten hat nicht geklappt. Bitte versuche es gleich noch einmal."; }
     lsAvZeichnen(se);
   };
@@ -14941,7 +14941,7 @@ html.bf-ruhig .bt-neu-hier.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(76,
         { ziele: ["#lsfg-ok"], titel: "Freigabe speichern", text: "Mit „Freigabe speichern“ gilt deine Auswahl für die Klasse." }];
       case "fortschritt": return [
         { ziele: ["#ls-einstieg"], titel: "Deine Klasse", text: "Hier siehst du den Klassencode und wie viele Geräte dabei sind." },
-        { ziele: ["#lsf-avatar-karte"], titel: "Fortschritt nach Avatar", text: "Hier schaltest du bei Bedarf den Fortschritt nach festen Tier-Avataren ein – ohne Namen und nur im Arbeitsspeicher. Beim Ausschalten werden die Daten sofort gelöscht." },
+        { ziele: ["#lsf-avatar-karte"], titel: "Fortschritt nach Avatar", text: "Hier schaltest du bei Bedarf den Fortschritt nach zufällig zugewiesenen Tier-Avataren ein – ohne Namen und nur im Arbeitsspeicher. Beim Ausschalten werden die Daten sofort gelöscht." },
         { ziele: ["#lsf-karte"], titel: "Summen der Klasse", text: "Darunter siehst du den Gesamtstand der Klasse als Summen, ohne einzelne Geräte." }];
       case "live-tempo": return [
         { ziele: ["#lkov .lk-klassenkarte", "#lkov #lkklassecode"], titel: "Klasse einsteigen lassen", text: "Hier stehen Klassencode und QR-Code. Daneben siehst du, wie viele Geräte dabei sind." },

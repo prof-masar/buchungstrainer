@@ -1154,28 +1154,50 @@ h1.kopf-marke .kopf-name{font-size:1.15rem;line-height:1.2;font-weight:700;white
 .ul-angabe:not(:has(.hilfzeile, #tipps:not(:empty), .bw-ersatz, .sogehts)){display:none}
 @media (min-width:1000px){body.ul-an .ul-layout.mit-beleg #buchung > .bs-auftrag{margin-bottom:10px;padding-bottom:10px}}
 
-/* ---------- Feste Avatar-Pseudonyme (nur sichtbar bei aktivem Klassen-Toggle) ---------- */
-.av-karte{background:#fff;border:1px solid #d7e4e4;border-radius:16px;padding:14px 16px;margin:8px 0 14px;box-shadow:0 2px 10px rgba(24,42,58,.05)}
-.av-kopf{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
-.av-kopf h2{margin:0;font-size:1.05rem;line-height:1.25;color:#1d2430}
-.av-sub{margin:3px 0 0;font-size:.86rem;line-height:1.35;color:var(--muted,#5d6778)}
-.av-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
-@media (min-width:900px){.av-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
-@media (max-width:520px){.av-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
-.av-opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:92px;padding:10px 6px 9px;border:1.5px solid #d7e0ea;border-radius:14px;background:#fafcfe;color:#1d2430;font:inherit;font-size:.82rem;font-weight:700;text-align:center;line-height:1.2;cursor:pointer;transition:border-color .15s,background .15s,transform .12s;min-width:0}
-.av-opt:hover{border-color:var(--accent,#2f6f73);background:#f0f7f7;transform:translateY(-1px)}
-.av-opt:focus-visible{outline:3px solid var(--accent,#2f6f73);outline-offset:2px}
-.av-opt.an{border-color:var(--accent,#2f6f73);background:var(--accent-soft,#e7f3f3);color:#143d40;box-shadow:0 0 0 2px rgba(47,111,115,.16)}
-.av-opt .av-ico,.av-chip .av-ico{display:inline-flex;align-items:center;justify-content:center;flex:none}
+/* ---------- Feste Avatar-Pseudonyme & Geschenkbox-Enthüllung ---------- */
 .av-svg{display:block;border-radius:50%;flex:none}
-.av-opt .av-nm{width:100%;overflow-wrap:break-word}
 .av-chip-zeile{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#f3f8f8;border:1px solid #d3e5e5;border-radius:14px;padding:8px 12px;margin:6px 0 12px}
 .av-chip{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.94rem;color:#1b3b3e}
-.av-chip .av-ico{font-size:1.15rem;line-height:1}
+.av-chip .av-ico{display:inline-flex;align-items:center;justify-content:center;flex:none;line-height:1}
 .av-chip-hinweis{font-size:.82rem;color:var(--muted,#5d6778);font-weight:400}
-.av-wechsel-btn{border:1px solid #c6dada;background:#fff;color:#214f52;border-radius:999px;padding:6px 12px;min-height:36px;font:inherit;font-size:.84rem;font-weight:600;cursor:pointer}
-.av-wechsel-btn:hover{background:#eaf4f4}
-.av-wechsel-btn:focus-visible{outline:3px solid var(--accent,#2f6f73);outline-offset:2px}
+.av-demo-btn{border:1px solid #c6dada;background:#fff;color:#214f52;border-radius:999px;padding:6px 12px;min-height:36px;font:inherit;font-size:.84rem;font-weight:600;cursor:pointer}
+.av-demo-btn:hover{background:#eaf4f4}
+.av-demo-btn:focus-visible{outline:3px solid var(--accent,#2f6f73);outline-offset:2px}
+.av-ov{position:fixed;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,36,48,.46);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);animation:av-fade .22s ease-out}
+.av-ov-karte{position:relative;width:100%;max-width:396px;background:#fff;border:1px solid #d7e4e4;border-radius:22px;padding:28px 22px 24px;text-align:center;box-shadow:0 20px 50px rgba(18,36,48,.22);overflow:hidden}
+.av-buehne{position:relative;width:168px;height:168px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center}
+.av-geschenk{width:136px;height:136px;display:block;overflow:visible;transform-origin:50% 82%}
+.av-ov.phase-wackel .av-geschenk{animation:av-wackel .88s ease-in-out}
+.av-ov.phase-auf .av-geschenk{animation:av-box-aus .36s ease-in .22s forwards}
+.av-g-deckel{transform-origin:24px 50px}
+.av-ov.phase-auf .av-g-deckel{animation:av-deckel-auf .44s cubic-bezier(.22,1,.36,1) forwards}
+.av-konfetti{position:absolute;inset:0;pointer-events:none}
+.av-k{position:absolute;left:50%;top:48%;width:9px;height:9px;border-radius:3px;opacity:0;transform:translate(-50%,-50%) scale(.4)}
+.av-k.rund{border-radius:50%;width:8px;height:8px}
+.av-ov.phase-auf .av-k,.av-ov.phase-zeigen .av-k{animation:av-konfetti .95s cubic-bezier(.16,.84,.36,1) forwards}
+.av-ziel{display:none;position:relative;width:132px;height:132px;border-radius:50%;background:radial-gradient(circle,#f4fbfb 0%,#e4f2f2 68%,rgba(228,242,242,0) 72%);align-items:center;justify-content:center}
+.av-ov.phase-zeigen .av-geschenk{display:none}
+.av-ov.phase-zeigen .av-ziel{display:flex;animation:av-pop .48s cubic-bezier(.2,1.25,.35,1) forwards}
+.av-ov-titel{margin:0;font-size:1.22rem;line-height:1.28;color:#182430;font-weight:800}
+.av-ov-text{margin:8px auto 0;max-width:32ch;font-size:.9rem;line-height:1.45;color:var(--muted,#5d6778)}
+.av-ov-aktionen{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.av-ov.phase-wackel .av-ov-aktionen,.av-ov.phase-auf .av-ov-aktionen{visibility:hidden;opacity:0}
+.av-ov.phase-zeigen .av-ov-aktionen{visibility:visible;opacity:1;transition:opacity .25s ease}
+.av-btn-prim{border:0;border-radius:999px;background:var(--accent,#2f6f73);color:#fff;padding:11px 24px;min-height:44px;font:inherit;font-size:.95rem;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(47,111,115,.22)}
+.av-btn-prim:hover{background:#255a5e}
+.av-btn-prim:focus-visible{outline:3px solid var(--accent,#2f6f73);outline-offset:2px}
+.av-btn-sek{border:1.5px solid #c6dada;border-radius:999px;background:#fff;color:#214f52;padding:10px 18px;min-height:44px;font:inherit;font-size:.92rem;font-weight:700;cursor:pointer}
+.av-btn-sek:hover{background:#eef6f6}
+.av-btn-sek:focus-visible{outline:3px solid var(--accent,#2f6f73);outline-offset:2px}
+@keyframes av-fade{from{opacity:0}to{opacity:1}}
+@keyframes av-wackel{0%{transform:scale(.92) rotate(0)}15%{transform:scale(1.03) rotate(-6deg)}30%{transform:scale(1.04) rotate(6deg)}48%{transform:scale(1.06) rotate(-5deg)}66%{transform:scale(1.06) rotate(4deg)}82%{transform:scale(1.04) rotate(-2deg)}100%{transform:scale(1.05) rotate(0)}}
+@keyframes av-deckel-auf{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(-14px,-34px) rotate(-26deg);opacity:0}}
+@keyframes av-box-aus{0%{transform:scale(1.05);opacity:1}100%{transform:scale(.82);opacity:0}}
+@keyframes av-pop{0%{transform:scale(.45);opacity:0}70%{transform:scale(1.06);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes av-konfetti{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(var(--rot))}}
+@media (prefers-reduced-motion:reduce){
+  .av-ov,.av-ov.phase-wackel .av-geschenk,.av-ov.phase-auf .av-geschenk,.av-ov.phase-auf .av-g-deckel,.av-ov.phase-zeigen .av-ziel,.av-ov.phase-auf .av-k,.av-ov.phase-zeigen .av-k{animation:none !important;transition:none !important}
+}
 </style>
 <link rel="stylesheet" href="bf.css?v=2026121521">
 </head>
@@ -1191,7 +1213,7 @@ h1.kopf-marke .kopf-name{font-size:1.15rem;line-height:1.2;font-weight:700;white
 <div class="kpview" id="kpview" hidden role="dialog" aria-modal="true" aria-labelledby="kptitel"></div>
 <div class="vidmodal" id="vidmodal"></div>
 <script src="konfig.js?v=2026121801"></script>
-<script src="avatar-liste.js?v=2026121803"></script>
+<script src="avatar-liste.js?v=2026121804"></script>
 <script src="bf.js?v=2026121703"></script>
 <script src="kopf.js?v=2026121522"></script>
 <script src="tastatur.js?v=2026121521"></script>
@@ -1655,6 +1677,11 @@ const LZ = (() => {
     if (!ks) return Promise.resolve({ ok: false, aktiv: false });
     return post("/api/avatar.php", { aktion: "status", ks });
   }
+  function avatarZuweisen(sid) {
+    const ks = zustand && zustand.kl ? ksLesen(zustand.kl) : null;
+    if (!ks || !sid) return Promise.resolve({ ok: false, fehler: "nicht_verfuegbar" });
+    return post("/api/avatar.php", { aktion: "zuweisen", ks, sid });
+  }
   function avatarMelden(daten) {
     const ks = zustand && zustand.kl ? ksLesen(zustand.kl) : null;
     if (!ks) return Promise.resolve({ ok: false, fehler: "nicht_verfuegbar" });
@@ -1664,18 +1691,41 @@ const LZ = (() => {
   window.BT_LZ = { bereit, status: () => (bewerten(), zustand), demoGezaehlt: () => demoListe().length, _verifyJS: verifyJS, _tokenLesen: tokenLesen };
   return { aktiv: true, pflicht: !!C.pflicht, test: !!C.test, html, lernHtml, bind, status: () => zustand, darfBuchen, gebucht, hinweis,
     lehrkraft: () => !!(zustand && zustand.rol === "lehrer" && (bewerten(), !zustand.gesperrt)),
-    klasseBeitreten, klasseAktualisieren, fortschrittMelden, abmelden, datumAT, hausuebungMelden, hatKlasse, klasseId, avatarStatus, avatarMelden };
+    klasseBeitreten, klasseAktualisieren, fortschrittMelden, abmelden, datumAT, hausuebungMelden, hatKlasse, klasseId, avatarStatus, avatarZuweisen, avatarMelden };
 })();
 
-/* ---------- Feste Avatar-Pseudonyme (nur aktiv bei eingeschaltetem Klassen-Toggle) ---------- */
+/* ---------- Feste Avatar-Pseudonyme mit eindeutiger Zufalls-Zuweisung & Geschenkbox-Enthüllung ---------- */
 const AV = (() => {
-  const K_PRE = "buchungstrainer:avatar:", K_STAT = "buchungstrainer:avstat:";
-  let aktiv = false, geprueftKl = "", letztePruefung = 0, wahlOffen = false, prueft = false;
+  const K_PRE = "buchungstrainer:avatar:", K_STAT = "buchungstrainer:avstat:", K_SID = "buchungstrainer:avsid";
+  let aktiv = false, geprueftKl = "", letztePruefung = 0, prueft = false, weistZu = false, demoLetzter = "", demoGestartet = false;
+  let ovTimer1 = 0, ovTimer2 = 0;
+  const istDemo = (() => {
+    try { return new URLSearchParams(location.search).get("avatar_demo") === "1"; } catch (e) { return false; }
+  })();
   const liste = () => (window.BT_AVATARE && Array.isArray(window.BT_AVATARE.LISTE)) ? window.BT_AVATARE.LISTE : [];
   const gueltig = id => !!(window.BT_AVATARE && window.BT_AVATARE.gueltig && window.BT_AVATARE.gueltig(id));
   const nachId = id => (window.BT_AVATARE && window.BT_AVATARE.nachId) ? window.BT_AVATARE.nachId(id) : { id, name: id };
   const svg = (id, sz) => (window.BT_AVATARE && window.BT_AVATARE.svg) ? window.BT_AVATARE.svg(id, sz) : "";
   const klId = () => (typeof LZ === "object" && LZ.hatKlasse && LZ.hatKlasse()) ? LZ.klasseId() : "";
+  const reduzierteBewegung = () => !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  function sidLesen() {
+    try {
+      const alt = localStorage.getItem(K_SID) || "";
+      if (/^[a-z0-9_-]{12,48}$/.test(alt)) return alt;
+    } catch (e) { }
+    let s = "";
+    const abc = "abcdefghijklmnopqrstuvwxyz0123456789";
+    try {
+      const buf = new Uint8Array(20);
+      crypto.getRandomValues(buf);
+      for (let i = 0; i < buf.length; i++) s += abc[buf[i] % abc.length];
+    } catch (e) {
+      while (s.length < 20) s += abc[Math.floor(Math.random() * abc.length)];
+    }
+    try { localStorage.setItem(K_SID, s); } catch (e) { }
+    return s;
+  }
   function gelesen(kl) {
     if (!kl) return "";
     try { const v = localStorage.getItem(K_PRE + kl) || ""; return gueltig(v) ? v : ""; } catch (e) { return ""; }
@@ -1684,6 +1734,119 @@ const AV = (() => {
     if (!kl || !gueltig(id)) return;
     try { localStorage.setItem(K_PRE + kl, id); } catch (e) { }
   }
+  function zufallsDemoAvatar() {
+    const items = liste();
+    if (!items.length) return "cooler-panda";
+    const pool = items.length > 1 ? items.filter(a => a.id !== demoLetzter) : items;
+    const wahl = pool[Math.floor(Math.random() * pool.length)].id;
+    demoLetzter = wahl;
+    return wahl;
+  }
+  function geschenkSvg() {
+    return '<svg class="av-geschenk" viewBox="0 0 120 120" aria-hidden="true" focusable="false">'
+      + '<ellipse cx="60" cy="108" rx="38" ry="6.5" fill="rgba(24,42,58,0.12)"/>'
+      + '<rect x="24" y="54" width="72" height="50" rx="10" fill="#2f6f73"/>'
+      + '<rect x="24" y="54" width="72" height="12" fill="rgba(0,0,0,0.08)"/>'
+      + '<rect x="53" y="54" width="14" height="50" fill="#f2b84b"/>'
+      + '<circle cx="37" cy="79" r="3.5" fill="rgba(255,255,255,0.22)"/>'
+      + '<circle cx="83" cy="87" r="3.5" fill="rgba(255,255,255,0.22)"/>'
+      + '<circle cx="81" cy="70" r="2.2" fill="rgba(255,255,255,0.22)"/>'
+      + '<g class="av-g-deckel">'
+      + '<rect x="19" y="38" width="82" height="20" rx="7" fill="#3a868b"/>'
+      + '<rect x="53" y="38" width="14" height="20" fill="#f7c96b"/>'
+      + '<path d="M60,38 C46,38 35,29 38,20 C41,12 54,19 60,34 Z" fill="#f2b84b"/>'
+      + '<path d="M60,38 C74,38 85,29 82,20 C79,12 66,19 60,34 Z" fill="#f7c96b"/>'
+      + '<circle cx="60" cy="36" r="6.5" fill="#e59e2d"/>'
+      + '</g></svg>';
+  }
+  function konfettiHtml() {
+    const teile = [
+      ["-66px","-54px","-40deg","#f2b84b",false],["64px","-56px","48deg","#e8798a",true],
+      ["-74px","-8px","-70deg","#5bb5e8",true],["74px","-10px","65deg","#77bf6d",false],
+      ["-48px","-72px","30deg","#9f75f7",false],["46px","-74px","-35deg","#f59e0b",true],
+      ["-60px","36px","55deg","#2f6f73",false],["62px","34px","-50deg","#f2a45c",true],
+      ["-18px","-78px","20deg","#ef6c57",true],["22px","-76px","-25deg","#3a868b",false]
+    ];
+    return '<div class="av-konfetti" aria-hidden="true">' + teile.map(t =>
+      '<span class="av-k' + (t[4] ? ' rund' : '') + '" style="--dx:' + t[0] + ';--dy:' + t[1] + ';--rot:' + t[2] + ';background:' + t[3] + '"></span>'
+    ).join("") + '</div>';
+  }
+  function overlaySchliessen() {
+    clearTimeout(ovTimer1); clearTimeout(ovTimer2);
+    const alt = document.getElementById("av-geschenk-ov");
+    if (alt) alt.remove();
+  }
+  function geschenkStarten(avatarId, demoModus) {
+    overlaySchliessen();
+    const a = nachId(avatarId);
+    const ruhig = reduzierteBewegung();
+    const ov = document.createElement("div");
+    ov.id = "av-geschenk-ov";
+    ov.className = "av-ov " + (ruhig ? "phase-zeigen" : "phase-wackel");
+    ov.setAttribute("role", "dialog");
+    ov.setAttribute("aria-modal", "true");
+    ov.setAttribute("aria-labelledby", "av-ov-titel");
+    const subText = demoModus
+      ? "Vorschau der zufälligen Avatar-Vergabe – in jeder Klasse bekommt jedes Gerät einen eigenen Avatar."
+      : "Bleibt für dich in dieser Klasse gemerkt. Deine Lehrkraft sieht deinen Übungsstand nur unter diesem Symbol – ohne deinen Namen.";
+    ov.innerHTML = '<div class="av-ov-karte">'
+      + '<div class="av-buehne">' + konfettiHtml() + geschenkSvg() + '<div class="av-ziel" id="av-ziel">' + svg(a.id, 116) + '</div></div>'
+      + '<h2 class="av-ov-titel" id="av-ov-titel">' + (ruhig ? ('Dein Avatar: ' + esc(a.name) + '!') : 'Dein Überraschungs-Avatar …') + '</h2>'
+      + '<p class="av-ov-text" id="av-ov-text">' + (ruhig ? esc(subText) : 'Einen Moment – dein Geschenk springt gleich auf.') + '</p>'
+      + '<div class="av-ov-aktionen">'
+      + '<button type="button" class="av-btn-prim" id="av-ov-ok">Los geht’s</button>'
+      + (demoModus ? '<button type="button" class="av-btn-sek" id="av-ov-nochmal">Noch ein Geschenk öffnen</button>' : '')
+      + '</div></div>';
+    document.body.appendChild(ov);
+
+    const okBtn = document.getElementById("av-ov-ok");
+    const nochBtn = document.getElementById("av-ov-nochmal");
+    if (okBtn) okBtn.onclick = () => {
+      overlaySchliessen();
+      if (app() && app().classList.contains("qs-start")) renderStart();
+    };
+    if (nochBtn) nochBtn.onclick = () => {
+      geschenkStarten(zufallsDemoAvatar(), true);
+    };
+
+    if (ruhig) {
+      if (okBtn) okBtn.focus();
+      return;
+    }
+    ovTimer1 = setTimeout(() => {
+      if (!document.getElementById("av-geschenk-ov")) return;
+      ov.classList.remove("phase-wackel");
+      ov.classList.add("phase-auf");
+    }, 860);
+    ovTimer2 = setTimeout(() => {
+      if (!document.getElementById("av-geschenk-ov")) return;
+      ov.classList.remove("phase-auf");
+      ov.classList.add("phase-zeigen");
+      const t = document.getElementById("av-ov-titel");
+      const p = document.getElementById("av-ov-text");
+      if (t) t.textContent = "Dein Avatar: " + a.name + "!";
+      if (p) p.textContent = subText;
+      if (okBtn) okBtn.focus();
+    }, 1360);
+  }
+
+  async function sicherZuweisen(kl) {
+    if (!aktiv || !kl || gelesen(kl) || weistZu) return;
+    weistZu = true;
+    try {
+      const r = await LZ.avatarZuweisen(sidLesen());
+      if (klId() !== kl) return;
+      if (r && r.ok && r.avatar && gueltig(r.avatar)) {
+        speichern(kl, r.avatar);
+        if (app() && app().classList.contains("qs-start")) renderStart();
+        geschenkStarten(r.avatar, false);
+      } else if (r && r.fehler === "avatar_inaktiv") {
+        aktiv = false;
+        if (app() && app().classList.contains("qs-start")) renderStart();
+      }
+    } catch (e) { } finally { weistZu = false; }
+  }
+
   function statKey(kl, id, modus, hueId) { return K_STAT + kl + "|" + id + "|" + modus + "|" + (hueId || ""); }
   function statLesen(kl, id, modus, hueId) {
     try {
@@ -1716,11 +1879,14 @@ const AV = (() => {
   async function statusPruefen(sofort) {
     const kl = klId();
     if (!kl) {
-      const war = aktiv; aktiv = false; geprueftKl = ""; wahlOffen = false;
+      const war = aktiv; aktiv = false; geprueftKl = "";
       if (war && app() && app().classList.contains("qs-start")) renderStart();
       return false;
     }
-    if (!sofort && geprueftKl === kl && Date.now() - letztePruefung < 25000) return aktiv;
+    if (!sofort && geprueftKl === kl && Date.now() - letztePruefung < 25000) {
+      if (aktiv && !gelesen(kl)) sicherZuweisen(kl);
+      return aktiv;
+    }
     if (prueft) return aktiv;
     prueft = true;
     try {
@@ -1730,18 +1896,22 @@ const AV = (() => {
       const neu = !!(r && r.ok && r.aktiv);
       const geaendert = neu !== aktiv;
       aktiv = neu;
-      if (!aktiv) wahlOffen = false;
       if (geaendert && app() && app().classList.contains("qs-start")) renderStart();
+      if (aktiv && !gelesen(kl)) sicherZuweisen(kl);
       return aktiv;
     } catch (e) { return aktiv; } finally { prueft = false; }
   }
   function senden(st, ctx, kl, id) {
     if (!aktiv || !kl || !id) return;
-    const payload = { avatar: id, modus: ctx.modus, stufe: ctx.stufe, geloest: Math.min(500, st.geloest), fehler: Math.min(500, st.fehler), hilfe: Math.min(500, st.hilfe), hilfebedarf: !!st.hilfebedarf };
+    const payload = {
+      avatar: id, sid: sidLesen(), modus: ctx.modus, stufe: ctx.stufe,
+      geloest: Math.min(500, st.geloest), fehler: Math.min(500, st.fehler),
+      hilfe: Math.min(500, st.hilfe), hilfebedarf: !!st.hilfebedarf
+    };
     if (ctx.modus === "hausuebung" && ctx.hueId) payload.hue_id = ctx.hueId;
     LZ.avatarMelden(payload).then(r => {
       if (r && r.fehler === "avatar_inaktiv") {
-        aktiv = false; wahlOffen = false;
+        aktiv = false;
         if (app() && app().classList.contains("qs-start")) renderStart();
       }
     }).catch(() => { });
@@ -1770,29 +1940,39 @@ const AV = (() => {
   }
   function html() {
     const kl = klId();
-    if (!aktiv || !kl) return "";
-    const cur = gelesen(kl);
-    const items = liste();
-    if (!items.length) return "";
-    if (!cur || wahlOffen) {
-      const btns = items.map(a => '<button type="button" class="av-opt' + (cur === a.id ? ' an' : '') + '" data-av-id="' + esc(a.id) + '" aria-pressed="' + (cur === a.id) + '"><span class="av-ico" aria-hidden="true">' + svg(a.id, 52) + '</span><span class="av-nm">' + esc(a.name) + '</span></button>').join("");
-      return '<section class="av-karte" id="av-karte" aria-label="Avatar auswählen"><div class="av-kopf"><div><h2>' + (cur ? 'Avatar wechseln' : 'Wähle deinen Avatar für diese Klasse') + '</h2><p class="av-sub">Deine Lehrkraft sieht deinen Übungsstand nur unter diesem Symbol – ohne deinen Namen.</p></div>' + (cur ? '<button type="button" class="av-wechsel-btn" id="av-zu">Schließen</button>' : '') + '</div><div class="av-grid" id="av-grid" role="group" aria-label="Vorgegebene Avatare">' + btns + '</div></section>';
+    if (aktiv && kl) {
+      const cur = gelesen(kl);
+      if (cur) {
+        const a = nachId(cur);
+        return '<div class="av-chip-zeile" id="av-chip-zeile"><span class="av-chip" id="av-chip"><span class="av-ico" aria-hidden="true">' + svg(a.id, 30) + '</span><span>' + esc(a.name) + '</span><span class="av-chip-hinweis">· dein Avatar in dieser Klasse</span></span>'
+          + (istDemo ? '<button type="button" class="av-demo-btn" id="av-demo-start">Geschenkbox testen</button>' : '')
+          + '</div>';
+      }
+      return '<div class="av-chip-zeile" id="av-chip-zeile"><span class="av-chip"><span class="av-chip-hinweis">Dein Avatar wird gerade zugelost …</span></span></div>';
     }
-    const a = nachId(cur);
-    return '<div class="av-chip-zeile" id="av-chip-zeile"><span class="av-chip" id="av-chip"><span class="av-ico" aria-hidden="true">' + svg(a.id, 28) + '</span><span>' + esc(a.name) + '</span><span class="av-chip-hinweis">· dein Avatar</span></span><button type="button" class="av-wechsel-btn" id="av-wechseln">Avatar wechseln</button></div>';
+    if (istDemo) {
+      const a = demoLetzter ? nachId(demoLetzter) : null;
+      return '<div class="av-chip-zeile" id="av-chip-zeile"><span class="av-chip" id="av-chip">'
+        + (a ? ('<span class="av-ico" aria-hidden="true">' + svg(a.id, 30) + '</span><span>' + esc(a.name) + '</span><span class="av-chip-hinweis">· Demo-Avatar</span>') : '<span class="av-chip-hinweis">Vorschau: Zufällige Avatar-Geschenkbox</span>')
+        + '</span><button type="button" class="av-demo-btn" id="av-demo-start">Noch ein Geschenk öffnen</button></div>';
+    }
+    return "";
   }
   function bind() {
+    if (istDemo) {
+      const btn = document.getElementById("av-demo-start");
+      if (btn) btn.onclick = () => geschenkStarten(zufallsDemoAvatar(), true);
+      if (!demoGestartet) {
+        demoGestartet = true;
+        geschenkStarten(zufallsDemoAvatar(), true);
+      }
+    }
     const kl = klId();
     if (!kl) return;
     statusPruefen(false);
-    if (!aktiv) return;
-    document.querySelectorAll("[data-av-id]").forEach(b => {
-      b.onclick = () => { const id = b.dataset.avId; if (!gueltig(id)) return; speichern(kl, id); wahlOffen = false; renderStart(); };
-    });
-    const w = document.getElementById("av-wechseln"); if (w) w.onclick = () => { wahlOffen = true; renderStart(); };
-    const z = document.getElementById("av-zu"); if (z) z.onclick = () => { wahlOffen = false; renderStart(); };
+    if (aktiv && !gelesen(kl)) sicherZuweisen(kl);
   }
-  return { statusPruefen, html, bind, nachPruefen, nachTipp, istAktiv: () => aktiv, gewaehlt: () => gelesen(klId()) };
+  return { statusPruefen, html, bind, nachPruefen, nachTipp, istAktiv: () => aktiv, gewaehlt: () => gelesen(klId()), demoOeffnen: () => geschenkStarten(zufallsDemoAvatar(), true) };
 })();
 const r2 = x => Math.round(x * 100) / 100;
 const cents = x => Math.round(x * 100);
@@ -4379,9 +4559,7 @@ const FG = (() => {
     const wechsel = !wechselOffen
       ? `<p class="fg-wechsel" id="fg-wechsel"><button type="button" class="fg-wechsel-link" id="fgwechsel">Klasse wechseln</button></p>`
       : `<p class="fg-wechsel" id="fg-wechsel"><button type="button" class="fg-wechsel-link" id="fgneu">Anderen Klassencode eingeben</button><span class="fg-wechsel-opt"></span><button type="button" class="fg-wechsel-link" id="fgweg">Klasse verlassen</button></p>`;
-    const sichtTxt = CONFIG.fortschrittSpeichern
-      ? `Deine Lehrkraft sieht nur Summen der ganzen Klasse, nie deinen einzelnen Fortschritt.${st.platz ? " Dein Platz in der Klasse: Nr. " + esc(String(st.platz)) + "." : ""}`
-      : "";
+    const sichtTxt = st.platz ? `Dein Platz in der Klasse: Nr. ${esc(String(st.platz))}.` : "";
     const sicht = sichtTxt ? `<p class="fg-freigabe fg-sicht" id="fg-sicht">${sichtTxt}</p>` : "";
     return `<div class="fg-unten" id="fg-unten">${wechsel}<p class="fg-freigabe" id="fg-freigabe">${was}${bis}${offline}</p>${sicht}</div>`;
   }
@@ -4530,7 +4708,7 @@ const KL = (() => {
       const kn = typeof FG === "object" && FG.klassenName ? FG.klassenName() : "";
       return `<div class="card kl an" id="kl" data-code="${esc(st.code)}"><div class="klkopf"><span>Live-Stunde</span>${kn ? `<span class="kl-klasse" id="kl-klasse">Klasse ${esc(kn)}</span>` : ""}
         <button type="button" class="linkbtn" id="klweg" style="margin-left:auto">Verlassen</button></div>
-        <div class="klhinweis" id="klstatus">${t}</div><div class="klhinweis small" id="klanonym">Deine Lehrkraft sieht nur Summen der Klasse, keinen Namen.</div>${aktiv() && st.modus === "lzk" && st.fertig ? lzkSterneHtml() : ""}${aktiv() && st.phase === "abschluss" ? statHtml(st.stat) : ""}
+        <div class="klhinweis" id="klstatus">${t}</div>${aktiv() && st.modus === "lzk" && st.fertig ? lzkSterneHtml() : ""}${aktiv() && st.phase === "abschluss" ? statHtml(st.stat) : ""}
         ${aktiv() && st.phase === "fall" && hatFall(st.fall) ? `<div class="row-btns" style="margin-top:8px"><button type="button" class="btn primary" id="klzumfall">Zum aktuellen Fall</button></div>`
           : aktiv() && st.modus === "lzk" && !st.fertig && st.fall && hatFall(st.fall) ? `<div class="row-btns" style="margin-top:8px"><button type="button" class="btn primary" id="klzumfall">Zurück zur Lernzielkontrolle</button></div>` : ""}</div>`;
     }
@@ -5247,7 +5425,7 @@ init();
 try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplashWeg(); }); } catch (e) { if (window.btSplashWeg) window.btSplashWeg(); }
 
 </script>
-<script src="tour.js?v=2026121705"></script>
+<script src="tour.js?v=2026121804"></script>
 <style id="bt-andock-stil">
 /* Tour-Karte als Sprechblase: Zeiger-Dreieck bzw. Verbindungspfeil (Vorschau 17.12.2026) */
 .bt-andock-zeiger{position:fixed;inset:0;z-index:9300;pointer-events:none}

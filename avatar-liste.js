@@ -302,20 +302,199 @@ window.BT_AVATARE = (function () {
         + '<ellipse cx="32" cy="38.5" rx="3" ry="2" fill="#1f2937"/>'
         + '<path d="M28.5,42.5 Q32,45.5 35.5,42.5" fill="none" stroke="#1f2937" stroke-width="1.6" stroke-linecap="round"/>'
     }
+,
+    {
+      id: "frecher-waschbaer", name: "Frecher Waschbär", bg: "#e6edf5",
+      art: '<circle cx="19" cy="21" r="6" fill="#5b6673"/><circle cx="19" cy="21" r="3" fill="#e5e9ef"/>'
+        + '<circle cx="45" cy="21" r="6" fill="#5b6673"/><circle cx="45" cy="21" r="3" fill="#e5e9ef"/>'
+        + '<ellipse cx="32" cy="36" rx="17.5" ry="15.5" fill="#7c8794"/>'
+        + '<path d="M16,33 Q24,26 32,33 Q40,26 48,33 Q45,41 37,39 Q32,37 27,39 Q19,41 16,33 Z" fill="#3e4a59"/>'
+        + '<ellipse cx="32" cy="41.5" rx="8.5" ry="6.8" fill="#f3f5f8"/>'
+        + '<path d="M30,22 L32,32 L34,22 Z" fill="#4b5666"/>'
+        + '<circle cx="24.5" cy="33.5" r="3.4" fill="#fff"/><circle cx="24.5" cy="33.5" r="2.2" fill="#111827"/><circle cx="23.8" cy="32.8" r="0.85" fill="#fff"/>'
+        + '<circle cx="39.5" cy="33.5" r="3.4" fill="#fff"/><circle cx="39.5" cy="33.5" r="2.2" fill="#111827"/><circle cx="38.8" cy="32.8" r="0.85" fill="#fff"/>'
+        + WANGEN(20, 44, 41)
+        + '<ellipse cx="32" cy="39.2" rx="3" ry="2.2" fill="#1f2937"/>'
+        + '<path d="M28.5,43.2 Q32,46.2 35.5,43.2" fill="none" stroke="#1f2937" stroke-width="1.6" stroke-linecap="round"/>'
+    },
+    {
+      id: "neugieriges-lama", name: "Neugieriges Lama", bg: "#f8ebd9",
+      art: '<ellipse cx="23" cy="18" rx="3.8" ry="10" transform="rotate(-12 23 18)" fill="#f3e3cc"/>'
+        + '<ellipse cx="23.2" cy="18.5" rx="1.9" ry="6.5" transform="rotate(-12 23.2 18.5)" fill="#efb8b5"/>'
+        + '<ellipse cx="41" cy="18" rx="3.8" ry="10" transform="rotate(12 41 18)" fill="#f3e3cc"/>'
+        + '<ellipse cx="40.8" cy="18.5" rx="1.9" ry="6.5" transform="rotate(12 40.8 18.5)" fill="#efb8b5"/>'
+        + '<rect x="23" y="42" width="18" height="14" rx="8" fill="#f3e3cc"/>'
+        + '<path d="M22,49 Q32,53 42,49 L41,54 Q32,57 23,54 Z" fill="#2f6f73"/>'
+        + '<circle cx="27" cy="52" r="1.4" fill="#f59e0b"/><circle cx="32" cy="53" r="1.4" fill="#ef6c57"/><circle cx="37" cy="52" r="1.4" fill="#f59e0b"/>'
+        + '<ellipse cx="32" cy="34.5" rx="14.5" ry="14" fill="#fbf2e6"/>'
+        + '<circle cx="27" cy="22.5" r="4" fill="#f3e3cc"/><circle cx="32" cy="21" r="4.5" fill="#fbf2e6"/><circle cx="37" cy="22.5" r="4" fill="#f3e3cc"/>'
+        + AUGEN(26, 38, 33.5) + WANGEN(21.5, 42.5, 38)
+        + '<ellipse cx="32" cy="39.5" rx="6" ry="4.5" fill="#fffaf3"/>'
+        + '<path d="M29.5,38.5 L32,40.5 L34.5,38.5" fill="none" stroke="#8a6a4f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'
+        + '<path d="M29,42 Q32,44.2 35,42" fill="none" stroke="#6b4f3a" stroke-width="1.5" stroke-linecap="round"/>'
+    },
+    {
+      id: "munteres-eichhoernchen", name: "Munteres Eichhörnchen", bg: "#fde6d2",
+      art: '<path d="M44,44 C56,42 57,22 46,20 C42,20 40,26 42,32" fill="#c9652b"/>'
+        + '<path d="M20,24 L17,12 L27,18 Z" fill="#c9652b"/><path d="M20.5,21 L19,14.5 L24.5,18.5 Z" fill="#f5b8a3"/>'
+        + '<path d="M44,24 L47,12 L37,18 Z" fill="#c9652b"/><path d="M43.5,21 L45,14.5 L39.5,18.5 Z" fill="#f5b8a3"/>'
+        + '<ellipse cx="32" cy="35" rx="16" ry="15" fill="#d97538"/>'
+        + '<ellipse cx="22.5" cy="39" rx="6.5" ry="5.5" fill="#f7dec2"/><ellipse cx="41.5" cy="39" rx="6.5" ry="5.5" fill="#f7dec2"/>'
+        + '<ellipse cx="32" cy="40.5" rx="9" ry="7.5" fill="#fcecd9"/>'
+        + AUGEN(25.5, 38.5, 32.5) + WANGEN(20.5, 43.5, 38)
+        + '<ellipse cx="32" cy="37.2" rx="2.7" ry="2" fill="#4a2614"/>'
+        + '<rect x="30.2" y="40.5" width="3.6" height="3.2" rx="1" fill="#fff" stroke="#7c4524" stroke-width="0.7"/>'
+        + '<path d="M28.5,40.5 Q32,43 35.5,40.5" fill="none" stroke="#4a2614" stroke-width="1.5" stroke-linecap="round"/>'
+        + '<ellipse cx="45.5" cy="48.5" rx="4.2" ry="4.8" fill="#a8622b"/>'
+        + '<path d="M41.3,46.8 Q45.5,42.5 49.7,46.8 Z" fill="#6b3c19"/>'
+        + '<path d="M45.5,44.2 L46.2,41.8" stroke="#6b3c19" stroke-width="1.4" stroke-linecap="round"/>'
+    },
+    {
+      id: "schlauer-tintenfisch", name: "Schlauer Tintenfisch", bg: "#efe4f8",
+      art: '<path d="M17,44 Q13,50 18,52 Q22,52 22,47" fill="none" stroke="#8b5cf6" stroke-width="4.5" stroke-linecap="round"/>'
+        + '<path d="M25,46 Q24,53 29,54" fill="none" stroke="#8b5cf6" stroke-width="4.5" stroke-linecap="round"/>'
+        + '<path d="M39,46 Q40,53 35,54" fill="none" stroke="#8b5cf6" stroke-width="4.5" stroke-linecap="round"/>'
+        + '<path d="M47,44 Q51,50 46,52 Q42,52 42,47" fill="none" stroke="#8b5cf6" stroke-width="4.5" stroke-linecap="round"/>'
+        + '<ellipse cx="32" cy="31" rx="17" ry="16" fill="#9f75f7"/>'
+        + '<circle cx="23" cy="21" r="2.8" fill="#b794fa" opacity="0.75"/><circle cx="42" cy="23" r="2.2" fill="#b794fa" opacity="0.75"/>'
+        + '<circle cx="25.5" cy="32.5" r="4.2" fill="#fff"/><circle cx="38.5" cy="32.5" r="4.2" fill="#fff"/>'
+        + AUGEN(25.5, 38.5, 32.5) + WANGEN(19.5, 44.5, 37.5)
+        + '<path d="M28,39.5 Q32,43.5 36,39.5" fill="none" stroke="#3b1d6e" stroke-width="1.8" stroke-linecap="round"/>'
+    },
+    {
+      id: "gemuetliches-faultier", name: "Gemütliches Faultier", bg: "#e9f1e4",
+      art: '<circle cx="32" cy="35" r="17.5" fill="#9c826b"/>'
+        + '<ellipse cx="32" cy="37" rx="14.5" ry="12.5" fill="#efe2d0"/>'
+        + '<ellipse cx="23.5" cy="34.5" rx="5.5" ry="4.2" transform="rotate(-14 23.5 34.5)" fill="#6f5845"/>'
+        + '<ellipse cx="40.5" cy="34.5" rx="5.5" ry="4.2" transform="rotate(14 40.5 34.5)" fill="#6f5845"/>'
+        + '<path d="M20.8,34.5 Q23.8,31.8 26.8,34.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'
+        + '<path d="M37.2,34.5 Q40.2,31.8 43.2,34.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>'
+        + WANGEN(19.5, 44.5, 40)
+        + '<ellipse cx="32" cy="38.5" rx="3.2" ry="2.2" fill="#3b2b20"/>'
+        + '<path d="M28,42.5 Q32,46 36,42.5" fill="none" stroke="#3b2b20" stroke-width="1.7" stroke-linecap="round"/>'
+        + '<path d="M32,18 Q36,11 42,14 Q39,20 32,18 Z" fill="#5da65a"/>'
+        + '<path d="M32,18 Q28,13 24,16 Q27,20 32,18 Z" fill="#77bf6d"/>'
+    },
+    {
+      id: "stolzer-loewe", name: "Stolzer Löwe", bg: "#fef1d2",
+      art: '<circle cx="32" cy="17" r="7" fill="#d97724"/><circle cx="43" cy="21" r="7" fill="#d97724"/>'
+        + '<circle cx="48" cy="32" r="7" fill="#d97724"/><circle cx="45" cy="43" r="7" fill="#d97724"/>'
+        + '<circle cx="36" cy="49" r="7" fill="#d97724"/><circle cx="28" cy="49" r="7" fill="#d97724"/>'
+        + '<circle cx="19" cy="43" r="7" fill="#d97724"/><circle cx="16" cy="32" r="7" fill="#d97724"/>'
+        + '<circle cx="21" cy="21" r="7" fill="#d97724"/>'
+        + '<circle cx="22" cy="22" r="4.5" fill="#f3b652"/><circle cx="22" cy="22" r="2.2" fill="#e59a6a"/>'
+        + '<circle cx="42" cy="22" r="4.5" fill="#f3b652"/><circle cx="42" cy="22" r="2.2" fill="#e59a6a"/>'
+        + '<circle cx="32" cy="34.5" r="14.5" fill="#f6c15c"/>'
+        + '<ellipse cx="32" cy="40" rx="7.5" ry="5.5" fill="#fde9b8"/>'
+        + AUGEN(26.5, 37.5, 32.5) + WANGEN(22, 42, 37.5)
+        + '<path d="M29,37.2 L35,37.2 L32,40.4 Z" fill="#6b3a1d"/>'
+        + '<path d="M28.5,42.5 Q32,45.2 35.5,42.5" fill="none" stroke="#6b3a1d" stroke-width="1.6" stroke-linecap="round"/>'
+    },
+    {
+      id: "pfiffiger-papagei", name: "Pfiffiger Papagei", bg: "#dff5ec",
+      art: '<path d="M29,18 Q25,10 31,12 Q33,9 36,14 Q39,11 39,18 Z" fill="#1fa187"/>'
+        + '<ellipse cx="32" cy="35" rx="16" ry="17" fill="#e8524a"/>'
+        + '<path d="M17,40 Q22,50 32,51 Q42,50 47,40 Q42,46 32,46 Q22,46 17,40 Z" fill="#2f6f73"/>'
+        + '<circle cx="24.5" cy="32.5" r="5.5" fill="#fff"/><circle cx="39.5" cy="32.5" r="5.5" fill="#fff"/>'
+        + AUGEN(24.5, 39.5, 32.5) + WANGEN(19, 45, 38)
+        + '<path d="M27,36.5 Q32,33 37,36.5 Q36,43.5 32,45.5 Q28,43.5 27,36.5 Z" fill="#f5b82e"/>'
+        + '<path d="M28.5,40.5 Q32,42.5 35.5,40.5" fill="none" stroke="#b3730d" stroke-width="1.4" stroke-linecap="round"/>'
+    },
+    {
+      id: "flinkes-kaenguru", name: "Flinkes Känguru", bg: "#f9e8dc",
+      art: '<ellipse cx="22" cy="18.5" rx="4.2" ry="10.5" transform="rotate(-16 22 18.5)" fill="#cf8a54"/>'
+        + '<ellipse cx="22.3" cy="19" rx="2.1" ry="6.8" transform="rotate(-16 22.3 19)" fill="#f3b6ad"/>'
+        + '<ellipse cx="42" cy="18.5" rx="4.2" ry="10.5" transform="rotate(16 42 18.5)" fill="#cf8a54"/>'
+        + '<ellipse cx="41.7" cy="19" rx="2.1" ry="6.8" transform="rotate(16 41.7 19)" fill="#f3b6ad"/>'
+        + '<ellipse cx="32" cy="36.5" rx="15" ry="15.5" fill="#d99762"/>'
+        + '<path d="M18.5,27.5 Q32,24 45.5,27.5 L44.5,31 Q32,27.5 19.5,31 Z" fill="#2f6f73"/>'
+        + '<ellipse cx="32" cy="42.5" rx="8.5" ry="6.5" fill="#f7e2cc"/>'
+        + AUGEN(26, 38, 35) + WANGEN(21, 43, 40)
+        + '<ellipse cx="32" cy="40" rx="3" ry="2.2" fill="#4e2e18"/>'
+        + '<path d="M28.8,44 Q32,46.6 35.2,44" fill="none" stroke="#4e2e18" stroke-width="1.6" stroke-linecap="round"/>'
+    },
+    {
+      id: "lieber-elefant", name: "Lieber Elefant", bg: "#e3eef8",
+      art: '<ellipse cx="14.5" cy="34" rx="8.5" ry="12" transform="rotate(-10 14.5 34)" fill="#8faec9"/>'
+        + '<ellipse cx="15.5" cy="34.5" rx="5.2" ry="8" transform="rotate(-10 15.5 34.5)" fill="#f2c4c6"/>'
+        + '<ellipse cx="49.5" cy="34" rx="8.5" ry="12" transform="rotate(10 49.5 34)" fill="#8faec9"/>'
+        + '<ellipse cx="48.5" cy="34.5" rx="5.2" ry="8" transform="rotate(10 48.5 34.5)" fill="#f2c4c6"/>'
+        + '<circle cx="32" cy="33.5" r="15.5" fill="#a2bfd8"/>'
+        + AUGEN(25.5, 38.5, 32) + WANGEN(21, 43, 37)
+        + '<path d="M29,37 Q28.5,48 35.5,49 Q39.5,49 38.5,45.5 Q37.5,43 34.8,44.5 Q33.2,44.8 33.5,37 Z" fill="#8faec9"/>'
+        + '<path d="M29.8,37.5 Q29.5,46.5 35.5,47.5 Q37.8,47.5 37.5,45.8" fill="none" stroke="#6f90ae" stroke-width="1.2" stroke-linecap="round"/>'
+        + '<path d="M43,20 Q45,16 47,20 Q45,22.5 43,20 Z" fill="#5bb5e8"/>'
+    },
+    {
+      id: "lustiges-nilpferd", name: "Lustiges Nilpferd", bg: "#f3e6f2",
+      art: '<circle cx="20" cy="21" r="4.8" fill="#a98cb8"/><circle cx="20" cy="21" r="2.3" fill="#e8c3d8"/>'
+        + '<circle cx="44" cy="21" r="4.8" fill="#a98cb8"/><circle cx="44" cy="21" r="2.3" fill="#e8c3d8"/>'
+        + '<ellipse cx="32" cy="32" rx="15" ry="13.5" fill="#b79bc6"/>'
+        + AUGEN(25.5, 38.5, 29.5)
+        + '<ellipse cx="32" cy="41.5" rx="16.5" ry="10.5" fill="#cbb2d8"/>'
+        + '<circle cx="25.5" cy="39" r="2" fill="#6d4f7c"/><circle cx="38.5" cy="39" r="2" fill="#6d4f7c"/>'
+        + WANGEN(19, 45, 42)
+        + '<path d="M24.5,44.5 Q32,48.5 39.5,44.5" fill="none" stroke="#5b3e69" stroke-width="1.7" stroke-linecap="round"/>'
+        + '<rect x="26.5" y="45.2" width="3.2" height="3.2" rx="0.9" fill="#fff"/>'
+        + '<rect x="34.3" y="45.2" width="3.2" height="3.2" rx="0.9" fill="#fff"/>'
+    },
+    {
+      id: "flotte-katze", name: "Flotte Katze", bg: "#fce8e4",
+      art: '<path d="M18,28 L16,13 L29,21 Z" fill="#e8944a"/><path d="M19.5,25 L18.5,16.5 L26.5,21.5 Z" fill="#f7b7b4"/>'
+        + '<path d="M46,28 L48,13 L35,21 Z" fill="#e8944a"/><path d="M44.5,25 L45.5,16.5 L37.5,21.5 Z" fill="#f7b7b4"/>'
+        + '<ellipse cx="32" cy="35.5" rx="16.5" ry="15" fill="#f2a45c"/>'
+        + '<path d="M28,22 L28.8,26.5 M32,21 L32,26.5 M36,22 L35.2,26.5" stroke="#c76e2a" stroke-width="2" stroke-linecap="round"/>'
+        + '<ellipse cx="32" cy="40.5" rx="8.5" ry="6" fill="#fff3e6"/>'
+        + AUGEN(25.5, 38.5, 33.5) + WANGEN(20, 44, 38.5)
+        + '<path d="M13,36 L21,37.5 M13,40 L21,40 M51,36 L43,37.5 M51,40 L43,40" stroke="#9b5a27" stroke-width="1.2" stroke-linecap="round"/>'
+        + '<path d="M29.8,38 L34.2,38 L32,40.3 Z" fill="#e8798a"/>'
+        + '<path d="M28.5,42.5 Q30.3,44.5 32,42.2 Q33.7,44.5 35.5,42.5" fill="none" stroke="#6b3a1d" stroke-width="1.5" stroke-linecap="round"/>'
+        + '<path d="M27,50 L32,48 L37,50 L32,52 Z" fill="#2f6f73"/>'
+    },
+    {
+      id: "treuer-dackel", name: "Treuer Dackel", bg: "#f4eadc",
+      art: '<ellipse cx="15" cy="37" rx="5.8" ry="13" transform="rotate(10 15 37)" fill="#4a3122"/>'
+        + '<ellipse cx="49" cy="37" rx="5.8" ry="13" transform="rotate(-10 49 37)" fill="#4a3122"/>'
+        + '<ellipse cx="32" cy="34.5" rx="15" ry="15" fill="#63422e"/>'
+        + '<ellipse cx="26" cy="27.5" rx="2.8" ry="1.6" fill="#e0a66c"/><ellipse cx="38" cy="27.5" rx="2.8" ry="1.6" fill="#e0a66c"/>'
+        + '<ellipse cx="32" cy="40.5" rx="9.5" ry="7.2" fill="#d99f66"/>'
+        + '<circle cx="25.5" cy="32.5" r="2.7" fill="#1f2937"/><circle cx="24.7" cy="31.6" r="0.95" fill="#fff"/>'
+        + '<circle cx="38.5" cy="32.5" r="2.7" fill="#1f2937"/><circle cx="37.7" cy="31.6" r="0.95" fill="#fff"/>'
+        + WANGEN(21, 43, 39)
+        + '<ellipse cx="32" cy="38.2" rx="3.5" ry="2.4" fill="#1f2937"/>'
+        + '<path d="M28.5,42.5 Q32,45.5 35.5,42.5" fill="none" stroke="#3b2316" stroke-width="1.6" stroke-linecap="round"/>'
+        + '<path d="M22,49.5 Q32,53 42,49.5" fill="none" stroke="#d94e4e" stroke-width="3.2" stroke-linecap="round"/>'
+        + '<circle cx="32" cy="52" r="2" fill="#f5b82e"/>'
+    }
   ];
 
   const MAP = Object.create(null);
   LISTE.forEach(a => { MAP[a.id] = a; });
-  function gueltig(id) { return typeof id === "string" && !!MAP[id]; }
-  function nachId(id) { return (typeof id === "string" && MAP[id]) || { id: String(id || ""), name: String(id || "Avatar"), bg: "#eef3f6", art: '<circle cx="32" cy="32" r="12" fill="#2f6f73"/>' }; }
+  function zerlegen(id) {
+    if (typeof id !== "string" || !id) return null;
+    if (MAP[id]) return { basis: MAP[id], nr: 1 };
+    const m = /^([a-z0-9][a-z0-9_-]*)-([2-9]|[1-9][0-9])$/.exec(id);
+    if (m && MAP[m[1]]) return { basis: MAP[m[1]], nr: +m[2] };
+    return null;
+  }
+  function gueltig(id) { return !!zerlegen(id); }
+  function nachId(id) {
+    const z = zerlegen(id);
+    if (z) {
+      if (z.nr <= 1) return z.basis;
+      return { id: String(id), name: z.basis.name + " #" + z.nr, bg: z.basis.bg, art: z.basis.art, basisId: z.basis.id, nr: z.nr };
+    }
+    return { id: String(id || ""), name: String(id || "Avatar"), bg: "#eef3f6", art: '<circle cx="32" cy="32" r="12" fill="#2f6f73"/>' };
+  }
+  function name(id) { return nachId(id).name; }
   function stufeText(s) { return s === "leicht" ? "Leicht" : s === "schwer" ? "Schwer" : "Mittel"; }
   function svg(id, size) {
     const a = nachId(id);
-    const s = Math.max(16, Math.min(128, +size || 44));
+    const s = Math.max(16, Math.min(160, +size || 44));
     return '<svg class="av-svg" viewBox="0 0 64 64" width="' + s + '" height="' + s + '" aria-hidden="true" focusable="false">'
       + '<circle cx="32" cy="32" r="30" fill="' + a.bg + '"/>'
       + '<circle cx="32" cy="32" r="28.5" fill="none" stroke="rgba(255,255,255,0.72)" stroke-width="1.5"/>'
       + a.art + '</svg>';
   }
-  return { LISTE, gueltig, nachId, stufeText, svg };
+  return { LISTE, gueltig, nachId, finde: nachId, name, stufeText, svg };
 })();
