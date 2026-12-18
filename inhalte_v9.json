@@ -961,7 +961,7 @@
     "kasse": {
      "id": "SK-W12-K01",
      "zeit": "14:53",
-     "rksv": "Übungsbeleg · profmasar.at"
+     "rksv": "RKSV-Muster"
     }
    },
    "tipp": "Wer hat den Beleg ausgestellt und wer ist hier Kunde? Zahlen wir sofort oder später?"
@@ -1460,7 +1460,7 @@
     "kasse": {
      "id": "UB-K01",
      "zeit": "11:40",
-     "rksv": "Übungsbeleg · profmasar.at"
+     "rksv": "RKSV-Muster"
     }
    },
    "tipp": "Wer hat diesen Kassabeleg ausgestellt, wir oder jemand anderer? Wohin kommt das Bargeld?"
@@ -1869,7 +1869,7 @@
     "kasse": {
      "id": "TL-ZST-17",
      "zeit": "10:28",
-     "rksv": "Übungsbeleg · profmasar.at"
+     "rksv": "RKSV-Muster"
     }
    },
    "tipp": "Wofür war die Fracht, für Ware, die zu uns kommt, oder für Ware, die wir verschicken? Wie wurde bezahlt?"
@@ -2298,7 +2298,7 @@
     "kasse": {
      "id": "RF-4910-K02",
      "zeit": "09:07",
-     "rksv": "Übungsbeleg · profmasar.at"
+     "rksv": "RKSV-Muster"
     }
    },
    "tipp": "Wie schwer sind die Pakete laut Beleg? Steht auf dem Beleg eine USt?"
@@ -2359,7 +2359,7 @@
     "kasse": {
      "id": "RF-4910-K02",
      "zeit": "16:36",
-     "rksv": "Übungsbeleg · profmasar.at"
+     "rksv": "RKSV-Muster"
     },
     "aussteller_zusatz": "Universaldienstbetreiber im Sinne des § 12 PMG (fiktiv)",
     "steuerbefreiung": "Steuerfrei gemäß § 6 Abs. 1 Z 10 lit. b UStG 1994 (Postdienstleistung eines Universaldienstbetreibers)"
@@ -2553,7 +2553,7 @@
     "kasse": {
      "id": "TL-ZST-17",
      "zeit": "11:06",
-     "rksv": "Übungsbeleg · profmasar.at"
+     "rksv": "RKSV-Muster"
     }
    },
    "tipp": "Wohin wurden die Möbel gebracht: zu uns oder zu einem Kunden? Wie wurde bezahlt?"
@@ -3988,7 +3988,7 @@
     "kasse": {
      "id": "ORV-K07",
      "zeit": "10:42",
-     "rksv": "Übungsbeleg · profmasar.at",
+     "rksv": "RKSV-Muster",
      "karte": "Kreditkarte **** 5532",
      "terminal": "T-48120377"
     }
@@ -4056,7 +4056,7 @@
     "kasse": {
      "id": "ORV-K03",
      "zeit": "15:18",
-     "rksv": "Übungsbeleg · profmasar.at",
+     "rksv": "RKSV-Muster",
      "karte": "Debitkarte **** 2207",
      "terminal": "T-48120377"
     }
@@ -4322,7 +4322,7 @@
     "kasse": {
      "id": "SK-W12-K01",
      "zeit": "09:26",
-     "rksv": "Übungsbeleg · profmasar.at",
+     "rksv": "RKSV-Muster",
      "karte": "Debitkarte **** 4821"
     }
    },
@@ -7668,7 +7668,7 @@
     "kasse": {
      "id": "THK-1100-K02",
      "zeit": "07:48",
-     "rksv": "Übungsbeleg · profmasar.at",
+     "rksv": "RKSV-Muster",
      "karte": "Debitkarte **** 4821"
     }
    },
@@ -7735,7 +7735,7 @@
     "kasse": {
      "id": "THK-1100-K01",
      "zeit": "06:55",
-     "rksv": "Übungsbeleg · profmasar.at",
+     "rksv": "RKSV-Muster",
      "karte": "Debitkarte **** 4821"
     }
    },
@@ -7807,7 +7807,7 @@
     "kasse": {
      "id": "SP-LEO-K04",
      "zeit": "16:20",
-     "rksv": "Übungsbeleg · profmasar.at",
+     "rksv": "RKSV-Muster",
      "karte": "Debitkarte **** 4821",
      "terminal": "T-77310452"
     }
@@ -7870,7 +7870,7 @@
     "kasse": {
      "id": "SP-LEO-K04",
      "zeit": "11:05",
-     "rksv": "Übungsbeleg · profmasar.at",
+     "rksv": "RKSV-Muster",
      "karte": "Debitkarte **** 4821",
      "terminal": "T-77310452"
     }
@@ -8558,7 +8558,7 @@
     "kasse": {
      "id": "KS-W23-K07",
      "zeit": "08:42",
-     "rksv": "Übungsbeleg · profmasar.at"
+     "rksv": "RKSV-Muster"
     }
    },
    "tipp": "Wofür verwenden wir Spülmittel und Glasreiniger? Wie wurde bezahlt?"
@@ -8695,7 +8695,7 @@
     "kasse": {
      "id": "PB-1150-K02",
      "zeit": "16:15",
-     "rksv": "Übungsbeleg · profmasar.at"
+     "rksv": "RKSV-Muster"
     }
    },
    "tipp": "Wo verwenden wir Papier, Ordner und Kugelschreiber? Wie wurde bezahlt?"

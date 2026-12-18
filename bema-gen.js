@@ -710,7 +710,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     return prefix + randInt(rng, Math.pow(10, d - 1), Math.pow(10, d) - 1);
   }
   function rksvPlatzhalter(kassenId, belegNr, iso, brutto) {
-    return "Übungsbeleg · profmasar.at";
+    return "RKSV-Muster";
   }
   function qrDataUrl(text) {
     const V = global.BEMA_VENDOR;

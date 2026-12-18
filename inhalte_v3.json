@@ -858,7 +858,7 @@
     "kasse": {
      "id": "SK-W12-K01",
      "zeit": "14:53",
-     "rksv": "Übungsbeleg · profmasar.at"
+     "rksv": "RKSV-Muster"
     }
    },
    "tipp": "Wer hat den Beleg ausgestellt und wer ist hier Kunde? Zahlen wir sofort oder später?"
@@ -1357,7 +1357,7 @@
     "kasse": {
      "id": "UB-K01",
      "zeit": "11:40",
-     "rksv": "Übungsbeleg · profmasar.at"
+     "rksv": "RKSV-Muster"
     }
    },
    "tipp": "Wer hat diesen Kassabeleg ausgestellt, wir oder jemand anderer? Wohin kommt das Bargeld?"
@@ -1766,7 +1766,7 @@
     "kasse": {
      "id": "TL-ZST-17",
      "zeit": "10:28",
-     "rksv": "Übungsbeleg · profmasar.at"
+     "rksv": "RKSV-Muster"
     }
    },
    "tipp": "Wofür war die Fracht, für Ware, die zu uns kommt, oder für Ware, die wir verschicken? Wie wurde bezahlt?"
@@ -2195,7 +2195,7 @@
     "kasse": {
      "id": "RF-4910-K02",
      "zeit": "09:07",
-     "rksv": "Übungsbeleg · profmasar.at"
+     "rksv": "RKSV-Muster"
     }
    },
    "tipp": "Wie schwer sind die Pakete laut Beleg? Steht auf dem Beleg eine USt?"
@@ -2256,7 +2256,7 @@
     "kasse": {
      "id": "RF-4910-K02",
      "zeit": "16:36",
-     "rksv": "Übungsbeleg · profmasar.at"
+     "rksv": "RKSV-Muster"
     },
     "aussteller_zusatz": "Universaldienstbetreiber im Sinne des § 12 PMG (fiktiv)",
     "steuerbefreiung": "Steuerfrei gemäß § 6 Abs. 1 Z 10 lit. b UStG 1994 (Postdienstleistung eines Universaldienstbetreibers)"
@@ -2450,7 +2450,7 @@
     "kasse": {
      "id": "TL-ZST-17",
      "zeit": "11:06",
-     "rksv": "Übungsbeleg · profmasar.at"
+     "rksv": "RKSV-Muster"
     }
    },
    "tipp": "Wohin wurden die Möbel gebracht: zu uns oder zu einem Kunden? Wie wurde bezahlt?"
