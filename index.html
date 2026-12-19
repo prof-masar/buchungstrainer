@@ -989,6 +989,18 @@ html.bf-ruhig #app .sd-stn.sd-neu .sd-dot{animation:none}
 .sd-med-i{fill:var(--m2);stroke:var(--m3);stroke-width:2}
 .sd-med-st{fill:var(--ms)}
 .sd-rang-tx{flex:1;min-width:0}
+.sd-rang-av{gap:16px;align-items:center}
+.sd-av{position:relative;flex:none;width:76px;height:76px;margin:2px 4px 4px 2px}
+.sd-av-bild{display:flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:50%;background:#f3f8f8;box-shadow:0 0 0 3px #fff,0 0 0 5px #cfe3e2,0 4px 10px rgba(24,42,58,.12);overflow:hidden}
+.sd-av-bild svg{display:block;width:64px;height:64px}
+.sd-av-med{position:absolute;right:-7px;bottom:-7px;width:32px;height:32px;border-radius:50%;background:#fff;box-shadow:0 0 0 2.5px #fff,0 2px 5px rgba(24,42,58,.2);display:flex;align-items:center;justify-content:center}
+.sd-av-med .sd-med{width:25px;height:28px;margin-top:2px}
+.sd-av-name{margin:0 0 5px;font-size:1rem;line-height:1.25;color:#1b3b3e;overflow-wrap:anywhere}
+.sd-av-name b{font-weight:800}
+.sd-av-name span{font-size:.82rem;color:var(--muted,#5d6778);white-space:nowrap}
+.sd-rang-av .sd-rang-tx>b{font-size:1.15rem}
+.av-demo-zeile{display:flex;justify-content:flex-end;margin:4px 0 8px}
+
 .sd-rang-tx small{display:block;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .sd-rang-tx>b{display:block;font-size:1.3rem;line-height:1.2;letter-spacing:-.01em}
 .sd-balken{height:10px;border-radius:99px;background:#eef1f4;overflow:hidden;margin:6px 0 4px}
@@ -1209,6 +1221,105 @@ h1.kopf-marke .kopf-name{font-size:1.15rem;line-height:1.2;font-weight:700;white
 @media (prefers-reduced-motion:reduce){
   .av-ov,.av-ov.phase-wackel .av-geschenk,.av-ov.phase-auf .av-geschenk,.av-ov.phase-auf .av-g-deckel,.av-ov.phase-zeigen .av-ziel,.av-ov.phase-auf .av-k,.av-ov.phase-zeigen .av-k{animation:none !important;transition:none !important}
 }
+
+
+/* Vorschau 19.12.2026: Einstiege A/B/C */
+.vt-vorschau{background:#1d2430;color:#fff;font-size:12.5px;padding:6px 10px;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:nowrap;overflow-x:auto}
+.vt-vorschau span{opacity:.75;white-space:nowrap}
+.vt-vorschau a{color:#fff;text-decoration:none;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.35);white-space:nowrap}
+.vt-vorschau a.an{background:#fff;color:#1d2430;font-weight:700}
+.vt-tabs{display:flex;gap:4px;margin:14px 0 6px;padding:4px;background:#eef4f3;border-radius:14px}
+.vt-tabs button{flex:1;border:0;background:transparent;font:inherit;font-weight:600;color:#3a4654;padding:9px 8px;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.vt-tabs button.an{background:#fff;color:#1d2430;box-shadow:0 1px 4px rgba(24,42,58,.12)}
+.vt-tabs small{font-size:11.5px;font-weight:700;background:#dcebe8;color:#2f6f73;border-radius:999px;padding:1px 7px}
+#app:has(#kl.an) .vt-leiste{display:none!important}
+.vt-leiste[hidden]{display:none!important}
+.vt-leiste{margin:14px 0 6px;padding:14px 14px 12px;background:#fff;border:1px solid var(--sd-line,#cfe7e3);border-radius:18px;box-shadow:0 2px 10px rgba(24,42,58,.05)}
+.vt-leiste-k{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+.vt-leiste-k h3{margin:0;font-size:16px}
+.vt-leiste-k span{font-size:12.5px;color:#5b6775}
+.vt-leiste-reihe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.vt-mini{border:0;background:none;padding:0;font:inherit;text-align:left;cursor:pointer;color:#1d2430;min-width:0}
+.vt-mini-bild{position:relative;display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#e7f0ef}
+.vt-mini-bild img{width:100%;height:100%;object-fit:cover;display:block}
+.vt-mini .vt-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.92);color:#2f6f73;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 6px rgba(0,0,0,.18)}
+.vt-mini .vt-play svg{width:15px;height:15px;margin-left:2px}
+.vt-mini b{display:block;font-size:12.5px;line-height:1.25;margin-top:6px;font-weight:600;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.vt-alle{display:block;margin:12px auto 0;border:0;background:none;color:#2f6f73;font:inherit;font-weight:700;cursor:pointer;padding:6px 8px}
+@media (max-width:560px){.vt-leiste-reihe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0;padding:0 0 4px;scroll-padding-left:0;scrollbar-width:none}.vt-leiste-reihe::-webkit-scrollbar{display:none}.vt-mini{flex:0 0 44%;scroll-snap-align:start}}
+.top-zeile{display:flex;align-items:center;gap:10px}
+.vt-kopfknopf{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line,#cfe0dd);background:#fff;color:#1d2430;font:inherit;font-size:13.5px;font-weight:600;padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;box-shadow:0 1px 4px rgba(24,42,58,.08)}
+.vt-kopfknopf svg{width:12px;height:12px}
+.vt-kopfknopf[hidden]{display:none}
+header.top .top-zeile:has(.vt-kopfknopf:not([hidden])){display:flex;align-items:center;gap:8px}
+header.top .top-zeile:has(.vt-kopfknopf:not([hidden])) .top-titel{flex:0 1 auto;min-width:0}
+header.top .top-zeile .vt-kopfknopf{position:static;margin-left:auto}
+@media (max-width:480px){
+ header.top .top-zeile:has(.vt-kopfknopf:not([hidden])) .kopf-logo{width:88px;height:auto}
+ header.top .top-zeile:has(.vt-kopfknopf:not([hidden])) .kopf-name{font-size:15px;white-space:nowrap}
+ header.top .top-zeile:has(.vt-kopfknopf:not([hidden])) .kopf-marke{gap:8px}
+ .vt-kopfknopf{font-size:13px;padding:4px 9px;gap:4px}
+ .vt-kopfknopf svg{width:10px;height:10px}
+}
+/* ---------- Videothek (eigener Bereich mit allen Erklärvideos) ---------- */
+.vt-einstieg{display:flex;align-items:center;gap:14px;width:100%;margin:14px 0 4px;padding:12px 16px;border:1px solid var(--sd-line,#cfe7e3);border-radius:18px;background:#fff;color:#1d2430;font:inherit;text-align:left;cursor:pointer;box-shadow:0 2px 10px rgba(24,42,58,.05)}
+.vt-einstieg:hover{background:#f4faf9;border-color:#b6d8d3}
+.vt-einstieg:focus-visible{outline:3px solid var(--sd,#0b7a6f);outline-offset:2px}
+.vt-einstieg-ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--sd-soft,#e3f4f1);color:var(--sd,#0b7a6f)}
+.vt-einstieg-ic svg{width:24px;height:24px}
+.vt-einstieg-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.vt-einstieg-tx b{font-size:1.05rem;line-height:1.25;font-weight:800}
+.vt-einstieg-tx span{font-size:.88rem;line-height:1.35;color:var(--muted,#5d6778)}
+.vt-einstieg-pf{flex:none;color:var(--sd,#0b7a6f);display:grid;place-items:center}
+.vt-einstieg-pf svg{width:22px;height:22px}
+.vt-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:4px 0 14px}
+.vt-zurueck{appearance:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px 6px 10px;border:1px solid #d3dbe3;border-radius:99px;background:#fff;color:#214f52;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
+.vt-zurueck:hover{background:#f1f6f6}
+.vt-zurueck:focus-visible{outline:3px solid var(--sd,#0b7a6f);outline-offset:2px}
+.vt-zurueck svg{width:20px;height:20px}
+.vt-titel{flex:1 1 200px;min-width:0}
+.vt-titel h2{margin:0;font-size:1.45rem;line-height:1.2;color:#1d2430}
+.vt-titel p{margin:3px 0 0;font-size:.92rem;line-height:1.4;color:var(--muted,#5d6778)}
+.vt-werkzeug{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+.vt-suche{position:relative;display:block}
+.vt-suche svg{position:absolute;left:13px;top:50%;width:18px;height:18px;margin-top:-9px;color:#6b7686;pointer-events:none}
+.vt-suche input{width:100%;min-height:46px;padding:8px 14px 8px 40px;border:1px solid #cfd8df;border-radius:14px;background:#fff;font:inherit;font-size:1rem;color:#1d2430}
+.vt-suche input:focus-visible{outline:3px solid var(--sd,#0b7a6f);outline-offset:1px;border-color:var(--sd,#0b7a6f)}
+.vt-chips{display:flex;flex-wrap:wrap;gap:8px}
+.vt-chip{appearance:none;min-height:40px;padding:6px 14px;border:1px solid #cfd8df;border-radius:99px;background:#fff;color:#2b3542;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
+.vt-chip small{font-weight:600;color:var(--muted,#5d6778);margin-left:4px}
+.vt-chip:hover{background:#f1f6f6}
+.vt-chip.an{background:var(--sd,#0b7a6f);border-color:var(--sd,#0b7a6f);color:#fff}
+.vt-chip.an small{color:#e3f4f1}
+.vt-chip:focus-visible{outline:3px solid var(--sd,#0b7a6f);outline-offset:2px}
+.vt-gruppe{margin:18px 0 0}
+.vt-gruppe-k{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 10px}
+.vt-gruppe-k h3{margin:0;font-size:1.08rem;font-weight:800;color:#1d2430}
+.vt-gruppe-k span{font-size:.85rem;color:var(--muted,#5d6778)}
+.vt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:359px){.vt-grid{grid-template-columns:1fr}}
+@media (min-width:700px){.vt-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media (min-width:1000px){.vt-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.vt-karte{appearance:none;display:flex;flex-direction:column;padding:0;border:1px solid #e1e7ea;border-radius:16px;background:#fff;color:#1d2430;font:inherit;text-align:left;cursor:pointer;overflow:hidden;box-shadow:0 2px 8px rgba(24,42,58,.05);transition:box-shadow .15s,transform .12s,border-color .15s}
+.vt-karte:hover{border-color:#b6d8d3;box-shadow:0 6px 18px rgba(24,42,58,.10);transform:translateY(-1px)}
+.vt-karte:focus-visible{outline:3px solid var(--sd,#0b7a6f);outline-offset:2px}
+.vt-bild{position:relative;display:block;aspect-ratio:16/9;background:#e8eef0;overflow:hidden}
+.vt-bild img{display:block;width:100%;height:100%;object-fit:cover}
+.vt-play{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;display:grid;place-items:center;background:rgba(11,122,111,.92);color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 3px 8px rgba(0,0,0,.22)}
+.vt-play svg{width:18px;height:18px;margin-left:2px}
+.vt-dauer{position:absolute;right:8px;bottom:8px;padding:2px 8px;border-radius:8px;background:rgba(20,30,40,.78);color:#fff;font-size:.76rem;font-weight:700;line-height:1.4}
+.vt-info{display:flex;flex-direction:column;gap:6px;padding:10px 12px 12px}
+.vt-info b{font-size:.98rem;line-height:1.3;font-weight:800;overflow-wrap:anywhere}
+.vt-badge{align-self:flex-start;padding:2px 9px;border-radius:99px;background:var(--sd-soft,#e3f4f1);color:#0a5f57;font-size:.74rem;font-weight:700;line-height:1.5}
+.vt-leer{margin:18px 0;padding:16px;border:1px dashed #cfd8df;border-radius:14px;background:#fff;color:#4a5465;text-align:center}
+.vt-unten{margin:22px 0 4px;text-align:center}
+@media (max-width:420px){.vt-info{padding:8px 9px 10px;gap:5px}.vt-info b{font-size:.9rem}.vt-play{width:34px;height:34px;margin:-17px 0 0 -17px}.vt-play svg{width:15px;height:15px}.vt-einstieg{padding:11px 12px;gap:11px}}
+@media (prefers-reduced-motion:reduce){.vt-karte{transition:none}.vt-karte:hover{transform:none}}
+.vt-ueben{display:flex;justify-content:flex-end;margin-top:10px}
+.vt-ueben-btn{appearance:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border:0;border-radius:99px;background:#fff;color:#0a5f57;font:inherit;font-weight:800;cursor:pointer}
+.vt-ueben-btn:hover{background:#e3f4f1}
+.vt-ueben-btn:focus-visible{outline:3px solid #9fd8cf;outline-offset:2px}
+.vidmodal.fertig .vt-ueben{display:none}
 </style>
 <link rel="stylesheet" href="bf.css?v=2026121521">
 </head>
@@ -1713,6 +1824,9 @@ const AV = (() => {
   const istDemo = (() => {
     try { return new URLSearchParams(location.search).get("avatar_demo") === "1"; } catch (e) { return false; }
   })();
+  const istKarte = (() => {
+    try { return new URLSearchParams(location.search).get("avatar_karte") === "1"; } catch (e) { return false; }
+  })();
   const liste = () => (window.BT_AVATARE && Array.isArray(window.BT_AVATARE.LISTE)) ? window.BT_AVATARE.LISTE : [];
   const gueltig = id => !!(window.BT_AVATARE && window.BT_AVATARE.gueltig && window.BT_AVATARE.gueltig(id));
   const nachId = id => (window.BT_AVATARE && window.BT_AVATARE.nachId) ? window.BT_AVATARE.nachId(id) : { id, name: id };
@@ -1949,11 +2063,23 @@ const AV = (() => {
     statSpeichern(kl, id, ctx.modus, ctx.hueId, st);
     senden(st, ctx, kl, id);
   }
+  /* Avatar für die Rang-Karte: {id, name, hinweis} oder null */
+  function karte() {
+    const kl = klId();
+    if (aktiv && kl) { const cur = gelesen(kl); if (cur) return Object.assign({}, nachId(cur), { hinweis: "Dein Avatar" }); }
+    if (istDemo && demoLetzter) return Object.assign({}, nachId(demoLetzter), { hinweis: "Demo-Avatar" });
+    if (istKarte) return Object.assign({}, nachId("wacher-falke"), { hinweis: "Dein Avatar" });
+    return null;
+  }
   function html() {
     const kl = klId();
     if (aktiv && kl) {
       const cur = gelesen(kl);
       if (cur) {
+        if (istDemo) return '<div class="av-demo-zeile"><button type="button" class="av-demo-btn" id="av-demo-start">Geschenkbox testen</button></div>';
+        return "";
+      }
+      if (false) {
         const a = nachId(cur);
         return '<div class="av-chip-zeile" id="av-chip-zeile"><span class="av-chip" id="av-chip"><span class="av-ico" aria-hidden="true">' + svg(a.id, 30) + '</span><span>' + esc(a.name) + '</span><span class="av-chip-hinweis">· dein Avatar in dieser Klasse</span></span>'
           + (istDemo ? '<button type="button" class="av-demo-btn" id="av-demo-start">Geschenkbox testen</button>' : '')
@@ -1961,6 +2087,8 @@ const AV = (() => {
       }
       return '<div class="av-chip-zeile" id="av-chip-zeile"><span class="av-chip"><span class="av-chip-hinweis">Dein Avatar wird gerade zugelost …</span></span></div>';
     }
+    if (istDemo && demoLetzter) return '<div class="av-demo-zeile"><button type="button" class="av-demo-btn" id="av-demo-start">Noch ein Geschenk öffnen</button></div>';
+    if (istKarte) return "";
     if (istDemo) {
       const a = demoLetzter ? nachId(demoLetzter) : null;
       return '<div class="av-chip-zeile" id="av-chip-zeile"><span class="av-chip" id="av-chip">'
@@ -1983,7 +2111,7 @@ const AV = (() => {
     statusPruefen(false);
     if (aktiv && !gelesen(kl)) sicherZuweisen(kl);
   }
-  return { statusPruefen, html, bind, nachPruefen, nachTipp, istAktiv: () => aktiv, gewaehlt: () => gelesen(klId()), demoOeffnen: () => geschenkStarten(zufallsDemoAvatar(), true) };
+  return { statusPruefen, html, bind, karte, karteSvg: (id, sz) => svg(id, sz), nachPruefen, nachTipp, istAktiv: () => aktiv, gewaehlt: () => gelesen(klId()), demoOeffnen: () => geschenkStarten(zufallsDemoAvatar(), true) };
 })();
 const r2 = x => Math.round(x * 100) / 100;
 const cents = x => Math.round(x * 100);
@@ -2343,6 +2471,11 @@ const QS_GESPERRT = ["E14-03","E15-01","E15-02","E15-03","E15-05","E15-06","E15-
 const QS_AUSGELASSEN = ["E8-08","E8-10","E8-12","E9-08","E9-10","E9-12"];
 function qsKachel(id) { return QS_KACHELN.find(k => k.id === id); }
 
+/* Medien (Videos, Vorschaubilder, Untertitel): Pfade relativ (./videos/...). */
+function btMedienPfad(pfad) {
+  if (!pfad || /^(https?:|\/|data:|blob:)/.test(pfad)) return pfad;
+  return pfad;
+}
 function qsVideo(k) {
   const v = k && k.video;
   return (v && v.src) ? v : null;
@@ -2393,7 +2526,7 @@ function oeffneKachelVideo(btn) {
   m.innerHTML = `<div class="vidbox" role="dialog" aria-modal="true" aria-label="${esc(titel)}">
     <div class="vidkopf"><b>${esc(titel)}</b>${dauer}<button type="button" class="vidzu" id="vidzu" aria-label="Video schließen">Schließen ✕</button></div>
     ${kiStimmeHtml()}
-    <div class="vidbuehne"><video id="vid" controls preload="none" playsinline${v.vorschaubild ? ` poster="${esc(v.vorschaubild)}"` : ""} src="${esc(v.src)}">Dein Browser kann dieses Video nicht abspielen.</video>
+    <div class="vidbuehne"><video id="vid" controls preload="none" playsinline${v.vorschaubild ? ` poster="${esc(btMedienPfad(v.vorschaubild))}"` : ""} src="${esc(btMedienPfad(v.src))}">Dein Browser kann dieses Video nicht abspielen.</video>
       <div class="vidende" id="vidende" hidden>
         <div class="vetitel">Fertig angeschaut!</div>
         <button type="button" class="linkbtn venochmal" id="vidnochmal">Video noch einmal ansehen</button>
@@ -2408,7 +2541,29 @@ function oeffneKachelVideo(btn) {
   });
   $("#vidnochmal").onclick = () => { ende.hidden = true; m.classList.remove("fertig"); try { el.currentTime = 0; const p = el.play(); if (p && p.catch) p.catch(() => {}); } catch (e) { } };
   $("#vidzu").onclick = schliesseVideo; $("#vidzu").focus();
+  vtUebenEinfuegen(m, k);
 }
+/* Knopf „Dieses Thema üben“ unter dem Video – nur, wenn das Thema gerade geübt werden kann (kein toter Knopf). */
+function vtUebbar(k) {
+  if (!k || k.typ === "auswahl") return false;
+  if (typeof FG === "object" && (FG.gesperrt(k.id) || FG.kette(k.id))) return false;
+  if (typeof FG === "object" && FG.erlaubt && !FG.erlaubt(k.id)) return false;
+  return true;
+}
+function vtUebenEinfuegen(m, k) {
+  const box = m && m.querySelector(".vidbox"); if (!box || box.querySelector(".vt-ueben") || !vtUebbar(k)) return;
+  const z = document.createElement("div"); z.className = "vt-ueben";
+  z.innerHTML = '<button type="button" class="vt-ueben-btn" id="vt-ueben">Dieses Thema üben</button>';
+  const t = box.querySelector(".bf-transkript");
+  if (t) t.parentNode.insertBefore(z, t.nextSibling); else { const b = box.querySelector(".vidbuehne"); b.parentNode.insertBefore(z, b.nextSibling); }
+  z.querySelector("button").onclick = () => { videoVon = null; schliesseVideo(); starteThema(k.id); };
+}
+/* Kommt das Transkript (bf.js) erst nach dem Öffnen, rückt der Übungsknopf darunter. */
+new MutationObserver(() => {
+  const box = document.querySelector("#vidmodal.open .vidbox"); if (!box) return;
+  const z = box.querySelector(".vt-ueben"), t = box.querySelector(".bf-transkript");
+  if (z && t && t.nextSibling !== z) t.parentNode.insertBefore(z, t.nextSibling);
+}).observe(document.getElementById("vidmodal"), { childList: true, subtree: true });
 
 function qsStartLeisteWeg() {
   document.querySelectorAll("body > .sticky").forEach(el => el.remove());
@@ -2687,8 +2842,8 @@ function belegWahlInfo(w) {
 }
 function belegWahlRegel(w) {
   return w === "mit"
-    ? `Je Thema ${LAUF_BELEGE} Belege. Für jeden richtigen Beleg gibt es einen Stern.`
-    : `Je Thema ${LAUF_BELEGE} Aufgaben. Für jede richtige Aufgabe gibt es einen Stern.`;
+    ? `Für jeden richtigen Beleg gibt es einen Stern.`
+    : `Für jede richtige Aufgabe gibt es einen Stern.`;
 }
 function belegWahlHtml() {
   const w = belegArtLesen();
@@ -2873,7 +3028,9 @@ const SDV = (() => {
     const fehlt = naechster === null ? 0 : naechster - summe;
     const text = naechster === null ? `Höchster Rang erreicht. Alle ${summe} Sterne geholt` : `Noch ${fehlt} ${fehlt === 1 ? "Stern" : "Sterne"} bis <b>${esc(R[i + 1].name)}</b>`;
     return `<section class="sd-spieler" aria-label="Dein Rang und Weiterlernen">
-      <div class="sd-rang" id="sd-rang" data-rang="${i}">${medaille(i)}<div class="sd-rang-tx"><small>Dein Rang</small><b>${esc(R[i].name)}</b>
+      ${(() => { const av = (typeof AV === "object" && AV.karte) ? AV.karte() : null;
+        return av ? `<div class="sd-rang sd-rang-av" id="sd-rang" data-rang="${i}"><div class="sd-av" aria-hidden="true"><span class="sd-av-bild">${AV.karteSvg(av.id, 64)}</span><span class="sd-av-med">${medaille(i)}</span></div><div class="sd-rang-tx"><p class="sd-av-name"><b>${esc(av.name)}</b> <span>· ${esc(av.hinweis)}</span></p><small>Dein Rang</small><b>${esc(R[i].name)}</b>`
+          : `<div class="sd-rang" id="sd-rang" data-rang="${i}">${medaille(i)}<div class="sd-rang-tx"><small>Dein Rang</small><b>${esc(R[i].name)}</b>`; })()}
         <div class="sd-balken" role="progressbar" aria-label="Fortschritt zum nächsten Rang" aria-valuemin="${von}" aria-valuemax="${bis}" aria-valuenow="${summe}"><i style="width:${(anteil * 100).toFixed(1)}%"></i></div>
         <p class="sd-rang-noch"><span class="sd-rang-sum">${summe} ★</span> ${text}</p></div></div>
       ${akt ? SD.weiterKnopf(akt) : ""}</section>`;
@@ -2887,7 +3044,7 @@ const SDV = (() => {
         const z = SD.zustand(k), x = ((1 - Math.cos(i * Math.PI / 2.6)) / 2).toFixed(3); i++;
         const innen = `<span class="sd-dot">${SD.symbol(k.id)}${z.art !== "offen" ? `<span class="sd-dot-zu">${SD.SCHLOSS}</span>` : ""}</span>
           <span class="sd-txt">${akt && akt.id === k.id ? `<span class="sd-hier">Hier geht es weiter</span>` : ""}<h3>${esc(k.titel)}</h3>${z.art === "offen" ? SD.sterneZeile(z) : "<!--H-->"}</span>`;
-        h += `<div class="${SD.klassen(z, k, akt, neu)} sd-stn" style="--x:${x}" data-thema="${esc(k.id)}">${SD.knopf(k, z, innen)}${z.art === "offen" ? SD.videoBtn(k) : ""}</div>`;
+        h += `<div class="${SD.klassen(z, k, akt, neu)} sd-stn" style="--x:${x}" data-thema="${esc(k.id)}">${SD.knopf(k, z, innen)}</div>`;
       });
     });
     return `<section class="sd-karte" id="qs-themen" aria-label="Themen als Lernweg"><h2 class="sd-h2">Dein Lernweg</h2>${SD.regelHtml()}${belegWahlHtml()}<div class="sd-weg-box"><svg class="sd-weg" aria-hidden="true" focusable="false"><path class="sd-weg-zu"/><path class="sd-weg-auf"/></svg>${h}</div></section>`;
@@ -2915,6 +3072,117 @@ const SDV = (() => {
 /* Testumgebung (konfig.js testmodus:true): klar beschrifteter Hinweis mit Testcodes oben auf der Startseite */
 const testHinweis = () => (typeof LZ === "object" && LZ.test && window.BT_TESTSERVER) ? window.BT_TESTSERVER.bannerHtml(true) : "";
 const testHinweisBinden = () => { if (typeof LZ === "object" && LZ.test && window.BT_TESTSERVER) window.BT_TESTSERVER.bannerBinden(); };
+
+/* Vorschau 19.12.2026: drei Einstiege zur Videothek (?v=a Tabs, ?v=b Vorschau-Leiste, ?v=c Knopf in der Kopfzeile) */
+function vtVariante() { return "b"; }  /* fest: Vorschau-Leiste unter dem Lernweg */
+function vtLiveAktiv() { try { return typeof KL === "object" && KL.htmlOben && KL.htmlOben().indexOf('id="kl"') >= 0; } catch (e) { return false; } }
+/* ---------- Videothek: alle Erklärvideos als eigener Bereich (Vorschau 18.12.2026) ----------
+   Themen, die die Lehrkraft nicht freigegeben hat, fehlen hier (die Gruppen kommen wie im Lernweg aus SD.gruppen()).
+   Sonst sind alle Videos da, auch zu Themen, die in der Demo ohne Klassencode oder durch die Sterne-Regel noch zu sind:
+   Ansehen geht immer, „Dieses Thema üben“ erscheint nur, wenn das Thema gerade geübt werden kann. */
+const VT = (() => {
+  let offen = false, filter = "alle", suche = "";
+  const FILM = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path fill="currentColor" stroke="none" d="M10 9v6l5-3z"/></svg>';
+  const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z"/></svg>';
+  const ZURUECK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>';
+  const WEITER = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+  const LUPE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';
+  const norm = t => String(t || "").toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss");
+  const suchText = (k, g) => { const v = qsVideo(k) || {}; return norm((v.titel || "") + " " + k.titel + " " + g.titel); };
+  /** Gruppen mit sichtbaren Videos: gleiche Gruppen und gleiche Offen-Regel wie der Lernweg */
+  function gruppen() {
+    if (typeof SD !== "object") return [];
+    return SD.gruppen().map(g => ({ id: g.id, titel: g.titel, kurz: g.kurz || "",
+      videos: g.themen.filter(k => qsVideo(k)) })).filter(g => g.videos.length);
+  }
+  const anzahl = () => gruppen().reduce((n, g) => n + g.videos.length, 0);
+  const istOffen = () => offen;
+  function tabsHtml(aktiv) {
+    if (vtVariante() !== "a") return "";
+    const n = anzahl(); if (!n) return "";
+    const u = aktiv !== "vid";
+    return '<div class="vt-tabs" role="tablist" aria-label="Bereich"><button type="button" role="tab" aria-selected="' + u + '" class="' + (u ? "an" : "") + '"' + (u ? "" : ' id="vt-tab-ueben"') + '>Üben</button>'
+      + '<button type="button" role="tab" aria-selected="' + !u + '" class="' + (u ? "" : "an") + '"' + (u ? " data-vt-auf" : "") + '>Erklärvideos<small>' + n + '</small></button></div>';
+  }
+  function leisteHtml() {
+    const gr = gruppen(), n = anzahl(); if (!n) return "";
+    const alle = []; gr.forEach(g => g.videos.forEach(k => alle.push({ k, g })));
+    const drei = alle.slice(0, 3);
+    return '<section class="vt-leiste" aria-label="Erklärvideos"><div class="vt-leiste-k"><h3>Erklärvideos</h3><span>Kurz anschauen, dann üben</span></div>'
+      + '<div class="vt-leiste-reihe">' + drei.map(({ k }) => { const v = qsVideo(k), t = v.titel || k.titel;
+        return '<button type="button" class="vt-mini" data-qs-video="' + esc(k.id) + '" aria-label="Video ansehen: ' + esc(t) + '"><span class="vt-mini-bild">'
+          + (v.vorschaubild ? '<img src="' + esc(btMedienPfad(v.vorschaubild)) + '" alt="" loading="lazy" decoding="async" width="640" height="360">' : "")
+          + '<span class="vt-play">' + PLAY + '</span></span><b>' + esc(t) + '</b></button>'; }).join("") + '</div>'
+      + '<button type="button" class="vt-alle" data-vt-auf>Alle ' + n + ' Videos ansehen <span aria-hidden="true">→</span></button></section>';
+  }
+  function oeffnen() { offen = true; filter = "alle"; suche = ""; renderStart({ oben: true }); const h = document.getElementById("vt-h"); if (h) h.focus({ preventScroll: true }); }
+  function einstiegsHtml() {
+    const vv = vtVariante();
+    if (vv === "a" || vv === "c") return "";
+    if (vv === "b") return leisteHtml();
+    const n = anzahl(); if (!n) return "";
+    return '<button type="button" class="vt-einstieg" id="vt-auf">'
+      + '<span class="vt-einstieg-ic">' + FILM + '</span>'
+      + '<span class="vt-einstieg-tx"><b>Videothek</b><span>' + n + (n === 1 ? " kurzes Erklärvideo" : " kurze Erklärvideos") + ' zum Anschauen</span></span>'
+      + '<span class="vt-einstieg-pf">' + WEITER + '</span></button>';
+  }
+  function einstiegsBinden() {
+    const b = document.getElementById("vt-auf");
+    if (b) b.onclick = oeffnen;
+    app().querySelectorAll("[data-vt-auf]").forEach(x => { x.onclick = oeffnen; });
+  }
+  function karteHtml(k, g) {
+    const v = qsVideo(k), titel = v.titel || k.titel;
+    return '<button type="button" class="vt-karte" data-qs-video="' + esc(k.id) + '" aria-label="Video ansehen: ' + esc(titel) + (v.dauer ? ", " + esc(v.dauer) + " Minuten" : "") + '">'
+      + '<span class="vt-bild">' + (v.vorschaubild ? '<img src="' + esc(btMedienPfad(v.vorschaubild)) + '" alt="" loading="lazy" decoding="async" width="640" height="360">' : "")
+      + '<span class="vt-play">' + PLAY + '</span>' + (v.dauer ? '<span class="vt-dauer">' + esc(v.dauer) + '</span>' : "") + '</span>'
+      + '<span class="vt-info"><b>' + esc(titel) + '</b><span class="vt-badge">' + esc(g.titel) + '</span></span></button>';
+  }
+  function listeHtml() {
+    const gr = gruppen(), q = norm(suche).trim();
+    let gezeigt = 0;
+    const teile = gr.filter(g => filter === "alle" || g.id === filter).map(g => {
+      const vs = g.videos.filter(k => !q || suchText(k, g).indexOf(q) >= 0);
+      gezeigt += vs.length;
+      return vs.length ? '<section class="vt-gruppe" data-vt-gruppe="' + esc(g.id) + '"><div class="vt-gruppe-k"><h3>' + esc(g.titel) + '</h3>' + (g.kurz ? '<span>' + esc(g.kurz) + '</span>' : "")
+        + '<span>' + vs.length + (vs.length === 1 ? " Video" : " Videos") + '</span></div><div class="vt-grid">' + vs.map(k => karteHtml(k, g)).join("") + '</div></section>' : "";
+    }).join("");
+    return { html: teile || '<p class="vt-leer">Dazu gibt es hier kein Video. Probier ein anderes Wort oder tippe auf „Alle“.</p>', gezeigt };
+  }
+  function html() {
+    const gr = gruppen(), alle = gr.reduce((n, g) => n + g.videos.length, 0);
+    if (filter !== "alle" && !gr.some(g => g.id === filter)) filter = "alle";
+    const chips = gr.length > 1 ? '<div class="vt-chips" role="group" aria-label="Bereich wählen"><button type="button" class="vt-chip' + (filter === "alle" ? " an" : "") + '" data-vt-filter="alle" aria-pressed="' + (filter === "alle") + '">Alle<small>' + alle + '</small></button>'
+      + gr.map(g => '<button type="button" class="vt-chip' + (filter === g.id ? " an" : "") + '" data-vt-filter="' + esc(g.id) + '" aria-pressed="' + (filter === g.id) + '">' + esc(g.titel) + '<small>' + g.videos.length + '</small></button>').join("") + '</div>' : "";
+    return tabsHtml("vid") + '<div class="vt" id="vt">'
+      + '<div class="vt-kopf"><button type="button" class="vt-zurueck" id="vt-zu">' + ZURUECK + '<span>Zum Lernweg</span></button>'
+      + '<div class="vt-titel"><h2 id="vt-h" tabindex="-1">Videothek</h2><p>Schau dir ein Thema in Ruhe an. Danach kannst du es gleich üben.</p></div></div>'
+      + '<div class="vt-werkzeug"><label class="vt-suche"><span class="nur-sr">Thema suchen</span>' + LUPE + '<input type="search" id="vt-suche" placeholder="Thema suchen …" value="' + esc(suche) + '" autocomplete="off" enterkeyhint="search"></label>' + chips + '</div>'
+      + '<div id="vt-liste">' + listeHtml().html + '</div>'
+      + '<p class="nur-sr" id="vt-stand" role="status" aria-live="polite"></p>'
+      + '<div class="vt-unten"><button type="button" class="vt-zurueck" id="vt-zu2">' + ZURUECK + '<span>Zum Lernweg</span></button></div></div>';
+  }
+  function listeNeu() {
+    const l = document.getElementById("vt-liste"); if (!l) return;
+    const r = listeHtml(); l.innerHTML = r.html;
+    const st = document.getElementById("vt-stand"); if (st) st.textContent = r.gezeigt + (r.gezeigt === 1 ? " Video" : " Videos");
+    qsVideoKnoepfeBinden(l);
+  }
+  function schliessen() { offen = false; renderStart({ oben: true }); const b = document.getElementById("vt-auf"); if (b) b.focus(); }
+  function bind() {
+    ["vt-zu", "vt-zu2", "vt-tab-ueben"].forEach(id => { const b = document.getElementById(id); if (b) b.onclick = schliessen; });
+    const su = document.getElementById("vt-suche");
+    if (su) su.oninput = () => { suche = su.value; listeNeu(); };
+    app().querySelectorAll("[data-vt-filter]").forEach(b => { b.onclick = () => {
+      filter = b.dataset.vtFilter;
+      app().querySelectorAll("[data-vt-filter]").forEach(x => { const an = x === b; x.classList.toggle("an", an); x.setAttribute("aria-pressed", String(an)); });
+      listeNeu();
+    }; });
+    qsVideoKnoepfeBinden(app());
+  }
+  function verlassen() { offen = false; }
+  return { istOffen, einstiegsHtml, einstiegsBinden, html, bind, verlassen, gruppen, anzahl, tabsHtml, oeffnen, schliessen };
+})();
 function renderStart(opt) {
   if (typeof stufeAnwenden === "function") stufeAnwenden();
   // Scrollposition bleibt, wenn die Startseite nur neu gezeichnet wird (Thema wählen, Fallzahl, Code-Antwort).
@@ -2944,6 +3212,8 @@ function renderStart(opt) {
     testHinweisBinden();
     return;
   }
+  if (VT.istOffen() && vtLiveAktiv()) VT.verlassen();  /* Live-Stunde startet: zurück zur Startseite mit der Live-Box */
+  if (VT.istOffen()) { renderVideothek(); return; }
   const fuss = `<footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""}<br><a href="${esc(CONFIG.kontenplanPdf)}" id="kplink">Kontenplan Buchungstrainer (PDF)</a> · Keine Anmeldung, keine Namen, keine Werbe- oder Analyse-Tracker${CONFIG.fortschrittSpeichern && !(typeof FG === "object" && FG.stand && FG.stand.cid) ? " – Fortschritt bleibt nur auf diesem Gerät" : ""}.${MOT.hatFortschritt() || Object.keys(progress).length ? ` <button type="button" class="linkbtn" id="reset">Fortschritt löschen</button>` : ""}${typeof FB === "object" ? FB.footerHtml() : ""}</footer>`;
   // Startdesign: Hausübung (violett) und genau eine Hauptaktion oben, Themen darunter, Klasse/Schlüssel/Kontenplan eine Ebene tiefer
   const fgOben = typeof FG === "object" ? FG.htmlOben() : "";
@@ -2954,8 +3224,8 @@ function renderStart(opt) {
   const klZeile = knStart && klOben.indexOf('id="kl-klasse"') < 0 ? `<div class="kl-klassenzeile"><span class="kl-klasse" id="kl-klasse">Klasse ${esc(knStart)}</span></div>` : "";
   // Ohne Klasse: Feld für den Klassencode ganz oben (Wunsch 15.12.). In einer Klasse bleibt die Klassenkarte unter „Klasse, Schlüssel und Kontenplan“.
   const fgGanzOben = !!fgOben && !(typeof FG === "object" && FG.stand);
-  let h = testHinweis() + laufEndeHtml() + (fgGanzOben ? fgOben : "") + klZeile + (typeof AV === "object" ? AV.html() : "") + klOben + SDV.kopfHtml(sdAkt, sdGr) + HUE.html()
-    + (typeof FG === "object" ? FG.wahlHtml() : "") + stufenWahlHtml("start") + SDV.themenHtml(sdGr, sdAkt, sdNeu) + SD.mehrHtml(fgGanzOben ? "" : fgOben, lernOben);
+  let h = VT.tabsHtml("ueben") + testHinweis() + laufEndeHtml() + (fgGanzOben ? fgOben : "") + klZeile + (typeof AV === "object" ? AV.html() : "") + klOben + SDV.kopfHtml(sdAkt, sdGr) + HUE.html()
+    + (typeof FG === "object" ? FG.wahlHtml() : "") + stufenWahlHtml("start") + SDV.themenHtml(sdGr, sdAkt, sdNeu) + SD.mehrHtml(fgGanzOben ? "" : fgOben, lernOben) + VT.einstiegsHtml();
   h += fuss + (typeof LZ === "object" ? LZ.html() : "") + (typeof FG === "object" && FG.htmlUnten ? FG.htmlUnten() : "");
   qsStartLeisteWeg();
   app().innerHTML = h;
@@ -2983,7 +3253,15 @@ function renderStart(opt) {
   qsStartLeisteSetzen();
   kpBinden();
   SD.bindGemeinsam();
+  VT.einstiegsBinden();
   if (SDV.nachRender) SDV.nachRender();
+}
+function renderVideothek() {
+  const fuss = `<footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""}<br>Keine Anmeldung, keine Namen, keine Werbe- oder Analyse-Tracker.</footer>`;
+  qsStartLeisteWeg();
+  app().innerHTML = VT.html() + fuss;
+  qsStartLeisteSetzen();
+  VT.bind();
 }
 /* Kontenplan: in der App öffnen (iOS-Safari: target=_blank + PDF erzeugt einen Tab ohne history.back). Texte wie im PDF. */
 const KP_PLAN = {
@@ -3176,6 +3454,7 @@ function laufPlan(id, n) {
 }
 function starteThema(id) {
   const k = qsKachel(id); if (!k) return;
+  if (typeof VT === "object") VT.verlassen();
   if (typeof FG === "object" && FG.gesperrt(id)) { FG.zuKlick(); return; }
   if (typeof FG === "object" && FG.kette(id)) return;   // durch die Sterne-Regel noch zu: der Hinweis steht an der Kachel
   S.laufEnde = null;
@@ -3514,7 +3793,7 @@ function btBeenden() {
   try { schliesseVideo(); } catch (e) { }
   if (S.cur && ($("#aufgabe") || S.cur.qs0)) {
     if (typeof KL === "object" && S.cur.a && KL.imFall(S.cur.a.id)) { KL.pausieren(); S.cur = null; renderStart({ oben: true }); return; }
-    if (S.lauf) { if (confirm(S.lauf.hue ? "Hausübung abbrechen? Dieser Durchlauf bringt dann keine Sterne." : "Thema abbrechen? Dieser Durchlauf bringt dann keine Sterne.")) { S.lauf = null; S.cur = null; renderStart({ oben: true }); } return; }
+    if (S.lauf) { if (!S.lauf.hue || confirm("Hausübung abbrechen? Dieser Durchlauf bringt dann keine Sterne.")) { S.lauf = null; S.cur = null; renderStart({ oben: true }); } return; }
     if (S.ergebnisse.length && !confirm("Übung beenden? Du kommst zum Start.")) return;
     S.cur = null; renderStart({ oben: true }); return;
   }
@@ -3532,7 +3811,7 @@ window.btBeenden = btBeenden; window.btEscZurueck = btEscZurueck;
 function bindAufgabe() {
   $("#ende").onclick = () => {
     if (typeof KL === "object" && KL.imFall(S.cur.a.id)) return renderStart();
-    if (S.lauf) { if (confirm(S.lauf.hue ? "Hausübung abbrechen? Dieser Durchlauf bringt dann keine Sterne." : "Thema abbrechen? Dieser Durchlauf bringt dann keine Sterne.")) { S.lauf = null; S.cur = null; renderStart({ oben: true }); } return; }
+    if (S.lauf) { if (!S.lauf.hue || confirm("Hausübung abbrechen? Dieser Durchlauf bringt dann keine Sterne.")) { S.lauf = null; S.cur = null; renderStart({ oben: true }); } return; }
     if (S.ergebnisse.length === 0 || confirm("Übung beenden und Auswertung anzeigen?")) renderAuswertung();
   };
   app().querySelectorAll("[data-pick]").forEach(b => b.onclick = () => { const row = b.closest(".brow"); openSheet(row.dataset.seite, +row.dataset.i, b.dataset.pick); });
@@ -5698,6 +5977,20 @@ try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplas
     spaeter();
   };
   if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+})();
+</script>
+<script>
+/* Unterrichts-Ruhe: Solange eine Live-Stunde läuft (Live-Box #kl sichtbar), ist die Video-Leiste aus; ist die Videothek offen, geht es zurück zur Startseite. */
+(function () {
+  function pruefen() {
+    const live = !!document.querySelector("#kl.an");
+    document.querySelectorAll(".vt-leiste").forEach(l => { if (l.hidden !== live) l.hidden = live; });
+    if (typeof VT === "object" && VT.istOffen() && typeof vtLiveAktiv === "function" && vtLiveAktiv()) { VT.verlassen(); renderStart({ oben: true }); }
+  }
+  let t = 0;
+  new MutationObserver(() => { if (!t) t = setTimeout(() => { t = 0; pruefen(); }, 80); }).observe(document.getElementById("app"), { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+  setInterval(pruefen, 3000);
+  pruefen();
 })();
 </script>
 </body>

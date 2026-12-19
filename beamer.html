@@ -2151,6 +2151,73 @@ body.bm-kompakt .bm-neben-satz .bm-wirzeile{display:flex;-webkit-line-clamp:unse
 }
 </style>
 <link rel="stylesheet" href="bf.css?v=2026121521">
+<style>.top-logo{display:block;height:24px;width:auto;margin:0 0 6px}@media (max-width:480px){.top-logo{height:20px}}</style>
+<style>h1.ls-marke{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ls-logo{height:26px;width:auto}@media (max-width:480px){.ls-logo{height:21px}}</style>
+<style>
+/* Videothek in der Lehreransicht (Vorschau 19.12.2026) */
+/* Solange die Lehrer-Videothek offen ist, „Neu hier?“ ausblenden (verdeckte am iPhone Karten). */
+body.bvt-offen #bt-neu-hier,body.bvt-offen #bt-neu-blase,body:has(#bvt) #bt-neu-hier,body:has(#bvt) #bt-neu-blase{display:none!important}
+.vt-leiste{margin:14px 0 6px;padding:14px 14px 12px;background:#fff;border:1px solid var(--sd-line,#cfe7e3);border-radius:18px;box-shadow:0 2px 10px rgba(24,42,58,.05)}
+.vt-leiste-k{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+.vt-leiste-k h3{margin:0;font-size:16px}
+.vt-leiste-k span{font-size:12.5px;color:#5b6775}
+.vt-leiste-reihe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.vt-mini{border:0;background:none;padding:0;font:inherit;text-align:left;cursor:pointer;color:#1d2430;min-width:0}
+.vt-mini-bild{position:relative;display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#e7f0ef}
+.vt-mini-bild img{width:100%;height:100%;object-fit:cover;display:block}
+.vt-mini .vt-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.92);color:#2f6f73;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 6px rgba(0,0,0,.18)}
+.vt-mini .vt-play svg{width:15px;height:15px;margin-left:2px}
+.vt-mini b{display:block;font-size:12.5px;line-height:1.25;margin-top:6px;font-weight:600;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.vt-alle{display:block;margin:12px auto 0;border:0;background:none;color:#2f6f73;font:inherit;font-weight:700;cursor:pointer;padding:6px 8px}
+@media (max-width:560px){.vt-leiste-reihe{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0;padding:0 0 4px;scroll-padding-left:0;scrollbar-width:none}.vt-leiste-reihe::-webkit-scrollbar{display:none}.vt-mini{flex:0 0 44%;scroll-snap-align:start}}
+.vt-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:4px 0 14px}
+.vt-zurueck{appearance:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px 6px 10px;border:1px solid #d3dbe3;border-radius:99px;background:#fff;color:#214f52;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
+.vt-zurueck:hover{background:#f1f6f6}
+.vt-zurueck:focus-visible{outline:3px solid var(--sd,#0b7a6f);outline-offset:2px}
+.vt-zurueck svg{width:20px;height:20px}
+.vt-titel{flex:1 1 200px;min-width:0}
+.vt-titel h2{margin:0;font-size:1.45rem;line-height:1.2;color:#1d2430}
+.vt-titel p{margin:3px 0 0;font-size:.92rem;line-height:1.4;color:var(--muted,#5d6778)}
+.vt-werkzeug{display:flex;flex-direction:column;gap:10px;margin:0 0 6px}
+.vt-suche{position:relative;display:block}
+.vt-suche svg{position:absolute;left:13px;top:50%;width:18px;height:18px;margin-top:-9px;color:#6b7686;pointer-events:none}
+.vt-suche input{width:100%;min-height:46px;padding:8px 14px 8px 40px;border:1px solid #cfd8df;border-radius:14px;background:#fff;font:inherit;font-size:1rem;color:#1d2430}
+.vt-suche input:focus-visible{outline:3px solid var(--sd,#0b7a6f);outline-offset:1px;border-color:var(--sd,#0b7a6f)}
+.vt-chips{display:flex;flex-wrap:wrap;gap:8px}
+.vt-chip{appearance:none;min-height:40px;padding:6px 14px;border:1px solid #cfd8df;border-radius:99px;background:#fff;color:#2b3542;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
+.vt-chip small{font-weight:600;color:var(--muted,#5d6778);margin-left:4px}
+.vt-chip:hover{background:#f1f6f6}
+.vt-chip.an{background:var(--sd,#0b7a6f);border-color:var(--sd,#0b7a6f);color:#fff}
+.vt-chip.an small{color:#e3f4f1}
+.vt-chip:focus-visible{outline:3px solid var(--sd,#0b7a6f);outline-offset:2px}
+.vt-gruppe{margin:18px 0 0}
+.vt-gruppe-k{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 10px}
+.vt-gruppe-k h3{margin:0;font-size:1.08rem;font-weight:800;color:#1d2430}
+.vt-gruppe-k span{font-size:.85rem;color:var(--muted,#5d6778)}
+.vt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:359px){.vt-grid{grid-template-columns:1fr}}
+@media (min-width:700px){.vt-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media (min-width:1000px){.vt-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.vt-karte{appearance:none;display:flex;flex-direction:column;padding:0;border:1px solid #e1e7ea;border-radius:16px;background:#fff;color:#1d2430;font:inherit;text-align:left;cursor:pointer;overflow:hidden;box-shadow:0 2px 8px rgba(24,42,58,.05);transition:box-shadow .15s,transform .12s,border-color .15s}
+.vt-karte:hover{border-color:#b6d8d3;box-shadow:0 6px 18px rgba(24,42,58,.10);transform:translateY(-1px)}
+.vt-karte:focus-visible{outline:3px solid var(--sd,#0b7a6f);outline-offset:2px}
+.vt-bild{position:relative;display:block;aspect-ratio:16/9;background:#e8eef0;overflow:hidden}
+.vt-bild img{display:block;width:100%;height:100%;object-fit:cover}
+.vt-play{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;display:grid;place-items:center;background:rgba(11,122,111,.92);color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 3px 8px rgba(0,0,0,.22)}
+.vt-play svg{width:18px;height:18px;margin-left:2px}
+.vt-dauer{position:absolute;right:8px;bottom:8px;padding:2px 8px;border-radius:8px;background:rgba(20,30,40,.78);color:#fff;font-size:.76rem;font-weight:700;line-height:1.4}
+.vt-info{display:flex;flex-direction:column;gap:6px;padding:10px 12px 12px}
+.vt-info b{font-size:.98rem;line-height:1.3;font-weight:800;overflow-wrap:anywhere}
+.vt-badge{align-self:flex-start;padding:2px 9px;border-radius:99px;background:var(--sd-soft,#e3f4f1);color:#0a5f57;font-size:.74rem;font-weight:700;line-height:1.5}
+.vt-leer{margin:18px 0;padding:16px;border:1px dashed #cfd8df;border-radius:14px;background:#fff;color:#4a5465;text-align:center}
+.vt-unten{margin:22px 0 4px;text-align:center}
+@media (max-width:420px){.vt-info{padding:8px 9px 10px;gap:5px}.vt-info b{font-size:.9rem}.vt-play{width:34px;height:34px;margin:-17px 0 0 -17px}.vt-play svg{width:15px;height:15px}.vt-einstieg{padding:11px 12px;gap:11px}}
+
+.bvt-hinweis{margin:10px 2px 0;font-size:.86rem;line-height:1.45;color:#4a5465}
+#bvt{position:fixed;inset:0;z-index:55;background:var(--bg,#f6f8f9);overflow:auto;-webkit-overflow-scrolling:touch}
+#bvt .bvt-in{max-width:1100px;margin:0 auto;padding:16px 16px 40px}
+.nur-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
 </head>
 <body class="beamer ls-hub bm-am-start">
 <div id="bt-splash" role="status" aria-live="polite"><div class="bt-splash-in"><svg class="bt-splash-logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 591.572 147.872"> <g transform="translate(22.144 100.672)"> <path d="M5.856 19.2V-52.224H17.664V-41.856L16.512 -44.448Q19.2 -48.672 23.808 -51.024Q28.416 -53.376 34.464 -53.376Q41.856 -53.376 47.808 -49.728Q53.76 -46.08 57.264 -39.936Q60.768 -33.792 60.768 -26.112Q60.768 -18.528 57.312 -12.288Q53.856 -6.048 47.904 -2.448Q41.952 1.152 34.368 1.152Q28.704 1.152 23.952 -1.104Q19.2 -3.36 16.416 -7.584L18.432 -10.08V19.2ZM32.928 -10.368Q37.248 -10.368 40.608 -12.384Q43.968 -14.4 45.84 -17.952Q47.712 -21.504 47.712 -26.112Q47.712 -30.72 45.84 -34.224Q43.968 -37.728 40.608 -39.792Q37.248 -41.856 32.928 -41.856Q28.8 -41.856 25.488 -39.84Q22.176 -37.824 20.304 -34.224Q18.432 -30.624 18.432 -26.112Q18.432 -21.504 20.304 -17.952Q22.176 -14.4 25.488 -12.384Q28.8 -10.368 32.928 -10.368Z" fill="#2F6F73"/> <path d="M67.008 0V-52.224H78.816V-40.608L77.856 -42.336Q79.68 -48.192 83.568 -50.496Q87.456 -52.8 92.928 -52.8H96V-41.664H91.488Q86.112 -41.664 82.848 -38.352Q79.584 -35.04 79.584 -29.088V0Z" fill="#2F6F73"/> <path d="M123.168 1.152Q115.488 1.152 109.2 -2.4Q102.912 -5.952 99.216 -12.096Q95.52 -18.24 95.52 -26.112Q95.52 -33.984 99.216 -40.128Q102.912 -46.272 109.152 -49.824Q115.392 -53.376 123.168 -53.376Q130.848 -53.376 137.088 -49.824Q143.328 -46.272 147.024 -40.176Q150.72 -34.08 150.72 -26.112Q150.72 -18.24 146.976 -12.096Q143.232 -5.952 136.992 -2.4Q130.752 1.152 123.168 1.152ZM123.168 -10.368Q127.392 -10.368 130.608 -12.384Q133.824 -14.4 135.696 -18Q137.568 -21.6 137.568 -26.112Q137.568 -30.72 135.696 -34.224Q133.824 -37.728 130.608 -39.792Q127.392 -41.856 123.168 -41.856Q118.848 -41.856 115.584 -39.792Q112.32 -37.728 110.448 -34.224Q108.576 -30.72 108.576 -26.112Q108.576 -21.6 110.448 -18Q112.32 -14.4 115.584 -12.384Q118.848 -10.368 123.168 -10.368Z" fill="#2F6F73"/> <path d="M161.952 0V-40.992H152.736V-52.224H161.952V-53.952Q161.952 -59.904 164.4 -64.08Q166.848 -68.256 171.264 -70.464Q175.68 -72.672 181.728 -72.672Q182.88 -72.672 184.272 -72.528Q185.664 -72.384 186.624 -72.192V-61.344Q185.664 -61.536 184.848 -61.584Q184.032 -61.632 183.36 -61.632Q179.136 -61.632 176.832 -59.76Q174.528 -57.888 174.528 -53.952V-52.224H186.144V-40.992H174.528V0Z" fill="#2F6F73"/> <path d="M189.504 0V-52.416H202.944V-39.648L201.504 -41.76Q202.656 -47.808 207.072 -50.688Q211.488 -53.568 217.632 -53.568Q224.16 -53.568 229.104 -50.256Q234.048 -46.944 235.296 -41.376L231.168 -40.992Q233.76 -47.424 238.56 -50.496Q243.36 -53.568 249.792 -53.568Q255.456 -53.568 259.824 -51.072Q264.192 -48.576 266.688 -44.112Q269.184 -39.648 269.184 -33.696V0H254.784V-30.624Q254.784 -33.696 253.68 -35.904Q252.576 -38.112 250.56 -39.36Q248.544 -40.608 245.664 -40.608Q242.88 -40.608 240.816 -39.36Q238.752 -38.112 237.648 -35.904Q236.544 -33.696 236.544 -30.624V0H222.144V-30.624Q222.144 -33.696 221.04 -35.904Q219.936 -38.112 217.92 -39.36Q215.904 -40.608 213.024 -40.608Q210.24 -40.608 208.176 -39.36Q206.112 -38.112 205.008 -35.904Q203.904 -33.696 203.904 -30.624V0Z" fill="#1D2430"/> <path d="M290.592 1.152Q284.928 1.152 280.8 -0.672Q276.672 -2.496 274.464 -5.904Q272.256 -9.312 272.256 -14.016Q272.256 -18.432 274.272 -21.84Q276.288 -25.248 280.464 -27.552Q284.64 -29.856 290.88 -30.816L306.912 -33.408V-22.848L293.472 -20.448Q290.4 -19.872 288.768 -18.48Q287.136 -17.088 287.136 -14.496Q287.136 -12.096 288.96 -10.752Q290.784 -9.408 293.472 -9.408Q297.024 -9.408 299.712 -10.944Q302.4 -12.48 303.888 -15.12Q305.376 -17.76 305.376 -20.928V-34.56Q305.376 -37.536 303.024 -39.552Q300.672 -41.568 296.64 -41.568Q292.8 -41.568 289.872 -39.456Q286.944 -37.344 285.6 -33.888L274.08 -39.36Q275.616 -43.776 278.976 -46.944Q282.336 -50.112 287.04 -51.84Q291.744 -53.568 297.312 -53.568Q303.936 -53.568 309.024 -51.168Q314.112 -48.768 316.944 -44.496Q319.776 -40.224 319.776 -34.56V0H306.336V-8.448L309.6 -9.024Q307.296 -5.568 304.512 -3.312Q301.728 -1.056 298.272 0.048Q294.816 1.152 290.592 1.152Z" fill="#1D2430"/> <path d="M347.52 1.152Q338.88 1.152 332.496 -2.928Q326.112 -7.008 323.808 -13.92L334.368 -18.912Q336.384 -14.688 339.84 -12.288Q343.296 -9.888 347.52 -9.888Q350.592 -9.888 352.224 -11.136Q353.856 -12.384 353.856 -14.592Q353.856 -15.744 353.28 -16.56Q352.704 -17.376 351.552 -18.048Q350.4 -18.72 348.672 -19.2L339.744 -21.696Q333.312 -23.52 329.856 -27.6Q326.4 -31.68 326.4 -37.248Q326.4 -42.144 328.896 -45.792Q331.392 -49.44 335.904 -51.504Q340.416 -53.568 346.272 -53.568Q353.952 -53.568 359.76 -49.968Q365.568 -46.368 367.968 -39.84L357.312 -34.848Q356.16 -38.112 353.136 -40.08Q350.112 -42.048 346.272 -42.048Q343.488 -42.048 341.904 -40.896Q340.32 -39.744 340.32 -37.728Q340.32 -36.672 340.896 -35.808Q341.472 -34.944 342.768 -34.272Q344.064 -33.6 345.984 -33.024L354.336 -30.528Q360.864 -28.608 364.32 -24.72Q367.776 -20.832 367.776 -15.168Q367.776 -10.272 365.232 -6.624Q362.688 -2.976 358.176 -0.912Q353.664 1.152 347.52 1.152Z" fill="#1D2430"/> <path d="M389.28 1.152Q383.616 1.152 379.488 -0.672Q375.36 -2.496 373.152 -5.904Q370.944 -9.312 370.944 -14.016Q370.944 -18.432 372.96 -21.84Q374.976 -25.248 379.152 -27.552Q383.328 -29.856 389.568 -30.816L405.6 -33.408V-22.848L392.16 -20.448Q389.088 -19.872 387.456 -18.48Q385.824 -17.088 385.824 -14.496Q385.824 -12.096 387.648 -10.752Q389.472 -9.408 392.16 -9.408Q395.712 -9.408 398.4 -10.944Q401.088 -12.48 402.576 -15.12Q404.064 -17.76 404.064 -20.928V-34.56Q404.064 -37.536 401.712 -39.552Q399.36 -41.568 395.328 -41.568Q391.488 -41.568 388.56 -39.456Q385.632 -37.344 384.288 -33.888L372.768 -39.36Q374.304 -43.776 377.664 -46.944Q381.024 -50.112 385.728 -51.84Q390.432 -53.568 396 -53.568Q402.624 -53.568 407.712 -51.168Q412.8 -48.768 415.632 -44.496Q418.464 -40.224 418.464 -34.56V0H405.024V-8.448L408.288 -9.024Q405.984 -5.568 403.2 -3.312Q400.416 -1.056 396.96 0.048Q393.504 1.152 389.28 1.152Z" fill="#1D2430"/> <path d="M423.744 0V-52.416H437.184V-39.84L436.224 -41.664Q437.952 -48.288 441.936 -50.64Q445.92 -52.992 451.392 -52.992H454.464V-40.512H449.952Q444.672 -40.512 441.408 -37.296Q438.144 -34.08 438.144 -28.224V0Z" fill="#1D2430"/> <path d="M451.999 0V-11.29H462.643V0Z" fill="#2F6F73"/> <path d="M485.142 0.968Q480.545 0.968 477.158 -0.564Q473.772 -2.097 471.917 -4.959Q470.062 -7.822 470.062 -11.612Q470.062 -15.241 471.675 -18.104Q473.288 -20.966 476.675 -22.902Q480.061 -24.837 485.222 -25.644L499.576 -27.982V-19.918L487.238 -17.821Q484.093 -17.257 482.561 -15.805Q481.029 -14.354 481.029 -12.015Q481.029 -9.757 482.763 -8.427Q484.497 -7.096 487.077 -7.096Q490.383 -7.096 492.924 -8.508Q495.464 -9.919 496.875 -12.419Q498.286 -14.918 498.286 -17.902V-29.192Q498.286 -32.014 496.068 -33.909Q493.851 -35.804 490.222 -35.804Q486.835 -35.804 484.214 -33.99Q481.594 -32.175 480.384 -29.192L471.756 -33.385Q473.046 -36.852 475.828 -39.393Q478.61 -41.933 482.4 -43.384Q486.19 -44.836 490.625 -44.836Q496.028 -44.836 500.141 -42.86Q504.253 -40.884 506.552 -37.377Q508.85 -33.869 508.85 -29.192V0H498.851V-7.5L501.108 -7.661Q499.415 -4.838 497.076 -2.943Q494.738 -1.048 491.754 -0.04Q488.771 0.968 485.142 0.968Z" fill="#2F6F73"/> <path d="M536.187 0.484Q528.768 0.484 524.696 -3.588Q520.623 -7.661 520.623 -15.08V-34.433H513.043V-43.868H513.85Q517.075 -43.868 518.849 -45.562Q520.623 -47.255 520.623 -50.481V-53.868H531.187V-43.868H541.267V-34.433H531.187V-15.644Q531.187 -13.467 531.953 -11.935Q532.719 -10.403 534.372 -9.596Q536.026 -8.79 538.606 -8.79Q539.171 -8.79 539.937 -8.87Q540.703 -8.951 541.428 -9.032V0Q540.3 0.161 538.848 0.323Q537.396 0.484 536.187 0.484Z" fill="#2F6F73"/> </g> </svg><div class="bt-splash-titel">Buchungstrainer</div><div class="bt-splash-text">Willkommen – der Buchungstrainer wird vorbereitet …</div></div></div><style>#bt-splash{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#f4f6f8;transition:opacity .25s ease}#bt-splash.weg{opacity:0;pointer-events:none}#bt-splash .bt-splash-in{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px;text-align:center}#bt-splash .bt-splash-logo{display:block;width:170px;height:auto}#bt-splash .bt-splash-titel{font:700 1.5rem/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#1d2430}#bt-splash .bt-splash-text{font:400 1rem/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#4a5563}@media (prefers-reduced-motion:reduce){#bt-splash{transition:none}}</style><script>(function(){function weg(){var s=document.getElementById("bt-splash");if(!s||s.dataset.weg)return;s.dataset.weg="1";s.classList.add("weg");setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},300);}window.btSplashWeg=weg;setTimeout(weg,4000);})();</script>
@@ -2174,7 +2241,7 @@ body.bm-kompakt .bm-neben-satz .bm-wirzeile{display:flex;-webkit-line-clamp:unse
   <button type="button" id="bmzfit">Einpassen</button>
 </div>
 <div id="bmport"><div id="bmspacer" aria-hidden="true"></div><div id="bmstage">
-<header class="top"><div class="wrap"><div class="top-zeile"><div class="top-titel"><h1 id="titel">Buchungstrainer Rechnungswesen</h1><div class="sub" id="untertitel"></div></div></div></div></header>
+<header class="top"><div class="wrap"><div class="top-zeile"><div class="top-titel"><img class="top-logo" src="profmasar_logo.svg" alt="profmasar.at" width="104" height="26"><h1 id="titel">Buchungstrainer Rechnungswesen</h1><div class="sub" id="untertitel"></div></div></div></div></header>
 <main class="wrap" id="app"><noscript>Bitte JavaScript aktivieren.</noscript></main>
 </div></div>
 <div class="sheet-bg" id="sheetbg"></div>
@@ -6751,7 +6818,7 @@ function lsKaCodeHtml(k) {
   return `<section class="ls-ka-code" id="ls-ka-code" aria-label="Klassencode der Klasse ${esc(k.name)}"><div class="ls-ka-text">
       <p class="ls-ka-label">Klasse <b id="ls-ka-name">${esc(k.name)}</b> · Klassencode</p>
       <p class="ls-ka-wert" id="ls-ka-wert" data-code-gross tabindex="0" role="button" aria-label="Klassencode ${esc(code)} groß zeigen">${esc(code)}</p>
-      <p class="ls-ka-hilfe">Mit Klassencode oder QR-Code einsteigen. <span class="ls-gross-hinweis">Zum Vergrößern antippen.</span></p>
+      <p class="ls-ka-hilfe"><span class="ls-gross-hinweis">Zum Vergrößern antippen.</span></p>
       ${meta}
       </div>
       ${qr ? `<img class="ls-ka-qr" id="ls-ka-qr" data-code-gross tabindex="0" role="button" alt="QR-Code zum Einsteigen in die Klasse ${esc(k.name)}. Groß zeigen" src="${qr}">` : ""}</section>`;
@@ -7077,7 +7144,7 @@ function renderLehrerHub() {
     : "";
   app().innerHTML = `<div id="lehrerstart">
     <div class="ls-kopf">
-      <h1>Buchungstrainer</h1>
+      <h1 class="ls-marke"><img class="ls-logo" src="profmasar_logo.svg" alt="profmasar.at" width="104" height="26"><span>Buchungstrainer</span></h1>
     </div>
     ${grat}
     ${typeof window !== "undefined" && window.LS_KONTO && LS_KONTO.html ? LS_KONTO.html() : ""}
@@ -15313,5 +15380,86 @@ html.bf-ruhig .bt-neu-hier.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(76,
   window.BT_BTOUR = { start, ende, aktiv: () => !!T, kontext: () => T ? T.kontext : kontext() };
 })();
 </script>
+<script>
+/* Videothek in der Lehreransicht: Leiste mit 3 Vorschaubildern auf der Startseite und Gesamtansicht als eigener Bildschirm */
+const BVT = (() => {
+  const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5Z"/></svg>';
+  const ZURUECK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>';
+  const LUPE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';
+  const KURZ = { kern: "Einkauf, Verkauf und Zahlung", aufbau: "Karten, Skonto, Mahnung und Bar", vertiefung: "Bank, Steuern, Anlagen und Lager" };
+  const HINWEIS = "Für Schülerinnen und Schüler sind die Erklärvideos zum Üben zuhause verfügbar – während einer laufenden Live-Stunde werden sie bei ihnen automatisch ausgeblendet, damit es im Unterricht ruhig bleibt.";
+  let filter = "alle", suche = "";
+  const norm = t => String(t || "").toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss");
+  function gruppen() {
+    if (typeof QS_STUFEN === "undefined" || typeof QS_KACHELN === "undefined") return [];
+    return QS_STUFEN.slice().sort((a, b) => a.reihenfolge - b.reihenfolge)
+      .map(st => ({ id: st.id, titel: st.titel, kurz: KURZ[st.id] || "", videos: QS_KACHELN.filter(k => k.stufe === st.id && k.typ !== "auswahl" && qsVideo(k)) }))
+      .filter(g => g.videos.length);
+  }
+  const anzahl = () => gruppen().reduce((n, g) => n + g.videos.length, 0);
+  function bild(v) { return v.vorschaubild ? '<img src="' + esc(v.vorschaubild) + '" alt="" loading="lazy" decoding="async" width="640" height="360">' : ""; }
+  function leisteHtml() {
+    const gr = gruppen(), n = anzahl(); if (!n) return "";
+    const alle = []; gr.forEach(g => g.videos.forEach(k => alle.push(k)));
+    return '<section class="vt-leiste" id="bvt-leiste" aria-label="Erklärvideos"><div class="vt-leiste-k"><h3>Erklärvideos</h3><span>Zum Vorzeigen am Beamer</span></div>'
+      + '<div class="vt-leiste-reihe">' + alle.slice(0, 3).map(k => { const v = qsVideo(k), t = v.titel || k.titel;
+        return '<button type="button" class="vt-mini" data-qs-video="' + esc(k.id) + '" aria-label="Video ansehen: ' + esc(t) + '"><span class="vt-mini-bild">' + bild(v)
+          + '<span class="vt-play">' + PLAY + '</span></span><b>' + esc(t) + '</b></button>'; }).join("") + '</div>'
+      + '<button type="button" class="vt-alle" id="bvt-auf">Alle ' + n + ' Videos ansehen <span aria-hidden="true">→</span></button>'
+      + '<p class="bvt-hinweis">' + HINWEIS + '</p></section>';
+  }
+  function karteHtml(k, g) {
+    const v = qsVideo(k), t = v.titel || k.titel;
+    return '<button type="button" class="vt-karte" data-qs-video="' + esc(k.id) + '" aria-label="Video ansehen: ' + esc(t) + '"><span class="vt-bild">' + bild(v)
+      + '<span class="vt-play">' + PLAY + '</span>' + (v.dauer ? '<span class="vt-dauer">' + esc(v.dauer) + '</span>' : "") + '</span>'
+      + '<span class="vt-info"><b>' + esc(t) + '</b><span class="vt-badge">' + esc(g.titel) + '</span></span></button>';
+  }
+  function listeHtml() {
+    const q = norm(suche).trim(); let n = 0;
+    const h = gruppen().filter(g => filter === "alle" || g.id === filter).map(g => {
+      const vs = g.videos.filter(k => !q || norm((qsVideo(k).titel || "") + " " + k.titel + " " + g.titel).indexOf(q) >= 0); n += vs.length;
+      return vs.length ? '<section class="vt-gruppe"><div class="vt-gruppe-k"><h3>' + esc(g.titel) + '</h3>' + (g.kurz ? '<span>' + esc(g.kurz) + '</span>' : "") + '<span>' + vs.length + (vs.length === 1 ? " Video" : " Videos") + '</span></div><div class="vt-grid">' + vs.map(k => karteHtml(k, g)).join("") + '</div></section>' : "";
+    }).join("");
+    return { h: h || '<p class="vt-leer">Dazu gibt es hier kein Video. Probier ein anderes Wort oder tippe auf „Alle“.</p>', n };
+  }
+  function listeNeu() { const l = document.getElementById("bvt-liste"); if (!l) return; const r = listeHtml(); l.innerHTML = r.h; const st = document.getElementById("bvt-stand"); if (st) st.textContent = r.n + " Videos"; qsVideoKnoepfeBinden(l); }
+  function oeffnen() {
+    schliessen(); filter = "alle"; suche = "";
+    const gr = gruppen(), n = anzahl();
+    const chips = '<div class="vt-chips" role="group" aria-label="Bereich wählen"><button type="button" class="vt-chip an" data-bvt-filter="alle" aria-pressed="true">Alle<small>' + n + '</small></button>'
+      + gr.map(g => '<button type="button" class="vt-chip" data-bvt-filter="' + esc(g.id) + '" aria-pressed="false">' + esc(g.titel) + '<small>' + g.videos.length + '</small></button>').join("") + '</div>';
+    const o = document.createElement("div"); o.id = "bvt"; o.setAttribute("role", "region"); o.setAttribute("aria-label", "Videothek");
+    o.innerHTML = '<div class="bvt-in"><div class="vt-kopf"><button type="button" class="vt-zurueck" data-bvt-zu>' + ZURUECK + '<span>Zurück</span></button>'
+      + '<div class="vt-titel"><h2 id="bvt-h" tabindex="-1">Videothek</h2><p>Alle ' + n + ' Erklärvideos mit Untertiteln und Transkript – ideal zum Vorzeigen.</p></div></div>'
+      + '<div class="vt-werkzeug"><label class="vt-suche"><span class="nur-sr">Thema suchen</span>' + LUPE + '<input type="search" id="bvt-suche" placeholder="Thema suchen …" autocomplete="off" enterkeyhint="search"></label>' + chips + '</div>'
+      + '<div id="bvt-liste"></div><p class="nur-sr" id="bvt-stand" role="status" aria-live="polite"></p><p class="bvt-hinweis">' + HINWEIS + '</p>'
+      + '<div class="vt-unten"><button type="button" class="vt-zurueck" data-bvt-zu>' + ZURUECK + '<span>Zurück</span></button></div></div>';
+    document.body.appendChild(o); document.body.classList.add("bvt-offen");
+    listeNeu();
+    o.querySelectorAll("[data-bvt-zu]").forEach(b => b.onclick = schliessen);
+    const su = o.querySelector("#bvt-suche"); su.oninput = () => { suche = su.value; listeNeu(); };
+    o.querySelectorAll("[data-bvt-filter]").forEach(b => b.onclick = () => { filter = b.dataset.bvtFilter; o.querySelectorAll("[data-bvt-filter]").forEach(x => { const an = x === b; x.classList.toggle("an", an); x.setAttribute("aria-pressed", String(an)); }); listeNeu(); });
+    document.addEventListener("keydown", esc_);
+    const h = o.querySelector("#bvt-h"); if (h) h.focus({ preventScroll: true });
+  }
+  function esc_(e) { if (e.key === "Escape" && !document.querySelector("#vidmodal.open")) schliessen(); }
+  function schliessen() { const o = document.getElementById("bvt"); if (o) o.remove(); document.body.classList.remove("bvt-offen"); document.removeEventListener("keydown", esc_); }
+  function einbauen() {
+    const ls = document.querySelector("#lehrerstart:not(.ls-themen-schirm):not(.ls-fg-schirm)"); if (!ls || ls.querySelector("#bvt-leiste")) return;
+    const html = leisteHtml(); if (!html) return;
+    const fuss = ls.querySelector(":scope > footer.foot");
+    const t = document.createElement("div"); t.innerHTML = html; const el = t.firstChild;
+    if (fuss) ls.insertBefore(el, fuss); else ls.appendChild(el);
+    qsVideoKnoepfeBinden(el);
+    el.querySelector("#bvt-auf").onclick = oeffnen;
+  }
+  let w = 0;
+  new MutationObserver(() => { if (!w) w = setTimeout(() => { w = 0; einbauen(); }, 100); }).observe(document.getElementById("app") || document.body, { childList: true, subtree: true });
+  setTimeout(einbauen, 300);
+  return { oeffnen, schliessen, anzahl };
+})();
+</script>
+
+<script src="hilfe.js" data-art="beamer"></script>
 </body>
 </html>

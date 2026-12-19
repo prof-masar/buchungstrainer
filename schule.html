@@ -132,10 +132,11 @@ footer{color:var(--muted);font-size:.88rem;margin-top:20px}
 
 </style>
 <link rel="stylesheet" href="bf.css?v=2026120910">
+<style>.top-logo{display:block;height:24px;width:auto;margin:0 0 6px}@media (max-width:480px){.top-logo{height:20px}}</style>
 </head>
 <body>
 <a class="bf-skip" href="#app">Zum Inhalt springen</a>
-<header class="top"><div class="wrap"><div class="top-zeile"><div class="top-titel"><h1>Schul-Übersicht</h1><div class="sub">Buchungstrainer Rechnungswesen · Schullizenz für die Administration der Schule</div></div></div></div></header>
+<header class="top"><div class="wrap"><div class="top-zeile"><div class="top-titel"><img class="top-logo" src="profmasar_logo.svg" alt="profmasar.at" width="104" height="26"><h1>Schul-Übersicht</h1><div class="sub">Buchungstrainer Rechnungswesen · Schullizenz für die Administration der Schule</div></div></div></div></header>
 <main class="wrap" id="app"></main>
 <noscript><p class="wrap">Diese Seite braucht JavaScript.</p></noscript>
 <script src="konfig.js?v=2026120910"></script>
@@ -313,5 +314,6 @@ new MutationObserver(() => impressumKontaktFuss()).observe(document.body, { chil
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", impressumKontaktFuss); else impressumKontaktFuss();
 })();
 </script>
+<script src="hilfe.js" data-art="schule"></script>
 </body>
 </html>
