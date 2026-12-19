@@ -502,53 +502,52 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       return listPos.bezeichnung || "";
     }
     if (typ === "E5_nachlass_kunde") {
-      s = p + ": nachträglicher Preisnachlass, Ware bleibt beim Kunden. Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ", auf Ziel. Kleiner als die Ursprungsrechnung über " + euro(fall.ursprungsrechnung_netto) + " netto.";
+      s = "Nachträglicher Preisnachlass an " + p + " (Ware bleibt beim Kunden): Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ", auf Ziel.";
     } else if (typ === "E5_nachlass_lieferant") {
-      s = "Nachträglicher Preisnachlass von " + p + " (Ware bleibt bei uns). Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ". Kleiner als die Ursprungsrechnung über " + euro(fall.ursprungsrechnung_netto) + " netto.";
+      s = "Nachträglicher Preisnachlass von " + p + " (Ware bleibt bei uns): Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ".";
     } else if (typ === "E1_ruecksendung_einkauf") {
-      s = "Gutschrift von " + p + ": " + warenzeile() + ". Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ". Kleiner als die Ursprungsrechnung über " + euro(fall.ursprungsrechnung_netto) + " netto.";
+      s = "Gutschrift von " + p + ": " + warenzeile() + ". Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ".";
     } else if (typ === "E2_ruecksendung_verkauf") {
-      s = "Gutschrift an " + p + ": " + warenzeile() + ". Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ". Kleiner als die Ursprungsrechnung über " + euro(fall.ursprungsrechnung_netto) + " netto.";
+      s = "Gutschrift an " + p + ": " + warenzeile() + ". Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ".";
     } else if (typ === "E5_sofortrabatt" || typ === "E5_sofortrabatt_verkauf") {
       const rp = rab && rab.prozent;
       const rb = rab && rab.betrag;
       if (listenNetto != null && rp != null) {
-        s = (typ === "E5_sofortrabatt" ? ("ER von " + p + ": ") : ("AR an " + p + ": ")) +
+        s = (typ === "E5_sofortrabatt" ? ("Eingangsrechnung von " + p + ": ") : ("Ausgangsrechnung an " + p + ": ")) +
           warenzeile() + ". Listenpreis netto " + euro(listenNetto) + ", Sofortrabatt " + rp + " % (" + euro(rb) + "). Netto nach Rabatt " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ", auf Ziel.";
       } else {
-        s = (typ === "E5_sofortrabatt" ? ("ER von " + p + ": ") : ("AR an " + p + ": ")) + "Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ", auf Ziel.";
+        s = (typ === "E5_sofortrabatt" ? ("Eingangsrechnung von " + p + ": ") : ("Ausgangsrechnung an " + p + ": ")) + "Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ", auf Ziel.";
       }
     } else if (typ === "E16_material_weiterverkauf") {
-      s = "ER von " + p + ": " + warenzeile() + ". Die Ware wird unverändert weiterverkauft. Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ".";
+      s = "Eingangsrechnung von " + p + ": " + warenzeile() + ". Die Ware wird unverändert weiterverkauft. Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ".";
     } else if (typ === "E16_material_verbrauch") {
-      s = "ER von " + p + ": " + warenzeile() + " zum eigenen Verbrauch (kein Weiterverkauf). Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ".";
+      s = "Eingangsrechnung von " + p + ": " + warenzeile() + " für den eigenen Verbrauch. Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ".";
     } else if (typ === "E11_bareinzahlung" || typ === "E11_barbehebung") {
       const h = fall.haelfte || "K";
-      const was = typ === "E11_bareinzahlung"
-        ? (h === "K" ? "Wir zahlen " + euro(fall.brutto) + " bar aus der Kassa auf das Bankkonto ein." : "Die Bareinzahlung " + euro(fall.brutto) + " geht auf dem Bankkonto ein.")
-        : (h === "K" ? "Wir heben " + euro(fall.brutto) + " bar für die Kassa ab." : "Die Barbehebung " + euro(fall.brutto) + " wird vom Bankkonto abgebucht.");
-      s = "Hälfte " + h + ": " + was + " Beleggruppe " + (h === "B" ? "B" : "K") + ".";
+      s = typ === "E11_bareinzahlung"
+        ? (h === "K" ? "Wir zahlen " + euro(fall.brutto) + " bar aus der Kassa auf das Bankkonto ein." : "Die Bareinzahlung über " + euro(fall.brutto) + " geht am Bankkonto ein.")
+        : (h === "K" ? "Wir heben " + euro(fall.brutto) + " bar für die Kassa ab." : "Die Barbehebung über " + euro(fall.brutto) + " wird vom Bankkonto abgebucht.");
     } else if (typ === "E12_kest_allein") {
       const hz = fall.habenzinsen || r2((fall.loesung.find(function (l) { return l.konto === "9600"; }) || {}).betrag / 0.25);
-      s = "Die Bank schreibt KESt 25 % auf Habenzinsen von " + euro(hz) + " ab (Beleggruppe B).";
+      s = "Die Bank bucht 25 % KESt auf Habenzinsen von " + euro(hz) + " vom Bankkonto ab.";
     } else if (typ === "E7_karteneingang_ohne_gebuehr") {
       const kn = fall.karte || ((fall.positionen && fall.positionen[0] && /Kredit/i.test(fall.positionen[0].bezeichnung)) ? "Kreditkarte" : "Debitkarte");
-      s = "Karteneingang " + kn + " " + euro(fall.brutto) + ", ohne Gebühr in diesem Satz.";
+      s = "Gutschrift aus " + kn + "nzahlung am Bankkonto: " + euro(fall.brutto) + " (ohne Gebührenabzug).";
     } else if (typ === "E7_karteneingang_mit_gebuehr") {
-      s = "Karteneingang " + euro(fall.brutto) + " abzüglich Kartengebühr (Netto " + euro(fall.netto) + " + USt " + euro(fall.ust) + "), Beleggruppe B.";
+      s = "Karteneingang am Bankkonto: " + euro(fall.brutto) + " abzüglich Kartengebühr (Netto " + euro(fall.netto) + " + USt " + euro(fall.ust) + ").";
     } else if (typ === "E7_firmenkarte_ausgleich") {
-      s = "Ausgleich der Firmenkarte " + euro(fall.brutto) + " per Bank (Beleggruppe B).";
+      s = "Ausgleich der Firmenkarte über " + euro(fall.brutto) + " per Bank.";
     } else if (typ === "E7_kartengebuehr_gesondert") {
-      s = "Monatliche Kartengebühr, gesondert abgebucht: Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ", per Bank.";
+      s = "Monatliche Kartengebühr, gesondert per Bank abgebucht: Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ".";
     } else if (typ === "E6_zahlung_lieferant") {
-      s = "Zahlung an " + p + " per Bank, " + euro(fall.brutto) + " (voller Betrag, ohne Abzug).";
+      s = "Zahlung an " + p + " per Bank: " + euro(fall.brutto) + " (ohne Abzug).";
     } else if (typ === "E6_zahlung_kunde") {
-      s = "Zahlung von " + p + " per Bank, " + euro(fall.brutto) + " (voller Betrag, ohne Abzug).";
+      s = "Zahlung von " + p + " per Bank: " + euro(fall.brutto) + " (ohne Abzug).";
     } else if (typ === "E8_lieferantenskonto" || typ === "E9_kundenskonto") {
       s = (typ === "E8_lieferantenskonto" ? ("Wir zahlen die Rechnung von " + p + " per Bank") : (p + " zahlt unsere Rechnung per Bank")) +
         " in der Skontofrist, " + (fall.skonto_prozent || "") + " % Skonto vom Brutto " + euro(fall.brutto) + ".";
     } else if (fall.ust_satz && fall.netto != null) {
-      const weg = fall.zahlungsweg === "ziel" ? ", auf Ziel" : (fall.zahlungsweg === "bar" ? ", bar" : (fall.zahlungsweg ? (", " + fall.zahlungsweg) : ""));
+      const weg = fall.zahlungsweg === "ziel" ? ", auf Ziel" : (fall.zahlungsweg === "bar" ? ", bar bezahlt" : (fall.zahlungsweg === "kreditkarte" ? ", Zahlung mit Kreditkarte" : (fall.zahlungsweg === "debitkarte" ? ", Zahlung mit Debitkarte" : (fall.zahlungsweg === "bank" ? ", Zahlung per Bank" : (fall.zahlungsweg ? (", " + fall.zahlungsweg) : "")))));
       s = (p ? (p + ": ") : "") + (warenzeile() ? warenzeile() + ". " : "") + "Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + weg + ".";
     } else {
       s = (p ? (p + ": ") : "") + euro(fall.brutto || fall.netto) + (fall.belegtyp ? " (" + fall.belegtyp + ")" : "") + ".";
@@ -1048,7 +1047,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       positionen = [{ bezeichnung: "Rücksendung " + ware, menge: posi.menge, einzelpreis: posi.einzelpreis }];
       loesung = [z("Soll", partner.konto, brutto), z("Haben", "5000", netto), z("Haben", "2500", ust)];
       beleg = erBeleg(partner, positionen, "Wird mit der offenen Rechnung über " + euro(gsR.ursprung) + " netto verrechnet");
-      g = { was: "Wir senden Ware an " + partner.name + " zurück und erhalten eine Gutschrift (kleiner als die Ursprungsrechnung über " + euro(gsR.ursprung) + " netto).",
+      g = { was: "Wir senden Ware an " + partner.name + " zurück und erhalten eine Gutschrift.",
         konten: "Soll " + partner.konto + ", Haben 5000 und 2500. Nicht 3300.",
         art: "Die Schuld beim Lieferanten sinkt (Soll). Aufwand und Vorsteuer gehen zurück (Haben).",
         steuer: "20 % von " + euro(netto) + " = " + euro(ust) + " Vorsteuerkorrektur.",
@@ -1104,7 +1103,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       loesung = [z("Soll", "4000", netto), z("Soll", "3500", ust), z("Haben", partner.konto, brutto)];
       beleg = erBeleg(wir, positionen, "Wird mit der offenen Rechnung über " + euro(gsR.ursprung) + " netto verrechnet");
       beleg.aussteller = party(wir); beleg.empfaenger = party(partner);
-      g = { was: partner.name + " sendet Ware zurück; wir erteilen eine Gutschrift (kleiner als die Ursprungsrechnung über " + euro(gsR.ursprung) + " netto).",
+      g = { was: partner.name + " sendet Ware zurück; wir erteilen eine Gutschrift.",
         konten: "Soll 4000 + 3500, Haben " + partner.konto + ". Nicht 2000.",
         art: "Der Verkaufssatz kehrt sich um.",
         steuer: "20 % von " + euro(netto) + " = " + euro(ust) + " Umsatzsteuerkorrektur.",
@@ -1233,7 +1232,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       positionen = [{ bezeichnung: "Nachträglicher Preisnachlass / Mängelrabatt", menge: 1, einzelpreis: netto }];
       loesung = [z("Soll", partner.konto, brutto), z("Haben", "5000", netto), z("Haben", "2500", ust)];
       beleg = erBeleg(partner, positionen, "Wird mit der offenen Rechnung über " + euro(gsR.ursprung) + " netto verrechnet");
-      g = { was: "Nachträglicher Rabatt vom Lieferanten " + partner.name + " (kleiner als die Ursprungsrechnung über " + euro(gsR.ursprung) + " netto).",
+      g = { was: "Nachträglicher Preisnachlass vom Lieferanten " + partner.name + ".",
         konten: "Soll " + partner.konto + ", Haben 5000 + 2500.",
         art: "Die Schuld sinkt; Aufwand und Vorsteuer werden korrigiert.",
         steuer: "Steuer wird mitkorrigiert: " + euro(ust) + " Vorsteuer.",
@@ -1251,7 +1250,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       loesung = [z("Soll", "4400", netto), z("Soll", "3500", ust), z("Haben", partner.konto, brutto)];
       beleg = erBeleg(wir, positionen, "Wird mit der offenen Rechnung über " + euro(gsR.ursprung) + " netto verrechnet");
       beleg.aussteller = party(wir); beleg.empfaenger = party(partner);
-      g = { was: "Nachlass an " + partner.name + "; die Ware bleibt beim Kunden (kleiner als die Ursprungsrechnung über " + euro(gsR.ursprung) + " netto).",
+      g = { was: "Nachträglicher Preisnachlass an " + partner.name + "; die Ware bleibt beim Kunden.",
         konten: "Soll 4400 + 3500, Haben " + partner.konto + ". Nicht 4000.",
         art: "Erlösberichtigung, keine Rücksendung.",
         steuer: "USt-Korrektur " + euro(ust) + ".",
@@ -1951,7 +1950,15 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     fall.angabe = ang.mitWir;
     fall.angabeOhneWir = ang.ohneWir;
     fall.wirSatz = ang.wirSatz;
-    if (!text) text = ang.ohneWir;
+    if (!text) {
+      if (beleg) {
+        if (typId === "E16_material_weiterverkauf") text = "Buche diesen Beleg. Die Ware wird unverändert weiterverkauft.";
+        else if (typId === "E16_material_verbrauch") text = "Buche diesen Beleg. Das Material ist für den eigenen Verbrauch bestimmt.";
+        else text = "Buche diesen Beleg.";
+      } else {
+        text = ang.ohneWir;
+      }
+    }
 
     const aufgabe = fallZuAufgabe(fall, {
       beleg: beleg, zusatzbeleg: zusatzbeleg, rechenzeile: rechenzeile,
@@ -2063,13 +2070,12 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     if (fall.geschaeftstyp_id === "E7_karteneingang_ohne_gebuehr") {
       const gg = fall.gedankengang || {};
       const txt = (gg.begruendung || "") + " " + (gg.was_passiert || "") + " " + (fall.angabeOhneWir || "");
-      if (!/ohne Gebühr in diesem Satz/i.test(txt)) errs.push("Karteneingang ohne Gebühr nicht aus der Angabe erkennbar");
+      if (!/ohne Gebühr/i.test(txt)) errs.push("Karteneingang ohne Gebühr nicht aus der Angabe erkennbar");
       if (/7792/.test(gg.begruendung || "")) errs.push("Begründung zu 7792 gehört nicht zum Karteneingang ohne Gebühr");
     }
     if ((fall.geschaeftstyp_id === "E6_zahlung_lieferant" || fall.geschaeftstyp_id === "E6_zahlung_kunde" || /skonto/.test(fall.geschaeftstyp_id || "")) && fall.angabeOhneWir && !/per Bank/.test(fall.angabeOhneWir))
       errs.push("Zahlung per Bank fehlt in der Angabe");
-    if (istGutschriftTyp(fall.geschaeftstyp_id) && fall.angabeOhneWir && !/Ursprungsrechnung/.test(fall.angabeOhneWir))
-      errs.push("Gutschrift-Angabe nennt die Ursprungsrechnung nicht");
+    /* Ursprungsrechnung wird nur numerisch geprüft (nicht mehr als unnatürlicher Zusatzsatz in der Angabe). */
     return errs;
   }
 

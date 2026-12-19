@@ -120,8 +120,19 @@ footer.foot a{color:inherit;text-decoration:underline}
 .sheet h3{margin:0 0 10px;font-size:1.02rem}
 .sheet h3 .s{color:var(--soll)} .sheet h3 .h{color:var(--haben)}
 .klist{display:flex;flex-direction:column;gap:8px}
-.kchip{display:flex;gap:12px;align-items:center;text-align:left;min-height:54px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:#fff}
-.kchip .nr{font-weight:700;min-width:52px;font-variant-numeric:tabular-nums}
+.kchip{display:flex;gap:12px;align-items:center;text-align:left;min-height:50px;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:#fff}
+.kchip .nr{font-weight:700;min-width:56px;font-variant-numeric:tabular-nums}
+.kt-sticky{position:sticky;top:-8px;z-index:3;background:#fff;padding:6px 0 8px;margin:0 -2px 6px;border-bottom:1px solid var(--line)}
+.kt-suchwrap{position:relative;display:flex;align-items:center}
+.kt-suchwrap .kt-filter{width:100%;font-size:16px;line-height:1.3;padding:10px 38px 10px 12px;border:1.5px solid #c5cdd8;border-radius:11px;background:#f8fafc;color:var(--text);-webkit-appearance:none}
+.kt-suchwrap .kt-filter:focus{outline:none;border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(47,111,115,.14)}
+.kt-clear{position:absolute;right:6px;width:30px;height:30px;border:0;border-radius:99px;background:#e6ebf0;color:#475569;font-size:16px;line-height:1;display:none;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.kt-clear.an{display:flex}
+.kt-chips{display:flex;flex-wrap:wrap;gap:4px;padding:7px 0 2px}
+.kt-kchip{flex:0 0 auto;min-width:31px;min-height:34px;padding:5px 8px;border-radius:99px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-weight:700;font-size:.84rem;font-variant-numeric:tabular-nums;cursor:pointer}
+.kt-kchip.an{background:var(--accent);border-color:var(--accent);color:#fff}
+.kt-klkopf{font-size:.78rem;font-weight:700;letter-spacing:.02em;color:var(--muted);padding:10px 4px 4px;margin-top:4px;border-top:1px solid #edf0f4}
+.kt-klkopf:first-child{margin-top:0;padding-top:4px;border-top:0}
 .kchip.cur,.bchip.cur{border-color:var(--accent);background:var(--accent-soft)}
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
 .bchip{min-height:54px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:1.02rem;font-variant-numeric:tabular-nums}
@@ -394,7 +405,7 @@ body.vidoffen{overflow:hidden}
 .bl.bon hr{border:0;border-top:1px dashed #888;margin:10px 0}
 .bl.bon td{padding:2px 0;vertical-align:top}
 .bl.bon .tot td{font-weight:700;font-size:15px;padding-top:6px}
-.bl.bon .kl{font-size:13.5px;color:#555}
+.bl.bon .kl{font-size:13.5px;color:#555;border:0;background:transparent;padding:0;border-radius:0;box-shadow:none}
 .bl.bon .bez{padding-right:8px}
 /* Kontoauszug */
 .bl.ka{width:560px;padding:26px 30px 22px;border-top:6px solid var(--bc,#1b4f72)}
@@ -1986,9 +1997,10 @@ function eur(x, mitZeichen = true) {
 const nbsp = s => s.replace(/(\d) (€|%)/g, "$1\u00a0$2");
 function menge(x) { return Number.isInteger(x) ? String(x) : String(x).replace(".", ","); }
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const kontoSort = (x, y) => String(x).localeCompare(String(y), "de");
+DATA.konten.sort((a, b) => kontoSort(a.nummer, b.nummer));
 const KONTO = {}; DATA.konten.forEach(k => KONTO[k.nummer] = k.name);
 const KONTO_POS = {}; DATA.konten.forEach((k, i) => KONTO_POS[k.nummer] = i);
-const kontoSort = (x, y) => (KONTO_POS[x] ?? 1e9) - (KONTO_POS[y] ?? 1e9) || Number(x) - Number(y);
 const AUFG = {}; DATA.aufgaben.forEach(a => AUFG[a.id] = a);
 const EINHEITEN = DATA.einheiten.slice().sort((a, b) => a.nr - b.nr);
 
@@ -2174,7 +2186,7 @@ function bonHtml(b) {
   const qr = k.rksv && QR && QR[b.nummer];
   return `<div class="bl bon" style="${bStil(f, "#222", 1)}">
   ${logoHtml(b.aussteller.name, .9)}
-  <div class="c"><div class="fn">${esc(b.aussteller.name)}</div><div>${esc(b.aussteller.adresse)}</div>${b.aussteller_zusatz ? `<div>${esc(b.aussteller_zusatz)}</div>` : ""}<div>UID: ${esc(b.aussteller.uid)}</div></div>
+  <div class="c"><div>${esc(b.aussteller.adresse)}</div>${b.aussteller_zusatz ? `<div>${esc(b.aussteller_zusatz)}</div>` : ""}<div>UID: ${esc(b.aussteller.uid)}</div></div>
   <hr><div class="c"><b>${/karte/i.test(b.typ || "") ? "KARTENBELEG" : "KASSABELEG"}</b></div>
   <table>${k.id ? `<tr><td>Kassen-ID</td><td class="num">${esc(k.id)}</td></tr>` : ""}<tr><td>Beleg-Nr.</td><td class="num">${esc(b.nummer)}</td></tr><tr><td>Datum</td><td class="num">${esc(b.datum)}${k.zeit ? " " + esc(k.zeit) : ""}</td></tr>${b.brutto > 400 && (b.leistungsdatum || b.datum) ? `<tr><td>Liefer-/Leistungsdatum</td><td class="num">${esc(b.leistungsdatum || b.datum)}</td></tr>` : ""}</table>
   ${e.name ? `<div class="kl" style="margin-top:4px">Kunde: ${esc(e.name)}, ${esc(e.adresse)}${b.brutto > 400 && e.uid ? `, UID: ${esc(e.uid)}` : ""}</div>` : ""}
@@ -2634,7 +2646,7 @@ function qsOhneBelegText(aufg) {
   const betrag = aufg.loesung && aufg.loesung[0] && aufg.loesung[0].betrag;
   if (typ === "E13_einkommensteuer" && betrag) return "Wir zahlen die Einkommensteuer-Vorauszahlung des Inhabers vom Betriebskonto: " + eur(betrag) + ".";
   if (typ === "E13_ust_zahllast" && betrag) return "Die Zahllast beträgt " + eur(betrag) + ". Wir überweisen die Zahllast an das Finanzamt.";
-  const t = String(aufg.text);
+  const t = String((aufg.bema && aufg.bema.angabeOhneWir) || aufg.text || "");
   if (/[\d.]+,\d\d\s*€\s*\([^()]*\)\.\s*Buche\.?$/.test(t)) return null;   // nur Belegart und Betrag
   if (/^Hälfte\s+[KB]\b|Beleggruppe|Inventurliste/.test(t)) return null;
   return t
@@ -2910,7 +2922,7 @@ function renderStart(opt) {
   const warStart = !!(app() && app().classList.contains("qs-start") && document.getElementById("qs-regel")) && !(opt && opt.oben);
   if (!warStart) { window.scrollTo(0, 0); }
   if (typeof qsStartLeisteWeg === "function") qsStartLeisteWeg();
-  if (typeof KL === "object" && KL.imTempo && KL.imTempo()) {
+  if (typeof KL === "object" && KL.imTempo && KL.imTempo() && !(KL.wartet && KL.wartet())) {
     const st = KL.stand || {};
     let h = KL.htmlOben() + `<div class="card" id="kltempo-start"><h2>Im eigenen Tempo</h2>
       <p>${st.fertig ? "Du hast alle Belege dieser Einheit geschafft. Du kannst die Klasse verlassen oder auf die Lehrkraft warten." : (!st.fall ? "Bitte kurz warten. Die Lehrkraft legt gerade die Aufgaben fest." : "Alle starten mit demselben ersten Beleg. Danach kommt die Reihe innerhalb des Themas automatisch – du wählst nicht selbst.")}</p>
@@ -3695,15 +3707,37 @@ function soGehtsBinden() {
 }
 
 /* ---------- Auswahl-Sheet ---------- */
+const KONTO_KLASSEN_NAMEN = {
+  "0": "Anlagevermögen",
+  "1": "Vorräte",
+  "2": "Forderungen & Zahlungsmittel",
+  "3": "Verbindlichkeiten",
+  "4": "Erträge",
+  "5": "Wareneinsatz & Material",
+  "6": "Personal",
+  "7": "Sonstige Aufwendungen",
+  "8": "Finanzerträge & -aufwendungen",
+  "9": "Eigenkapital & Privat"
+};
 function openSheet(seite, i, art) {
   const c = S.cur, r = c.rows[seite][i];
   const sc = seite === "Soll" ? "s" : "h";
+  const sortiert = art === "konto" ? c.konten.slice().sort(kontoSort) : [];
   let h = `<div class="grip"></div><div class="sheet-kopf"><h3><span class="${sc}">${seite}</span>, Zeile ${i + 1}: ${art === "konto" ? "Konto wählen" : "Betrag wählen"}</h3><button type="button" class="btn ghost sheet-zu-oben" id="sheetzu-oben">Schließen</button></div>`;
   const tippen = art === "konto" && kontenTippen();
+  const mitSuche = art === "konto" && (tippen || sortiert.length > 8);
+  let aktivKl = "";
   if (art === "konto") {
     h += `<button type="button" class="kpblatt" id="sheetkp">Kontenplan anzeigen</button>`;
-    if (tippen) h += `<label class="kt-lab" for="kt-filter">Kontonummer tippen</label><input type="search" id="kt-filter" class="kt-filter" data-autofokus inputmode="numeric" autocomplete="off" placeholder="Kontonummer, z. B. 2500"><div class="kt-liste" id="kt-liste">${kontoTippListe(c.konten, "", r.konto)}</div>`;
-    else h += `<div class="klist">${c.konten.map(k => `<button class="kchip ${r.konto === k ? "cur" : ""}" data-konto="${k}"><span class="nr">${k}</span><span>${esc(KONTO[k])}</span></button>`).join("")}</div>`;
+    if (mitSuche) {
+      const klassen = [...new Set(sortiert.map(nr => String(nr).charAt(0)))].sort();
+      const chips = klassen.length > 1
+        ? `<div class="kt-chips" id="kt-chips" role="group" aria-label="Kontenklasse filtern"><button type="button" class="kt-kchip an" data-kl="">Alle</button>${klassen.map(kl => `<button type="button" class="kt-kchip" data-kl="${kl}" aria-label="Klasse ${kl}">${kl}</button>`).join("")}</div>`
+        : "";
+      h += `<div class="kt-sticky"><div class="kt-suchwrap"><input type="search" id="kt-filter" class="kt-filter" aria-label="Konto suchen" autocomplete="off" spellcheck="false" placeholder="Konto oder Nummer suchen …"><button type="button" class="kt-clear" id="kt-clear" aria-label="Suche leeren">×</button></div>${chips}</div><div class="kt-liste klist" id="kt-liste">${kontoTippListe(sortiert, "", r.konto, "")}</div>`;
+    } else {
+      h += `<div class="klist">${kontoTippListe(sortiert, "", r.konto, "")}</div>`;
+    }
   } else {
     h += `<div class="bgrid">${c.betraege.map(v => `<button class="bchip ${r.betrag != null && cents(r.betrag) === cents(v) ? "cur" : ""}" data-betrag="${v.toFixed(2)}">${eur(v)}</button>`).join("")}</div>`;
   }
@@ -3714,15 +3748,30 @@ function openSheet(seite, i, art) {
     r.konto = b.dataset.konto; closeSheet(); drawKeepScroll();  // Betrag wählt man separat über das Betragsfeld
   });
   kontoBinden();
-  if (tippen) {
-    const inp = $("#kt-filter");
-    inp.oninput = () => { $("#kt-liste").innerHTML = kontoTippListe(c.konten, inp.value, r.konto); kontoBinden(); };
-    inp.onkeydown = ev => {
-      const erstes = sh.querySelector("#kt-liste [data-konto]");
-      if (ev.key === "Enter") { ev.preventDefault(); if (erstes) erstes.click(); }
-      else if (ev.key === "ArrowDown" && erstes) { ev.preventDefault(); erstes.focus(); }
+  if (mitSuche) {
+    const inp = $("#kt-filter"), clr = $("#kt-clear"), listeEl = $("#kt-liste");
+    const aktualisieren = () => {
+      const val = inp ? inp.value : "";
+      if (clr) clr.classList.toggle("an", !!val);
+      listeEl.innerHTML = kontoTippListe(sortiert, val, r.konto, aktivKl);
+      kontoBinden();
     };
-    setTimeout(() => { if (document.activeElement !== inp) { try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); } } }, 60);
+    if (inp) {
+      inp.oninput = () => { if (inp.value.trim() && aktivKl) { aktivKl = ""; sh.querySelectorAll("[data-kl]").forEach(x => x.classList.toggle("an", x.dataset.kl === "")); } aktualisieren(); };
+      inp.onkeydown = ev => {
+        const erstes = sh.querySelector("#kt-liste [data-konto]");
+        if (ev.key === "Enter") { ev.preventDefault(); if (erstes) erstes.click(); }
+        else if (ev.key === "ArrowDown" && erstes) { ev.preventDefault(); erstes.focus(); }
+      };
+    }
+    if (clr) clr.onclick = () => { if (inp) { inp.value = ""; aktualisieren(); inp.focus(); } };
+    sh.querySelectorAll("[data-kl]").forEach(btn => btn.onclick = () => {
+      aktivKl = btn.dataset.kl || "";
+      sh.querySelectorAll("[data-kl]").forEach(x => x.classList.toggle("an", x === btn));
+      aktualisieren();
+      sh.scrollTop = 0;
+    });
+    if (tippen && inp) setTimeout(() => { if (document.activeElement !== inp) { try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); } } }, 60);
   }
   sh.querySelectorAll("[data-betrag]").forEach(b => b.onclick = () => {
     r.betrag = parseFloat(b.dataset.betrag); closeSheet(); drawKeepScroll();
@@ -3733,20 +3782,34 @@ function openSheet(seite, i, art) {
   if (skp) skp.onclick = () => { kpVonLink = skp; oeffneKontenplan(); };
 }
 function closeSheet() { $("#sheet").classList.remove("open"); $("#sheetbg").classList.remove("open"); }
-/* Laptop/Computer (breiter Bildschirm und Maus): Konten wie in der Lehrerversion eintippen, z. B. „7“ zeigt alle Konten der Klasse 7.
-   Am Handy und Tablet ohne Maus bleiben die Kacheln. */
+/* Laptop/Computer (breiter Bildschirm und Maus): Suchfeld automatisch fokussieren; am Handy bleibt die Tastatur zunächst zu, damit die Klassen-Filterchips sofort antippbar sind. */
 function kontenTippen() {
   try { return matchMedia("(min-width: 900px)").matches && !matchMedia("(pointer: coarse)").matches; } catch (e) { return false; }
 }
-function kontoTippListe(konten, filter, cur) {
-  const q = String(filter || "").replace(/\s/g, "").toLowerCase(), nurZahl = /^\d+$/.test(q);   // Ziffern: nur am Anfang der Kontonummer
-  const liste = konten.filter(nr => !q || String(nr).startsWith(q) || (!nurZahl && String(KONTO[nr] || "").toLowerCase().includes(q)));
+function kontoTippListe(konten, filter, cur, klFilter) {
+  const q = String(filter || "").trim().toLowerCase(), qOhne = q.replace(/\s+/g, ""), nurZahl = /^\d+$/.test(qOhne);
+  const liste = konten.filter(nr => {
+    const sNr = String(nr);
+    if (klFilter && sNr.charAt(0) !== klFilter) return false;
+    if (!qOhne) return true;
+    if (nurZahl) return sNr.startsWith(qOhne);
+    return sNr.includes(qOhne) || String(KONTO[nr] || "").toLowerCase().includes(q);
+  });
   if (!liste.length) return `<p class="kt-leer" id="kt-leer">Kein Konto passt zu „${esc(filter)}“.</p>`;
-  let vor = "";
-  return liste.map(nr => {
-    const kl = String(nr).charAt(0), neu = vor && kl !== vor; vor = kl;
-    return `<button type="button" class="kchip kt-item${neu ? " kt-neu" : ""}${cur === nr ? " cur" : ""}" data-konto="${esc(nr)}" data-klasse="${esc(kl)}"><span class="nr">${esc(nr)}</span><span>${esc(KONTO[nr])}</span></button>`;
-  }).join("");
+  const zeigeKopf = liste.length > 6 || !klFilter;
+  let vor = "", out = "";
+  for (const nr of liste) {
+    const kl = String(nr).charAt(0);
+    if (kl !== vor) {
+      if (zeigeKopf) {
+        const kn = KONTO_KLASSEN_NAMEN[kl] ? ` · ${KONTO_KLASSEN_NAMEN[kl]}` : "";
+        out += `<div class="kt-klkopf">Klasse ${esc(kl)}${esc(kn)}</div>`;
+      }
+      vor = kl;
+    }
+    out += `<button type="button" class="kchip kt-item${cur === nr ? " cur" : ""}" data-konto="${esc(nr)}" data-klasse="${esc(kl)}"><span class="nr">${esc(nr)}</span><span>${esc(KONTO[nr])}</span></button>`;
+  }
+  return out;
 }
 
 /* ---------- Vorratskonto 13xx statt Aufwand (kein 16xx/Handelsware) ---------- */
@@ -4687,6 +4750,8 @@ const KL = (() => {
   const imTempo = () => !!(aktiv() && st.modus === "tempo");
   const imLzk = () => !!(aktiv() && st.modus === "lzk");
   const imTempoArt = () => !!(aktiv() && (st.modus === "tempo" || st.modus === "lzk"));
+  /* Keine Geister-Wartemeldung (19.12.2026): Stunde offen, aber noch keine Live-Aufgabe -> Box ausblenden. Das Gerät fragt weiter nach und zeigt die Box, sobald Aufgaben da sind. Klasse und „Verlassen“ bleiben im Bereich „Deine Klasse“. */
+  const wartet = () => !!(aktiv() && !st.fertig && !st.fall && ((st.modus === "tempo" || st.modus === "lzk") || st.phase !== "abschluss"));
   const imFall = id => !!(aktiv() && st.fall && st.fall === id && (st.phase === "fall" || st.phase === "abschluss" || st.phase === "tempo"));
   function statHtml(x) {
     if (!x || !x.von) return "";
@@ -4698,6 +4763,7 @@ const KL = (() => {
   function htmlOben() {
     if (!C) return "";
     if (st && st.status) { stundeWeg(); }
+    if (st && wartet()) return "";
     if (st) {
       const t = (st.modus === "lzk" || st.modus === "tempo") && !st.fall && !st.fertig ? "Bitte kurz warten. Die Lehrkraft legt gerade die Aufgaben fest."
         : st.modus === "lzk" && st.fertig ? "Du hast die Lernzielkontrolle beendet."
@@ -5084,7 +5150,7 @@ const KL = (() => {
     return `<div class="klhinweis" id="kl-lzk-hinweis">Lernzielkontrolle: je Fall 3 Punkte. Jeder Tipp und jeder falsche Versuch kostet 1 Punkt (mindestens 0). Keine Musterlösung.</div>`;
   }
   function pillText() { return imLzk() && st.von ? (`Fall ${st.pos || 1} von ${st.von}`) : (imTempo() && st.von ? (`Beleg ${st.pos || 1} von ${st.von}`) : ""); }
-  return { pausieren, lzkPunkteText, htmlOben, htmlUnten, ruheHtml, lzkErgebnis, bind, versuch, fehlerart, fehlerDetail, tippZahl, zahlHtml, sticky, bindAufgabe, versteckeLoesung, feedbackHtmlLzk, lzkPunkteFall, lzkBanner, endeHtml, imFall, imTempo, imLzk, imTempoArt, pillText, aktiv, angebot: () => angebot, setzeAngebot, merkeName, nameWeg, name: () => "", get stand() { return st; } };
+  return { wartet, pausieren, lzkPunkteText, htmlOben, htmlUnten, ruheHtml, lzkErgebnis, bind, versuch, fehlerart, fehlerDetail, tippZahl, zahlHtml, sticky, bindAufgabe, versteckeLoesung, feedbackHtmlLzk, lzkPunkteFall, lzkBanner, endeHtml, imFall, imTempo, imLzk, imTempoArt, pillText, aktiv, angebot: () => angebot, setzeAngebot, merkeName, nameWeg, name: () => "", get stand() { return st; } };
 })();
 
 /* ---------- Motivation: Sterne, Rang, Abzeichen, Tagesziel, Ergebnis-Karte (nur lokal auf diesem Gerät, keine Werbe- oder Analyse-Tracker) ---------- */

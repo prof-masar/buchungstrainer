@@ -13,7 +13,7 @@
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const datumAT = ymd => { if (!ymd) return ""; const [y, m, d] = String(ymd).split("-"); return `${d}.${m}.${y}`; };
   const ZEICHEN = "23456789ABCDEFGHJKMNPQRSTUVWXYZ";
-  let daten = null, meldung = null, laeuft = false, verfuegbar = null, fokusNach = null;
+  let daten = null, meldung = null, laeuft = false, verfuegbar = null, fokusNach = null, neueSchluessel = null;
 
   async function post(pfad, d) {
     if (T) { try { return await T.post(pfad, d); } catch (e) { return { ok: false, fehler: "nicht_verfuegbar" }; } }
@@ -33,6 +33,7 @@
     testbetrieb: "Im Testbetrieb gelten nur Test-Admin-Codes (AD-TEST-…).",
     zu_viele_versuche: "Zu viele Versuche. Bitte warte 15 Minuten.",
     zugang_unbekannt: "Diesen Zugang gibt es nicht mehr. Die Übersicht wird neu geladen.",
+    zugaenge_voll: "Es sind nicht mehr genügend freie Lehrkraft-Zugänge für diese Anzahl verfügbar.",
     vorjahr_unbekannt: "Das ist nicht der Admin-Code einer anderen Schullizenz.",
     vorjahr_nicht_aelter: "Dieser Admin-Code gehört nicht zu einer älteren Lizenz. Öffne die Übersicht mit dem Admin-Code der NEUEN Lizenz und gib hier den Code des Vorjahres ein.",
     vorjahr_geloescht: "Die Daten des Vorjahres sind schon gelöscht (30 Tage nach Ende der alten Lizenz). Die Lehrkräfte legen mit dem neuen Schulschlüssel neue Zugänge an.",
@@ -59,7 +60,32 @@
     if (j.fehler === "zugang_unbekannt") await admin("admin_uebersicht");
     return null;
   }
+  function hashCodeLesen() {
+    try {
+      const h = (location.hash || "").replace(/^#/, "");
+      if (!h) return "";
+      const m = h.match(/(?:^|&)code=([^&]+)/i);
+      if (!m) return "";
+      const val = decodeURIComponent(m[1].replace(/\+/g, " ")).trim();
+      history.replaceState(null, "", location.pathname + location.search);
+      return val;
+    } catch (e) { return ""; }
+  }
+  function lehrkraftLink(code) {
+    try { return new URL("lehrkraft.html#code=" + encodeURIComponent(code), location.href).href; }
+    catch (e) { return "lehrkraft.html#code=" + encodeURIComponent(code); }
+  }
+  function schuleUrlKurz() {
+    try { const u = new URL("schule.html", location.href); return u.host + u.pathname; }
+    catch (e) { return "schule.html"; }
+  }
   async function start() {
+    const hc = hashCodeLesen();
+    if (hc) {
+      const c = norm(hc);
+      if (c) { ss.set(K_ADMIN, c); meldung = null; }
+      else { ss.del(K_ADMIN); meldung = { art: "err", text: TEXTE.format }; }
+    }
     if (T) verfuegbar = true;
     else { const j = await post("/api/schule.php", { aktion: "info" }); verfuegbar = !!(j.ok && j.schullizenz); }
     if (verfuegbar && ss.get(K_ADMIN)) await admin("admin_uebersicht");
@@ -114,13 +140,60 @@
       ${voll ? `<p class="vollhinweis" id="vollhinweis"><strong>Voll:</strong> Alle Plätze sind belegt. Neue Schülergeräte bekommen die Meldung „voll“. Geräte, die schon in einer Klasse sind, arbeiten weiter. Plätze werden frei, wenn eine Lehrkraft oder du hier Plätze freigibst.</p>` : ""}
       <p class="small muted">${frist} Ein Platz ist ein Schülergerät in einer Klasse. Lehrkraft-Geräte belegen keinen Platz (höchstens ${S.geraete_pro_zugang} je Zugang).</p>
       <div class="knoepfe"><button type="button" class="linkbtn" id="offenwechsel">${S.zugang_offen ? "Neue Zugänge sperren" : "Neue Zugänge erlauben"}</button><button type="button" class="linkbtn" id="neuladen">Neu laden</button><button type="button" class="linkbtn" id="schliessen">Schließen (Admin-Code aus diesem Tab entfernen)</button></div>${m}</section>
+      ${neueSchluessel && neueSchluessel.length ? `<section class="card" id="startzettel-druck" aria-labelledby="szt">
+        <div class="sz-print-only sz-print-top">
+          <h2>Buchungstrainer <span>— Start-Zettel fürs Lehrerzimmer</span></h2>
+          <div class="sz-print-meta"><b>${esc(S.name || "Schullizenz")}</b> · gültig ${esc(datumAT(S.gueltig_von))} bis ${esc(datumAT(S.gueltig_bis))} · ${S.plaetze} Schülerplätze</div>
+        </div>
+        <div class="sz-print-only sz-print-steps">
+          <div><b>1.</b> Freie Karte aussuchen und Namen am Papier eintragen</div>
+          <div><b>2.</b> QR-Code scannen oder Link öffnen</div>
+          <div><b>3.</b> Klasse anlegen und im Unterricht loslegen</div>
+        </div>
+        <h2 id="szt" class="no-print">Neue Lehrerschlüssel (Start-Zettel)</h2>
+        <p class="sz-hinweis no-print" role="alert"><strong>Bitte jetzt drucken oder als PDF speichern</strong> – aus Sicherheitsgründen können diese Schlüssel später nicht noch einmal angezeigt werden.</p>
+        <div class="knoepfe no-print">
+          <button type="button" class="btn primary" id="sz-drucken">Start-Zettel drucken / als PDF speichern</button>
+          <button type="button" class="linkbtn" id="sz-fertig">Fertig (Schlüssel ausblenden)</button>
+        </div>
+        <div class="sz-grid">${neueSchluessel.map(z => {
+          const lnk = lehrkraftLink(z.code);
+          const qr = window.BT_QR ? window.BT_QR.svg(lnk, { quiet: 2, label: "QR-Code für Lehrkraft " + z.nr }) : "";
+          const kurz = lnk.replace(/^https?:\/\//, "");
+          return `<article class="sz-card">
+            <div class="sz-qr">${qr}</div>
+            <div class="sz-info">
+              <div class="sz-nr">Lehrkraft ${z.nr}</div>
+              <div class="sz-code">${esc(z.code)}</div>
+              <a class="sz-link" href="${esc(lnk)}" target="_blank" rel="noopener">${esc(kurz)}</a>
+            </div>
+            <div class="sz-name">Name:</div>
+          </article>`;
+        }).join("")}</div>
+        <div class="sz-print-only sz-print-foot">
+          <b>Weitere Lehrerschlüssel?</b> Die Schul-Administration legt sie jederzeit selbst im Admin-Bereich an: <b>${esc(schuleUrlKurz())}</b> – dort sieht sie auch belegte Plätze und kann verlorene Geräte abmelden.<br>
+          <b>Datenschutz:</b> Keine Lehrernamen am Server – die Namensliste bleibt nur auf diesem Zettel im Lehrerzimmer. Bitte den Zettel nicht öffentlich aushängen. · Fragen: kontakt@profmasar.at
+        </div>
+      </section>` : ""}
       <section class="card" aria-labelledby="zt"><h2 id="zt">Lehrkraft-Zugänge</h2>
+        ${(() => {
+          const frei = Math.max(0, S.max_zugaenge - S.zugaenge);
+          if (frei <= 0) return `<p class="small muted">Alle ${S.max_zugaenge} Lehrkraft-Zugänge dieser Schullizenz sind angelegt. Verlorene Zugänge kannst du unten sperren.</p>`;
+          const opt = [1, 2, 4, 6].filter(n => n <= frei);
+          if (!opt.includes(frei) && frei <= 12 && frei < 6) opt.push(frei);
+          opt.sort((a, b) => a - b);
+          return `<form id="neu-zugaenge-form" class="sz-bar" novalidate>
+            <label for="neu-anzahl">Anzahl:<select id="neu-anzahl">${opt.map(n => `<option value="${n}">${n} ${n === 1 ? "Lehrerschlüssel" : "Lehrerschlüssel"}</option>`).join("")}</select></label>
+            <button type="submit" class="btn primary" id="neu-anlegen">Weitere Lehrerschlüssel anlegen</button>
+            <span class="small muted">(${frei} von ${S.max_zugaenge} noch frei)</span>
+          </form>`;
+        })()}
         ${Z.length ? `<div class="tabwrap"><table class="zug"><caption class="small muted">Belegte Plätze je Zugang. Keine Namen und keine Klassennamen.</caption>
           <thead><tr><th scope="col">Zugang</th><th scope="col">Code-Ende</th><th scope="col">Status</th><th scope="col" class="zahl">Klassen</th><th scope="col" class="zahl">Plätze belegt</th><th scope="col" class="zahl">Lehrkraft-Geräte</th><th scope="col">Aktionen</th></tr></thead>
           <tbody>${Z.map(zeile).join("")}</tbody>
           <tfoot><tr><th scope="row">Summe</th><td></td><td></td><td class="zahl">${sum("klassen")}</td><td class="zahl" id="summe">${sum("belegt")}</td><td class="zahl">${sum("geraete")}</td><td></td></tr></tfoot></table></div>`
           : `<p>Noch keine Lehrkraft-Zugänge. Gib den Lehrkräften den Schulschlüssel und den Link zur <a href="lehrkraft.html">Lizenzseite</a>. Jede Lehrkraft legt dort einmal ihren eigenen Zugang an.</p>`}
-        <p class="small muted">Gesperrt: Die Lehrkraft kann ihre Klassen nicht mehr verwalten, neue Geräte können ihren Klassen nicht beitreten. Schülergeräte, die schon in einer Klasse sind, arbeiten weiter. „Geräte abmelden“ hilft, wenn eine Lehrkraft ein Gerät verloren hat: Sie meldet sich danach mit ihrem persönlichen Code neu an.</p></section>
+        <p class="small muted">Gesperrt: Die Lehrkraft kann ihre Klassen nicht mehr verwalten, neue Geräte können ihren Klassen nicht beitreten. Schülergeräte, die schon in einer Klasse sind, arbeiten weiter. „Geräte abmelden“ hilft, wenn eine Lehrkraft ein Gerät verloren hat: Sie meldet sich danach mit ihrem persönlichen Code neu an. Schlüssel verloren? Sperre den alten Zugang in der Tabelle und lege oben einfach einen neuen Lehrerschlüssel an.</p></section>
       <section class="card" aria-labelledby="sjw"><h2 id="sjw">Schuljahreswechsel</h2>
         <p>Für jedes Schuljahr gibt es eine neue Lizenz mit neuem Schulschlüssel und neuem Admin-Code. Öffne diese Übersicht mit dem <strong>neuen</strong> Admin-Code und gib hier den Admin-Code des <strong>Vorjahres</strong> ein.</p>
         <ul class="small"><li>Übernommen werden: Lehrkraft-Zugänge (die persönlichen Codes gelten weiter) und Klassen mit Namen und freigegebenen Themen.</li>
@@ -135,7 +208,30 @@
     if (fokusNach) { fokus(fokusNach); fokusNach = null; }
   }
   function binden() {
-    document.getElementById("schliessen").onclick = () => { ss.del(K_ADMIN); daten = null; meldung = { art: "ok", text: "Geschlossen. Der Admin-Code ist aus diesem Tab entfernt." }; fokusNach = "anm"; zeichnen(); };
+    document.getElementById("schliessen").onclick = () => { ss.del(K_ADMIN); daten = null; neueSchluessel = null; meldung = { art: "ok", text: "Geschlossen. Der Admin-Code ist aus diesem Tab entfernt." }; fokusNach = "anm"; zeichnen(); };
+    const szDr = document.getElementById("sz-drucken");
+    if (szDr) szDr.onclick = () => { window.print(); };
+    const szFe = document.getElementById("sz-fertig");
+    if (szFe) szFe.onclick = () => { neueSchluessel = null; meldung = { art: "ok", text: "Start-Zettel ausgeblendet." }; fokusNach = "msg"; zeichnen(); };
+    const neuForm = document.getElementById("neu-zugaenge-form");
+    if (neuForm) neuForm.onsubmit = async ev => {
+      ev.preventDefault(); if (laeuft) return;
+      const anzahl = parseInt(document.getElementById("neu-anzahl").value, 10) || 1;
+      laeuft = true;
+      const btn = document.getElementById("neu-anlegen");
+      if (btn) { btn.textContent = "Lege an …"; btn.setAttribute("aria-busy", "true"); }
+      try {
+        const j = await admin("admin_zugaenge_anlegen", { anzahl });
+        if (j && Array.isArray(j.neu) && j.neu.length) {
+          neueSchluessel = j.neu;
+          meldung = { art: "ok", text: `${j.neu.length} ${j.neu.length === 1 ? "neuer Lehrerschlüssel" : "neue Lehrerschlüssel"} angelegt. Bitte jetzt drucken oder als PDF speichern.` };
+          fokusNach = "szt";
+        } else {
+          fokusNach = "msg";
+        }
+      } finally { laeuft = false; }
+      zeichnen();
+    };
     document.getElementById("neuladen").onclick = async () => { if (laeuft) return; laeuft = true; meldung = null; try { const j = await admin("admin_uebersicht"); if (j) meldung = { art: "ok", text: "Übersicht neu geladen." }; } finally { laeuft = false; } fokusNach = daten ? "neuladen" : "admincode"; zeichnen(); };
     document.getElementById("offenwechsel").onclick = async () => {
       if (laeuft) return;

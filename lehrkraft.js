@@ -128,7 +128,18 @@
     if (ok && !LIZENZ_BLEIBEN && !ZURUECK) { location.replace("beamer.html"); return; }
     zeichnen();
   }
-  async function anmelden(eingabe) {
+  function hashCodeLesen() {
+    try {
+      const h = (location.hash || "").replace(/^#/, "");
+      if (!h) return "";
+      const m = h.match(/(?:^|&)code=([^&]+)/i);
+      if (!m) return "";
+      const val = decodeURIComponent(m[1].replace(/\+/g, " ")).trim();
+      history.replaceState(null, "", location.pathname + location.search);
+      return val;
+    } catch (e) { return ""; }
+  }
+  async function anmelden(eingabe, vonLink) {
     const s = norm(eingabe);
     if (!s) { meldung = { art: "err", text: TEXTE.format }; zeichnen(eingabe); return; }
     const j = await post("/api/activate.php", { schluessel: s, geraet: geraet() });
@@ -138,7 +149,7 @@
     ls.set(K_TOK, j.token); meldung = null; schulSchluessel = null;
     const ok = await lehrer("uebersicht"); zeichnen();
     // Direkt nach der Eingabe weiter zur Lehreransicht (Beamer). Wer die Seite später öffnet (laden), bleibt hier: keine Schleife.
-    if (ok && !ZURUECK) location.assign("beamer.html");
+    if (ok && !ZURUECK) { if (vonLink) location.replace("beamer.html"); else location.assign("beamer.html"); }
   }
   function fokus(id) { const h = document.getElementById(id); if (h) { h.tabIndex = -1; h.focus(); } }
   // Schullizenz: eigenen Zugang mit dem Schulschlüssel anlegen. Der persönliche Code wird nur jetzt angezeigt.
@@ -335,5 +346,11 @@
     });
   }
   if (!T && K.lizenzServer) post("/api/schule.php", { aktion: "info" }).then(j => { if (j.ok && j.schullizenz && !schulFunktion) { schulFunktion = true; if (!daten && !ls.get(K_TOK)) zeichnen(); } });   // Feature-Erkennung: Server mit Update 7?
-  laden();
+  const _hashCode = hashCodeLesen();
+  if (_hashCode) {
+    app.innerHTML = '<section class="card" aria-busy="true"><p role="status" id="ladetext">Du wirst angemeldet …</p></section>';
+    anmelden(_hashCode, true);
+  } else {
+    laden();
+  }
 })();

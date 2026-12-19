@@ -378,7 +378,7 @@ body.vidoffen{overflow:hidden}
 .bl.bon hr{border:0;border-top:1px dashed #888;margin:10px 0}
 .bl.bon td{padding:2px 0;vertical-align:top}
 .bl.bon .tot td{font-weight:700;font-size:15px;padding-top:6px}
-.bl.bon .kl{font-size:13.5px;color:#555}
+.bl.bon .kl{font-size:13.5px;color:#555;border:0;background:transparent;padding:0;border-radius:0;box-shadow:none}
 .bl.bon .bez{padding-right:8px}
 /* Kontoauszug */
 .bl.ka{width:560px;padding:26px 30px 22px;border-top:6px solid var(--bc,#1b4f72)}
@@ -1523,6 +1523,9 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 #lehrerstart .ls-code-neu-klein{display:inline;margin:2px 0 0;padding:4px 0;border:0;background:none;font:inherit;font-size:14px;font-weight:500;color:#5d6778;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 #lehrerstart .ls-code-neu-klein:focus-visible{outline:3px solid #1f6feb;outline-offset:2px}
 #lehrerstart .ls-ka-text .ls-ka-meta{margin-top:2px;font-size:14px;color:#5d6778}
+#lehrerstart .ls-ka-aendern{font:inherit;font-size:14px;font-weight:700;color:#1F4E79;background:transparent;border:0;border-radius:8px;padding:8px;margin:-8px 0 -8px 2px;min-height:36px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#lehrerstart .ls-ka-aendern:hover{background:#eef3f8}
+#lehrerstart .ls-ka-aendern:focus-visible{outline:3px solid #2f6f73;outline-offset:1px}
 #lehrerstart .ls-ka-text .btn{margin-top:8px;min-height:44px}
 #lehrerstart .ls-ka-qr{flex:0 0 auto;width:96px;height:96px;image-rendering:pixelated;border-radius:8px}
 #lehrerstart .ls-ka-modi{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:6px}
@@ -2539,9 +2542,10 @@ function eur(x, mitZeichen = true) {
 const nbsp = s => s.replace(/(\d) (€|%)/g, "$1\u00a0$2");
 function menge(x) { return Number.isInteger(x) ? String(x) : String(x).replace(".", ","); }
 function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const kontoSort = (x, y) => String(x).localeCompare(String(y), "de");
+DATA.konten.sort((a, b) => kontoSort(a.nummer, b.nummer));
 const KONTO = {}; DATA.konten.forEach(k => KONTO[k.nummer] = k.name);
 const KONTO_POS = {}; DATA.konten.forEach((k, i) => KONTO_POS[k.nummer] = i);
-const kontoSort = (x, y) => (KONTO_POS[x] ?? 1e9) - (KONTO_POS[y] ?? 1e9) || Number(x) - Number(y);
 const AUFG = {}; DATA.aufgaben.forEach(a => AUFG[a.id] = a);
 const EINHEITEN = DATA.einheiten.slice().sort((a, b) => a.nr - b.nr);
 
@@ -2748,8 +2752,8 @@ function bonHtml(b) {
   const e = b.empfaenger || {};
   const qr = k.rksv && QR && QR[b.nummer];
   return `<div class="bl bon" style="${bStil(f, "#222", 1)}">
-  ${logoHtml(b.aussteller.name, .9)}
-  <div class="c"><div class="fn">${belegHit("aussteller", esc(b.aussteller.name))}</div><div>${esc(b.aussteller.adresse)}</div>${b.aussteller_zusatz ? `<div>${esc(b.aussteller_zusatz)}</div>` : ""}<div>${b.aussteller.uid ? belegHit("uid-aussteller", "UID: " + esc(b.aussteller.uid)) : ""}</div></div>
+  ${belegHit("aussteller", logoHtml(b.aussteller.name, .9))}
+  <div class="c"><div>${esc(b.aussteller.adresse)}</div>${b.aussteller_zusatz ? `<div>${esc(b.aussteller_zusatz)}</div>` : ""}<div>${b.aussteller.uid ? belegHit("uid-aussteller", "UID: " + esc(b.aussteller.uid)) : ""}</div></div>
   <hr><div class="c"><b>${/karte/i.test(b.typ || "") ? "KARTENBELEG" : "KASSABELEG"}</b></div>
   <table>${k.id ? `<tr><td>Kassen-ID</td><td class="num">${esc(k.id)}</td></tr>` : ""}<tr><td>Beleg-Nr.</td><td class="num">${belegHit("nummer", esc(b.nummer))}</td></tr><tr><td>Datum</td><td class="num">${belegHit("datum", esc(b.datum) + (k.zeit ? " " + esc(k.zeit) : ""))}</td></tr>${b.brutto > 400 && (b.leistungsdatum || b.datum) ? `<tr><td>Liefer-/Leistungsdatum</td><td class="num">${belegHit("leistung", esc(b.leistungsdatum || b.datum))}</td></tr>` : ""}</table>
   ${e.name ? `<div class="kl" style="margin-top:4px">Kunde: ${belegHit("empfaenger", esc(e.name))}, ${esc(e.adresse)}${b.brutto > 400 && e.uid ? `, ${belegHit("uid-empfaenger", "UID: " + esc(e.uid))}` : ""}</div>` : ""}
@@ -6535,6 +6539,13 @@ function lsFreigabeText(k) {
   const namen = frei.map(x => x.titel);
   return (frei.length === 1 ? "1 Thema" : frei.length + " Themen") + " freigegeben: " + (namen.length > 5 ? namen.slice(0, 5).join(", ") + " …" : namen.join(", "));
 }
+/* Kurzform für die Klassencode-Karte (19.12.2026): nur die Zahl, keine abgeschnittene Themenliste */
+function lsFreigabeKurz(k) {
+  if (!k) return "";
+  if (k.themen === null) return "Alle Themen freigegeben";
+  const n = QS_KACHELN.filter(x => k.themen.indexOf(x.id) >= 0).length;
+  return n === 0 ? "Noch kein Thema freigegeben" : n === 1 ? "1 Thema freigegeben" : n + " Themen freigegeben";
+}
 function lsHubLaden(neu) {
   if (!window.LS_KW) { LS_HUB.status = "offline"; return; }
   if (!neu && LS_HUB.status === "ok" && Date.now() - LS_HUB.t < 30000) return;
@@ -6692,6 +6703,17 @@ function lsCodeGrossOeffnen(ausloeser) {
   document.body.append(o);
   x.focus({ preventScroll: true });
 }
+/* „Ändern“ in der Klassencode-Karte: öffnet die Themen-Freigabe, nie das QR-Vollbild (Capture-Phase + stopPropagation) */
+function lsThemenAendern(ev) {
+  const b = ev.target && ev.target.closest ? ev.target.closest("[data-themen-aendern]") : null;
+  if (!b) return false;
+  ev.preventDefault(); ev.stopPropagation(); if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+  const k = typeof lsHubKlasse === "function" ? lsHubKlasse() : null;
+  if (k) lsFreigabeOeffnen(k);
+  return true;
+}
+document.addEventListener("click", ev => { lsThemenAendern(ev); }, true);
+document.addEventListener("keydown", ev => { if ((ev.key === "Enter" || ev.key === " ") && !document.getElementById("ls-code-gross")) lsThemenAendern(ev); }, true);
 document.addEventListener("click", ev => {
   const t = ev.target && ev.target.closest ? ev.target.closest("[data-code-gross]") : null;
   if (t && !document.getElementById("ls-code-gross")) lsCodeGrossOeffnen(t);
@@ -6716,7 +6738,7 @@ function lsLizenzBereichHtml() {
 function lsKaCodeHtml(k) {
   const code = lsKlassenCode(k);
   const n = +k.belegt || 0;
-  const meta = `<p class="ls-ka-meta" id="ls-ka-meta"><span id="ls-ka-dabei">${esc(lsGeraeteText(k))}</span> · ${esc(lsFreigabeText(k))}</p>`;
+  const meta = `<p class="ls-ka-meta" id="ls-ka-meta"><span id="ls-ka-dabei">${esc(lsGeraeteText(k))}</span> · <span id="ls-ka-frei">${esc(lsFreigabeKurz(k))}</span> <button type="button" class="ls-ka-aendern" id="ls-ka-aendern" data-themen-aendern aria-label="Freigegebene Themen ändern">Ändern</button></p>`;
   if (!code) {
     const txt = k.hinweis
       ? `<p class="ls-ka-hilfe" id="ls-ka-wert">Klassencode noch nicht auf diesem Gerät. Einen neuen gibt es unter „Lizenz und Abmelden“; Geräte in der Klasse bleiben drin.</p>`
@@ -7512,11 +7534,15 @@ function lebHueFehler(f) {
 let lebFruehAuf = false;   // „Frühere Hausübungen“ standardmäßig zugeklappt; aufgeklappt bleibt es nur, bis die Seite neu geladen wird
 async function lebHueRueck(se, info) {
   const z = document.getElementById("leb-hue-rueck"); if (!z) return;
-  const r = await LS_KW.hausuebungErgebnisse(+se.klasse.id);
+  const [r, avRes] = await Promise.all([
+    LS_KW.hausuebungErgebnisse(+se.klasse.id),
+    window.LS_KW && LS_KW.avatarAbrufen ? LS_KW.avatarAbrufen(+se.klasse.id).catch(() => null) : Promise.resolve(null)
+  ]);
   if ((S.lsEinheit !== se && S.lsKH !== se) || !document.getElementById("leb-hue-rueck")) return;
   if (!r.ok) { z.innerHTML = ""; return lebHueFehler(r.fehler); }
   const min = +r.min || 5;
-  /* Mehrere Hausübungen je Klasse (offen, abgeschlossen, zurückgezogen). Je Hausübung nur Summen der Klasse, erst ab 5 Abgaben. Älterer Server: ein Feld hausuebung + summe. */
+  const avAktiv = !!(avRes && avRes.ok && avRes.aktiv);
+  /* Mehrere Hausübungen je Klasse (offen, abgeschlossen, zurückgezogen). Je Hausübung nur Summen der Klasse, erst ab SUMMEN_MIN Abgaben. Älterer Server: ein Feld hausuebung + summe. */
   const alle = Array.isArray(r.hausuebungen) && r.hausuebungen.length
     ? r.hausuebungen
     : (r.hausuebung ? [Object.assign({ status: "offen" }, r.hausuebung, r.summe || { zu_wenige: true })] : []);
@@ -7526,8 +7552,9 @@ async function lebHueRueck(se, info) {
     const id = n => mitId ? ` id="${n}"` : "";
     if (h.zu_wenige === false) return `<p${id("leb-hue-zahl")}><b>${+h.prozent} % haben die Hausübung gemacht</b> (${+h.abgaben} von ${r.geraete || 0} ${r.geraete === 1 ? "Gerät" : "Geräten"})</p>
        <p${id("leb-hue-schnitt")}>Durchschnitt: <b>${String(h.schnitt).replace(".", ",")} von ${+h.n} Belegen</b> richtig</p>`;
-    if (h.status === "abgeschlossen") return `<p class="ls-mini-hinweis">Keine Zahlen: zu wenige Abgaben, oder die Summen sind nach 30 Tagen schon gelöscht.</p>`;
-    return `<p${id("leb-hue-zahl")} class="ls-mini-hinweis">Noch zu wenige Abgaben. Zahlen zeige ich erst, wenn genug Abgaben da sind. So bleibt niemand einzeln erkennbar.</p>`;
+    if (h.status === "abgeschlossen") return `<p class="ls-mini-hinweis">Keine Klassen-Summen: weniger als ${min} Abgaben, oder die Summen sind nach 30 Tagen schon gelöscht.</p>`;
+    if (avAktiv) return `<p${id("leb-hue-zahl")} class="ls-mini-hinweis">Die Klassen-Summen erscheinen ab ${min} Abgaben. Einzelne Avatar-Stände siehst du schon jetzt im Bereich <b>Avatar-Fortschritt</b>.</p><p class="leb-aktionen" style="margin:6px 0 4px"><button type="button" class="btn" data-hue-av-sprung="1">Avatar-Fortschritt (Hausübung) öffnen</button></p>`;
+    return `<p${id("leb-hue-zahl")} class="ls-mini-hinweis">Noch zu wenige Abgaben. Klassen-Summen zeige ich ab ${min} Abgaben, damit niemand einzeln erkennbar bleibt.</p>`;
   };
   const block = (h, istOffen, erstes) => {
     const hd = hueDekodieren(h.titel || "Hausübung");
@@ -7556,6 +7583,7 @@ async function lebHueRueck(se, info) {
   z.innerHTML = html;
   const fr = document.getElementById("leb-hue-frueher"); if (fr) fr.ontoggle = () => { lebFruehAuf = fr.open; };
   const nu = document.getElementById("leb-hue-neu"); if (nu) nu.onclick = () => lebHueRueck(se, "");
+  z.querySelectorAll("[data-hue-av-sprung]").forEach(b => { b.onclick = () => lsFortschrittOeffnen(se.klasse, "hausuebung"); });
   z.querySelectorAll("[data-hue-abschluss]").forEach(b => {
     b.onclick = async () => {
       if (!confirm("Hausübung abschließen? Danach werden keine neuen Ergebnisse mehr angenommen. Die Übersicht bleibt.")) return;
@@ -7877,10 +7905,12 @@ function renderSchularbeit() {
 
 /* ---------- Fortschritt der Geräte (Update 12): Sterne, gelöste Belege, % richtig je Nr. Keine Namen, nur für die Lehrkraft dieser Klasse ---------- */
 let lsFortTimer = 0, lsAvTimer = 0;
-function lsFortschrittOeffnen(klasse) {
-  S.lsFort = { klasse, daten: null, fehler: "", av: { geladen: false, aktiv: false, tempo: [], hausuebung: [], tab: "tempo", fehler: "", hinweis: "", laeuft: false } };
+function lsFortschrittOeffnen(klasse, startTab) {
+  const tab = startTab === "hausuebung" ? "hausuebung" : "tempo";
+  S.lsFort = { klasse, daten: null, fehler: "", av: { geladen: false, aktiv: false, tempo: [], hausuebung: [], tab, fehler: "", hinweis: "", laeuft: false } };
   S.lehrerScreen = "klassen-fort";
   renderFortschritt();
+  if (tab === "hausuebung") setTimeout(() => { const el = document.getElementById("lsf-avatar-karte"); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 120);
 }
 function lsFortBeobachten(an, se) {
   if (lsFortTimer) { clearInterval(lsFortTimer); lsFortTimer = 0; }
@@ -8004,7 +8034,7 @@ function lsFortZeichnen(se) {
     const zahl = (x, d1) => x === null || x === undefined ? "–" : (d1 ? String(x).replace(".", ",") : String(x));
     inhalt = m.zu_wenige
       ? `<p class="lsf-summe" id="lsf-summe">${d.geraete} ${d.geraete === 1 ? "Gerät" : "Geräte"} in der Klasse</p>
-         <p class="ls-mini-hinweis" id="lsf-zuwenige">Noch zu wenige Geräte mit Fortschritt. Zahlen zeige ich erst, wenn genug Geräte üben, damit niemand einzeln erkennbar ist.</p>`
+         <p class="ls-mini-hinweis" id="lsf-zuwenige">Noch zu wenige Geräte mit Fortschritt. Klassen-Summen zeige ich ab ${d.min || 5} übenden Geräten, damit niemand einzeln erkennbar bleibt.${se.av && se.av.aktiv ? " Einzelne Avatar-Stände siehst du direkt darunter im Bereich Avatar-Fortschritt." : ""}</p>`
       : `<p class="lsf-summe" id="lsf-summe">${m.uebend} von ${d.geraete} Geräten haben schon geübt (${m.prozent_uebend} %)</p>
          <div class="lsf-kacheln" id="lsf-kacheln">
            <div class="lsf-kachel"><b>${zahl(m.sterne_schnitt, true)}</b><span>Sterne im Schnitt</span></div>
@@ -9276,53 +9306,52 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       return listPos.bezeichnung || "";
     }
     if (typ === "E5_nachlass_kunde") {
-      s = p + ": nachträglicher Preisnachlass, Ware bleibt beim Kunden. Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ", auf Ziel. Kleiner als die Ursprungsrechnung über " + euro(fall.ursprungsrechnung_netto) + " netto.";
+      s = "Nachträglicher Preisnachlass an " + p + " (Ware bleibt beim Kunden): Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ", auf Ziel.";
     } else if (typ === "E5_nachlass_lieferant") {
-      s = "Nachträglicher Preisnachlass von " + p + " (Ware bleibt bei uns). Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ". Kleiner als die Ursprungsrechnung über " + euro(fall.ursprungsrechnung_netto) + " netto.";
+      s = "Nachträglicher Preisnachlass von " + p + " (Ware bleibt bei uns): Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ".";
     } else if (typ === "E1_ruecksendung_einkauf") {
-      s = "Gutschrift von " + p + ": " + warenzeile() + ". Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ". Kleiner als die Ursprungsrechnung über " + euro(fall.ursprungsrechnung_netto) + " netto.";
+      s = "Gutschrift von " + p + ": " + warenzeile() + ". Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ".";
     } else if (typ === "E2_ruecksendung_verkauf") {
-      s = "Gutschrift an " + p + ": " + warenzeile() + ". Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ". Kleiner als die Ursprungsrechnung über " + euro(fall.ursprungsrechnung_netto) + " netto.";
+      s = "Gutschrift an " + p + ": " + warenzeile() + ". Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ".";
     } else if (typ === "E5_sofortrabatt" || typ === "E5_sofortrabatt_verkauf") {
       const rp = rab && rab.prozent;
       const rb = rab && rab.betrag;
       if (listenNetto != null && rp != null) {
-        s = (typ === "E5_sofortrabatt" ? ("ER von " + p + ": ") : ("AR an " + p + ": ")) +
+        s = (typ === "E5_sofortrabatt" ? ("Eingangsrechnung von " + p + ": ") : ("Ausgangsrechnung an " + p + ": ")) +
           warenzeile() + ". Listenpreis netto " + euro(listenNetto) + ", Sofortrabatt " + rp + " % (" + euro(rb) + "). Netto nach Rabatt " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ", auf Ziel.";
       } else {
-        s = (typ === "E5_sofortrabatt" ? ("ER von " + p + ": ") : ("AR an " + p + ": ")) + "Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ", auf Ziel.";
+        s = (typ === "E5_sofortrabatt" ? ("Eingangsrechnung von " + p + ": ") : ("Ausgangsrechnung an " + p + ": ")) + "Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ", auf Ziel.";
       }
     } else if (typ === "E16_material_weiterverkauf") {
-      s = "ER von " + p + ": " + warenzeile() + ". Die Ware wird unverändert weiterverkauft. Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ".";
+      s = "Eingangsrechnung von " + p + ": " + warenzeile() + ". Die Ware wird unverändert weiterverkauft. Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ".";
     } else if (typ === "E16_material_verbrauch") {
-      s = "ER von " + p + ": " + warenzeile() + " zum eigenen Verbrauch (kein Weiterverkauf). Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ".";
+      s = "Eingangsrechnung von " + p + ": " + warenzeile() + " für den eigenen Verbrauch. Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ".";
     } else if (typ === "E11_bareinzahlung" || typ === "E11_barbehebung") {
       const h = fall.haelfte || "K";
-      const was = typ === "E11_bareinzahlung"
-        ? (h === "K" ? "Wir zahlen " + euro(fall.brutto) + " bar aus der Kassa auf das Bankkonto ein." : "Die Bareinzahlung " + euro(fall.brutto) + " geht auf dem Bankkonto ein.")
-        : (h === "K" ? "Wir heben " + euro(fall.brutto) + " bar für die Kassa ab." : "Die Barbehebung " + euro(fall.brutto) + " wird vom Bankkonto abgebucht.");
-      s = "Hälfte " + h + ": " + was + " Beleggruppe " + (h === "B" ? "B" : "K") + ".";
+      s = typ === "E11_bareinzahlung"
+        ? (h === "K" ? "Wir zahlen " + euro(fall.brutto) + " bar aus der Kassa auf das Bankkonto ein." : "Die Bareinzahlung über " + euro(fall.brutto) + " geht am Bankkonto ein.")
+        : (h === "K" ? "Wir heben " + euro(fall.brutto) + " bar für die Kassa ab." : "Die Barbehebung über " + euro(fall.brutto) + " wird vom Bankkonto abgebucht.");
     } else if (typ === "E12_kest_allein") {
       const hz = fall.habenzinsen || r2((fall.loesung.find(function (l) { return l.konto === "9600"; }) || {}).betrag / 0.25);
-      s = "Die Bank schreibt KESt 25 % auf Habenzinsen von " + euro(hz) + " ab (Beleggruppe B).";
+      s = "Die Bank bucht 25 % KESt auf Habenzinsen von " + euro(hz) + " vom Bankkonto ab.";
     } else if (typ === "E7_karteneingang_ohne_gebuehr") {
       const kn = fall.karte || ((fall.positionen && fall.positionen[0] && /Kredit/i.test(fall.positionen[0].bezeichnung)) ? "Kreditkarte" : "Debitkarte");
-      s = "Karteneingang " + kn + " " + euro(fall.brutto) + ", ohne Gebühr in diesem Satz.";
+      s = "Gutschrift aus " + kn + "nzahlung am Bankkonto: " + euro(fall.brutto) + " (ohne Gebührenabzug).";
     } else if (typ === "E7_karteneingang_mit_gebuehr") {
-      s = "Karteneingang " + euro(fall.brutto) + " abzüglich Kartengebühr (Netto " + euro(fall.netto) + " + USt " + euro(fall.ust) + "), Beleggruppe B.";
+      s = "Karteneingang am Bankkonto: " + euro(fall.brutto) + " abzüglich Kartengebühr (Netto " + euro(fall.netto) + " + USt " + euro(fall.ust) + ").";
     } else if (typ === "E7_firmenkarte_ausgleich") {
-      s = "Ausgleich der Firmenkarte " + euro(fall.brutto) + " per Bank (Beleggruppe B).";
+      s = "Ausgleich der Firmenkarte über " + euro(fall.brutto) + " per Bank.";
     } else if (typ === "E7_kartengebuehr_gesondert") {
-      s = "Monatliche Kartengebühr, gesondert abgebucht: Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ", per Bank.";
+      s = "Monatliche Kartengebühr, gesondert per Bank abgebucht: Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ".";
     } else if (typ === "E6_zahlung_lieferant") {
-      s = "Zahlung an " + p + " per Bank, " + euro(fall.brutto) + " (voller Betrag, ohne Abzug).";
+      s = "Zahlung an " + p + " per Bank: " + euro(fall.brutto) + " (ohne Abzug).";
     } else if (typ === "E6_zahlung_kunde") {
-      s = "Zahlung von " + p + " per Bank, " + euro(fall.brutto) + " (voller Betrag, ohne Abzug).";
+      s = "Zahlung von " + p + " per Bank: " + euro(fall.brutto) + " (ohne Abzug).";
     } else if (typ === "E8_lieferantenskonto" || typ === "E9_kundenskonto") {
       s = (typ === "E8_lieferantenskonto" ? ("Wir zahlen die Rechnung von " + p + " per Bank") : (p + " zahlt unsere Rechnung per Bank")) +
         " in der Skontofrist, " + (fall.skonto_prozent || "") + " % Skonto vom Brutto " + euro(fall.brutto) + ".";
     } else if (fall.ust_satz && fall.netto != null) {
-      const weg = fall.zahlungsweg === "ziel" ? ", auf Ziel" : (fall.zahlungsweg === "bar" ? ", bar" : (fall.zahlungsweg ? (", " + fall.zahlungsweg) : ""));
+      const weg = fall.zahlungsweg === "ziel" ? ", auf Ziel" : (fall.zahlungsweg === "bar" ? ", bar bezahlt" : (fall.zahlungsweg === "kreditkarte" ? ", Zahlung mit Kreditkarte" : (fall.zahlungsweg === "debitkarte" ? ", Zahlung mit Debitkarte" : (fall.zahlungsweg === "bank" ? ", Zahlung per Bank" : (fall.zahlungsweg ? (", " + fall.zahlungsweg) : "")))));
       s = (p ? (p + ": ") : "") + (warenzeile() ? warenzeile() + ". " : "") + "Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + weg + ".";
     } else {
       s = (p ? (p + ": ") : "") + euro(fall.brutto || fall.netto) + (fall.belegtyp ? " (" + fall.belegtyp + ")" : "") + ".";
@@ -9820,7 +9849,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       positionen = [{ bezeichnung: "Rücksendung " + ware, menge: posi.menge, einzelpreis: posi.einzelpreis }];
       loesung = [z("Soll", partner.konto, brutto), z("Haben", "5000", netto), z("Haben", "2500", ust)];
       beleg = erBeleg(partner, positionen, "Wird mit der offenen Rechnung über " + euro(gsR.ursprung) + " netto verrechnet");
-      g = { was: "Wir senden Ware an " + partner.name + " zurück und erhalten eine Gutschrift (kleiner als die Ursprungsrechnung über " + euro(gsR.ursprung) + " netto).",
+      g = { was: "Wir senden Ware an " + partner.name + " zurück und erhalten eine Gutschrift.",
         konten: "Soll " + partner.konto + ", Haben 5000 und 2500. Nicht 3300.",
         art: "Die Schuld beim Lieferanten sinkt (Soll). Aufwand und Vorsteuer gehen zurück (Haben).",
         steuer: "20 % von " + euro(netto) + " = " + euro(ust) + " Vorsteuerkorrektur.",
@@ -9876,7 +9905,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       loesung = [z("Soll", "4000", netto), z("Soll", "3500", ust), z("Haben", partner.konto, brutto)];
       beleg = erBeleg(wir, positionen, "Wird mit der offenen Rechnung über " + euro(gsR.ursprung) + " netto verrechnet");
       beleg.aussteller = party(wir); beleg.empfaenger = party(partner);
-      g = { was: partner.name + " sendet Ware zurück; wir erteilen eine Gutschrift (kleiner als die Ursprungsrechnung über " + euro(gsR.ursprung) + " netto).",
+      g = { was: partner.name + " sendet Ware zurück; wir erteilen eine Gutschrift.",
         konten: "Soll 4000 + 3500, Haben " + partner.konto + ". Nicht 2000.",
         art: "Der Verkaufssatz kehrt sich um.",
         steuer: "20 % von " + euro(netto) + " = " + euro(ust) + " Umsatzsteuerkorrektur.",
@@ -9999,7 +10028,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       positionen = [{ bezeichnung: "Nachträglicher Preisnachlass / Mängelrabatt", menge: 1, einzelpreis: netto }];
       loesung = [z("Soll", partner.konto, brutto), z("Haben", "5000", netto), z("Haben", "2500", ust)];
       beleg = erBeleg(partner, positionen, "Wird mit der offenen Rechnung über " + euro(gsR.ursprung) + " netto verrechnet");
-      g = { was: "Nachträglicher Rabatt vom Lieferanten " + partner.name + " (kleiner als die Ursprungsrechnung über " + euro(gsR.ursprung) + " netto).",
+      g = { was: "Nachträglicher Preisnachlass vom Lieferanten " + partner.name + ".",
         konten: "Soll " + partner.konto + ", Haben 5000 + 2500.",
         art: "Die Schuld sinkt; Aufwand und Vorsteuer werden korrigiert.",
         steuer: "Steuer wird mitkorrigiert: " + euro(ust) + " Vorsteuer.",
@@ -10017,7 +10046,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       loesung = [z("Soll", "4400", netto), z("Soll", "3500", ust), z("Haben", partner.konto, brutto)];
       beleg = erBeleg(wir, positionen, "Wird mit der offenen Rechnung über " + euro(gsR.ursprung) + " netto verrechnet");
       beleg.aussteller = party(wir); beleg.empfaenger = party(partner);
-      g = { was: "Nachlass an " + partner.name + "; die Ware bleibt beim Kunden (kleiner als die Ursprungsrechnung über " + euro(gsR.ursprung) + " netto).",
+      g = { was: "Nachträglicher Preisnachlass an " + partner.name + "; die Ware bleibt beim Kunden.",
         konten: "Soll 4400 + 3500, Haben " + partner.konto + ". Nicht 4000.",
         art: "Erlösberichtigung, keine Rücksendung.",
         steuer: "USt-Korrektur " + euro(ust) + ".",
@@ -10717,7 +10746,15 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     fall.angabe = ang.mitWir;
     fall.angabeOhneWir = ang.ohneWir;
     fall.wirSatz = ang.wirSatz;
-    if (!text) text = ang.ohneWir;
+    if (!text) {
+      if (beleg) {
+        if (typId === "E16_material_weiterverkauf") text = "Buche diesen Beleg. Die Ware wird unverändert weiterverkauft.";
+        else if (typId === "E16_material_verbrauch") text = "Buche diesen Beleg. Das Material ist für den eigenen Verbrauch bestimmt.";
+        else text = "Buche diesen Beleg.";
+      } else {
+        text = ang.ohneWir;
+      }
+    }
 
     const aufgabe = fallZuAufgabe(fall, {
       beleg: beleg, zusatzbeleg: zusatzbeleg, rechenzeile: rechenzeile,
@@ -10829,13 +10866,12 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     if (fall.geschaeftstyp_id === "E7_karteneingang_ohne_gebuehr") {
       const gg = fall.gedankengang || {};
       const txt = (gg.begruendung || "") + " " + (gg.was_passiert || "") + " " + (fall.angabeOhneWir || "");
-      if (!/ohne Gebühr in diesem Satz/i.test(txt)) errs.push("Karteneingang ohne Gebühr nicht aus der Angabe erkennbar");
+      if (!/ohne Gebühr/i.test(txt)) errs.push("Karteneingang ohne Gebühr nicht aus der Angabe erkennbar");
       if (/7792/.test(gg.begruendung || "")) errs.push("Begründung zu 7792 gehört nicht zum Karteneingang ohne Gebühr");
     }
     if ((fall.geschaeftstyp_id === "E6_zahlung_lieferant" || fall.geschaeftstyp_id === "E6_zahlung_kunde" || /skonto/.test(fall.geschaeftstyp_id || "")) && fall.angabeOhneWir && !/per Bank/.test(fall.angabeOhneWir))
       errs.push("Zahlung per Bank fehlt in der Angabe");
-    if (istGutschriftTyp(fall.geschaeftstyp_id) && fall.angabeOhneWir && !/Ursprungsrechnung/.test(fall.angabeOhneWir))
-      errs.push("Gutschrift-Angabe nennt die Ursprungsrechnung nicht");
+    /* Ursprungsrechnung wird nur numerisch geprüft (nicht mehr als unnatürlicher Zusatzsatz in der Angabe). */
     return errs;
   }
 
@@ -13521,7 +13557,13 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
   const srv = p => C.server.replace(/\/+$/, "") + "/" + p;
   let sitz = null, daten = null, timer = null, fehlerMsg = "", ansicht = "lobby", wahlFaelle = [], bekannt = null, statFall = "", lobbyStartPromise = null, lobbyStartFehler = "", fehlerNochmal = null, fehlerNochmalFuer = "";
   try { sitz = JSON.parse(sessionStorage.getItem(KEY)); } catch (x) { sitz = null; }
-  const merkenRoh = () => { try { sitz ? sessionStorage.setItem(KEY, JSON.stringify(sitz)) : sessionStorage.removeItem(KEY); } catch (x) { } };
+  /* 19.12.2026: Stunde auch nach Schließen des Tabs wiederfinden (localStorage), damit „Läuft gerade … Stunde beenden“ sichtbar bleibt. Server beendet spätestens nach 6 Stunden. */
+  if (!sitz) { try { sitz = JSON.parse(localStorage.getItem(KEY)); } catch (x) { sitz = null; } }
+  const sitzAlter = z => { const t = z && z.start ? new Date(z.start).getTime() : 0; return t ? Date.now() - t : 0; };
+  if (sitz && (!sitz.code || sitzAlter(sitz) > 6 * 3600e3)) sitz = null;
+  /* Geister-Stunde: geöffnet, aber nie Themen/Belege verteilt und älter als 2 Stunden -> beim Öffnen still beenden, damit kein Schülergerät mehr wartet. */
+  if (sitz && !sitz.begonnen && sitzAlter(sitz) > 2 * 3600e3) setTimeout(() => { try { beenden(); } catch (x) { } }, 0);
+  const merkenRoh = () => { try { if (sitz) { const j = JSON.stringify(sitz); sessionStorage.setItem(KEY, j); localStorage.setItem(KEY, j); } else { sessionStorage.removeItem(KEY); localStorage.removeItem(KEY); } } catch (x) { } };
   const merken = () => { merkenRoh(); klasseBinden(); };
   /* Live-Stunde an die gewählte Klasse binden (klassenwahl.js, Lizenzserver Update 7). Nur Schülergeräte dieser Klasse bekommen die Stunde
      beim Check-in angeboten. Gezeigt werden nur Klasse, Klassencode (8 Zeichen) und QR-Code der Klasse, nie der interne Code der Live-Stunde. */
