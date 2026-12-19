@@ -949,10 +949,130 @@ body.kpoffen{overflow:hidden;overscroll-behavior:none}
 .sd-weg path{fill:none;stroke-linecap:round}
 .sd-weg-zu{stroke:#d6dce3;stroke-width:4;stroke-dasharray:2 10}
 .sd-weg-auf{stroke:var(--sd);stroke-width:6;opacity:.85}
-.sd-etappe{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;margin:18px 0 8px}
-.sd-etappe:first-child{margin-top:6px}
-.sd-etappe-t{margin:0;padding:4px 14px;border-radius:99px;background:#1f2a37;color:#fff;font-size:.95rem;font-weight:800;letter-spacing:.02em}
-.sd-etappe-u{margin:4px 0 0 4px;padding:0 6px;background:var(--bg);font-size:.82rem;color:var(--muted)}
+.sd-etappe{position:relative;z-index:1;display:flex;align-items:baseline;gap:8px;margin:26px 0 10px;padding:0 2px}
+.sd-etappe:first-child{margin-top:10px}
+.sd-etappe-nr{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--sd);background:var(--bg);padding-right:2px;flex:none}
+.sd-etappe-t{margin:0;padding:0 8px 0 0;background:var(--bg);color:var(--ink,#1f2a37);font-size:1.05rem;font-weight:800;letter-spacing:-.01em;line-height:1.25}
+.sd-etappe::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#d8e3e1,transparent);align-self:center;min-width:16px}
+/* Boss-Challenge-Karte auf dem Lernweg */
+.boss-karte{position:relative;z-index:1;display:flex;align-items:center;gap:14px;margin:10px 0 8px;padding:12px 14px;border-radius:18px;background:#fff;border:1.5px solid #dbe5e3;box-shadow:0 4px 14px rgba(20,30,50,.06);transition:transform .15s ease,box-shadow .15s ease}
+.boss-karte.offen{border-color:#f0c674;background:linear-gradient(135deg,#fff 0%,#fffaf0 100%);box-shadow:0 6px 18px rgba(180,120,20,.1)}
+.boss-karte.besiegt{border-color:#8fd3b8;background:linear-gradient(135deg,#fff 0%,#f0faf5 100%)}
+.boss-karte.gesperrt{background:#f7f9fa;border-style:dashed;border-color:#cfd7df;box-shadow:none}
+.boss-karte-ico{position:relative;flex:none;width:64px;height:64px;display:grid;place-items:center}
+.boss-karte.gesperrt .boss-svg{filter:grayscale(.72) opacity(.72)}
+.boss-karte-badge{position:absolute;right:-4px;bottom:-4px;width:24px;height:24px;border-radius:50%;background:#fff;border:1.5px solid #eab308;display:grid;place-items:center;font-size:.78rem;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.boss-karte.gesperrt .boss-karte-badge{border-color:#cbd5e1;color:#64748b}
+.boss-karte-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.boss-karte-kicker{font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#9a5b00}
+.boss-karte.besiegt .boss-karte-kicker{color:#157347}
+.boss-karte.gesperrt .boss-karte-kicker{color:#64748b}
+.boss-karte-name{margin:0;font-size:1.05rem;font-weight:800;color:var(--ink,#1f2a37);line-height:1.2}
+.boss-karte-sub{margin:0;font-size:.83rem;color:var(--muted);line-height:1.35}
+.boss-karte-act{margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.boss-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 16px;border-radius:12px;border:0;font:inherit;font-size:.92rem;font-weight:800;cursor:pointer;background:var(--sd);color:#fff;box-shadow:0 3px 10px rgba(11,122,111,.22)}
+.boss-btn:hover{filter:brightness(1.05)}
+.boss-btn.sek{background:#e7f4ee;color:#0f5c43;box-shadow:none}
+.boss-btn.zu-btn{background:#eef2f6;color:#475569;box-shadow:none;font-weight:700;font-size:.85rem;min-height:38px;padding:6px 12px}
+/* Kompakte Monster-Leiste im Boss-Kampf */
+.boss-bar{display:flex;align-items:center;gap:12px;margin:8px 0 10px;padding:10px 12px;border-radius:16px;background:#fff;border:1.5px solid #e6dfd0;box-shadow:0 3px 10px rgba(20,30,50,.06)}
+.boss-bar-ico{flex:none;width:52px;height:52px;display:grid;place-items:center}
+.boss-bar.treffer .boss-bar-ico{animation:bosswackel .48s ease}
+.boss-bar-info{flex:1;min-width:0}
+.boss-bar-kopf{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.boss-bar-name{font-weight:800;font-size:.96rem;color:var(--ink,#1f2a37)}
+.boss-herzen{display:inline-flex;align-items:center;gap:4px}
+.boss-herz{width:20px;height:20px;display:inline-block;transition:transform .25s ease,opacity .25s ease}
+.boss-herz.voll{color:#e11d48}
+.boss-herz.leer{color:#d1d5db;opacity:.7;transform:scale(.86)}
+.boss-herz{position:relative}
+.boss-herz.neuweg{animation:herzweg .9s ease both}
+.boss-herz.neuweg svg{color:#e11d48;animation:herzfarbe .9s ease forwards}
+.herz-funke{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#f43f5e;opacity:0;animation:funke .7s ease-out .12s forwards;pointer-events:none}
+.herz-funke.f1{--fx:-14px;--fy:-12px}.herz-funke.f2{--fx:14px;--fy:-12px;background:#f59e0b}.herz-funke.f3{--fx:-12px;--fy:12px;background:#f59e0b}.herz-funke.f4{--fx:13px;--fy:11px}
+.herz-minus{position:absolute;left:50%;top:-4px;transform:translateX(-50%);font-size:.78rem;font-weight:900;color:#e11d48;white-space:nowrap;opacity:0;animation:minus 1.3s ease-out .1s forwards;pointer-events:none}
+.boss-hp i.sinkt{animation:hpsinkt .7s ease .15s both}
+body.boss-kampf #sogehts-knopf,body.boss-kampf .neu-hier,body.boss-kampf .neu-hier-blase,body.boss-kampf [class*="neuhier"],body.boss-kampf [id*="neuhier"]{display:none!important}
+body.boss-kampf .stufen-aufgabe,body.boss-kampf #serie,body.boss-kampf #meilenstein{display:none!important}
+.boss-stufe-lab{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:99px;background:#eef2f6;color:#475569;font-size:.72rem;font-weight:800;vertical-align:middle}
+.boss-start-stufen{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 0 20px}
+.boss-sieg-stufe{margin:-4px 0 10px!important;color:#157347!important}
+.boss-bar.duell{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:9px 10px}
+.duell-seite{display:flex;flex-direction:column;gap:4px;min-width:0}
+.duell-boss{align-items:flex-end;text-align:right}
+.duell-kopf{display:flex;align-items:center;gap:6px;min-width:0}
+.duell-name{font-weight:800;font-size:.86rem;line-height:1.15;color:#1f2a37;overflow:hidden;text-overflow:ellipsis}
+.duell-av{display:inline-grid;place-items:center;flex:none}
+.duell-av svg{display:block}
+.duell-du{border-radius:50%;background:#e3f4f1;color:#0b7a6f}
+.duell-mitte{display:flex;flex-direction:column;align-items:center;gap:3px}
+.duell-vs{font-weight:900;font-size:.8rem;color:#9a5b00;letter-spacing:.05em}
+.duell .boss-herz{width:17px;height:17px}.duell .boss-herz svg{width:17px;height:17px}
+.boss-bar.schaden .duell-ich .duell-av{animation:bosswackel .48s ease}
+.boss-bar.treffer .duell-boss .boss-bar-ico{animation:bosswackel .48s ease}
+.boss-fb.schaden{background:#fff1f2;border-color:#fecdd3}
+.boss-nl-duo{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:10px}
+.boss-niederlage h1{font-size:1.3rem}
+@media (max-width:440px){.duell-name{font-size:.8rem}.duell .duell-kopf .duell-av svg,.duell .boss-bar-ico svg{width:34px;height:34px}}
+.sieg-buehne{position:relative;width:130px;height:120px;margin:0 auto 10px}
+.sieg-buehne>span{position:absolute;inset:0;display:grid;place-items:center}
+.sieg-boss{animation:siegwackel .5s ease 2,siegweg .45s ease-in .95s forwards}
+.sieg-puff i{position:absolute;width:44px;height:44px;border-radius:50%;background:#e5e7eb;opacity:0;animation:puff .9s ease-out 1s forwards}
+.sieg-puff i:nth-child(1){left:20px;top:30px}.sieg-puff i:nth-child(2){left:62px;top:24px;width:52px;height:52px}.sieg-puff i:nth-child(3){left:38px;top:56px}.sieg-puff i:nth-child(4){left:70px;top:58px;width:36px;height:36px}.sieg-puff i:nth-child(5){left:44px;top:14px;width:38px;height:38px;background:#f3f4f6}
+.sieg-puff em{position:absolute;left:62px;top:58px;width:6px;height:6px;border-radius:50%;background:#f5b82e;opacity:0;animation:funke .7s ease-out 1.05s forwards}
+.sieg-puff em:nth-of-type(1){--fx:-44px;--fy:-36px}.sieg-puff em:nth-of-type(2){--fx:46px;--fy:-34px;background:#f97316}.sieg-puff em:nth-of-type(3){--fx:-40px;--fy:34px;background:#f97316}.sieg-puff em:nth-of-type(4){--fx:42px;--fy:36px}
+.puff-txt{position:absolute;top:44px;left:0;right:0;text-align:center;font-weight:900;font-size:1.15rem;color:#6b7280;opacity:0;animation:pufftxt 1s ease-out 1.05s forwards}
+.sieg-pokal{opacity:0;transform:scale(.4);animation:pokal .6s cubic-bezier(.22,1.4,.36,1) 1.65s forwards}
+.sieg-spruch{font-weight:700;color:#1f2a37!important}
+@keyframes siegwackel{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg) scale(1.05)}75%{transform:rotate(10deg) scale(1.05)}}
+@keyframes siegweg{to{transform:scale(.15);opacity:0}}
+@keyframes puff{0%{opacity:0;transform:scale(.3)}35%{opacity:.95}100%{opacity:0;transform:scale(1.6) translateY(-12px)}}
+@keyframes pufftxt{0%{opacity:0;transform:scale(.6)}30%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:translateY(-18px)}}
+@keyframes pokal{to{opacity:1;transform:scale(1)}}
+.nl-avatar{position:relative;display:inline-grid;place-items:center;padding-top:16px}
+.nl-sterne{position:absolute;top:0;left:50%;margin-left:-30px;overflow:visible}
+.nl-kreis{transform-origin:30px 10px;animation:schwindel 1.6s linear infinite}
+.nl-kipp{display:inline-grid;transform-origin:50% 90%;animation:kipp 1.2s ease forwards}
+@keyframes kipp{0%{transform:rotate(0)}30%{transform:rotate(-8deg)}55%{transform:rotate(24deg)}70%{transform:rotate(18deg) translateX(2px)}80%{transform:rotate(22deg) translateX(-2px)}100%{transform:rotate(20deg)}}
+@keyframes schwindel{0%{transform:scaleX(1) rotate(0)}100%{transform:scaleX(1) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.sieg-boss{animation:siegweg .6s ease .3s forwards}.sieg-puff i,.sieg-puff em{display:none}.puff-txt{animation:pufftxt 1s ease .3s forwards}.sieg-pokal{animation:pokal .5s ease .8s forwards}.nl-kipp{animation:none;transform:rotate(12deg)}.nl-kreis{animation:none}}
+.boss-karte.besiegt{border-width:2px}
+.boss-karte.rang-bronze{border-color:#b8692c;background:linear-gradient(135deg,#fff 0%,#fbeee2 100%)}
+.boss-karte.rang-silber{border-color:#8a96a3;background:linear-gradient(135deg,#fff 0%,#eef1f5 100%)}
+.boss-karte.rang-gold{border-color:#d4a017;background:linear-gradient(135deg,#fffdf3 0%,#fdf0c4 100%);box-shadow:0 6px 18px rgba(212,160,23,.22)}
+.boss-rang-abz{align-self:flex-start;display:inline-block;padding:2px 10px;border-radius:99px;font-size:.74rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+.boss-rang-abz[data-rang="bronze"]{background:#8a4b16;color:#fff}
+.boss-rang-abz[data-rang="silber"]{background:#4b5563;color:#fff}
+.boss-rang-abz[data-rang="gold"]{background:#a16207;color:#fff}
+.boss-haken{background:#16a34a!important;border-color:#fff!important;color:#fff;font-weight:900}
+.rang-bronze .boss-haken{background:#8a4b16!important}.rang-silber .boss-haken{background:#4b5563!important}.rang-gold .boss-haken{background:#a16207!important}
+.boss-start-rang{font-size:.9rem!important;margin:-6px 0 14px!important}
+.boss-fb{display:flex;align-items:center;gap:10px;margin:8px 0;padding:10px 12px;border-radius:14px;background:#fff7ed;border:1.5px solid #fed7aa}
+.boss-fb-ico{flex:none;animation:bosswackel .55s ease .1s}
+.boss-fb-tx{display:flex;flex-direction:column;gap:4px;font-size:.92rem;color:#1f2a37;min-width:0}
+@keyframes herzfarbe{0%,35%{color:#e11d48}100%{color:#d1d5db}}
+@keyframes funke{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--fx),var(--fy)) scale(.4)}}
+@keyframes minus{0%{opacity:0;transform:translate(-50%,4px)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-22px)}}
+@keyframes hpsinkt{from{width:var(--von)}}
+.boss-hp{height:7px;border-radius:99px;background:#eef1f4;overflow:hidden;margin:6px 0 5px}
+.boss-hp i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#e11d48,#f97316);transition:width .38s ease}
+.boss-bar.besiegt .boss-hp i{background:linear-gradient(90deg,#16a34a,#22c55e)}
+.boss-bar-spruch{margin:0;font-size:.83rem;color:var(--muted);line-height:1.3}
+.boss-bar.treffer .boss-bar-spruch{color:#0f5c43;font-weight:700}
+/* Sieges-Bildschirm */
+.boss-sieg{max-width:540px;margin:18px auto;padding:26px 20px;border-radius:24px;background:linear-gradient(180deg,#fffdf5 0%,#fff 55%);border:1.5px solid #f0d58c;box-shadow:0 12px 32px rgba(20,30,50,.09);text-align:center}
+.boss-sieg-ico{display:inline-grid;place-items:center;margin-bottom:10px;animation:bosspop .55s cubic-bezier(.22,1,.36,1)}
+.boss-sieg-kicker{display:inline-block;padding:4px 12px;border-radius:99px;background:#fef3c7;color:#92400e;font-size:.8rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.boss-sieg h1{margin:0 0 8px;font-size:1.55rem;line-height:1.2;color:var(--ink,#1f2a37)}
+.boss-sieg p{margin:0 0 16px;font-size:.98rem;color:var(--muted);line-height:1.45}
+.boss-sieg-pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.boss-sieg-pills span{padding:5px 12px;border-radius:99px;background:#eef7f4;color:#0b5e54;font-size:.85rem;font-weight:700}
+.boss-sieg-btns{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+@keyframes bosswackel{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-5px) rotate(-6deg)}45%{transform:translateX(5px) rotate(6deg)}70%{transform:translateX(-3px) rotate(-3deg)}}
+@keyframes herzweg{0%{transform:scale(1);opacity:1}25%{transform:scale(1.45);opacity:1}60%{transform:scale(.55);opacity:.5}100%{transform:scale(.86);opacity:.7}}
+@keyframes bosspop{0%{transform:scale(.72);opacity:0}100%{transform:scale(1);opacity:1}}
+@media (max-width:440px){.boss-karte{padding:11px 12px;gap:11px}.boss-karte-ico{width:56px;height:56px}.boss-karte-ico .boss-svg{width:56px;height:56px}}
+@media (prefers-reduced-motion:reduce){.boss-bar.treffer .boss-bar-ico,.boss-herz.neuweg,.boss-sieg-ico,.boss-fb-ico,.boss-hp i.sinkt{animation:none}.boss-herz.neuweg svg{animation:none;color:#d1d5db}.herz-funke{display:none}.herz-minus{animation:none;opacity:1;top:-14px}}
 #app .sd-stn.qs-kachel{position:relative;z-index:1;display:flex;align-items:center;gap:6px;border:0;background:transparent;padding:4px 0 4px calc(var(--x) * min(30vw, 260px));border-radius:0;box-shadow:none}
 #app .sd-stn .qs-kachel-wahl{display:flex;align-items:center;gap:12px;min-height:64px;flex:0 1 auto;min-width:0;border-radius:16px;padding:4px 8px 4px 0}
 #app .sd-stn h3{font-size:1rem;line-height:1.25;font-weight:800;margin:0}
@@ -1336,6 +1456,7 @@ header.top .top-zeile .vt-kopfknopf{position:static;margin-left:auto}
 <div class="vidmodal" id="vidmodal"></div>
 <script src="konfig.js?v=2026121801"></script>
 <script src="avatar-liste.js?v=2026121804"></script>
+<script src="boss-monster.js?v=2026121903"></script>
 <script src="bf.js?v=2026121703"></script>
 <script src="kopf.js?v=2026121522"></script>
 <script src="tastatur.js?v=2026121521"></script>
@@ -1825,7 +1946,7 @@ const AV = (() => {
     try { return new URLSearchParams(location.search).get("avatar_demo") === "1"; } catch (e) { return false; }
   })();
   const istKarte = (() => {
-    try { return new URLSearchParams(location.search).get("avatar_karte") === "1"; } catch (e) { return false; }
+    try { const p = new URLSearchParams(location.search); return p.get("avatar_karte") === "1" || !!p.get("klasse_demo") || !!p.get("boss_demo"); } catch (e) { return false; }
   })();
   const liste = () => (window.BT_AVATARE && Array.isArray(window.BT_AVATARE.LISTE)) ? window.BT_AVATARE.LISTE : [];
   const gueltig = id => !!(window.BT_AVATARE && window.BT_AVATARE.gueltig && window.BT_AVATARE.gueltig(id));
@@ -2946,10 +3067,16 @@ const SD = (() => {
     const v = f ? f.kette(k.id) : null;
     return { art: v ? "kette" : "offen", vor: v, sterne: x.sterne, geuebt: x.geuebt };
   }
-  /** Gruppen: bei Freigabe der Lehrkraft nur diese Themen ohne Stufen, sonst Kern, Aufbau, Vertiefung */
+  /** Gruppen: 6 inhaltliche Etappen (alle bestehenden Themen in unveränderter Reihenfolge) */
   function gruppen() {
     const f = fg();
     if (f && f.begrenzt()) return [{ id: "lehrkraft", titel: "Von deiner Lehrkraft freigegeben", kurz: "", themen: f.kacheln().filter(k => k.typ !== "auswahl") }];
+    if (window.BT_BOSS && Array.isArray(window.BT_BOSS.ETAPPEN)) {
+      return window.BT_BOSS.ETAPPEN.map(e => ({
+        id: e.id, nr: e.nr, titel: e.titel, kurz: "", etappe: e,
+        themen: e.themen.map(id => qsKachel(id)).filter(Boolean)
+      })).filter(g => g.themen.length);
+    }
     return QS_STUFEN.slice().sort((a, b) => a.reihenfolge - b.reihenfolge)
       .map(s => ({ id: s.id, titel: s.titel, kurz: KURZ[s.id] || "", themen: QS_KACHELN.filter(k => k.stufe === s.id && k.typ !== "auswahl") }))
       .filter(g => g.themen.length);
@@ -3038,14 +3165,14 @@ const SDV = (() => {
   function themenHtml(gr, akt, neu) {
     let i = 0, h = "";
     gr.forEach(g => {
-      const st = g.themen.reduce((s, k) => s + SD.mt(k).sterne, 0);
-      h += `<div class="sd-etappe" data-stufe="${esc(g.id)}"><h3 class="sd-etappe-t">${esc(g.titel)}</h3><span class="sd-etappe-u">${g.kurz ? esc(g.kurz) + " · " : ""}${st} von ${g.themen.length * 3} Sternen</span></div>`;
+      h += `<div class="sd-etappe" data-etappe="${esc(g.id)}">${g.nr ? `<span class="sd-etappe-nr">Etappe ${g.nr}</span>` : ""}<h3 class="sd-etappe-t">${esc(g.titel)}</h3></div>`;
       g.themen.forEach(k => {
         const z = SD.zustand(k), x = ((1 - Math.cos(i * Math.PI / 2.6)) / 2).toFixed(3); i++;
         const innen = `<span class="sd-dot">${SD.symbol(k.id)}${z.art !== "offen" ? `<span class="sd-dot-zu">${SD.SCHLOSS}</span>` : ""}</span>
           <span class="sd-txt">${akt && akt.id === k.id ? `<span class="sd-hier">Hier geht es weiter</span>` : ""}<h3>${esc(k.titel)}</h3>${z.art === "offen" ? SD.sterneZeile(z) : "<!--H-->"}</span>`;
         h += `<div class="${SD.klassen(z, k, akt, neu)} sd-stn" style="--x:${x}" data-thema="${esc(k.id)}">${SD.knopf(k, z, innen)}</div>`;
       });
+      if (g.etappe && typeof BOSS === "object") h += BOSS.karteHtml(g.etappe);
     });
     return `<section class="sd-karte" id="qs-themen" aria-label="Themen als Lernweg"><h2 class="sd-h2">Dein Lernweg</h2>${SD.regelHtml()}${belegWahlHtml()}<div class="sd-weg-box"><svg class="sd-weg" aria-hidden="true" focusable="false"><path class="sd-weg-zu"/><path class="sd-weg-auf"/></svg>${h}</div></section>`;
   }
@@ -3069,6 +3196,271 @@ const SDV = (() => {
   }
   return { kopfHtml, themenHtml, nachRender, breit: false };
 })();
+
+/* ---------- Boss-Monster-Challenges (Etappen-Mini-Lernzielkontrolle, 100 % lokal) ---------- */
+const BOSS = (() => {
+  const KEY = "bt_boss_besiegt_v1";
+  const istDemo = () => {
+    try { const p = new URLSearchParams(location.search); return !!p.get("boss_demo") || !!p.get("klasse_demo"); } catch (e) { return false; }
+  };
+  const RAENGE_DEMO = (() => { try { const q = new URLSearchParams(location.search); return q.get("boss_demo") === "raenge" || (q.get("boss_demo") === "1" && q.get("raenge") === "1"); } catch (e) { return false; } })();
+  let demoStand = RAENGE_DEMO ? { "etappe-1": { stufe: "leicht" }, "etappe-2": { stufe: "mittel" }, "etappe-3": { stufe: "schwer" } } : {};
+  function laden() {
+    if (istDemo()) return demoStand;
+    try { const j = JSON.parse(localStorage.getItem(KEY) || "{}"); return (j && typeof j === "object") ? j : {}; } catch (e) { return {}; }
+  }
+  function speichern(obj) {
+    if (istDemo()) { demoStand = obj; return; }
+    try { localStorage.setItem(KEY, JSON.stringify(obj)); } catch (e) { }
+  }
+  const besiegt = id => !!(laden()[id]);
+  const RANG = { leicht: 1, mittel: 2, schwer: 3 }, STUFE_TXT = { leicht: "Leicht", mittel: "Mittel", schwer: "Schwer" };
+  function speichereSieg(id, stufe) {
+    const s = laden(), alt = s[id] && s[id].stufe;
+    const best = (alt && (RANG[alt] || 0) >= (RANG[stufe] || 0)) ? alt : (stufe || alt || "");
+    s[id] = { am: Date.now(), stufe: best };
+    speichern(s);
+  }
+  const RANG_FARBE = { leicht: "bronze", mittel: "silber", schwer: "gold" }, FARB_TXT = { bronze: "Bronze", silber: "Silber", gold: "Gold" };
+  const siegKey = id => { const x = laden()[id]; return x && RANG[x.stufe] ? x.stufe : ""; };
+  const siegStufe = id => { const x = laden()[id]; return x && STUFE_TXT[x.stufe] ? STUFE_TXT[x.stufe] : ""; };
+  function loeschen() {
+    demoStand = {};
+    if (!istDemo()) { try { localStorage.removeItem(KEY); } catch (e) { } }
+  }
+  function etappeOffen(e) {
+    if (!e || !Array.isArray(e.themen)) return false;
+    return e.themen.every(id => { const k = qsKachel(id); return k && SD.zustand(k).art === "offen"; });
+  }
+  function etappeNurDemoZu(e) {
+    if (!e || !Array.isArray(e.themen)) return false;
+    return e.themen.some(id => { const k = qsKachel(id); return k && SD.zustand(k).art === "zu"; });
+  }
+  const HERZ_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+
+  function karteHtml(e) {
+    if (!window.BT_BOSS || !e) return "";
+    const offen = etappeOffen(e), done = besiegt(e.id), demoZu = !offen && etappeNurDemoZu(e);
+    const st = done ? (siegKey(e.id) || "mittel") : "", rang = RANG_FARBE[st] || "";
+    const cls = done ? ("besiegt rang-" + rang) : (offen ? "offen" : "gesperrt");
+    const svg = window.BT_BOSS.svg(e, 64, done, rang);
+    const badge = done ? '<span class="boss-karte-badge boss-haken" aria-hidden="true">✓</span>'
+      : (!offen ? '<span class="boss-karte-badge" aria-hidden="true">' + SD.SCHLOSS + '</span>' : '');
+    const kicker = done ? '<span class="boss-rang-abz" data-rang="' + rang + '">Besiegt · ' + STUFE_TXT[st] + '</span>'
+      : '<span class="boss-karte-kicker">Boss-Challenge · Etappe ' + e.nr + '</span>';
+    const sub = done
+      ? (rang === "gold" ? "Gold geschafft – alle Stufen gemeistert!" : FARB_TXT[rang] + " geschafft · " + (rang === "bronze" ? "Mittel bringt Silber" : "Schwer bringt Gold"))
+      : (offen ? e.belege + " gemischte Belege ohne Themen-Hinweis"
+        : (demoZu ? "Mit Klassencode freischalten – dann kannst du den Boss herausfordern." : "Geht auf, sobald alle Themen dieser Etappe frei sind."));
+    const act = done
+      ? '<button type="button" class="boss-btn' + (rang === "gold" ? " sek" : "") + '" data-boss-start="' + esc(e.id) + '">' + (rang === "gold" ? "Nochmal spielen" : "Aufsteigen") + '</button>'
+      : (offen ? '<button type="button" class="boss-btn" data-boss-start="' + esc(e.id) + '">Boss herausfordern</button>'
+        : (demoZu ? '<button type="button" class="boss-btn zu-btn" data-boss-zu="1">Klassencode eingeben</button>' : ''));
+    return '<div class="boss-karte ' + cls + '" data-boss-karte="' + esc(e.id) + '"' + (rang ? ' data-rang="' + rang + '"' : '') + '>'
+      + '<div class="boss-karte-ico">' + svg + badge + '</div>'
+      + '<div class="boss-karte-tx">' + kicker
+      + '<h4 class="boss-karte-name">' + esc(e.monster.name) + '</h4>'
+      + '<p class="boss-karte-sub">' + esc(sub) + '</p>'
+      + (act ? '<div class="boss-karte-act">' + act + '</div>' : '')
+      + '</div></div>';
+  }
+  function zieheBeleg(tid, art, ausschluss) {
+    const r = laufPlanArt(tid, 3, art);
+    const ids = (r && r.ids) ? r.ids : [];
+    const sauber = ids.filter(id => (!ausschluss || !ausschluss.has(id)) && !(AUFG[id] && stufenTwistPkw(AUFG[id])));
+    const wahl = sauber[0] || ids.find(id => !ausschluss || !ausschluss.has(id)) || ids[0] || "";
+    return { id: wahl, ersatz: (r && r.ersatz && r.ersatz.includes(wahl)) ? [wahl] : [] };
+  }
+
+  function zeigeStart(etappeId) {
+    const e = window.BT_BOSS && window.BT_BOSS.nachId(etappeId);
+    if (!e) return;
+    if (!etappeOffen(e)) { if (etappeNurDemoZu(e) && typeof FG === "object") FG.zuKlick(); return; }
+    if (typeof VT === "object") VT.verlassen();
+    let wahl = stufeLesen();
+    app().classList.remove("qs-start");
+    document.body.classList.remove("boss-kampf");
+    const knoepfe = () => STUFEN.map(([w, t]) => '<button type="button" class="stufen-btn' + (w === wahl ? " an" : "") + '" role="radio" aria-checked="' + (w === wahl) + '" data-boss-stufe="' + w + '">' + t + '</button>').join("");
+    app().innerHTML = '<section class="boss-sieg boss-start" id="boss-start" aria-label="Boss-Kampf vorbereiten">'
+      + '<div class="boss-sieg-ico">' + window.BT_BOSS.svg(e, 104, false) + '</div>'
+      + '<div class="boss-sieg-kicker">Boss-Challenge · Etappe ' + e.nr + '</div>'
+      + '<h1>' + esc(e.monster.name) + '</h1>'
+      + '<p>' + e.belege + ' gemischte Belege · ' + esc(e.monster.spruchStart) + '</p>'
+      + (siegKey(e.id) ? '<p class="boss-start-rang"><span class="boss-rang-abz" data-rang="' + RANG_FARBE[siegKey(e.id)] + '">Schon geschafft: ' + FARB_TXT[RANG_FARBE[siegKey(e.id)]] + ' · ' + STUFE_TXT[siegKey(e.id)] + '</span><br>' + (siegKey(e.id) === "schwer" ? "Alle Stufen gemeistert – spiel zum Spaß nochmal!" : (siegKey(e.id) === "leicht" ? "Mittel = Silber · Schwer = Gold wartet!" : "Schwer = Gold wartet!")) + '</p>' : '')
+      + '<div class="boss-start-stufen"><span class="stufen-lab">Schwierigkeit</span><span class="stufen-knoepfe" role="radiogroup" aria-label="Schwierigkeit" id="boss-stufen">' + knoepfe() + '</span></div>'
+      + '<div class="boss-sieg-btns"><button type="button" class="btn primary" id="boss-los">Kampf starten</button><button type="button" class="btn" id="boss-abbruch">Zurück zum Lernweg</button></div></section>';
+    window.scrollTo(0, 0);
+    const binde = () => document.querySelectorAll("[data-boss-stufe]").forEach(b => b.onclick = () => { wahl = b.dataset.bossStufe; document.getElementById("boss-stufen").innerHTML = knoepfe(); binde(); });
+    binde();
+    $("#boss-los").onclick = () => starteBoss(e.id, wahl);
+    $("#boss-abbruch").onclick = () => renderStart({ oben: true });
+  }
+  function starteBoss(etappeId, stufe) {
+    if (!window.BT_BOSS) return;
+    const e = window.BT_BOSS.nachId(etappeId);
+    if (!e) return;
+    if (!etappeOffen(e)) {
+      if (etappeNurDemoZu(e) && typeof FG === "object") FG.zuKlick();
+      return;
+    }
+    if (typeof VT === "object") VT.verlassen();
+    S.laufEnde = null;
+    const art = belegArtLesen();
+    const anzahl = e.belege || 4;
+    const themenPool = qsShuffle(e.themen.slice());
+    const gezogen = [];
+    for (let i = 0; i < anzahl; i++) gezogen.push(themenPool[i % themenPool.length]);
+    const plan = [], themaVon = {}, ersatz = [], benutzt = new Set();
+    gezogen.forEach(tid => {
+      const z = zieheBeleg(tid, art, benutzt);
+      if (z.id) {
+        benutzt.add(z.id);
+        plan.push(z.id);
+        themaVon[z.id] = tid;
+        if (z.ersatz.length) ersatz.push(z.id);
+      }
+    });
+    if (!plan.length) return;
+    const reihenfolge = qsShuffle(plan);
+    starte(reihenfolge, true, {
+      boss: e.id,
+      bossStufe: hueStufeOk(stufe) || stufeLesen(),
+      etappe: e,
+      n: reihenfolge.length,
+      herzenMax: reihenfolge.length,
+      herzen: reihenfolge.length,
+      spielerHerzen: 3, spielerMax: 3, letzterSchaden: false,
+      richtig: 0,
+      ohneTipp: true,
+      themaVon,
+      benutzt: [...benutzt],
+      belegart: art,
+      ersatz,
+      wort: (art === "mit" && !ersatz.length) ? "Beleg" : "Aufgabe",
+      letzterTreffer: false,
+      trefferText: e.monster.spruchStart
+    });
+  }
+
+  function herzReihe(L, anim) {
+    const max = L.herzenMax || L.n || 4, cur = Math.max(0, L.herzen);
+    let s = "";
+    for (let i = 0; i < max; i++) {
+      const voll = i < cur, weg = anim && L.letzterTreffer && i === cur;
+      s += '<span class="boss-herz ' + (voll ? "voll" : "leer") + (weg ? " neuweg" : "") + '" data-herz="' + (voll ? "1" : "0") + '">' + HERZ_SVG
+        + (weg ? '<i class="herz-funke f1"></i><i class="herz-funke f2"></i><i class="herz-funke f3"></i><i class="herz-funke f4"></i><b class="herz-minus" aria-hidden="true">-1 ♥</b>' : '') + '</span>';
+    }
+    return s;
+  }
+  function reihe(cur, max, weg) {
+    let s = "";
+    for (let i = 0; i < max; i++) {
+      const voll = i < cur, w = weg && i === cur;
+      s += '<span class="boss-herz ' + (voll ? "voll" : "leer") + (w ? " neuweg" : "") + '" data-herz="' + (voll ? "1" : "0") + '">' + HERZ_SVG
+        + (w ? '<i class="herz-funke f1"></i><i class="herz-funke f2"></i><i class="herz-funke f3"></i><i class="herz-funke f4"></i><b class="herz-minus" aria-hidden="true">-1 ♥</b>' : '') + '</span>';
+    }
+    return s;
+  }
+  function spieler() {
+    const av = (typeof AV === "object" && AV.karte) ? AV.karte() : null;
+    return av ? { name: av.name, svg: sz => '<span class="duell-av">' + AV.karteSvg(av.id, sz) + '</span>' }
+      : { name: "Du", svg: sz => '<span class="duell-av duell-du" style="width:' + sz + 'px;height:' + sz + 'px"><svg viewBox="0 0 24 24" width="' + Math.round(sz * .55) + '" height="' + Math.round(sz * .55) + '" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="currentColor"/></svg></span>' };
+  }
+  function barHtml(L) {
+    if (!L || !L.boss || !L.etappe || !window.BT_BOSS) return "";
+    const e = L.etappe, max = L.herzenMax, cur = Math.max(0, L.herzen), sp = spieler();
+    return '<div class="boss-bar duell' + (L.letzterTreffer ? " treffer" : "") + (L.letzterSchaden ? " schaden" : "") + '" id="boss-bar" data-herzen="' + cur + '" data-herzen-max="' + max + '" data-spieler="' + L.spielerHerzen + '">'
+      + '<div class="duell-seite duell-ich"><div class="duell-kopf">' + sp.svg(40) + '<span class="duell-name">' + esc(sp.name) + '</span></div><span class="boss-herzen" id="herzen-ich" aria-label="Deine Herzen: ' + L.spielerHerzen + ' von ' + L.spielerMax + '">' + reihe(L.spielerHerzen, L.spielerMax, L.letzterSchaden) + '</span></div>'
+      + '<div class="duell-mitte"><span class="duell-vs">VS</span><span class="boss-stufe-lab">' + (STUFE_TXT[L.bossStufe] || "Mittel") + '</span></div>'
+      + '<div class="duell-seite duell-boss"><div class="duell-kopf"><span class="duell-name">' + esc(e.monster.name) + '</span><span class="boss-bar-ico">' + window.BT_BOSS.svg(e, 40, cur <= 0) + '</span></div><span class="boss-herzen" id="herzen-boss" aria-label="Herzen des Monsters: ' + cur + ' von ' + max + '">' + reihe(cur, max, L.letzterTreffer) + '</span></div>'
+      + '</div>';
+  }
+  function feedbackHtml(c) {
+    const L = S.lauf, e = L && L.etappe, sp = spieler();
+    if (c.ok) {
+      const rest = L.herzen;
+      return '<div class="msg ok" id="ergebnis" data-ok="true"><span class="lobzeile">' + HAKEN + '<span><b>' + esc(c.lob || "Richtig gebucht!") + '</b></span></span></div>'
+        + '<div class="boss-fb" id="boss-fb" data-wer="boss">'
+        + '<span class="boss-fb-ico">' + window.BT_BOSS.svg(e, 40, rest <= 0) + '</span>'
+        + '<span class="boss-fb-tx"><b>' + (rest <= 0 ? 'Letztes Herz weg! ' + esc(e.monster.name) + ' besiegt!' : 'Volltreffer! ' + esc(e.monster.name) + ' verliert 1 Herz · noch ' + rest + ' ♥') + '</b>'
+        + '<span class="boss-herzen">' + reihe(rest, L.herzenMax, true) + '</span></span></div>';
+    }
+    const loesung = '<div class="loesung"><div style="font-weight:700;margin-bottom:6px">Lösung</div>' + loesungHtml(c.a, c.res && c.res.order) + '</div>'
+      + (c.a.erklaerung ? '<div class="erkl"><b>Erklärung:</b> ' + esc(c.a.erklaerung) + '</div>' : '');
+    const vorrat = ((c.res && c.res.hinweisVorrat) || []).map(tx => '<p class="hinweis-vorrat">' + esc(tx) + '</p>').join("");
+    const hinweise = konkreterHinweis(c, false).map(tx => '<p class="hinweis">' + esc(tx) + '</p>').join("");
+    const rest = L.spielerHerzen;
+    return '<div class="boss-fb schaden" id="boss-fb" data-wer="ich">'
+      + '<span class="boss-fb-ico">' + sp.svg(40) + '</span>'
+      + '<span class="boss-fb-tx"><b>' + (rest <= 0 ? 'Autsch! Dein letztes Herz ist weg.' : 'Autsch! Du verlierst 1 Herz · noch ' + rest + ' ♥') + '</b>'
+      + '<span class="boss-herzen">' + reihe(rest, L.spielerMax, true) + '</span></span></div>'
+      + '<div class="msg bad" id="ergebnis" data-ok="false"><b>Noch nicht ganz richtig.</b>' + hinweise + vorrat
+      + '<p class="mut">' + (rest > 0 ? 'Schau dir die Lösung kurz an. Danach kommt ein neuer Beleg aus dieser Etappe.' : 'Schau dir die Lösung kurz an – dann geht es gleich weiter.') + '</p></div>' + loesung;
+  }
+  function nochmalVersuchen() {
+    const c = S.cur; if (!c) return;
+    c.geprueft = false; c.res = null; c.ok = false; c.versuch = (c.versuch || 1) + 1;
+    if (S.lauf) S.lauf.letzterTreffer = false;
+    drawKeepScroll();
+  }
+
+  function neuerBeleg() {
+    const L = S.lauf; if (!L || !L.boss || !L.etappe) return;
+    if (L.spielerHerzen <= 0) { renderNiederlage(L); return; }
+    const e = L.etappe;
+    const benutzt = new Set(L.benutzt || []);
+    const tid = e.themen[Math.floor(Math.random() * e.themen.length)];
+    const z = zieheBeleg(tid, L.belegart || belegArtLesen(), benutzt);
+    if (!z.id) { nochmalVersuchen(); return; }
+    benutzt.add(z.id);
+    L.benutzt = [...benutzt];
+    L.themaVon[z.id] = tid;
+    L.letzterTreffer = false; L.letzterSchaden = false;
+    L.trefferText = "Neuer Beleg! Zeig " + e.monster.name + ", wie er gebucht wird.";
+    S.queue[S.idx] = z.id;
+    renderAufgabe();
+  }
+
+  function renderSieg(L) {
+    if (!L || !L.etappe || !window.BT_BOSS) { renderStart({ oben: true }); return; }
+    const e = L.etappe;
+    speichereSieg(e.id, L.bossStufe);
+    S.cur = null; S.lauf = null;
+    document.body.classList.remove("boss-kampf");
+    app().classList.remove("qs-start");
+    app().innerHTML = '<section class="boss-sieg" id="boss-sieg" aria-label="Boss besiegt">'
+      + '<div class="sieg-buehne" aria-hidden="true"><span class="sieg-boss">' + window.BT_BOSS.svg(e, 104, false) + '</span><span class="sieg-puff"><i></i><i></i><i></i><i></i><i></i><b class="puff-txt">Puff!</b><em></em><em></em><em></em><em></em></span><span class="sieg-pokal"><svg class="sieg-trophy" viewBox="0 0 64 64" width="96" height="96" aria-hidden="true"><path d="M20 10h24v14a12 12 0 0 1-24 0z" fill="#f6c33e" stroke="#b97d10" stroke-width="2"/><path d="M20 14h-7a7 7 0 0 0 9 10M44 14h7a7 7 0 0 1-9 10" fill="none" stroke="#b97d10" stroke-width="2.4" stroke-linecap="round"/><rect x="29" y="35" width="6" height="9" fill="#e0a82e" stroke="#b97d10" stroke-width="1.6"/><rect x="21" y="44" width="22" height="7" rx="2" fill="#8a5a12"/><path d="M32 15l2 4 4.4.6-3.2 3 .8 4.4-4-2.1-4 2.1.8-4.4-3.2-3 4.4-.6z" fill="#fff6d0"/></svg></span></div>'
+      + '<div class="boss-sieg-kicker">👑 Boss-Challenge geschafft</div>'
+      + '<h1>' + esc(e.monster.name) + ' besiegt!</h1><p class="boss-sieg-stufe"><b>Besiegt · ' + (STUFE_TXT[L.bossStufe] || "Mittel") + '</b></p>'
+      + '<p class="sieg-spruch" id="sieg-spruch">Geschafft! ' + esc((e.monster.artikel || "Der") + " " + e.monster.name) + ' löst sich in einer Rauchwolke auf.</p>'
+      + '<div class="boss-sieg-pills"><span>Etappe ' + e.nr + ': ' + esc(e.titel) + '</span><span>' + L.herzenMax + ' von ' + L.herzenMax + ' Belegen richtig</span></div>'
+      + '<div class="boss-sieg-btns">'
+      + '<button type="button" class="btn primary" id="boss-sieg-zurueck">Zurück zum Lernweg</button>'
+      + '<button type="button" class="btn" id="boss-sieg-nochmal">Nochmal spielen</button>'
+      + '</div></section>';
+    window.scrollTo(0, 0);
+    setTimeout(konfetti, 1300);
+    const z = $("#boss-sieg-zurueck"); if (z) z.onclick = () => renderStart({ oben: true });
+    const n = $("#boss-sieg-nochmal"); if (n) n.onclick = () => zeigeStart(e.id);
+  }
+
+  function renderNiederlage(L) {
+    const e = L.etappe, sp = spieler();
+    S.cur = null; S.lauf = null;
+    document.body.classList.remove("boss-kampf");
+    app().classList.remove("qs-start");
+    app().innerHTML = '<section class="boss-sieg boss-niederlage" id="boss-niederlage" aria-label="Nochmal versuchen">'
+      + '<div class="boss-nl-duo"><span class="nl-avatar"><svg class="nl-sterne" viewBox="0 0 60 20" width="60" height="20" aria-hidden="true"><g class="nl-kreis"><path d="M10 4l1.6 3.4 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6L5 7.9l3.6-.5z" fill="#f5b82e"/><path d="M30 2l1.2 2.6 2.8.4-2 1.9.5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-1.9 2.8-.4z" fill="#fbbf24"/><path d="M50 4l1.6 3.4 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6L45 7.9l3.6-.5z" fill="#f59e0b"/></g></svg><span class="nl-kipp">' + sp.svg(72) + '</span></span><span class="duell-vs">VS</span>' + window.BT_BOSS.svg(e, 84, false) + '</div>'
+      + '<div class="boss-sieg-kicker">Etappe ' + e.nr + ' · ' + (STUFE_TXT[L.bossStufe] || "Mittel") + '</div>'
+      + '<h1 id="nl-spruch">Kurz benommen – aber gleich wieder fit! Revanche?</h1>'
+      + '<div class="boss-sieg-btns"><button type="button" class="btn primary" id="boss-nl-nochmal">Revanche starten</button><button type="button" class="btn" id="boss-nl-zurueck">Zurück zum Lernweg</button></div></section>';
+    window.scrollTo(0, 0);
+    $("#boss-nl-nochmal").onclick = () => starteBoss(e.id, L.bossStufe);
+    $("#boss-nl-zurueck").onclick = () => renderStart({ oben: true });
+  }
+  return { renderNiederlage, istDemo, besiegt, speichereSieg, loeschen, etappeOffen, karteHtml, starte: zeigeStart, barHtml, feedbackHtml, nochmalVersuchen, neuerBeleg, renderSieg };
+})();
+
 /* Testumgebung (konfig.js testmodus:true): klar beschrifteter Hinweis mit Testcodes oben auf der Startseite */
 const testHinweis = () => (typeof LZ === "object" && LZ.test && window.BT_TESTSERVER) ? window.BT_TESTSERVER.bannerHtml(true) : "";
 const testHinweisBinden = () => { if (typeof LZ === "object" && LZ.test && window.BT_TESTSERVER) window.BT_TESTSERVER.bannerBinden(); };
@@ -3212,6 +3604,7 @@ function renderStart(opt) {
     testHinweisBinden();
     return;
   }
+  document.body.classList.remove("boss-kampf");
   if (VT.istOffen() && vtLiveAktiv()) VT.verlassen();  /* Live-Stunde startet: zurück zur Startseite mit der Live-Box */
   if (VT.istOffen()) { renderVideothek(); return; }
   const fuss = `<footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""}<br><a href="${esc(CONFIG.kontenplanPdf)}" id="kplink">Kontenplan Buchungstrainer (PDF)</a> · Keine Anmeldung, keine Namen, keine Werbe- oder Analyse-Tracker${CONFIG.fortschrittSpeichern && !(typeof FG === "object" && FG.stand && FG.stand.cid) ? " – Fortschritt bleibt nur auf diesem Gerät" : ""}.${MOT.hatFortschritt() || Object.keys(progress).length ? ` <button type="button" class="linkbtn" id="reset">Fortschritt löschen</button>` : ""}${typeof FB === "object" ? FB.footerHtml() : ""}</footer>`;
@@ -3231,6 +3624,8 @@ function renderStart(opt) {
   app().innerHTML = h;
   app().querySelectorAll("[data-qs]").forEach(b => { b.onclick = () => starteThema(b.dataset.qs); });
   app().querySelectorAll("[data-qs-zu]").forEach(b => { b.onclick = () => FG.zuKlick(); });
+  app().querySelectorAll("[data-boss-start]").forEach(b => { b.onclick = () => BOSS.starte(b.dataset.bossStart); });
+  app().querySelectorAll("[data-boss-zu]").forEach(b => { b.onclick = () => FG.zuKlick(); });
   app().querySelectorAll("[data-qs-kette]").forEach(b => { b.onclick = () => { const t = b.closest(".qs-kachel"); if (!t) return; t.classList.remove("hinweis"); void t.offsetWidth; t.classList.add("hinweis"); }; });
   belegWahlBinden();
   stufenBinden();
@@ -3242,7 +3637,7 @@ function renderStart(opt) {
   if (lzu) lzu.onclick = () => { S.laufEnde = null; renderStart(); };
   if (S.laufEnde && S.laufEnde.hue) { HUE.fertigAnimation(S.laufEnde); S.laufEnde = null; }   // Hausübung fertig: kurze Animation, dann nur noch die eingeklappte Zeile   // Hausübung fertig: kurzes Aufpoppen, kein großes Ergebnis
   const rs = document.getElementById("reset");
-  if (rs) rs.onclick = () => { if (confirm("Gespeicherten Fortschritt auf diesem Gerät löschen?")) { store.clear(); MOT.loeschen(); HUE.loeschen(); try { localStorage.removeItem(SKEY + ":erklaert"); } catch (e) { } progress = {}; S.laufEnde = null; renderStart(); } };
+  if (rs) rs.onclick = () => { if (confirm("Gespeicherten Fortschritt auf diesem Gerät löschen?")) { store.clear(); MOT.loeschen(); HUE.loeschen(); if (typeof BOSS === "object") BOSS.loeschen(); try { localStorage.removeItem(SKEY + ":erklaert"); } catch (e) { } progress = {}; S.laufEnde = null; renderStart(); } };
   if (typeof FB === "object") FB.bindFooter();
   MOT.bind();
   if (typeof FG === "object") FG.bind();
@@ -3514,7 +3909,7 @@ const STUFEN_KEY = "btStufe";
 const STUFEN = [["leicht", "Leicht"], ["mittel", "Mittel"], ["schwer", "Schwer"]];
 function stufeVorgabe() {   // Hausübung mit vorgegebener Schwierigkeit: gilt nur während dieser Hausübung
   const L = S && S.lauf;
-  return (L && L.hue && hueStufeOk(L.hueStufe)) || "";
+  return (L && L.boss && hueStufeOk(L.bossStufe)) || (L && L.hue && hueStufeOk(L.hueStufe)) || "";
 }
 function stufeLesen() {
   const v = stufeVorgabe();
@@ -3726,13 +4121,16 @@ function drawAufgabe() {
   const c = S.cur, a = c.a, e = EINHEITEN.find(x => x.nr === a.einheit), L = S.lauf, LK = L ? qsKachel(laufThema(L, a.id)) : null;
   const punkte = S.ergebnisse.reduce((s, r) => s + r.punkte, 0);
   /* Aufgabenblock (Thema + Arbeitsauftrag) steht oben im weißen Buchungssatz-Kasten (Vorschau 18.12.2026); bei „Schritt 1: Zuerst rechnen“ in einer eigenen Karte darüber. */
-  const auftragHtml = `<div class="bs-auftrag" id="bs-auftrag"><div class="einheit-tag"${stufenThemaZeigen(a) ? "" : " hidden"}>${L && L.hue ? "Hausübung · " : ""}${LK ? esc(LK.titel) : esc(fallThemaTitel(a))}</div>
+  const istBoss = !!(L && L.boss);
+  document.body.classList.toggle("boss-kampf", istBoss);
+  const auftragHtml = `<div class="bs-auftrag" id="bs-auftrag">${istBoss ? "" : `<div class="einheit-tag"${stufenThemaZeigen(a) ? "" : " hidden"}>${L && L.hue ? "Hausübung · " : ""}${LK ? esc(LK.titel) : esc(fallThemaTitel(a))}</div>`}
       <div class="fall">${nbsp(esc(stufenText(a))).replace(/\(([A-Z]{1,2}) (\d+)\)/g, "($1\u00a0$2)")}</div>
       ${typeof LZ === "object" && LZ.lehrkraft() ? `<details class="lklsg" id="lklsg"><summary>Lösung anzeigen (Lehrkraft)</summary><div class="loesung">${loesungHtml(a)}</div>${a.erklaerung ? `<div class="erkl"><b>Erklärung:</b> ${esc(a.erklaerung)}</div>` : ""}</details>` : ""}</div>`;
   let h = `<div class="bar" style="margin-top:4px"><button class="linkbtn" id="ende"><span aria-hidden="true">✕</span> Beenden</button>
-      ${L ? `<span class="pill" id="belegpill">${lw(L).e} ${S.idx + 1} von ${L.n}</span>${L.n === LAUF_BELEGE ? `<span class="pill laufpill" id="laufsterne" data-sterne="${L.richtig}" title="Sterne in diesem Durchlauf">${MOT.sterneKlein(L.richtig, L.n)}</span>` : `<span class="pill laufpill" id="laufsterne" data-richtig="${L.richtig}">${L.richtig} richtig</span>`}`
+      ${istBoss ? `<span class="pill" id="belegpill">Boss-Kampf · ${lw(L).e} ${S.idx + 1} von ${L.n}</span>`
+        : L ? `<span class="pill" id="belegpill">${lw(L).e} ${S.idx + 1} von ${L.n}</span>${L.n === LAUF_BELEGE ? `<span class="pill laufpill" id="laufsterne" data-sterne="${L.richtig}" title="Sterne in diesem Durchlauf">${MOT.sterneKlein(L.richtig, L.n)}</span>` : `<span class="pill laufpill" id="laufsterne" data-richtig="${L.richtig}">${L.richtig} richtig</span>`}`
         : `<span class="pill">${typeof KL === "object" && KL.pillText && KL.pillText() ? KL.pillText() : `Aufgabe ${S.idx + 1} von ${S.queue.length}`}</span><span class="pill" id="punkte" title="Punkte">${typeof KL === "object" && KL.lzkPunkteText && KL.lzkPunkteText() ? KL.lzkPunkteText() : punkteTxt(punkte) + " P."}</span>${typeof KL === "object" && KL.pillText && KL.pillText() && typeof FG === "object" && FG.klassenName && FG.klassenName() ? `<span class="pill kl-klasse-pill" id="kl-klasse">Klasse ${esc(FG.klassenName())}</span>` : ""}`}${zielPillHtml()}</div>
-    <div class="progress"><i style="width:${(S.idx / S.queue.length) * 100}%"></i></div>${typeof KL === "object" && KL.lzkBanner ? KL.lzkBanner() : ""}${typeof KL === "object" ? KL.endeHtml(c) : ""}
+    <div class="progress"><i style="width:${((istBoss ? (L.herzenMax - L.herzen) : S.idx) / S.queue.length) * 100}%"></i></div>${istBoss ? BOSS.barHtml(L) : ""}${typeof KL === "object" && KL.lzkBanner ? KL.lzkBanner() : ""}${typeof KL === "object" ? KL.endeHtml(c) : ""}
     <div class="serie ${S.serie ? "" : "leer"}" id="serie" data-serie="${S.serie}">${S.serie ? `${FLAMME}<span>${S.serie} richtig in Folge</span>` : ""}</div>
     <div class="wir wir-aussen" id="wir-aussen">${wirSchildHtml(a.wir)}</div>
     ${stufenWahlHtml("aufgabe")}
@@ -3756,8 +4154,10 @@ function drawAufgabe() {
     </div>${fehlerMeldenHtml()}`;
   h += `<div class="sticky"><div class="inner">${typeof KL === "object" && KL.sticky(c) ? KL.sticky(c) : c.rz && !c.rz.fertig
       ? `<button class="btn tippbtn" data-tipp ${c.tipps >= 3 ? "disabled" : ""} aria-label="Tipp anzeigen">${BULB}<span>${c.tipps === 0 ? "Tipp" : c.tipps < 3 ? "Tipp " + (c.tipps + 1) : "Tipps"}</span></button><button class="btn primary" id="rzpruefen" ${rzBereit() ? "" : "disabled"}>Rechnung prüfen</button>`
+      : c.geprueft && istBoss && !c.ok
+      ? `<button class="btn primary" id="boss-neu">${L.spielerHerzen > 0 ? "Nächster Beleg →" : "Weiter"}</button>`
       : c.geprueft
-      ? `<button class="btn primary" id="weiter">${S.idx + 1 < S.queue.length ? (L ? "Nächster Beleg" : "Weiter") : (L ? "Zur Übersicht" : "Zur Auswertung")}</button>`
+      ? `<button class="btn primary" id="weiter">${istBoss ? (L.herzen <= 0 ? "Sieg feiern!" : "Nächster Beleg") : (S.idx + 1 < S.queue.length ? (L ? "Nächster Beleg" : "Weiter") : (L ? "Zur Übersicht" : "Zur Auswertung"))}</button>`
       : `<button class="btn tippbtn" data-tipp ${c.tipps >= 3 ? "disabled" : ""} aria-label="Tipp anzeigen">${BULB}<span>${c.tipps === 0 ? "Tipp" : c.tipps < 3 ? "Tipp " + (c.tipps + 1) : "Tipps"}</span></button><button class="btn primary" id="pruefen" ${bereit() ? "" : "disabled"}>Prüfen</button>`}</div></div>`;
   app().innerHTML = h;
   if (c.geprueft) {
@@ -3821,7 +4221,19 @@ function bindAufgabe() {
   if (S.cur.rz) bindRechenzeile();
   app().querySelectorAll("[data-tipp]").forEach(b => b.onclick = naechsterTipp);
   app().querySelectorAll("#tipps details").forEach(d => d.addEventListener("toggle", () => { S.cur.tippZu[d.dataset.stufe] = !d.open; }));
-  const w = $("#weiter"); if (w) w.onclick = () => { S.idx++; S.idx < S.queue.length ? renderAufgabe() : (S.lauf ? laufAbschluss() : renderAuswertung()); };
+  const w = $("#weiter"); if (w) w.onclick = () => {
+    if (S.lauf && S.lauf.boss) {
+      if (S.lauf.herzen <= 0) { BOSS.renderSieg(S.lauf); return; }
+      S.lauf.letzterTreffer = false; S.lauf.letzterSchaden = false;
+      S.idx++;
+      S.idx < S.queue.length ? renderAufgabe() : BOSS.renderSieg(S.lauf);
+      return;
+    }
+    S.idx++; S.idx < S.queue.length ? renderAufgabe() : (S.lauf ? laufAbschluss() : renderAuswertung());
+  };
+  const br = $("#boss-retry"); if (br) br.onclick = () => BOSS.nochmalVersuchen();
+  const bl = $("#boss-loesung"); if (bl) bl.onclick = () => { if (S.cur) { S.cur.bossLoesungOffen = true; drawKeepScroll(); } };
+  const bn = $("#boss-neu"); if (bn) bn.onclick = () => BOSS.neuerBeleg();
   app().querySelectorAll("[data-qs-video]").forEach(b => { b.onclick = ev => { ev.preventDefault(); oeffneKachelVideo(b); }; });
   const lh = $("#lauf-hilfe-btn"); if (lh) lh.onclick = starteHilfeLektion;
   const bkp = $("#buchungkp"); if (bkp) bkp.onclick = () => { kpVonLink = bkp; oeffneKontenplan(); };
@@ -4208,7 +4620,21 @@ function pruefen() {
   const L = S.lauf, belegFertig = true;   // im Themen-Durchlauf: ein Versuch pro Beleg, danach Lösung
   c.belegFertig = belegFertig;
   if (belegFertig) S.ergebnisse.push({ id: a.id, einheit: a.einheit, ok: alles, tipp: tp > 0, tipps: tp, punkte, teil: teilerfolg, versuch: c.versuch });
-  if (L && belegFertig) {
+  if (L && L.boss) {
+    if (alles) {
+      L.richtig++;
+      L.herzen = Math.max(0, L.herzen - 1);
+      L.letzterTreffer = true; L.letzterSchaden = false;
+      const spr = (L.etappe && L.etappe.monster && L.etappe.monster.treffer) || [];
+      const hitIdx = Math.min(spr.length - 1, Math.max(0, (L.herzenMax - L.herzen) - 1));
+      L.trefferText = L.herzen <= 0 ? (spr[spr.length - 1] || "Alle Herzen weg! Besiegt!") : (spr[hitIdx] || "Volltreffer! Ein Herz weniger.");
+      if (L.herzen <= 0) BOSS.speichereSieg(L.boss, L.bossStufe);
+    } else {
+      L.letzterTreffer = false; L.letzterSchaden = true;
+      L.spielerHerzen = Math.max(0, L.spielerHerzen - 1);
+      L.trefferText = "Autsch! Du verlierst 1 Herz.";
+    }
+  } else if (L && belegFertig) {
     if (alles) L.richtig++;
     if (!alles || tp > 0) L.ohneTipp = false;
     if (S.idx + 1 >= S.queue.length) {
@@ -4305,14 +4731,13 @@ function konkreterHinweis(c, mitLoesung) {
 }
 function feedbackHtml() {
   const c = S.cur;
+  if (S.lauf && S.lauf.boss) return BOSS.feedbackHtml(c);
   if (S.lauf) return feedbackLaufHtml(c);
   const ohneLoesung = typeof KL === "object" && KL.versteckeLoesung && KL.versteckeLoesung(c);
   if (c.ok) {
     const punkt = c.wiederholt ? "Im zweiten Versuch: ½ Punkt." : c.tippsWertung ? "Mit Tipp gelöst: ½ Punkt. Beim nächsten Mal schaffst du es allein." : "1 Punkt.";
     return `<div class="msg ok" id="ergebnis" data-ok="true"><span class="lobzeile">${HAKEN}<span><b>${esc(c.lob || "Richtig gebucht!")}</b> ${esc(punkt)}</span></span></div>
-    ${c.ok && c.meilenstein ? `<div class="meilenstein" id="meilenstein">${FLAMME}<span>${esc(meilensteinText(c.meilenstein))}</span></div>` : ""}
-    <div class="loesung"><div style="font-weight:700;margin-bottom:6px">Lösung</div>${loesungHtml(c.a, c.res && c.res.order)}</div>
-    ${c.a.erklaerung ? `<div class="erkl"><b>Erklärung:</b> ${esc(c.a.erklaerung)}</div>` : ""}`;
+    ${c.ok && c.meilenstein ? `<div class="meilenstein" id="meilenstein">${FLAMME}<span>${esc(meilensteinText(c.meilenstein))}</span></div>` : ""}`;
   }
   const hinweise = konkreterHinweis(c, !ohneLoesung);
   const vorrat = (c.res && c.res.hinweisVorrat) || [];
@@ -4340,8 +4765,7 @@ function feedbackLaufHtml(c) {
   const vorrat = ((c.res && c.res.hinweisVorrat) || []).map(tx => `<p class="hinweis-vorrat">${esc(tx)}</p>`).join("");
   if (c.ok) {
     return `<div class="msg ok" id="ergebnis" data-ok="true" data-versuch="${c.versuch}"><span class="lobzeile">${HAKEN}<span><b>${esc(c.lob || "Richtig gebucht!")}</b> Dafür bekommst du einen Stern.</span></span></div>
-    ${c.meilenstein ? `<div class="meilenstein" id="meilenstein">${FLAMME}<span>${esc(meilensteinText(c.meilenstein))}</span></div>` : ""}
-    ${loesung}`;
+    ${c.meilenstein ? `<div class="meilenstein" id="meilenstein">${FLAMME}<span>${esc(meilensteinText(c.meilenstein))}</span></div>` : ""}`;
   }
   const hinweise = konkreterHinweis(c, false).map(tx => `<p class="hinweis">${esc(tx)}</p>`).join("");
   const video = v ? `<div class="card lauf-video" id="lauf-video"><b>Unsicher? Schau dir das Erklärvideo an, bevor es weitergeht.</b><p class="small muted">Es erklärt das Thema ${esc(k.titel)} von Anfang an.</p>
@@ -4738,7 +5162,12 @@ const FG = (() => {
   let status = "";          // "" | laden | ok | offline
   let msg = "", msgBad = false, offen = false, busy = false, eingabe = "", holt = false, wechselOffen = false;
   const urlCode = (() => { try { const c = norm(new URLSearchParams(location.search).get("klasse")); return istKlasse(c) ? c : ""; } catch (e) { return ""; } })();
-  if (C) {
+  const bossDemo = (() => { try { const v = new URLSearchParams(location.search).get("boss_demo"); return v === "1" || v === "raenge"; } catch (e) { return false; } })();
+  const klasseDemo = (() => { try { if (bossDemo) return 999; const n = parseInt(new URLSearchParams(location.search).get("klasse_demo"), 10); return n > 0 ? n : 0; } catch (e) { return 0; } })();   // Vorschau: ?klasse_demo=N oder ?boss_demo=1 simuliert Klasse 2fwa (nichts wird gespeichert oder gesendet)
+  if (C && klasseDemo) {
+    const r = QS_STUFEN.slice().sort((a, b) => a.reihenfolge - b.reihenfolge).reduce((x, s) => x.concat(QS_KACHELN.filter(k => k.stufe === s.id && k.typ !== "auswahl")), []);
+    st = { cid: -1, name: "2fwa", themen: bossDemo ? null : r.slice(0, klasseDemo).map(k => k.id), stand: 1, demo: true }; status = "ok";
+  } else if (C) {
     try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) { st = null; }
     if (!st || typeof st !== "object" || !Number.isInteger(st.cid) || typeof st.name !== "string" || !(st.themen === null || Array.isArray(st.themen))) st = null;
     if (st) status = "ok";
@@ -4746,14 +5175,10 @@ const FG = (() => {
   }
   // Hausübungen der Klasse an HUE weitergeben (Liste: offen und abgeschlossen). Zurückgezogene fehlen in der Liste und verschwinden. Ohne Klasse: Klassen-Hausübungen verschwinden.
   const hueMelden = () => { if (typeof HUE === "object") HUE.ausKlasse(st ? (st.hausuebungen && st.hausuebungen.length ? st.hausuebungen : (st.hausuebung || null)) : null); };
-  const speichern = () => { try { st ? localStorage.setItem(KEY, JSON.stringify(st)) : localStorage.removeItem(KEY); } catch (e) { } hueMelden(); };
-  /* Lernwahl (Entwurf 29.11.2026): Hat die Lehrkraft Lektionen freigegeben, wählen Schüler „Von deiner Lehrkraft freigegeben“ oder „Frei lernen“.
-     Gemerkt wird nur die Wahl und der Stand der Freigabe (gibt die Lehrkraft neu frei, steht die Wahl wieder auf „freigegeben“). */
-  const KEY_WAHL = "buchungstrainer:lernwahl";
+  const speichern = () => { if (klasseDemo) { hueMelden(); return; } try { st ? localStorage.setItem(KEY, JSON.stringify(st)) : localStorage.removeItem(KEY); } catch (e) { } hueMelden(); };
   const hatFreigabe = () => !!(C && st && Array.isArray(st.themen) && st.themen.length > 0);
-  const wahl = () => { if (!hatFreigabe()) return "frei"; try { const w = JSON.parse(localStorage.getItem(KEY_WAHL)); if (w && w.w === "frei" && w.stand === st.stand) return "frei"; } catch (e) { } return "lehrkraft"; };
-  const wahlSetzen = w => { try { localStorage.setItem(KEY_WAHL, JSON.stringify({ w: w === "frei" ? "frei" : "lehrkraft", stand: st ? st.stand : 0 })); } catch (e) { } };
-  const begrenzt = () => hatFreigabe() && wahl() === "lehrkraft";
+  /* Einheitlicher Lernweg (Entwurf 19.12.2026): keine Wahl mehr. Freigegebene Themen sind sofort offen, alle anderen gehen wie gewohnt über Sterne auf (siehe kette). */
+  const begrenzt = () => false;
   const blockiert = () => !!(C && C.pflicht && !st);
   /* Demo ohne Zugang: Ohne Klassencode und ohne gültige Freischaltung (kein Token) gibt es nur die Startlektion qs-00 und die ersten 4 Themen im Kern.
      Jede gültige Freischaltung schaltet wie bisher alles frei: Klassencode, Lehrkraft-Gerät, direkt eingelöster Schüler-/Einzel-Schlüssel, Demo-Schlüssel
@@ -4857,12 +5282,13 @@ const FG = (() => {
   // true: Gerät ist in einer Klasse, sitzt auf der Startseite und hat noch keine Live-Stunde (wartet auf die Lehrkraft)
   const wartet = () => { try { return !!(typeof KL === "object" && KL.aktiv && !KL.aktiv()); } catch (e) { return false; } };
   function nachfragen() {
+    if (klasseDemo) return;
     if (!C || !st || document.hidden || holt || !document.getElementById("fg")) return;
     const vorher = zustand();
     LZ.klasseAktualisieren(wartet() ? 8000 : 20000).then(ok => { if (ok === null || !st) return; status = ok ? "ok" : "offline"; neuZeichnen(vorher); });
   }
   function start() {
-    if (!C) return;
+    if (!C || klasseDemo) return;
     window.addEventListener("bt-lizenz", ev => vomLizenzModul(ev.detail));
     (async () => {
       try { await (window.BT_LZ && window.BT_LZ.bereit); } catch (e) { }
@@ -4925,16 +5351,7 @@ const FG = (() => {
     setTimeout(() => { document.addEventListener("pointerdown", aussen, true); document.addEventListener("keydown", aussen, true); }, 300);
     setTimeout(weg, 6000);
   }
-  /** Wahl „Von deiner Lehrkraft freigegeben“ / „Frei lernen“ (nur wenn die Lehrkraft etwas freigegeben hat) */
-  function wahlHtml() {
-    if (!hatFreigabe()) return "";
-    const w = wahl();
-    const n = st.themen.filter(id => qsKachel(id)).length;
-    const knopf = (wert, titel, unter) => `<button type="button" class="lw-knopf" data-lernwahl="${wert}" aria-pressed="${w === wert ? "true" : "false"}"><b>${titel}</b><small>${unter}</small></button>`;
-    return `<div class="lw" id="lernwahl" role="group" aria-label="Was möchtest du lernen?">
-      ${knopf("lehrkraft", "Von deiner Lehrkraft freigegeben", n === 1 ? "1 Thema" : n + " Themen")}
-      ${knopf("frei", "Frei lernen", "Mit Sternen weiter")}</div>`;
-  }
+  function wahlHtml() { return ""; }
   /** Klick auf ein gesperrtes Thema: direkt zur Code-Eingabe */
   function zuKlick() {
     offen = true; msg = "Dieses Thema ist gesperrt. Gib den Klassencode deiner Lehrkraft ein."; msgBad = false;
@@ -4943,14 +5360,6 @@ const FG = (() => {
   }
   function bind() {
     if (hinweisVerlassen && document.getElementById("fg-unten")) { hinweisVerlassen = false; zeigeVerlassenHinweis(); }
-    document.querySelectorAll("[data-lernwahl]").forEach(b => {
-      b.onclick = () => {
-        wahlSetzen(b.dataset.lernwahl);
-        S.laufEnde = null;
-        renderStart();
-        const n = document.querySelector(`[data-lernwahl="${b.dataset.lernwahl}"]`); if (n) { try { n.focus({ preventScroll: true }); } catch (e) { n.focus(); } }
-      };
-    });
     const wech = document.getElementById("fgwechsel");
     if (wech) wech.onclick = () => { wechselOffen = true; renderStart(); const el = document.getElementById("fg-wechsel"); if (el) el.scrollIntoView({ block: "end" }); };
     const neu = document.getElementById("fgneu");
@@ -5770,7 +6179,7 @@ init();
 try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplashWeg(); }); } catch (e) { if (window.btSplashWeg) window.btSplashWeg(); }
 
 </script>
-<script src="tour.js?v=2026121804"></script>
+<script src="tour.js?v=2026121901"></script>
 <style id="bt-andock-stil">
 /* Tour-Karte als Sprechblase: Zeiger-Dreieck bzw. Verbindungspfeil (Vorschau 17.12.2026) */
 .bt-andock-zeiger{position:fixed;inset:0;z-index:9300;pointer-events:none}

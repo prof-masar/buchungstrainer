@@ -2250,6 +2250,8 @@ body.bvt-offen #bt-neu-hier,body.bvt-offen #bt-neu-blase,body:has(#bvt) #bt-neu-
 <div class="vidmodal" id="vidmodal"></div>
 <script src="konfig.js?v=2026121801"></script>
 <script src="avatar-liste.js?v=2026121804"></script>
+<script src="boss-monster.js?v=2026121903"></script>
+<script src="klassen-boss.js?v=2026121903"></script>
 <script src="bf.js?v=2026121521"></script>
 <script src="kopf.js?v=2026121522"></script>
 <script src="tastatur.js?v=2026121521"></script>
@@ -5886,6 +5888,7 @@ function renderThemenwahl() {
         </div>
         ${maxTxt}
       </div>
+      ${S.lehrerModus === "tempo" && window.BT_KLASSENBOSS ? BT_KLASSENBOSS.setupHtml() : ""}
       <p class="ls-los-hinweis" id="ls-los-hinweis"${S.lsLosHinweis ? "" : " hidden"}>${S.lsLosHinweis ? esc(S.lsLosHinweis) : ""}</p>
       <button type="button" id="ls-los"${(solo || (sitz && sitz.code)) ? "" : " disabled"}>Starten</button>
     </aside>`;
@@ -5923,6 +5926,7 @@ function renderThemenwahl() {
   const plus = document.getElementById("ls-zahl-plus");
   if (minus) minus.onclick = () => lsSetzeZahl(lsGewuenschteZahl() - 1);
   if (plus) plus.onclick = () => lsSetzeZahl(lsGewuenschteZahl() + 1);
+  if (S.lehrerModus === "tempo" && window.BT_KLASSENBOSS) BT_KLASSENBOSS.setupBinden(app());
   const losB = document.getElementById("ls-los");
   if (losB) losB.onclick = () => lsStarteMitThemen();
   const nbB = document.getElementById("ls-klasse-nochmal");
@@ -14172,6 +14176,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
         try { lsMerkeLetzteStunde({ ids: gespielt, modus: (sitz && (sitz.lzk ? "lzk" : sitz.modus)) || "live", titel: sitz && sitz.titel }); } catch (x) {}
         S.stundeOffen = false;
         // Alten Code und Schlüssel verwerfen: die nächste Stunde (auch im selben Modus) wird neu angelegt, die Leiste „x von y fertig“ bleibt weg
+        if (window.BT_KLASSENBOSS) BT_KLASSENBOSS.liveBeenden();
         stopp(); sitz = null; daten = null; bekannt = null; fehlerSetzen(""); ansicht = "lobby";
         merken(); ov().hidden = true; setzeLeisteSichtbar(false);
         if (typeof renderGratulation === "function") renderGratulation();
@@ -14264,6 +14269,21 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
   window.addEventListener("resize", () => { clearTimeout(kachelResize); kachelResize = setTimeout(() => { if (!ov().hidden) passeKachelnAn(); }, 120); });
   function renderTempo(o, n) {
     const faelle = (daten && (daten.reihe || daten.faelle)) || plan();
+    if (window.BT_KLASSENBOSS && BT_KLASSENBOSS.liveIstAktiv()) {
+      const kId = (sitz && sitz.klasse && sitz.klasse.id) || 0;
+      const kName = (sitz && sitz.klasse && sitz.klasse.name) || "";
+      BT_KLASSENBOSS.liveDatenVerarbeiten({ daten, dabei: n, klasseId: kId }, o, () => render());
+      if (BT_KLASSENBOSS.liveZeigtBoss()) {
+        BT_KLASSENBOSS.liveRender(o, {
+          dabei: n,
+          klasseId: kId,
+          klasseName: kName,
+          onUebersicht: () => render(),
+          onBeenden: () => aktion("ende")
+        });
+        return;
+      }
+    }
     o.innerHTML = kopf("Im eigenen Tempo", daten ? `${n} dabei` : "verbinde …", { titelZusatz: sitz.titel, keinKopfCode: true, ohneNav: true, endeText: "Einheit beenden", standText: "Einheit beendet" }) + `
       <div class="lk-tempo lk-tempo-neu" id="lktempo">
         <div class="lk-spalte">${klassenKarte()}
@@ -14273,6 +14293,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
         <div class="lk-spalte">
           <div class="lk-karte" id="lkbelege"><div class="lk-belege-kopf"><h3>Beleg am Beamer</h3><p class="lk-klein">Tippe auf einen Beleg, um ihn groß zu zeigen.</p></div>
             ${faelle.length ? `<div class="lk-kacheln">${faelle.map(kachelHtml).join("")}</div>` : `<span class="lk-klein">Keine Belege.</span>`}</div>
+          ${window.BT_KLASSENBOSS && BT_KLASSENBOSS.liveIstAktiv() ? `<div style="margin-bottom:10px;text-align:right"><button type="button" class="lk-b prim" id="lk-zur-boss-ansicht">Klassen-Boss am Beamer zeigen</button></div>` : ""}
           <div class="lk-karte" id="lkfortschritt"><h3 class="lk-zahlen-kopf">Stand der Klasse</h3>${summenHtml(faelle)}</div>
         </div>
       </div>`;
@@ -14282,6 +14303,8 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
       b.onclick = los;
       b.onkeydown = ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); los(); } };
     });
+    const bossBtn = o.querySelector("#lk-zur-boss-ansicht");
+    if (bossBtn && window.BT_KLASSENBOSS) bossBtn.onclick = () => { BT_KLASSENBOSS.liveAnsichtSetzen("boss"); render(); };
     passeKachelnAn(o);
   }
   async function starten(opts) {
@@ -14305,6 +14328,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
       sitz.qr = "";
       merken(); daten = null; bekannt = null;
       ansicht = istLzk ? "lzk" : (sitz.modus === "tempo" ? "tempo" : "lobby");
+      if (sitz.modus === "tempo" && window.BT_KLASSENBOSS) BT_KLASSENBOSS.liveStarten(0, (sitz.klasse && sitz.klasse.id) || (typeof S === "object" && S.lsKlasse && S.lsKlasse.id) || 0);
       ov().hidden = false; render(); poll();
       return true;
     } catch (x) { fehlerSetzen(stundeFehlerText(x), () => starten(opts)); ov().hidden = false; render(); return false; }
@@ -15445,6 +15469,7 @@ const BVT = (() => {
   function esc_(e) { if (e.key === "Escape" && !document.querySelector("#vidmodal.open")) schliessen(); }
   function schliessen() { const o = document.getElementById("bvt"); if (o) o.remove(); document.body.classList.remove("bvt-offen"); document.removeEventListener("keydown", esc_); }
   function einbauen() {
+    if (new URLSearchParams(location.search || "").get("klassenboss_demo") === "1") return;
     const ls = document.querySelector("#lehrerstart:not(.ls-themen-schirm):not(.ls-fg-schirm)"); if (!ls || ls.querySelector("#bvt-leiste")) return;
     const html = leisteHtml(); if (!html) return;
     const fuss = ls.querySelector(":scope > footer.foot");
