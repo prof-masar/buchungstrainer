@@ -5174,7 +5174,8 @@ function qsVideo(k) {
 function qsVideosAnwenden(liste) {
   if (!Array.isArray(liste)) return;
   const byId = {};
-  liste.forEach(x => { if (x && x.id) byId[x.id] = x.video; });
+  const vp = s => (typeof s === "string" && s.indexOf("videos/") === 0) ? "/buchungstrainer/" + s : s;   // Vorschau: Videos aus dem Live-Ordner
+  liste.forEach(x => { if (x && x.id) { const v = x.video; if (v && typeof v === "object") { v.src = vp(v.src); v.vorschaubild = vp(v.vorschaubild); } byId[x.id] = v; } });
   QS_KACHELN.forEach(k => {
     if (Object.prototype.hasOwnProperty.call(byId, k.id)) k.video = byId[k.id];
   });
@@ -5903,7 +5904,10 @@ function renderThemenwahl() {
         <span class="bm-titel">${esc(lsModusTitel())} · Themen wählen</span>
         <button type="button" class="linkbtn" id="ls-zur-uebersicht">Zur Startseite</button>
       </div>`);
-  const hinweis = "Wähle das oder die Themen und wie viele Geschäftsfälle du üben möchtest.";
+  const kbWahl = (S.lehrerModus === "tempo" || S.lehrerModus === "lzk") && window.BT_KLASSENBOSS && BT_KLASSENBOSS.setupFuer;
+  const kbAn = !!(kbWahl && BT_KLASSENBOSS.setupFuer(S.lehrerModus).aktiv);
+  const hinweis = kbAn ? "Wähle einen Boss. Die Themen stecken schon im Boss – beim „Eigenen Boss“ wählst du sie selbst." : "Wähle das oder die Themen und wie viele Geschäftsfälle du üben möchtest.";
+  const kbWahlHtml = kbWahl ? `<div class="ls-kb-wahl" role="radiogroup" aria-label="Art der Stunde"><button type="button" role="radio" class="ls-kb-opt${kbAn ? "" : " an"}" aria-checked="${!kbAn}" data-kb-wahl="klassisch">Klassisch</button><button type="button" role="radio" class="ls-kb-opt${kbAn ? " an" : ""}" aria-checked="${kbAn}" data-kb-wahl="boss">Klassen-Boss am Beamer</button></div>` : "";
   const maxTxt = max > 0
     ? `<p class="ls-zahl-max" id="ls-zahl-max">Du kannst 1 bis ${LS_ZAHL_MAX} Fälle wählen. Wenn du mehr wählst, als in den Themen stehen, werden ähnliche Fälle dazu gemischt.</p>`
     : `<p class="ls-zahl-max" id="ls-zahl-max">Zuerst ein Thema wählen. Wenn du mehr Fälle willst, als im Thema stehen, werden ähnliche Fälle dazu gemischt.</p>`;
@@ -5922,11 +5926,12 @@ function renderThemenwahl() {
       <p class="ls-los-hinweis" id="ls-los-hinweis"${S.lsLosHinweis ? "" : " hidden"}>${S.lsLosHinweis ? esc(S.lsLosHinweis) : ""}</p>
       <button type="button" id="ls-los"${(solo || (sitz && sitz.code)) ? "" : " disabled"}>Starten</button>
     </aside>`;
-  app().innerHTML = `<div id="lehrerstart" class="ls-themen-schirm${solo ? " ls-solo-wahl" : ""}">
+  app().innerHTML = `<div id="lehrerstart" class="ls-themen-schirm${solo ? " ls-solo-wahl" : ""}${kbAn ? " kb-boss-an" : (kbWahl ? " kb-klassisch" : "")}">
     <div id="startkarte">
     <div class="ls-kopf">
       <h1>${esc(lsModusTitel())}</h1>
       <p class="ls-lead">${hinweis}</p>
+      ${kbWahlHtml}${kbWahl ? '<p class="ls-kb-erkl">' + (S.lehrerModus === "lzk" ? (kbAn ? "Die ganze Klasse zieht dem Monster vorne gemeinsam die Herzen ab." : "Fixe Anzahl Belege – jede und jeder sieht den eigenen Stand (z. B. 3/9).") : (kbAn ? "Alle üben im eigenen Tempo – und treffen dabei gemeinsam das Monster am Beamer." : "Alle arbeiten in ihrem eigenen Tempo.")) + '</p>' : ""}
     </div>
     <div class="ls-themen-layout">
       <div class="ls-themen-stufen" id="ls-themen">${stufenHtml}</div>
@@ -5957,6 +5962,13 @@ function renderThemenwahl() {
   if (minus) minus.onclick = () => lsSetzeZahl(lsGewuenschteZahl() - 1);
   if (plus) plus.onclick = () => lsSetzeZahl(lsGewuenschteZahl() + 1);
   if ((S.lehrerModus === "tempo" || S.lehrerModus === "lzk") && window.BT_KLASSENBOSS) BT_KLASSENBOSS.setupBinden(app(), { modus: S.lehrerModus });
+  app().querySelectorAll("[data-kb-wahl]").forEach(b => {
+    b.onclick = () => {
+      const st = BT_KLASSENBOSS.setupFuer(S.lehrerModus); const neu = b.dataset.kbWahl === "boss";
+      if (st.aktiv === neu) return;
+      st.aktiv = neu; S.lsLosHinweis = ""; renderThemenwahl();
+    };
+  });
   const losB = document.getElementById("ls-los");
   if (losB) losB.onclick = () => lsStarteMitThemen();
   const nbB = document.getElementById("ls-klasse-nochmal");
@@ -7761,6 +7773,14 @@ function khFreigegeben(k) {
   if (!k || k.themen === null || k.themen === undefined) return alle.map(t => t.id);
   return alle.filter(t => k.themen.indexOf(t.id) >= 0).map(t => t.id);
 }
+/* Bugfix 19.12.2026: Der Umschalter „Normale Hausübung / Solo-Boss“ war in der normalen Ansicht nicht verbunden – jetzt ein Klick-Handler für beide Ansichten. */
+document.addEventListener("click", ev => {
+  const b = ev.target && ev.target.closest && ev.target.closest("[data-kh-typ]");
+  if (!b || !S.lsKH) return;
+  ev.preventDefault();
+  if (S.lsKH.hueTyp === b.dataset.khTyp) return;
+  S.lsKH.hueTyp = b.dataset.khTyp; renderKlasseHue();
+});
 function renderKlasseHue() {
   const se = S.lsKH; if (!se) { S.lehrerScreen = "hub"; return renderLehrerHub(); }
   lsSetHubClass(true);
@@ -7790,7 +7810,7 @@ function renderKlasseHue() {
   const tabLeiste = `<div class="kh-boss-tabs" role="tablist" aria-label="Art der Hausübung">
     <button type="button" class="kh-boss-tab${!istBossHue ? " an" : ""}" role="tab" aria-selected="${!istBossHue}" data-kh-typ="normal">Normale Hausübung</button>
     <button type="button" class="kh-boss-tab${istBossHue ? " an" : ""}" role="tab" aria-selected="${istBossHue}" data-kh-typ="boss">Solo-Boss als Hausübung</button>
-  </div>`;
+  </div><p class="ls-kb-erkl">${istBossHue ? "Gemischte Belege ohne Hilfen – zum Festigen." : "Zum Einstieg – mit Tipps und Erklärvideo."}</p>`;
   if (istBossHue && window.BT_KLASSENBOSS && BT_KLASSENBOSS.pickerHtml) {
     const bCfg = se.boss;
     const bObj = window.BT_BOSS ? window.BT_BOSS.nachId(bCfg.bossId) : null;
@@ -7826,8 +7846,6 @@ function renderKlasseHue() {
     </div>`;
     const $i = id => document.getElementById(id);
     if ($i("ls-kh-zurueck")) $i("ls-kh-zurueck").onclick = () => { S.lsKH = null; S.lehrerScreen = "hub"; renderLehrerHub(); };
-  app().querySelectorAll("[data-kh-typ]").forEach(b => { b.onclick = () => { se.hueTyp = b.dataset.khTyp; renderKlasseHue(); }; });
-    app().querySelectorAll("[data-kh-typ]").forEach(b => { b.onclick = () => { se.hueTyp = b.dataset.khTyp; renderKlasseHue(); }; });
     BT_KLASSENBOSS.pickerBinden($i("kh-boss-picker"), bCfg, { art: "solo", onChange: () => { bCfg.link = ""; renderKlasseHue(); } });
     $i("kh-boss-erstellen").onclick = () => {
       const m = $i("kh-boss-msg");
@@ -14466,6 +14484,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     fehlerSetzen("");
     try {
       const body = { aktion: "neu" };
+      if (window.BT_KLASSENBOSS && BT_KLASSENBOSS.setupFuer && (S.lehrerModus === "tempo" || S.lehrerModus === "lzk") && BT_KLASSENBOSS.setupFuer(S.lehrerModus).aktiv) body.boss = 1;   // Klassen-Boss: Schülergeräte zeigen „Treffer“ (Server muss boss noch speichern/ausliefern)
       if (opts.modus === "tempo" || istLzk) { body.modus = istLzk ? "lzk" : "tempo"; body.faelle = liste; body.versuche = 1; const bs = bossStufeFuer(body.modus, opts); if (bs) body.stufe = bs; }   // versuche + fixe Stufe (ältere Server ignorieren unbekannte Felder)
       let { r, j } = await post(body, false);
       if (istLzk && (!r.ok || !j.ok) && (j.grund === "modus_ungueltig" || r.status === 400)) {
@@ -14540,6 +14559,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     }
     try {
       const body = { aktion: "neu" };
+      if (window.BT_KLASSENBOSS && BT_KLASSENBOSS.setupFuer && (S.lehrerModus === "tempo" || S.lehrerModus === "lzk") && BT_KLASSENBOSS.setupFuer(S.lehrerModus).aktiv) body.boss = 1;   // Klassen-Boss: Schülergeräte zeigen „Treffer“ (Server muss boss noch speichern/ausliefern)
       if (modus === "tempo" || modus === "lzk") { body.modus = modus; body.versuche = 1; const bs = bossStufeFuer(modus, opts); if (bs) body.stufe = bs; }   // 1 Versuch je Beleg + fixe Stufe (ältere Server ignorieren unbekannte Felder)
       const { r, j } = await post(body, false);
       if (!r.ok || !j.ok) {
@@ -14571,7 +14591,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     sitz.plan = liste; wahlFaelle = liste.slice(); sitz.begonnen = true; merken();
     try {
       const reiheBody = { aktion: "reihe", code: sitz.code, faelle: liste };
-      if (sitz.modus === "tempo" || sitz.modus === "lzk") reiheBody.stufe = bossStufeFuer(sitz.modus);
+      if (sitz.modus === "tempo" || sitz.modus === "lzk") { reiheBody.stufe = bossStufeFuer(sitz.modus); reiheBody.boss = (window.BT_KLASSENBOSS && BT_KLASSENBOSS.setupFuer && BT_KLASSENBOSS.setupFuer(sitz.modus).aktiv) ? 1 : 0; }
       const { r, j } = await post(reiheBody, true);
       if (r && r.ok && j && j.ok) return true;
       if (r && nichtMehrDa(r.status)) { stopp(); sitz = null; daten = null; bekannt = null; merken(); setzeLeisteSichtbar(false); lobbyStartFehler = MSG_NICHT_OFFEN; }   // alter Code ist tot: weg damit, „Nochmal versuchen“ öffnet eine neue Stunde
@@ -14920,6 +14940,28 @@ html.bf-ruhig .bt-neu-hier.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(76,
 #bt-neu-blase.unten .bt-blase-pfeil{top:-8px;transform:rotate(225deg)}
 #bt-neu-blase.oben .bt-blase-pfeil{bottom:-8px;transform:rotate(45deg)}
 @media (max-width:767px){#bt-neu-blase{display:none!important}}
+
+/* LZK / Im eigenen Tempo aufgeräumt (Vorschau 19.12.2026): Klassisch oder Klassen-Boss, nie zwei Themenlisten */
+.ls-kb-wahl{display:inline-flex;gap:4px;margin:4px 0 6px;padding:4px;border-radius:14px;background:#eef3f6;border:1px solid #d6e1e8;max-width:100%;box-sizing:border-box}
+.ls-kb-opt{border:0;background:transparent;padding:9px 16px;border-radius:10px;font:inherit;font-weight:700;font-size:15px;color:#33505a;cursor:pointer;white-space:nowrap}
+.ls-kb-opt.an{background:#2f6f73;color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+#lehrerstart.kb-boss-an .ls-themen-stufen,#lehrerstart.kb-boss-an .ls-zahl{display:none!important}
+#lehrerstart.kb-klassisch .kb-setup-box{display:none!important}
+#lehrerstart .kb-setup-box .kb-toggle{display:none!important}
+#lehrerstart.kb-boss-an .ls-themen-layout{display:block!important}
+#lehrerstart.kb-boss-an .ls-themen-seite{max-width:760px;width:100%;margin:0 auto;position:static}
+@media (max-width:420px){.ls-kb-wahl{display:flex;width:100%}.ls-kb-opt{flex:1 1 0;padding:9px 6px;font-size:14px;white-space:normal;line-height:1.2}}
+/* „Neu hier?“ im Setup nicht schwebend über „Starten“ */
+/* nur unsichtbar (nicht display:none), damit die Platzwahl des Knopfs nicht endlos neu rechnet */
+body:has(#lehrerstart.ls-themen-schirm) #bt-neu-hier.fest,body:has(#lehrerstart.ls-themen-schirm) #bt-neu-blase{visibility:hidden!important;pointer-events:none!important}
+@media (max-width:760px){body:has(#lehrerstart.ls-themen-schirm) #bt-neu-hier:not(.in-leiste),body:has(#lehrerstart.ls-themen-schirm) #bt-neu-blase{visibility:hidden!important;pointer-events:none!important}}
+
+/* Hausübung-Umschalter: zwei gleich breite Knöpfe (Vorschau 19.12.2026) */
+.kh-boss-tabs{display:grid!important;grid-template-columns:1fr 1fr;width:100%;max-width:520px;box-sizing:border-box;flex-wrap:nowrap}
+.kh-boss-tab{width:100%;text-align:center;line-height:1.2;touch-action:manipulation;padding:8px 6px}
+
+.ls-kb-erkl{margin:0 0 10px;font-size:14px;color:#4f5d6b;line-height:1.35}
+#lehrerstart .ls-kopf .ls-kb-erkl{margin-top:2px}
 </style>
 <script id="bt-btour-skript">
 /* „Neu hier?“ – Lehrerversion (beamer.html), Vorschau 17.12.2026.
@@ -15200,11 +15242,13 @@ html.bf-ruhig .bt-neu-hier.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(76,
       case "themen-solo": return [themen, anzahl,
         { ziele: ["#ls-los"], titel: "Starten", text: "Mit „Starten“ geht es los. Die Belege erscheinen groß an der Wand, und du führst die Klasse Schritt für Schritt durch." }];
       case "themen-tempo": return [
+        { ziele: [".ls-kb-wahl"], titel: "Im eigenen Tempo üben", text: "Alle arbeiten in ihrem eigenen Tempo. Wenn du magst, zieht die Klasse dabei gemeinsam einem Monster am Beamer die Herzen ab." },
         { ziele: ["#ls-live-code"], titel: "Klasse einsteigen lassen", text: "Hier stehen Klassencode und QR-Code zum Einsteigen. Daneben siehst du, wie viele Geräte schon dabei sind." },
         { ziele: ["#ls-themen"], titel: "Themen wählen", text: "Wähle die Themen, die im eigenen Tempo geübt werden sollen." },
         { ziele: ["#ls-los"], titel: "Starten", text: "Mit „Starten“ beginnt die Übung. Danach arbeitet jede Schülerin und jeder Schüler auf dem eigenen Gerät." },
         { ziele: [".ls-zahl"], ersatz: true, titel: "Anzahl und Start", text: "Hier legst du fest, wie viele Geschäftsfälle kommen. Direkt darunter startest du die Übung für die Klasse." }];
       case "themen-lzk": return [
+        { ziele: [".ls-kb-wahl"], titel: "Zwei Arten Lernzielkontrolle", text: "Klassisch: eine fixe Anzahl Belege, jede und jeder sieht den eigenen Stand (z. B. 3/9). Klassen-Boss: die ganze Klasse zieht dem Monster vorne gemeinsam die Herzen ab." },
         { ziele: ["#ls-live-code"], titel: "Klasse einsteigen lassen", text: "Hier stehen Klassencode und QR-Code zum Einsteigen. Daneben siehst du, wie viele Geräte schon dabei sind." },
         { ziele: ["#ls-themen"], titel: "Themen wählen", text: "Wähle die Themen für die Lernzielkontrolle. Die Schülerinnen und Schüler buchen ohne Musterlösung und sammeln Sterne." },
         { ziele: ["#ls-los"], titel: "Starten", text: "Mit „Starten“ beginnt die Lernzielkontrolle. Du siehst danach nur Summen der Klasse, keine Namen." },
@@ -15220,6 +15264,7 @@ html.bf-ruhig .bt-neu-hier.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(76,
         { ziele: [".sa-opt", "#sa-summe"], titel: "Punkte festlegen", text: "Hier legst du fest, wie viele Punkte es je Beleg gibt." },
         { ziele: ["#sa-los"], titel: "Angabe und Lösung", text: "Mit diesem Knopf bekommst du Angabe und Lösung als zwei Word-Dokumente." }];
       case "hue": return [
+        { ziele: [".kh-boss-tabs"], titel: "Zwei Arten Hausübung", text: "Normal: zum Einstieg, mit Tipps und Erklärvideo. Solo-Boss: gemischte Belege ohne Hilfen – zum Festigen." },
         { ziele: ["#kh-themen-block"], titel: "Themen wählen", text: "Hier stehen die für deine Klasse freigegebenen Themen. Unter „Weitere Themen freischalten“ gibst du direkt ein weiteres Thema frei." },
         { ziele: ["#kh-anzahl", "#kh-stufe", "#kh-belege"], titel: "Anzahl, Schwierigkeit und Belege", text: "Wähle „Je Thema 1 Beleg“ oder eine Gesamtanzahl. Dazu legst du die Schwierigkeit fest und ob die Geschäftsfälle mit oder ohne Beleg kommen." },
         { ziele: ["#leb-hue-klasse", "#leb-hue-link"], titel: "Hausübung geben", text: "Mit diesem Knopf gibst du die Hausübung deiner Klasse. Sie erscheint bei den Schülerinnen und Schülern als eigener Auftrag." }];

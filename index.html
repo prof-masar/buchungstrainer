@@ -1473,6 +1473,32 @@ header.top .top-zeile .vt-kopfknopf{position:static;margin-left:auto}
 .vt-ueben-btn:hover{background:#e3f4f1}
 .vt-ueben-btn:focus-visible{outline:3px solid #9fd8cf;outline-offset:2px}
 .vidmodal.fertig .vt-ueben{display:none}
+
+/* 3er-Hilfeleiste (Vorschau 19.12.2026) */
+.hilfzeile{flex-wrap:nowrap}
+.hilfzeile .hilfknopf{white-space:nowrap;flex-wrap:nowrap;justify-content:center;text-align:center;padding:8px 8px;font-size:.95rem;overflow:hidden}
+.hilfzeile .hk-haupt{flex:0 1 auto;justify-content:center}
+.hilfzeile .hk-video{border:1.5px solid #b9d3ea;background:#eef5fc;color:#1f4f7a;font-weight:700;cursor:pointer}
+.hilfzeile .hk-video .hkv-ico{flex:0 0 auto}
+.hk-video[hidden],body:not([data-stufe="leicht"]) .hk-video,body.boss-kampf .hk-video{display:none!important}
+body[data-stufe="schwer"] .hilfzeile,body[data-stufe="schwer"] .hk-hinweis,body.boss-kampf .hilfzeile,body.boss-kampf .hk-hinweis{display:none!important}
+.hk-hinweis{margin:4px 2px 0;font-size:.8rem}
+.hilfzeile .hilfknopf{flex:1 1 auto;min-width:max-content;gap:5px}
+.hilfzeile .sg-neu-wrap{flex:1 1 auto;min-width:max-content}
+.hilfzeile .sg-neu-wrap .neu-hier{font-size:.9rem;padding:5px 10px;margin-left:0}
+@media (max-width:400px){.hilfzeile{gap:6px}.hilfzeile .hilfknopf{padding:8px 6px;font-size:.9rem}}
+
+/* Treffer am Klassen-Boss (Vorschau 19.12.2026) */
+.kb-treffer{position:fixed;left:50%;top:76px;z-index:9000;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);box-sizing:border-box;padding:8px 14px 8px 10px;border-radius:999px;background:#fff;border:2px solid #f3b0b2;box-shadow:0 6px 20px rgba(180,40,50,.18);font-weight:700;font-size:.95rem;color:#7a1f25;white-space:nowrap;pointer-events:none;transform:translateX(-50%);animation:kbtIn 1.6s ease-out forwards;will-change:transform,opacity}
+.kb-treffer b{color:#c3272e}
+.kbt-herz{position:relative;display:grid;place-items:center;animation:kbtHerz .7s ease-out}
+.kbt-herz i{position:absolute;width:5px;height:5px;border-radius:50%;background:#f5b941;opacity:0;animation:kbtFunke .7s ease-out forwards}
+.kbt-herz i:nth-child(2){--x:-16px;--y:-12px}.kbt-herz i:nth-child(3){--x:16px;--y:-12px}.kbt-herz i:nth-child(4){--x:-14px;--y:12px}.kbt-herz i:nth-child(5){--x:14px;--y:12px}
+@keyframes kbtIn{0%{opacity:0;transform:translate(-50%,10px) scale(.7)}14%{opacity:1;transform:translate(-50%,0) scale(1.06)}24%{transform:translate(-50%,0) scale(1)}75%{opacity:1;transform:translate(-50%,-6px)}100%{opacity:0;transform:translate(-50%,-16px)}}
+@keyframes kbtHerz{0%{transform:scale(.4)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes kbtFunke{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.4)}}
+@media (prefers-reduced-motion: reduce){.kb-treffer{animation:kbtRuhig 1.6s linear forwards}.kbt-herz,.kbt-herz i{animation:none}.kbt-herz i{display:none}}
+@keyframes kbtRuhig{0%,85%{opacity:1}100%{opacity:0}}
 </style>
 <link rel="stylesheet" href="bf.css?v=2026121521">
 </head>
@@ -2628,6 +2654,7 @@ function qsKachel(id) { return QS_KACHELN.find(k => k.id === id); }
 /* Medien (Videos, Vorschaubilder, Untertitel): Pfade relativ (./videos/...). */
 function btMedienPfad(pfad) {
   if (!pfad || /^(https?:|\/|data:|blob:)/.test(pfad)) return pfad;
+  if (/^videos\//.test(pfad)) return "/buchungstrainer/" + pfad;   // Vorschau: Videos aus dem Live-Ordner
   return pfad;
 }
 function qsVideo(k) {
@@ -3711,7 +3738,7 @@ function renderStart(opt) {
   // Ohne Klasse: Feld für den Klassencode ganz oben (Wunsch 15.12.). In einer Klasse bleibt die Klassenkarte unter „Klasse, Schlüssel und Kontenplan“.
   const fgGanzOben = !!fgOben && !(typeof FG === "object" && FG.stand);
   let h = VT.tabsHtml("ueben") + testHinweis() + laufEndeHtml() + (fgGanzOben ? fgOben : "") + klZeile + (typeof AV === "object" ? AV.html() : "") + klOben + SDV.kopfHtml(sdAkt, sdGr) + HUE.html()
-    + (typeof FG === "object" ? FG.wahlHtml() : "") + stufenWahlHtml("start") + SDV.themenHtml(sdGr, sdAkt, sdNeu) + SD.mehrHtml(fgGanzOben ? "" : fgOben, lernOben) + VT.einstiegsHtml();
+    + (typeof FG === "object" ? FG.wahlHtml() : "") + SDV.themenHtml(sdGr, sdAkt, sdNeu) + SD.mehrHtml(fgGanzOben ? "" : fgOben, lernOben) + VT.einstiegsHtml();
   h += fuss + (typeof LZ === "object" ? LZ.html() : "") + (typeof FG === "object" && FG.htmlUnten ? FG.htmlUnten() : "");
   qsStartLeisteWeg();
   app().innerHTML = h;
@@ -4238,7 +4265,7 @@ function drawAufgabe() {
     <div class="progress"><i style="width:${((istBoss ? (L.herzenMax - L.herzen) : S.idx) / S.queue.length) * 100}%"></i></div>${istBoss ? BOSS.barHtml(L) : ""}${typeof KL === "object" && KL.lzkBanner ? KL.lzkBanner() : ""}${typeof KL === "object" ? KL.endeHtml(c) : ""}
     <div class="serie ${S.serie ? "" : "leer"}" id="serie" data-serie="${S.serie}">${S.serie ? `${FLAMME}<span>${S.serie} richtig in Folge</span>` : ""}</div>
     <div class="wir wir-aussen" id="wir-aussen">${wirSchildHtml(a.wir)}</div>
-    ${stufenWahlHtml("aufgabe")}${themaVideoHtml(istBoss, LK)}
+    ${stufenWahlHtml("aufgabe")}
     <div class="ul-layout${(a.beleg || a.zusatzbeleg) ? " mit-beleg" : ""}">
     <div class="card" id="aufgabe" data-id="${esc(a.id)}"><div class="ul-angabe">
       ${hilfeObenHtml(c)}
@@ -4465,7 +4492,8 @@ function tippKnopfHtml() {
   if (c.geprueft || n >= 3) return "";
   const lzk = typeof KL === "object" && KL.imLzk && KL.imLzk();
   const hinweis = lzk ? (n === 0 ? "Jeder Tipp kostet 1 Punkt (von 3 in diesem Fall)." : "Noch ein Tipp kostet wieder 1 Punkt.") : (n === 0 && !S.lauf ? "Richtig mit Tipp = ½ Punkt" : "");
-  return `<button type="button" class="hilfknopf tippmore" data-tipp><span class="hk-haupt">${BULB}<span>${n === 0 ? "Tipp anzeigen" : `Nächster Tipp (${n + 1} von 3)`}</span></span>${hinweis ? `<span class="small muted">${hinweis}</span>` : ""}</button>`;
+  tippKnopfHtml.hinweis = hinweis;
+  return `<button type="button" class="hilfknopf tippmore" data-tipp aria-label="${n === 0 ? "Tipp anzeigen" : `Nächster Tipp (${n + 1} von 3)`}"><span class="hk-haupt">${BULB}<span>${n === 0 ? "Tipp" : `Tipp ${n + 1}/3`}</span></span></button>`;
 }
 function tippListeHtml() {
   const c = S.cur, a = c.a, n = c.tipps;
@@ -4491,11 +4519,24 @@ function soGehtsText() {
   const ohne = S.lauf && S.lauf.wort === "Aufgabe" && c && !qsHatBeleg(c.a);
   return (ohne ? "Lies zuerst die Aufgabe" : "Lies zuerst den Beleg") + SOGEHTS_TEXT.slice("Lies zuerst den Beleg".length);
 }
+/* 3er-Hilfeleiste über dem Beleg (Vorschau 19.12.2026): Video (nur Leicht, mit Video, ohne Live-Stunde) · So geht’s · Tipp. Schwer: keine Leiste. */
+function videoKnopfHtml(c) {
+  try {
+    const L = S.lauf; if (!c || c.qs0 || !L || L.boss || vtLiveAktiv()) return "";
+    if (typeof LZ === "object" && LZ.lehrkraft && LZ.lehrkraft()) return "";
+    const LK = qsKachel(laufThema(L, c.a.id)); if (!LK) return "";
+    const v = qsVideo(LK); if (!v) return "";
+    const t = v.titel || LK.titel;
+    return '<button type="button" class="hilfknopf hk-video" id="thema-video" data-qs-video="' + esc(LK.id) + '" aria-label="Erklärvideo ansehen: ' + esc(t) + '"' + '' + '><svg class="hkv-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg><span>Video</span></button>';
+  } catch (e) { return ""; }
+}
 function hilfeObenHtml(c) {
-  const knoepfe = soGehtsKnopfHtml(c) + tippKnopfHtml();
+  tippKnopfHtml.hinweis = "";
+  const knoepfe = videoKnopfHtml(c) + soGehtsKnopfHtml(c) + tippKnopfHtml();
+  const hkH = tippKnopfHtml.hinweis ? `<p class="hk-hinweis small muted">${tippKnopfHtml.hinweis}</p>` : "";
   const sg = "";   // kein Aufklappfeld mehr: „So geht’s“ startet die kurze Tour (tour.js)
   const tipps = tippListeHtml();
-  return `${knoepfe ? `<div class="hilfzeile" id="hilfzeile">${knoepfe}</div>` : ""}${sg}${tipps ? `<div id="tipps">${tipps}</div>` : ""}`;
+  return `${knoepfe ? `<div class="hilfzeile" id="hilfzeile">${knoepfe}</div>${hkH}` : ""}${sg}${tipps ? `<div id="tipps">${tipps}</div>` : ""}`;
 }
 function soGehtsBinden() {
   const k = $("#sogehts-knopf");
@@ -4742,13 +4783,16 @@ function pruefen() {
   } else if (L && belegFertig) {
     if (alles) L.richtig++;
     if (!alles || tp > 0) L.ohneTipp = false;
+    /* Bugfix 19.12.2026: Stern sofort dauerhaft speichern (auch bei „Beenden“ mitten im Thema); themaFertig nimmt nur den Höchststand (Math.max). */
+    if (alles && !L.hue && !L.boss && L.thema && typeof MOT === "object") { try { MOT.themaFertig(L.thema, laufSterne(L), false); } catch (e) { } }
     if (S.idx + 1 >= S.queue.length) {
       const falsch = [];
       if (L.hue) (S.ergebnisse || []).forEach(e => { if (!e.ok) { const th = laufThema(L, e.id); if (th && falsch.indexOf(th) < 0) falsch.push(th); } });
       L.ergebnis = L.hue ? HUE.fertig(L.hue, laufSterne(L), L.richtig, L.n, falsch) : MOT.themaFertig(L.thema, laufSterne(L), L.ohneTipp && L.richtig === L.n);   // sofort speichern
     }
   }
-  if (typeof LZ === "object") LZ.gebucht(a.id);   // Lizenz: ein gebuchter Beleg (Demo-Zähler)
+  if (typeof LZ === "object") LZ.gebucht(a.id);
+  if (alles && (KB_TREFFER_DEMO || (typeof KL === "object" && KL.bossLive && KL.bossLive(a.id)))) kbTrefferZeigen();   // Lizenz: ein gebuchter Beleg (Demo-Zähler)
   merke(a.id, alles);
   c.zielNeu = MOT.buchung(a.id, alles, tp, S.serie, teilerfolg);   // Sterne, Tagesziel, beste Serie (lokal)
   if (typeof KL === "object" && KL.imLzk && KL.imLzk() && !alles) c.lzkFehl = (c.lzkFehl || 0) + (teilerfolg ? 0.5 : 1);
@@ -4985,6 +5029,18 @@ function zurueckAusHilfe() {
    höchstens 2, solange einer fehlt (5 Belege: 1–3 richtig = 1 Stern, 4 = 2, 5 = 3). Hat ein Thema nur 2 Belege, gibt „alle richtig“ 3 Sterne. */
 /* Thema eines Belegs im Durchlauf: beim Themen-Durchlauf das Thema, bei der Hausübung das Thema, aus dem der Beleg gezogen wurde */
 function laufThema(L, id) { return L ? (L.thema || (L.themaVon && L.themaVon[id]) || "") : ""; }
+
+/* Treffer am Klassen-Boss (Vorschau 19.12.2026): kurzes Badge am Schülergerät, blockiert nichts. Demo: ?klassenboss_treffer_demo=1 */
+const KB_TREFFER_DEMO = (() => { try { return new URLSearchParams(location.search).get("klassenboss_treffer_demo") === "1"; } catch (e) { return false; } })();
+function kbTrefferZeigen() {
+  try {
+    const alt = document.getElementById("kb-treffer"); if (alt) alt.remove();
+    const d = document.createElement("div"); d.id = "kb-treffer"; d.className = "kb-treffer"; d.setAttribute("role", "status");
+    d.innerHTML = '<span class="kbt-herz" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path fill="#e5484d" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 4.3 2.4h2c.7-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><i></i><i></i><i></i><i></i></span><span class="kbt-tx">Treffer am Klassen-Boss! <b>−1 ♥</b></span>';
+    document.body.appendChild(d);
+    setTimeout(() => { if (d.parentNode) d.remove(); }, 1600);
+  } catch (e) { }
+}
 function sterneFuer(n, richtig) { if (!(n > 0) || !(richtig > 0)) return 0; if (richtig >= n) return 3; return Math.max(1, Math.min(2, Math.floor(3 * richtig / n))); }
 function laufSterne(L) { return sterneFuer(L.n, L.richtig); }
 /* Nach dem letzten Beleg: zurück in die Themen-Übersicht, oben das Ergebnis des Durchlaufs */
@@ -5683,7 +5739,7 @@ const KL = (() => {
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.ok) {
         const stufeOk = w => (w === "leicht" || w === "mittel" || w === "schwer") ? w : "";
-        st = { code, t: j.t, fall: j.fall || "", phase: j.phase || "", stand: -1, status: "", modus: j.modus || "live", stufe: stufeOk(j.stufe) };
+        st = { code, t: j.t, fall: j.fall || "", phase: j.phase || "", stand: -1, status: "", modus: j.modus || "live", stufe: stufeOk(j.stufe), boss: !!j.boss };
         if (st.modus === "tempo" || st.modus === "lzk") { st.versuche = j.versuche === 1 ? 1 : 0; st.reihe = Array.isArray(j.reihe) ? j.reihe.filter(f => typeof f === "string") : []; tempoRechnen(); }
         angebot = ""; msg = ""; endeMsg = ""; pause = false; speichern(); if (typeof stufeAnwenden === "function") stufeAnwenden(); busy = false;
         if (st.fall && hatFall(st.fall) && (st.phase === "fall" || st.phase === "tempo" || st.modus === "tempo" || st.modus === "lzk")) { renderStart(); starte([st.fall]); poll(); return; }
@@ -5739,7 +5795,7 @@ const KL = (() => {
             if (j.stand !== st.stand || stufeAnders) {
               const neuerFall = j.phase === "fall" && (j.fall !== st.fall || st.phase !== "fall");
               if (neuerFall) pause = false;   // die Lehrkraft verteilt einen neuen Fall: der kommt wieder automatisch
-              st.fall = j.fall; st.phase = j.phase; st.stand = j.stand; st.stat = j.statistik || null; st.stufe = neuStufe; speichern();
+              st.fall = j.fall; st.phase = j.phase; st.stand = j.stand; st.stat = j.statistik || null; st.stufe = neuStufe; if ("boss" in j) st.boss = !!j.boss; speichern();
               if (typeof stufeAnwenden === "function") stufeAnwenden();
               if (stufeAnders && S.cur && !S.cur.qs0 && typeof stufenKonten === "function") S.cur.konten = stufenKonten(S.cur.a);
               if (neuerFall && hatFall(j.fall) && !(S.cur && S.cur.a.id === j.fall && $("#aufgabe"))) starte([j.fall]);
@@ -5760,6 +5816,7 @@ const KL = (() => {
         st.modus = j.modus === "lzk" ? "lzk" : "tempo";
         st.versuche = j.versuche === 1 ? 1 : 0;   // Lehrer-Modus (Server mit Spalte versuche): 1 = ein Versuch je Beleg, danach Lösung und weiter
         st.stufe = (j.stufe === "leicht" || j.stufe === "mittel" || j.stufe === "schwer") ? j.stufe : "";
+        if ("boss" in j) st.boss = !!j.boss;   // Klassen-Boss läuft (braucht ein boss-Feld in der Live-API)
         st.reihe = Array.isArray(j.reihe) ? j.reihe.filter(f => typeof f === "string") : []; st.phase = j.phase || "tempo"; st.stand = j.stand;
         tempoRechnen(); st.stat = null; speichern();   // Stand und nächster Beleg kommen vom Gerät, nicht vom Server
         if (typeof stufeAnwenden === "function") stufeAnwenden();
@@ -6038,7 +6095,8 @@ const KL = (() => {
   }
   function pillText() { return imLzk() && st.von ? (`Fall ${st.pos || 1} von ${st.von}`) : (imTempo() && st.von ? (`Beleg ${st.pos || 1} von ${st.von}`) : ""); }
   const stufe = () => (aktiv() && (st.stufe === "leicht" || st.stufe === "mittel" || st.stufe === "schwer")) ? st.stufe : "";
-  return { wartet, pausieren, lzkPunkteText, htmlOben, htmlUnten, ruheHtml, lzkErgebnis, bind, versuch, fehlerart, fehlerDetail, tippZahl, zahlHtml, sticky, bindAufgabe, versteckeLoesung, feedbackHtmlLzk, lzkPunkteFall, lzkBanner, endeHtml, imFall, imTempo, imLzk, imTempoArt, pillText, aktiv, stufe, angebot: () => angebot, setzeAngebot, merkeName, nameWeg, name: () => "", get stand() { return st; } };
+  const bossLive = id => !!(st && st.boss && imFall(id));
+  return { bossLive, wartet, pausieren, lzkPunkteText, htmlOben, htmlUnten, ruheHtml, lzkErgebnis, bind, versuch, fehlerart, fehlerDetail, tippZahl, zahlHtml, sticky, bindAufgabe, versteckeLoesung, feedbackHtmlLzk, lzkPunkteFall, lzkBanner, endeHtml, imFall, imTempo, imLzk, imTempoArt, pillText, aktiv, stufe, angebot: () => angebot, setzeAngebot, merkeName, nameWeg, name: () => "", get stand() { return st; } };
 })();
 
 /* ---------- Motivation: Sterne, Rang, Abzeichen, Tagesziel, Ergebnis-Karte (nur lokal auf diesem Gerät, keine Werbe- oder Analyse-Tracker) ---------- */
@@ -6594,7 +6652,7 @@ try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplas
   function pruefen() {
     const live = !!document.querySelector("#kl.an");
     document.querySelectorAll(".vt-leiste").forEach(l => { if (l.hidden !== live) l.hidden = live; });
-    const tv = document.getElementById("thema-video"); if (tv && typeof themaVideoErlaubt === "function") { const aus = !themaVideoErlaubt(); if (tv.hidden !== aus) tv.hidden = aus; }
+    const tv = document.getElementById("thema-video"); if (tv && typeof vtLiveAktiv === "function") { const aus = live || vtLiveAktiv(); if (tv.hidden !== aus) tv.hidden = aus; }
     if (typeof VT === "object" && VT.istOffen() && typeof vtLiveAktiv === "function" && vtLiveAktiv()) { VT.verlassen(); renderStart({ oben: true }); }
   }
   let t = 0;

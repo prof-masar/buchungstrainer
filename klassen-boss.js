@@ -404,6 +404,11 @@ window.BT_KLASSENBOSS = (function () {
     return null;
   }
 
+  function bossIdVonMonster(mId) {
+    const l = (window.BT_BOSS && Array.isArray(window.BT_BOSS.ALLE_BOSSE)) ? window.BT_BOSS.ALLE_BOSSE : [];
+    const b = l.find(x => x && x.monster && x.monster.id === mId);
+    return b ? b.id : "";
+  }
   function monsterIdVonBoss(bossId) {
     const b = bossObjekt(bossId);
     return (b && b.monster && b.monster.id) || bossId || "skonto-drache";
@@ -1147,9 +1152,14 @@ window.BT_KLASSENBOSS = (function () {
     ansichtBinden(containerEl, liveRunde, {
       rerender: () => liveRender(containerEl, opts),
       neustart: (mId, hMod) => {
+        /* Bugfix 19.12.2026: liveStarten liest den Boss aus dem Setup (bossId) – vorher wurde nur setup.monsterId gesetzt, darum blieb das alte Monster. */
+        const modusJetzt = (liveRunde && liveRunde.modus) || "tempo";
+        const stW = setupFuer(modusJetzt);
+        stW.bossId = bossIdVonMonster(mId) || stW.bossId;
+        stW.monsterId = mId; stW.herzenModus = hMod; stW.aktiv = true;
         setup.monsterId = mId;
         setup.herzenModus = hMod;
-        liveStarten(opts && opts.dabei, opts && opts.klasseId);
+        liveStarten(opts && opts.dabei, opts && opts.klasseId, modusJetzt);
         liveRender(containerEl, opts);
       },
       zurUebersicht: () => {
@@ -1203,7 +1213,10 @@ window.BT_KLASSENBOSS = (function () {
         if (demoRunde && demoRunde.queueTimer) clearTimeout(demoRunde.queueTimer);
         setup.monsterId = mId;
         setup.herzenModus = String(hMod);
+        const altModus = demoRunde ? demoRunde.modus : "tempo";
         demoRunde = demoRundeErzeugen(mId, hMod, false);
+        demoRunde.modus = altModus;
+        demoRunde.bossId = bossIdVonMonster(mId) || demoRunde.bossId;
         demoRender();
       }
     });
