@@ -8,6 +8,7 @@ window.BT_BOSS = (function () {
   const ETAPPEN = [
     {
       id: "etappe-1", nr: 1,
+      themenKurz: "Wareneinkauf, Rücksendung Einkauf, Warenverkauf, Rücksendung Verkauf",
       titel: "Einkauf & Verkauf",
       themen: ["qs-01", "qs-02", "qs-03", "qs-04"],
       belege: 4,
@@ -29,6 +30,7 @@ window.BT_BOSS = (function () {
     },
     {
       id: "etappe-2", nr: 2,
+      themenKurz: "Privatentnahme, Bezugskosten, Frachten, Paketgebühren, Rabatte & Nachlässe",
       titel: "Privat, Versand & Rabatte",
       themen: ["qs-05", "qs-06", "qs-07", "qs-08", "qs-09", "qs-10", "qs-11"],
       belege: 5,
@@ -51,6 +53,7 @@ window.BT_BOSS = (function () {
     },
     {
       id: "etappe-3", nr: 3,
+      themenKurz: "Zahlung Lieferant & Kunde, Kartenzahlung, Kartengutschrift, Firmenkarte",
       titel: "Zahlungen & Karten",
       themen: ["qs-12", "qs-13", "qs-14", "qs-15", "qs-16"],
       belege: 4,
@@ -72,6 +75,7 @@ window.BT_BOSS = (function () {
     },
     {
       id: "etappe-4", nr: 4,
+      themenKurz: "Lieferantenskonto, Kundenskonto, Mahnspesen, Verzugszinsen",
       titel: "Skonto & Mahnungen",
       themen: ["qs-17", "qs-18", "qs-19", "qs-20"],
       belege: 4,
@@ -93,6 +97,7 @@ window.BT_BOSS = (function () {
     },
     {
       id: "etappe-5", nr: 5,
+      themenKurz: "Bareinzahlung, Barbehebung, Zinsen, Bankaufwand, Steuern & USt-Zahllast",
       titel: "Bank, Kassa & Steuern",
       themen: ["qs-22", "qs-23", "qs-24", "qs-25", "qs-26", "qs-27", "qs-28"],
       belege: 5,
@@ -115,6 +120,7 @@ window.BT_BOSS = (function () {
     },
     {
       id: "etappe-6", nr: 6,
+      themenKurz: "Grundstückkauf, Pkw- & Lkw-Kosten, Lkw-Kauf, Materialverbrauch, Bestandsveränderung",
       titel: "Anlagen & Lager",
       themen: ["qs-29", "qs-30", "qs-31", "qs-32", "qs-33", "qs-34"],
       belege: 5,
@@ -135,6 +141,40 @@ window.BT_BOSS = (function () {
         ]
       }
     }
+  ];
+
+
+  const EIGENER_BOSS = {
+    id: "eigen", nr: 0,
+    titel: "Eigener Boss",
+    themenKurz: "Freie Auswahl aus allen 33 Geschäftsfalltypen",
+    themen: ["qs-01", "qs-03", "qs-17", "qs-18"],
+    belege: 4,
+    eigen: true,
+    monster: {
+      id: "eigen-chamaeleon", artikel: "Das",
+      name: "Beleg-Chamäleon",
+      bg: "#e7f1ff",
+      ring: "#7ab0f0",
+      farbe: "#1e5ba8",
+      spruchStart: "Ich mische genau die Geschäftsfälle deiner Lehrkraft!",
+      spruchSieg: "Das Beleg-Chamäleon ist gezähmt – deine Mischung sitzt!",
+      treffer: [
+        "Volltreffer! Das Chamäleon wechselt staunend die Farbe.",
+        "Stark gebucht! Ein Herz weniger für das Chamäleon.",
+        "Genau erkannt – auch ohne Themen-Hinweis!",
+        "Geschafft! Das Beleg-Chamäleon ist gezähmt!"
+      ]
+    }
+  };
+
+  const ALLE_BOSSE = ETAPPEN.concat([EIGENER_BOSS]);
+
+  const STUFEN_OPTIONEN = [
+    { id: "leicht", label: "Leicht", kurz: "Leicht (fix)" },
+    { id: "mittel", label: "Mittel", kurz: "Mittel (fix)" },
+    { id: "schwer", label: "Schwer", kurz: "Schwer (fix)" },
+    { id: "selbst", label: "Schüler wählen selbst", kurz: "Schüler wählen selbst" }
   ];
 
   const AUGEN_BEREIT = (lx, rx, y) =>
@@ -282,6 +322,33 @@ window.BT_BOSS = (function () {
             : '<path d="M27 37.5 Q32 40 37 37.5" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round"/>');
     }
 
+    if (id === "eigen-chamaeleon") {
+      return ''
+        // Kringelschwanz
+        + '<path d="M46 43 C54 43 56 34 50 31 C46 29 44 33 47 35 C49 36 51 34 50 32" fill="none" stroke="#1e5ba8" stroke-width="3.2" stroke-linecap="round"/>'
+        // Bunter Rückenkamm
+        + (besiegt ? '' : '<path d="M22 22 Q25 14 29 20 Q32 13 36 20 Q39 15 42 22" fill="#38bdf8" stroke="#1e5ba8" stroke-width="1.3" stroke-linejoin="round"/>')
+        // Körper (freundliches Chamäleon)
+        + '<ellipse cx="31" cy="39" rx="16.5" ry="14" fill="#3b82f6" stroke="#1e40af" stroke-width="1.5"/>'
+        + '<ellipse cx="31" cy="43.5" rx="10.5" ry="8" fill="#dbeafe"/>'
+        // Bunte Streifen an der Seite
+        + '<path d="M18 36 Q21 38 19 42" fill="none" stroke="#22d3ee" stroke-width="2.4" stroke-linecap="round"/>'
+        + '<path d="M43 36 Q40 38 42 42" fill="none" stroke="#a78bfa" stroke-width="2.4" stroke-linecap="round"/>'
+        // Kopf-Kontur & große lustige Augenringe
+        + '<circle cx="24.5" cy="33" r="5.8" fill="#60a5fa" stroke="#1e40af" stroke-width="1.3"/>'
+        + '<circle cx="37.5" cy="33" r="5.8" fill="#60a5fa" stroke="#1e40af" stroke-width="1.3"/>'
+        + '<circle cx="24.5" cy="33" r="4.1" fill="#fff"/>'
+        + '<circle cx="37.5" cy="33" r="4.1" fill="#fff"/>'
+        + (besiegt ? AUGEN_FROH(24.5, 37.5, 33) : AUGEN_BEREIT(24.5, 37.5, 33))
+        + WANGEN(18.5, 43.5, 38.5)
+        // Lächeln
+        + (besiegt
+            ? '<path d="M25.5 39.5 Q31 44.5 36.5 39.5" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round"/>'
+            : '<path d="M26 40 Q31 43.5 36 40" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round"/>')
+        // Kleines Stern-Abzeichen am Bauch
+        + '<polygon points="31,44 32.1,46.4 34.8,46.7 32.8,48.5 33.3,51.1 31,49.8 28.7,51.1 29.2,48.5 27.2,46.7 29.9,46.4" fill="#fbbf24" stroke="#b45309" stroke-width="0.9"/>';
+    }
+
     // bilanz-boss
     return ''
       // Körper (Eulen-Boss)
@@ -305,7 +372,7 @@ window.BT_BOSS = (function () {
 
   function svg(etappeOderId, groesse, besiegt, rang) {
     const e = typeof etappeOderId === "string"
-      ? (ETAPPEN.find(x => x.id === etappeOderId || x.monster.id === etappeOderId) || ETAPPEN[0])
+      ? (ALLE_BOSSE.find(x => x.id === etappeOderId || x.monster.id === etappeOderId) || ETAPPEN[0])
       : (etappeOderId || ETAPPEN[0]);
     const m = e.monster;
     const sz = groesse || 64;
@@ -317,7 +384,51 @@ window.BT_BOSS = (function () {
       + '</svg>';
   }
 
-  function nachId(id) { return ETAPPEN.find(e => e.id === id) || null; }
+  function nachId(id) {
+    return ALLE_BOSSE.find(e => e.id === id || (e.monster && e.monster.id === id)) || null;
+  }
 
-  return { ETAPPEN, nachId, svg };
+  function themenKurzText(etappeOderId) {
+    const e = typeof etappeOderId === "string" ? nachId(etappeOderId) : etappeOderId;
+    if (!e) return "";
+    if (e.themenKurz) return e.themenKurz;
+    const map = Object.assign({}, {
+    "qs-01":"Wareneinkauf","qs-02":"Rücksendung Einkauf","qs-03":"Warenverkauf","qs-04":"Rücksendung Verkauf",
+    "qs-05":"Privatentnahme Waren","qs-06":"Bezugskosten","qs-07":"Ausgangsfrachten","qs-08":"Paketgebühren",
+    "qs-09":"Sofortrabatt","qs-10":"Lieferantenrabatt","qs-11":"Kunden-Nachlässe","qs-12":"Zahlung Lieferant",
+    "qs-13":"Zahlung Kunde","qs-14":"Kartenzahlung Kunden","qs-15":"Kartengutschrift","qs-16":"Firmenkarte",
+    "qs-17":"Lieferantenskonto","qs-18":"Kundenskonto","qs-19":"Mahnspesen","qs-20":"Verzugszinsen",
+    "qs-22":"Bareinzahlung","qs-23":"Barbehebung","qs-24":"Habenzinsen","qs-25":"Bankaufwand",
+    "qs-26":"Betriebssteuern","qs-27":"Privatsteuern","qs-28":"USt-Zahllast","qs-29":"Grundstückkauf",
+    "qs-30":"Pkw-Kosten","qs-31":"Lkw-Kosten","qs-32":"Lkw-Kauf","qs-33":"Materialverbrauch","qs-34":"Bestandsveränderung"
+  });
+    if (Array.isArray(window.BT_THEMEN)) window.BT_THEMEN.forEach(t => { map[t.id] = t.titel; });
+    return (e.themen || []).map(id => map[id] || id).join(", ");
+  }
+
+  function erstelleEigenenBoss(themenIds, belege, titel) {
+    const sauber = Array.isArray(themenIds) && themenIds.length ? themenIds.slice() : EIGENER_BOSS.themen.slice();
+    const n = Math.max(2, Math.min(10, parseInt(belege, 10) || 4));
+    const map = Object.assign({}, {
+    "qs-01":"Wareneinkauf","qs-02":"Rücksendung Einkauf","qs-03":"Warenverkauf","qs-04":"Rücksendung Verkauf",
+    "qs-05":"Privatentnahme Waren","qs-06":"Bezugskosten","qs-07":"Ausgangsfrachten","qs-08":"Paketgebühren",
+    "qs-09":"Sofortrabatt","qs-10":"Lieferantenrabatt","qs-11":"Kunden-Nachlässe","qs-12":"Zahlung Lieferant",
+    "qs-13":"Zahlung Kunde","qs-14":"Kartenzahlung Kunden","qs-15":"Kartengutschrift","qs-16":"Firmenkarte",
+    "qs-17":"Lieferantenskonto","qs-18":"Kundenskonto","qs-19":"Mahnspesen","qs-20":"Verzugszinsen",
+    "qs-22":"Bareinzahlung","qs-23":"Barbehebung","qs-24":"Habenzinsen","qs-25":"Bankaufwand",
+    "qs-26":"Betriebssteuern","qs-27":"Privatsteuern","qs-28":"USt-Zahllast","qs-29":"Grundstückkauf",
+    "qs-30":"Pkw-Kosten","qs-31":"Lkw-Kosten","qs-32":"Lkw-Kauf","qs-33":"Materialverbrauch","qs-34":"Bestandsveränderung"
+  });
+    if (Array.isArray(window.BT_THEMEN)) window.BT_THEMEN.forEach(t => { map[t.id] = t.titel; });
+    const namen = sauber.map(id => map[id] || id);
+    const kurz = namen.length <= 4 ? namen.join(", ") : namen.slice(0, 3).join(", ") + " +" + (namen.length - 3) + " weitere";
+    return Object.assign({}, EIGENER_BOSS, {
+      titel: titel || "Eigener Boss",
+      themen: sauber,
+      themenKurz: kurz,
+      belege: n
+    });
+  }
+
+  return { ETAPPEN, EIGENER_BOSS, ALLE_BOSSE, STUFEN_OPTIONEN, nachId, themenKurzText, erstelleEigenenBoss, svg };
 })();

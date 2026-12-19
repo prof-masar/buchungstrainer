@@ -190,7 +190,7 @@ window.BT_KLASSENBOSS = (function () {
   .kb-demo-overlay .kb-wrap{justify-content:flex-start;padding-bottom:102px}
   .kb-kopf{padding:8px 11px;border-radius:13px;margin-bottom:9px;gap:6px}
   .kb-kopf-sub{font-size:.8rem}
-  .kb-kopf-rechts{display:none}
+  .kb-kopf-rechts{display:flex;width:100%;gap:6px;flex-wrap:wrap}.kb-kopf-rechts .kb-btn{min-height:36px;padding:6px 10px;font-size:.8rem}
   .kb-arena{padding:12px 12px 14px;border-radius:16px}
   .kb-monster-zone{min-height:118px;margin:0 0 6px}
   .kb-monster-halter svg.boss-svg{width:118px;height:118px}
@@ -214,6 +214,53 @@ window.BT_KLASSENBOSS = (function () {
   .kb-monster-halter.kb-idle,.kb-monster-halter.kb-hit,.kb-monster-halter.kb-sieg-anim,.kb-treffer-pop,.kb-funke,.kb-feed-item,.kb-konfetti i{animation:none!important}
   .kb-hp-fuellung{transition:none!important}
 }
+
+/* ===== Wiederverwendbare Boss-Auswahl (HÜ, Im eigenen Tempo, LZK) ===== */
+.bp-wrap{display:flex;flex-direction:column;gap:14px;text-align:left}
+.bp-block-label{margin:0 0 7px;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#496166}
+.bp-boss-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.bp-boss-card{display:flex;align-items:flex-start;gap:10px;padding:10px 11px;border-radius:12px;border:1.5px solid #d7e2e8;background:#fff;color:#1d2430;font:inherit;cursor:pointer;text-align:left;min-height:64px;transition:border-color .14s,background .14s,box-shadow .14s}
+.bp-boss-card:hover{border-color:#2f6f73;background:#f7fbfb}
+.bp-boss-card.an{border-color:#2f6f73;background:#e6f4f4;box-shadow:0 0 0 1px #2f6f73 inset}
+.bp-boss-card.eigen{border-style:dashed;border-color:#6aa0de}
+.bp-boss-card.eigen.an{border-style:solid;border-color:#1e5ba8;background:#e7f1ff;box-shadow:0 0 0 1px #1e5ba8 inset}
+.bp-boss-card svg{flex:none;display:block;margin-top:1px}
+.bp-boss-txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.bp-boss-name{font-weight:800;font-size:.92rem;line-height:1.2;color:#163136}
+.bp-boss-card.eigen.an .bp-boss-name{color:#163f78}
+.bp-boss-etappe{font-size:.76rem;font-weight:700;color:#2f6f73;line-height:1.2}
+.bp-boss-card.eigen .bp-boss-etappe{color:#1e5ba8}
+.bp-boss-themen{font-size:.76rem;color:#4f5d6b;line-height:1.3;margin-top:2px}
+.bp-eigen-box{padding:12px;border-radius:12px;background:#f5f9ff;border:1.5px solid #bdd6f5;display:flex;flex-direction:column;gap:10px}
+.bp-eigen-kopf{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.bp-eigen-kopf strong{font-size:.9rem;color:#163f78}
+.bp-eigen-zahl{font-size:.8rem;font-weight:700;padding:3px 9px;border-radius:999px;background:#dbeafe;color:#1e40af}
+.bp-et-grp{background:#fff;border:1px solid #dbe6f4;border-radius:10px;padding:9px 10px}
+.bp-et-kopf{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.bp-et-titel{font-size:.82rem;font-weight:800;color:#1b3b40}
+.bp-et-alle{border:1px solid #c7d6e6;background:#f4f8fc;color:#1e40af;border-radius:8px;padding:3px 8px;font:inherit;font-size:.75rem;font-weight:700;cursor:pointer;min-height:28px}
+.bp-et-alle:hover{background:#e7f1ff;border-color:#1e5ba8}
+.bp-themen-chips{display:flex;flex-wrap:wrap;gap:6px}
+.bp-t-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:9px;border:1.5px solid #d5e0ea;background:#fff;font-size:.8rem;font-weight:600;color:#1d2430;cursor:pointer;min-height:34px;line-height:1.2}
+.bp-t-chip:has(input:checked){border-color:#1e5ba8;background:#e7f1ff;color:#163f78}
+.bp-t-chip input{margin:0;accent-color:#1e5ba8}
+.bp-stufen-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.bp-s-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 8px;border-radius:11px;border:1.5px solid #d7e2e8;background:#fff;color:#1d2430;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;min-height:44px;text-align:center;line-height:1.2;transition:border-color .14s,background .14s}
+.bp-s-chip:hover{border-color:#2f6f73;background:#f7fbfb}
+.bp-s-chip.an{border-color:#2f6f73;background:#e6f4f4;color:#15474a;box-shadow:0 0 0 1px #2f6f73 inset}
+.bp-hinweis{margin:5px 0 0;font-size:.8rem;color:#4f5d6b;line-height:1.35}
+.bp-belege-grid{display:flex;flex-wrap:wrap;gap:7px}
+.bp-b-chip{padding:7px 12px;border-radius:10px;border:1.5px solid #d7e2e8;background:#fff;color:#1d2430;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;min-height:40px}
+.bp-b-chip:hover{border-color:#2f6f73;background:#f7fbfb}
+.bp-b-chip.an{border-color:#2f6f73;background:#e6f4f4;color:#15474a;box-shadow:0 0 0 1px #2f6f73 inset}
+.kb-stufe-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;background:#e6f4f4;color:#15474a;font-size:.78rem;font-weight:700;margin-left:6px;vertical-align:middle}
+.kb-themen-sub{margin:4px 0 0;font-size:.86rem;color:#48606d;max-width:48ch;text-align:center}
+.kb-setup-box .bp-boss-grid{grid-template-columns:1fr}
+.kb-setup-box .bp-stufen-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width: 640px){
+  .bp-boss-grid{grid-template-columns:1fr}
+  .bp-stufen-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 `;
 
   function cssEinbauen() {
@@ -233,6 +280,9 @@ window.BT_KLASSENBOSS = (function () {
   }
 
   function monsterListe() {
+    if (window.BT_BOSS && Array.isArray(window.BT_BOSS.ALLE_BOSSE) && window.BT_BOSS.ALLE_BOSSE.length) {
+      return window.BT_BOSS.ALLE_BOSSE.map(e => e.monster);
+    }
     if (window.BT_BOSS && Array.isArray(window.BT_BOSS.ETAPPEN) && window.BT_BOSS.ETAPPEN.length) {
       return window.BT_BOSS.ETAPPEN.map(e => e.monster);
     }
@@ -252,7 +302,8 @@ window.BT_KLASSENBOSS = (function () {
     "karten-krake": { dat: "der Karten-Krake", akk: "die Karten-Krake" },
     "skonto-drache": { dat: "dem Skonto-Drachen", akk: "den Skonto-Drachen" },
     "kassa-golem": { dat: "dem Kassa-Golem", akk: "den Kassa-Golem" },
-    "bilanz-boss": { dat: "dem Bilanz-Boss", akk: "den Bilanz-Boss" }
+    "bilanz-boss": { dat: "dem Bilanz-Boss", akk: "den Bilanz-Boss" },
+    "eigen-chamaeleon": { dat: "dem Beleg-Chamäleon", akk: "das Beleg-Chamäleon" }
   };
   function monsterDativ(m) { return (MONSTER_GRAM[m.id] && MONSTER_GRAM[m.id].dat) || ("dem " + m.name); }
   function monsterAkk(m) { return (MONSTER_GRAM[m.id] && MONSTER_GRAM[m.id].akk) || ("den " + m.name); }
@@ -327,12 +378,229 @@ window.BT_KLASSENBOSS = (function () {
     setTimeout(() => { if (box.parentNode) box.remove(); }, 4100);
   }
 
-  /* ---------- Gemeinsamer Zustand ---------- */
-  const setup = {
-    aktiv: false,
-    monsterId: "skonto-drache",
-    herzenModus: "auto" // "auto" | "30" | "60" | "90" | "15"
+  /* ---------- Gemeinsamer Zustand (getrennt nach Modus: tempo / lzk) ---------- */
+  function neuerSetupZustand() {
+    return {
+      aktiv: false,
+      bossId: "etappe-4",
+      monsterId: "skonto-drache",
+      stufe: "selbst",
+      herzenModus: "auto",
+      eigeneThemen: ["qs-01", "qs-03", "qs-17", "qs-18"]
+    };
+  }
+  const setups = {
+    tempo: neuerSetupZustand(),
+    lzk: neuerSetupZustand()
   };
+  const setup = setups.tempo;
+
+  function setupFuer(modus) { return modus === "lzk" ? setups.lzk : setups.tempo; }
+
+  function bossObjekt(bossIdOderMonsterId) {
+    if (window.BT_BOSS && typeof window.BT_BOSS.nachId === "function") {
+      return window.BT_BOSS.nachId(bossIdOderMonsterId) || window.BT_BOSS.ETAPPEN[0];
+    }
+    return null;
+  }
+
+  function monsterIdVonBoss(bossId) {
+    const b = bossObjekt(bossId);
+    return (b && b.monster && b.monster.id) || bossId || "skonto-drache";
+  }
+
+  function stufeLabel(stufe) {
+    if (stufe === "leicht") return "Leicht (fix)";
+    if (stufe === "mittel") return "Mittel (fix)";
+    if (stufe === "schwer") return "Schwer (fix)";
+    return "Schüler wählen selbst";
+  }
+
+  const THEMEN_NAMEN = {
+    "qs-01":"Wareneinkauf","qs-02":"Rücksendung Einkauf","qs-03":"Warenverkauf","qs-04":"Rücksendung Verkauf",
+    "qs-05":"Privatentnahme Waren","qs-06":"Bezugskosten","qs-07":"Ausgangsfrachten","qs-08":"Paketgebühren",
+    "qs-09":"Sofortrabatt","qs-10":"Lieferantenrabatt","qs-11":"Kunden-Nachlässe","qs-12":"Zahlung Lieferant",
+    "qs-13":"Zahlung Kunde","qs-14":"Kartenzahlung Kunden","qs-15":"Kartengutschrift","qs-16":"Firmenkarte",
+    "qs-17":"Lieferantenskonto","qs-18":"Kundenskonto","qs-19":"Mahnspesen","qs-20":"Verzugszinsen",
+    "qs-22":"Bareinzahlung","qs-23":"Barbehebung","qs-24":"Habenzinsen","qs-25":"Bankaufwand",
+    "qs-26":"Betriebssteuern","qs-27":"Privatsteuern","qs-28":"USt-Zahllast","qs-29":"Grundstückkauf",
+    "qs-30":"Pkw-Kosten","qs-31":"Lkw-Kosten","qs-32":"Lkw-Kauf","qs-33":"Materialverbrauch","qs-34":"Bestandsveränderung"
+  };
+  function themenTitelMap() {
+    const m = Object.assign(Object.create(null), THEMEN_NAMEN);
+    if (Array.isArray(window.BT_THEMEN)) window.BT_THEMEN.forEach(t => { m[t.id] = t.titel; });
+    if (typeof QS_KACHELN !== "undefined" && Array.isArray(QS_KACHELN)) QS_KACHELN.forEach(t => { m[t.id] = t.titel; });
+    return m;
+  }
+
+  function aktuelleThemen(modus) {
+    const st = setupFuer(modus);
+    if (st.bossId === "eigen" || st.monsterId === "eigen-chamaeleon") {
+      return (st.eigeneThemen && st.eigeneThemen.length) ? st.eigeneThemen.slice() : ["qs-01", "qs-03"];
+    }
+    const b = bossObjekt(st.bossId || st.monsterId);
+    return (b && Array.isArray(b.themen)) ? b.themen.slice() : [];
+  }
+
+  function themenZusammenfassung(themenIds) {
+    const map = themenTitelMap();
+    const namen = (themenIds || []).map(id => map[id] || id);
+    if (!namen.length) return "";
+    if (namen.length <= 4) return namen.join(", ");
+    return namen.slice(0, 3).join(", ") + " +" + (namen.length - 3) + " weitere";
+  }
+
+  /* ---------- Wiederverwendbare Boss-Auswahl (HÜ-Solo, Tempo, LZK) ---------- */
+  function pickerHtml(cfg, opts) {
+    opts = opts || {};
+    const art = opts.art || "klasse";
+    const prefix = opts.prefix || "bp";
+    const bosse = (window.BT_BOSS && Array.isArray(window.BT_BOSS.ALLE_BOSSE)) ? window.BT_BOSS.ALLE_BOSSE : [];
+    const gewBossId = cfg.bossId || "etappe-1";
+    const gewStufe = cfg.stufe || "selbst";
+    const eigene = Array.isArray(cfg.eigeneThemen) ? cfg.eigeneThemen : [];
+    const map = themenTitelMap();
+
+    const bossCards = bosse.map(b => {
+      const an = gewBossId === b.id || cfg.monsterId === b.monster.id;
+      const isEigen = !!b.eigen;
+      const kurz = isEigen
+        ? (eigene.length ? ("Gewählt: " + themenZusammenfassung(eigene)) : "Geschäftsfalltypen frei wählen")
+        : (b.themenKurz || (window.BT_BOSS && window.BT_BOSS.themenKurzText(b)) || "");
+      const etLabel = isEigen ? "Eigener Boss · frei wählbar" : ("Etappe " + b.nr + " · " + b.titel);
+      return '<button type="button" class="bp-boss-card' + (isEigen ? ' eigen' : '') + (an ? ' an' : '') + '" data-bp-boss="' + esc(b.id) + '" aria-pressed="' + (an ? 'true' : 'false') + '">'
+        + monsterSvg(b.monster.id, 40, false)
+        + '<span class="bp-boss-txt">'
+        + '<span class="bp-boss-name">' + esc(isEigen ? "Eigener Boss (" + b.monster.name + ")" : b.monster.name) + '</span>'
+        + '<span class="bp-boss-etappe">' + esc(etLabel) + '</span>'
+        + '<span class="bp-boss-themen">' + esc(kurz) + '</span>'
+        + '</span></button>';
+    }).join("");
+
+    let eigenHtml = "";
+    if (gewBossId === "eigen" && window.BT_BOSS && Array.isArray(window.BT_BOSS.ETAPPEN)) {
+      const gruppen = window.BT_BOSS.ETAPPEN.map(et => {
+        const alleAn = et.themen.every(id => eigene.indexOf(id) >= 0);
+        const chips = et.themen.map(id => {
+          const chk = eigene.indexOf(id) >= 0;
+          return '<label class="bp-t-chip"><input type="checkbox" data-bp-thema="' + esc(id) + '"' + (chk ? ' checked' : '') + '><span>' + esc(map[id] || id) + '</span></label>';
+        }).join("");
+        return '<div class="bp-et-grp">'
+          + '<div class="bp-et-kopf"><span class="bp-et-titel">Etappe ' + et.nr + ': ' + esc(et.titel) + '</span>'
+          + '<button type="button" class="bp-et-alle" data-bp-et-toggle="' + esc(et.id) + '">' + (alleAn ? 'Etappe abwählen' : 'Alle wählen') + '</button></div>'
+          + '<div class="bp-themen-chips">' + chips + '</div></div>';
+      }).join("");
+      eigenHtml = '<div class="bp-eigen-box" data-bp-eigen-box>'
+        + '<div class="bp-eigen-kopf"><strong>Geschäftsfalltypen für deinen eigenen Boss</strong>'
+        + '<span class="bp-eigen-zahl" data-bp-eigen-zahl>' + eigene.length + ' ' + (eigene.length === 1 ? 'Thema' : 'Themen') + ' gewählt</span></div>'
+        + gruppen
+        + '</div>';
+    }
+
+    const stufenOpt = (window.BT_BOSS && window.BT_BOSS.STUFEN_OPTIONEN) || [
+      { id: "leicht", label: "Leicht" },
+      { id: "mittel", label: "Mittel" },
+      { id: "schwer", label: "Schwer" },
+      { id: "selbst", label: "Schüler wählen selbst" }
+    ];
+    const stufenChips = stufenOpt.map(s => {
+      const an = gewStufe === s.id;
+      return '<button type="button" class="bp-s-chip' + (an ? ' an' : '') + '" data-bp-stufe="' + esc(s.id) + '" aria-pressed="' + (an ? 'true' : 'false') + '">' + esc(s.label) + '</button>';
+    }).join("");
+    const stufeHinweis = gewStufe === "selbst"
+      ? (art === "solo"
+          ? "Schülerinnen und Schüler wählen vor dem Kampf selbst zwischen Leicht, Mittel und Schwer."
+          : "Schülerinnen und Schüler wählen die Schwierigkeit selbst am eigenen Gerät (am Beamer angezeigt).")
+      : (art === "solo"
+          ? ("Fix vorgegeben: Alle spielen diesen Boss-Kampf auf Stufe „" + esc(stufeLabel(gewStufe).replace(" (fix)", "")) + "“.")
+          : ("Vorgabe „" + esc(stufeLabel(gewStufe).replace(" (fix)", "")) + "“ wird am Beamer angezeigt und beim Start der Stunde mitgegeben."));
+
+    let umfangHtml = "";
+    if (art === "solo") {
+      const gewN = cfg.belege || 0;
+      const bObj = bossObjekt(gewBossId);
+      const stdN = (bObj && bObj.belege) || 4;
+      const bOpts = [
+        { v: 0, label: "Standard (" + stdN + " Belege)" },
+        { v: 4, label: "4 Belege" },
+        { v: 5, label: "5 Belege" },
+        { v: 6, label: "6 Belege" }
+      ];
+      umfangHtml = '<div><p class="bp-block-label">Anzahl der Belege (Boss-Herzen)</p><div class="bp-belege-grid">'
+        + bOpts.map(o => '<button type="button" class="bp-b-chip' + (gewN === o.v ? ' an' : '') + '" data-bp-belege="' + o.v + '" aria-pressed="' + (gewN === o.v ? 'true' : 'false') + '">' + esc(o.label) + '</button>').join("")
+        + '</div></div>';
+    } else {
+      const hOpts = opts.demo
+        ? [
+            { id: "15", label: "15 ♥", sub: "Schnelltest" },
+            { id: "30", label: "30 ♥", sub: "Kurze Runde" },
+            { id: "60", label: "60 ♥", sub: "Ganze Klasse" },
+            { id: "90", label: "90 ♥", sub: "Große Challenge" }
+          ]
+        : HERZ_OPTIONEN;
+      umfangHtml = '<div><p class="bp-block-label">Ziel-Herzen am Beamer</p><div class="kb-herz-grid">'
+        + hOpts.map(h => {
+            const an = String(cfg.herzenModus) === String(h.id);
+            return '<button type="button" class="kb-h-chip' + (an ? ' an' : '') + '" data-bp-herzen="' + esc(h.id) + '" aria-pressed="' + (an ? 'true' : 'false') + '"><strong>' + esc(h.label) + '</strong><small>' + esc(h.sub) + '</small></button>';
+          }).join("")
+        + '</div></div>';
+    }
+
+    return '<div class="bp-wrap" data-bp-root="' + esc(prefix) + '">'
+      + '<div><p class="bp-block-label">Boss wählen (inkl. Themen-Überblick)</p><div class="bp-boss-grid">' + bossCards + '</div></div>'
+      + eigenHtml
+      + '<div><p class="bp-block-label">Schwierigkeitsgrad</p><div class="bp-stufen-grid">' + stufenChips + '</div><p class="bp-hinweis">' + stufeHinweis + '</p></div>'
+      + umfangHtml
+      + '</div>';
+  }
+
+  function pickerBinden(container, cfg, opts) {
+    if (!container) return;
+    cssEinbauen();
+    opts = opts || {};
+    const neu = () => { if (typeof opts.onChange === "function") opts.onChange(cfg); };
+    container.querySelectorAll("[data-bp-boss]").forEach(btn => {
+      btn.onclick = () => {
+        const id = btn.getAttribute("data-bp-boss");
+        cfg.bossId = id;
+        cfg.monsterId = monsterIdVonBoss(id);
+        neu();
+      };
+    });
+    container.querySelectorAll("[data-bp-thema]").forEach(inp => {
+      inp.onchange = () => {
+        const tid = inp.getAttribute("data-bp-thema");
+        if (!Array.isArray(cfg.eigeneThemen)) cfg.eigeneThemen = [];
+        const idx = cfg.eigeneThemen.indexOf(tid);
+        if (inp.checked && idx < 0) cfg.eigeneThemen.push(tid);
+        else if (!inp.checked && idx >= 0) cfg.eigeneThemen.splice(idx, 1);
+        const z = container.querySelector("[data-bp-eigen-zahl]");
+        if (z) z.textContent = cfg.eigeneThemen.length + " " + (cfg.eigeneThemen.length === 1 ? "Thema" : "Themen") + " gewählt";
+        neu();
+      };
+    });
+    container.querySelectorAll("[data-bp-et-toggle]").forEach(btn => {
+      btn.onclick = () => {
+        const etId = btn.getAttribute("data-bp-et-toggle");
+        const et = window.BT_BOSS && window.BT_BOSS.nachId(etId);
+        if (!et) return;
+        if (!Array.isArray(cfg.eigeneThemen)) cfg.eigeneThemen = [];
+        const alleAn = et.themen.every(id => cfg.eigeneThemen.indexOf(id) >= 0);
+        if (alleAn) cfg.eigeneThemen = cfg.eigeneThemen.filter(id => et.themen.indexOf(id) < 0);
+        else et.themen.forEach(id => { if (cfg.eigeneThemen.indexOf(id) < 0) cfg.eigeneThemen.push(id); });
+        neu();
+      };
+    });
+    container.querySelectorAll("[data-bp-stufe]").forEach(btn => {
+      btn.onclick = () => { cfg.stufe = btn.getAttribute("data-bp-stufe") || "selbst"; neu(); };
+    });
+    container.querySelectorAll("[data-bp-belege]").forEach(btn => {
+      btn.onclick = () => { cfg.belege = parseInt(btn.getAttribute("data-bp-belege"), 10) || 0; neu(); };
+    });
+    container.querySelectorAll("[data-bp-herzen]").forEach(btn => {
+      btn.onclick = () => { cfg.herzenModus = btn.getAttribute("data-bp-herzen") || "auto"; neu(); };
+    });
+  }
 
   function berechneZielHerzen(modus, dabei) {
     if (modus === "auto") return Math.max(15, (dabei || 0) * 3);
@@ -347,7 +615,11 @@ window.BT_KLASSENBOSS = (function () {
     const ziel = berechneZielHerzen(modus, dabei);
     return {
       demo: !!opts.demo,
+      modus: opts.modus || "tempo",
+      bossId: opts.bossId || "etappe-4",
       monsterId: opts.monsterId || setup.monsterId || "skonto-drache",
+      stufe: opts.stufe || "selbst",
+      eigeneThemen: Array.isArray(opts.eigeneThemen) ? opts.eigeneThemen.slice() : [],
       herzenModus: modus,
       zielHerzen: ziel,
       restHerzen: ziel,
@@ -381,83 +653,52 @@ window.BT_KLASSENBOSS = (function () {
   /* ---------- Setup-Karte (für „Im eigenen Tempo“ & Demo-Setup) ---------- */
   function setupHtml(opts) {
     opts = opts || {};
-    const hOpts = opts.demo
-      ? [
-          { id: "15", label: "15 ♥", sub: "Schnelltest" },
-          { id: "30", label: "30 ♥", sub: "Kurze Runde" },
-          { id: "60", label: "60 ♥", sub: "Ganze Klasse" },
-          { id: "90", label: "90 ♥", sub: "Große Challenge" }
-        ]
-      : HERZ_OPTIONEN;
-    const mChips = monsterListe().map(m => {
-      const an = setup.monsterId === m.id;
-      return '<button type="button" class="kb-m-chip' + (an ? ' an' : '') + '" data-kb-monster="' + esc(m.id) + '" aria-pressed="' + (an ? 'true' : 'false') + '">'
-        + monsterSvg(m.id, 30, false)
-        + '<span>' + esc(m.name) + '</span></button>';
-    }).join("");
-    const hChips = hOpts.map(h => {
-      const an = String(setup.herzenModus) === String(h.id);
-      return '<button type="button" class="kb-h-chip' + (an ? ' an' : '') + '" data-kb-herzen="' + esc(h.id) + '" aria-pressed="' + (an ? 'true' : 'false') + '">'
-        + '<strong>' + esc(h.label) + '</strong><small>' + esc(h.sub) + '</small></button>';
-    }).join("");
-    const aktiv = opts.immerOffen ? true : setup.aktiv;
-    return '<div class="kb-setup-box" id="kb-setup-box">'
+    const modus = opts.modus === "lzk" ? "lzk" : "tempo";
+    const st = setupFuer(modus);
+    const aktiv = opts.immerOffen ? true : st.aktiv;
+    const mId = monsterIdVonBoss(st.bossId || st.monsterId);
+    const modusHinweis = modus === "lzk"
+      ? "Gemeinsam in der Lernzielkontrolle: Jeder richtige Beleg zieht dem Boss vorne am Beamer 1 Herz ab – ohne Namen, nur als Team."
+      : "Jeder richtige Beleg in der Klasse zieht dem Monster vorne am Beamer 1 Herz ab – ohne Namen, nur als Team.";
+    return '<div class="kb-setup-box" id="kb-setup-box" data-kb-modus="' + esc(modus) + '">'
       + '<div class="kb-setup-kopf">'
-      + '<span class="kb-setup-titel">' + monsterSvg(setup.monsterId, 28, false) + '<span>Gemeinsamer Klassen-Boss am Beamer</span></span>'
+      + '<span class="kb-setup-titel">' + monsterSvg(mId, 28, false) + '<span>Gemeinsamer Klassen-Boss am Beamer</span></span>'
       + (opts.immerOffen ? '' : '<label class="kb-toggle"><input type="checkbox" id="kb-setup-toggle"' + (aktiv ? ' checked' : '') + ' aria-label="Gemeinsamer Klassen-Boss am Beamer"><span class="kb-toggle-spur" aria-hidden="true"></span></label>')
       + '</div>'
-      + '<p class="kb-setup-hinweis">Jeder richtige Beleg in der Klasse zieht dem Monster vorne am Beamer 1 Herz ab – ohne Namen, nur als Team.</p>'
+      + '<p class="kb-setup-hinweis">' + esc(modusHinweis) + '</p>'
       + '<div class="kb-setup-detail" id="kb-setup-detail"' + (aktiv ? '' : ' hidden') + '>'
-      + '<div><p class="kb-setup-label">Boss-Monster wählen</p><div class="kb-monster-grid">' + mChips + '</div></div>'
-      + '<div><p class="kb-setup-label">Ziel-Herzen</p><div class="kb-herz-grid">' + hChips + '</div></div>'
+      + pickerHtml(st, { art: "klasse", demo: !!opts.demo, prefix: "kb-" + modus })
       + '</div></div>';
   }
 
-  function setupBinden(root, onChange) {
+  function setupBinden(root, onChangeOrOpts) {
     if (!root) return;
     cssEinbauen();
+    const opts = typeof onChangeOrOpts === "function" ? { onChange: onChangeOrOpts } : (onChangeOrOpts || {});
     const box = root.querySelector("#kb-setup-box");
     if (!box) return;
-    const tog = box.querySelector("#kb-setup-toggle");
-    const det = box.querySelector("#kb-setup-detail");
-    if (tog) {
-      tog.onchange = () => {
-        setup.aktiv = !!tog.checked;
-        if (det) det.hidden = !setup.aktiv;
-        if (onChange) onChange(setup);
-      };
+    const modus = opts.modus || box.getAttribute("data-kb-modus") || "tempo";
+    const st = setupFuer(modus);
+    const rerender = () => {
+      const parent = box.parentNode;
+      if (!parent) return;
+      const tmp = document.createElement("div");
+      tmp.innerHTML = setupHtml({ modus, demo: !!opts.demo, immerOffen: !!opts.immerOffen });
+      const neuBox = tmp.firstElementChild;
+      parent.replaceChild(neuBox, box);
+      setupBinden(parent, opts);
+      if (typeof opts.onChange === "function") opts.onChange(st);
+    };
+    const toggle = box.querySelector("#kb-setup-toggle");
+    if (toggle) {
+      toggle.onchange = () => { st.aktiv = !!toggle.checked; rerender(); };
     }
-    box.querySelectorAll("[data-kb-monster]").forEach(b => {
-      b.onclick = () => {
-        setup.monsterId = b.dataset.kbMonster;
-        box.querySelectorAll("[data-kb-monster]").forEach(x => {
-          const an = x === b;
-          x.classList.toggle("an", an);
-          x.setAttribute("aria-pressed", an ? "true" : "false");
-        });
-        const ico = box.querySelector(".kb-setup-titel svg");
-        if (ico) {
-          const tmp = document.createElement("span");
-          tmp.innerHTML = monsterSvg(setup.monsterId, 28, false);
-          if (tmp.firstChild) ico.replaceWith(tmp.firstChild);
-        }
-        if (onChange) onChange(setup);
-      };
-    });
-    box.querySelectorAll("[data-kb-herzen]").forEach(b => {
-      b.onclick = () => {
-        setup.herzenModus = b.dataset.kbHerzen;
-        box.querySelectorAll("[data-kb-herzen]").forEach(x => {
-          const an = x === b;
-          x.classList.toggle("an", an);
-          x.setAttribute("aria-pressed", an ? "true" : "false");
-        });
-        if (onChange) onChange(setup);
-      };
-    });
+    const detail = box.querySelector("#kb-setup-detail");
+    if (detail) {
+      pickerBinden(detail, st, { art: "klasse", demo: !!opts.demo, onChange: () => rerender() });
+    }
   }
 
-  /* ---------- Treffer-Logik & Animation ---------- */
   function trefferEinreihen(runde, eintraege, renderFn, containerEl) {
     if (!runde || runde.besiegt || !eintraege.length) return;
     // Bei sehr großen Wellen (> 8 gleichzeitig) sauber bündeln, damit nichts flackert
@@ -611,7 +852,7 @@ window.BT_KLASSENBOSS = (function () {
 
     const kopfRechts = runde.demo
       ? '<button type="button" class="kb-btn" data-kb-wahl-auf>Monster &amp; Herzen</button>'
-        + '<button type="button" class="kb-btn" data-kb-setup-auf>Setup ansehen</button>'
+        + (demoOnClose ? '<button type="button" class="kb-btn prim" data-kb-demo-zurueck>Zurück zum Setup</button>' : '<button type="button" class="kb-btn" data-kb-setup-auf>Setup ansehen</button>')
       : '<button type="button" class="kb-btn" data-kb-wahl-auf>Boss wechseln</button>'
         + '<button type="button" class="kb-btn" data-kb-uebersicht>Normale Übersicht</button>'
         + '<button type="button" class="kb-btn" data-kb-beenden>Einheit beenden</button>';
@@ -669,6 +910,7 @@ window.BT_KLASSENBOSS = (function () {
         + '<div class="kb-monster-zone"><div class="kb-monster-halter kb-idle">' + monsterSvg(m.id, 204, false) + '</div></div>'
         + '<h2 class="kb-monster-name">' + esc(m.name) + '</h2>'
         + '<p class="kb-monster-spruch">Jeder richtige Beleg in der Klasse zieht ' + esc(monsterDativ(m)) + ' ein Herz ab!</p>'
+        + ((runde.bossId === "eigen" || runde.monsterId === "eigen-chamaeleon") && runde.eigeneThemen && runde.eigeneThemen.length ? '<p class="kb-themen-sub">Themen: ' + esc(themenZusammenfassung(runde.eigeneThemen)) + '</p>' : '')
         + '<div class="kb-hp-box" aria-live="polite">'
         + '<div class="kb-hp-oben">'
         + '<span class="kb-hp-zahl"><span class="kb-herz-ico" aria-hidden="true">♥</span><span data-kb-rest>' + runde.restHerzen + '</span> / ' + runde.zielHerzen + ' Herzen</span>'
@@ -702,7 +944,7 @@ window.BT_KLASSENBOSS = (function () {
     return '<div class="kb-wrap">'
       + '<header class="kb-kopf">'
       + '<div class="kb-kopf-links">'
-      + '<span class="kb-kicker">Gemeinsamer Klassen-Boss</span>'
+      + '<span class="kb-kicker">' + (runde.modus === "lzk" ? "Lernzielkontrolle" : "Im eigenen Tempo") + ' · Gemeinsamer Klassen-Boss<span class="kb-stufe-pill">Stufe: ' + esc(stufeLabel(runde.stufe)) + '</span></span>'
       + '<h1 class="kb-kopf-titel">' + esc(m.name) + '</h1>'
       + '<span class="kb-kopf-sub">' + esc(statusText) + '</span>'
       + '</div>'
@@ -773,6 +1015,8 @@ window.BT_KLASSENBOSS = (function () {
     const endB = q("[data-kb-beenden]");
     if (endB && cbs.beenden) endB.onclick = cbs.beenden;
 
+    const demoZur = q("[data-kb-demo-zurueck]");
+    if (demoZur) demoZur.onclick = () => demoSchliessen();
     const setupAuf = q("[data-kb-setup-auf]");
     if (setupAuf) setupAuf.onclick = () => { runde.setupOffen = true; if (cbs.rerender) cbs.rerender(); };
 
@@ -791,16 +1035,22 @@ window.BT_KLASSENBOSS = (function () {
   }
 
   /* ---------- Live-Stunde-Integration (echter Betrieb) ---------- */
-  function liveStarten(dabei, klasseId) {
-    if (!setup.aktiv) {
+  function liveStarten(dabei, klasseId, modus) {
+    const m = modus === "lzk" ? "lzk" : "tempo";
+    const st = setupFuer(m);
+    if (!st.aktiv) {
       liveRunde = null;
       liveAnsicht = "uebersicht";
       return;
     }
     liveRunde = neueRunde({
       demo: false,
-      monsterId: setup.monsterId,
-      herzenModus: setup.herzenModus,
+      modus: m,
+      bossId: st.bossId,
+      monsterId: monsterIdVonBoss(st.bossId || st.monsterId),
+      stufe: st.stufe || "selbst",
+      eigeneThemen: st.eigeneThemen,
+      herzenModus: st.herzenModus,
       dabei: dabei || 0
     });
     liveRunde.liveKlasseId = klasseId || 0;
@@ -959,13 +1209,35 @@ window.BT_KLASSENBOSS = (function () {
     });
   }
 
-  function demoOeffnen() {
+  let demoOnClose = null;
+  function demoSchliessen() {
+    if (demoRunde && demoRunde.queueTimer) clearTimeout(demoRunde.queueTimer);
+    demoRunde = null;
+    const ov = document.getElementById("kb-demo-root");
+    if (ov) ov.remove();
+    if (typeof demoOnClose === "function") { const fn = demoOnClose; demoOnClose = null; fn(); }
+  }
+  function demoOeffnen(opts) {
     cssEinbauen();
-    if (document.getElementById("kb-demo-root")) return;
-    setup.aktiv = true;
-    setup.monsterId = "skonto-drache";
-    setup.herzenModus = "30";
-    demoRunde = demoRundeErzeugen("skonto-drache", "30", true);
+    const alt = document.getElementById("kb-demo-root");
+    if (alt) alt.remove();
+    if (demoRunde && demoRunde.queueTimer) clearTimeout(demoRunde.queueTimer);
+    const o = (opts && typeof opts === "object") ? opts : {};
+    demoOnClose = typeof o.onClose === "function" ? o.onClose : null;
+    const modus = o.modus === "lzk" ? "lzk" : "tempo";
+    const st = setupFuer(modus);
+    st.aktiv = true;
+    if (o.bossId) st.bossId = o.bossId;
+    if (o.monsterId) st.monsterId = o.monsterId;
+    if (o.stufe) st.stufe = o.stufe;
+    if (Array.isArray(o.eigeneThemen)) st.eigeneThemen = o.eigeneThemen.slice();
+    const mId = o.monsterId || monsterIdVonBoss(o.bossId || st.bossId) || "skonto-drache";
+    const hMod = (!o.herzenModus || o.herzenModus === "auto") ? "15" : String(o.herzenModus);
+    demoRunde = demoRundeErzeugen(mId, hMod, true);
+    demoRunde.modus = modus;
+    demoRunde.bossId = o.bossId || st.bossId || "etappe-4";
+    demoRunde.stufe = o.stufe || st.stufe || "selbst";
+    demoRunde.eigeneThemen = Array.isArray(o.eigeneThemen) ? o.eigeneThemen.slice() : (st.eigeneThemen ? st.eigeneThemen.slice() : []);
 
     const ov = document.createElement("div");
     ov.id = "kb-demo-root";
@@ -1074,6 +1346,12 @@ window.BT_KLASSENBOSS = (function () {
 
   return {
     setup,
+    setupFuer,
+    stufeLabel,
+    aktuelleThemen,
+    themenZusammenfassung,
+    pickerHtml,
+    pickerBinden,
     setupHtml,
     setupBinden,
     liveStarten,
@@ -1083,6 +1361,7 @@ window.BT_KLASSENBOSS = (function () {
     liveAnsichtSetzen,
     liveDatenVerarbeiten,
     liveRender,
-    demoOeffnen
+    demoOeffnen,
+    demoSchliessen
   };
 })();

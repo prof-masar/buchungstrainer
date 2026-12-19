@@ -256,7 +256,7 @@
 
   function autoStart() {
     autoGeplant = false;
-    const istDemoParam = (() => { try { const p = new URLSearchParams(location.search); return !!(p.get("boss_demo") || p.get("klasse_demo")); } catch (e) { return false; } })();
+    const istDemoParam = (() => { try { const p = new URLSearchParams(location.search); return !!(p.get("boss_demo") || p.get("klasse_demo") || p.get("hue_boss") || p.get("hue_lzk_demo") || p.get("klassenboss_demo")); } catch (e) { return false; } })();
     if (T || gesehen() || istDemoParam || imKlassenmodus() || !startseiteDa() || document.getElementById("av-geschenk-ov")) return;
     if (document.querySelector(".sheet.open, .kpview:not([hidden]), #vidmodal.open")) return;
     start("start");

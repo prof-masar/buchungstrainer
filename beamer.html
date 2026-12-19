@@ -2149,6 +2149,36 @@ body.bm-kompakt .bm-neben-satz .bm-wirzeile{display:flex;-webkit-line-clamp:unse
   .lsf-av-tabs{width:100%}
   .lsf-av-tab{flex:1 1 0;justify-content:center;padding:8px 8px;font-size:.84rem}
 }
+
+/* ===== HÜ Solo-Boss Umschalter & Vorschau-Cockpit (?hue_lzk_demo=1) ===== */
+.kh-boss-tabs{display:inline-flex;gap:6px;padding:4px;border-radius:12px;background:#eaf1f4;margin:0 0 14px;flex-wrap:wrap;max-width:100%}
+.kh-boss-tab{border:0;background:transparent;color:#334e57;font:inherit;font-size:.9rem;font-weight:700;padding:8px 14px;border-radius:9px;cursor:pointer;min-height:40px;transition:background .15s,color .15s}
+.kh-boss-tab.an{background:#2f6f73;color:#fff;box-shadow:0 2px 6px rgba(47,111,115,.22)}
+.kh-boss-ergebnis{margin-top:14px;padding:14px;border-radius:14px;background:#f2f8f8;border:1.5px solid #b8d8da;display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.kh-boss-erg-info{flex:1;min-width:220px;display:flex;flex-direction:column;gap:8px}
+.kh-boss-erg-info p{margin:0;line-height:1.4}
+.kh-boss-erg-akt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hld-wrap{max-width:980px;margin:0 auto;padding:16px 14px 40px;box-sizing:border-box}
+.hld-kopf{background:#fff;border:1px solid #d7e2e8;border-radius:16px;padding:16px 18px;margin-bottom:14px;box-shadow:0 4px 14px rgba(18,38,58,.05)}
+.hld-kicker{display:inline-block;font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#2f6f73;margin-bottom:4px}
+.hld-kopf h1{margin:0 0 6px;font-size:1.35rem;line-height:1.25;color:#163136}
+.hld-kopf p{margin:0;font-size:.92rem;color:#4f5d6b;line-height:1.4}
+.hld-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.hld-tab{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:11px 13px;border-radius:13px;border:1.5px solid #d7e2e8;background:#fff;color:#1d2430;font:inherit;cursor:pointer;text-align:left;min-height:60px;transition:border-color .15s,background .15s}
+.hld-tab strong{font-size:.92rem;line-height:1.2}
+.hld-tab small{font-size:.76rem;color:#5a6776;line-height:1.2}
+.hld-tab:hover{border-color:#2f6f73;background:#f7fbfb}
+.hld-tab.an{border-color:#2f6f73;background:#2f6f73;color:#fff;box-shadow:0 4px 12px rgba(47,111,115,.24)}
+.hld-tab.an small{color:#dff3f4}
+.hld-karte{background:#fff;border:1px solid #d7e2e8;border-radius:16px;padding:18px;box-shadow:0 6px 18px rgba(18,38,58,.05)}
+.hld-karte h2{margin:0 0 6px;font-size:1.15rem;color:#163136}
+.hld-karte .hld-lead{margin:0 0 14px;font-size:.9rem;color:#4f5d6b;line-height:1.4}
+.hld-akt{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media (max-width: 680px){
+  .hld-tabs{grid-template-columns:1fr}
+  .hld-wrap{padding:10px 10px 32px}
+  .hld-karte{padding:14px}
+}
 </style>
 <link rel="stylesheet" href="bf.css?v=2026121521">
 <style>.top-logo{display:block;height:24px;width:auto;margin:0 0 6px}@media (max-width:480px){.top-logo{height:20px}}</style>
@@ -2250,8 +2280,8 @@ body.bvt-offen #bt-neu-hier,body.bvt-offen #bt-neu-blase,body:has(#bvt) #bt-neu-
 <div class="vidmodal" id="vidmodal"></div>
 <script src="konfig.js?v=2026121801"></script>
 <script src="avatar-liste.js?v=2026121804"></script>
-<script src="boss-monster.js?v=2026121903"></script>
-<script src="klassen-boss.js?v=2026121903"></script>
+<script src="boss-monster.js?v=2026121904"></script>
+<script src="klassen-boss.js?v=2026121904"></script>
 <script src="bf.js?v=2026121521"></script>
 <script src="kopf.js?v=2026121522"></script>
 <script src="tastatur.js?v=2026121521"></script>
@@ -5888,7 +5918,7 @@ function renderThemenwahl() {
         </div>
         ${maxTxt}
       </div>
-      ${S.lehrerModus === "tempo" && window.BT_KLASSENBOSS ? BT_KLASSENBOSS.setupHtml() : ""}
+      ${(S.lehrerModus === "tempo" || S.lehrerModus === "lzk") && window.BT_KLASSENBOSS ? BT_KLASSENBOSS.setupHtml({ modus: S.lehrerModus }) : ""}
       <p class="ls-los-hinweis" id="ls-los-hinweis"${S.lsLosHinweis ? "" : " hidden"}>${S.lsLosHinweis ? esc(S.lsLosHinweis) : ""}</p>
       <button type="button" id="ls-los"${(solo || (sitz && sitz.code)) ? "" : " disabled"}>Starten</button>
     </aside>`;
@@ -5926,7 +5956,7 @@ function renderThemenwahl() {
   const plus = document.getElementById("ls-zahl-plus");
   if (minus) minus.onclick = () => lsSetzeZahl(lsGewuenschteZahl() - 1);
   if (plus) plus.onclick = () => lsSetzeZahl(lsGewuenschteZahl() + 1);
-  if (S.lehrerModus === "tempo" && window.BT_KLASSENBOSS) BT_KLASSENBOSS.setupBinden(app());
+  if ((S.lehrerModus === "tempo" || S.lehrerModus === "lzk") && window.BT_KLASSENBOSS) BT_KLASSENBOSS.setupBinden(app(), { modus: S.lehrerModus });
   const losB = document.getElementById("ls-los");
   if (losB) losB.onclick = () => lsStarteMitThemen();
   const nbB = document.getElementById("ls-klasse-nochmal");
@@ -5946,7 +5976,13 @@ function renderThemenwahl() {
 
 function lsStarteMitThemen(zahl) {
   lebHueBeobachten(false);
-  const plan = lsMischPlan(lsThemenGewaehlt(), zahl || lsGewuenschteZahl());
+  const kbAktiv = (S.lehrerModus === "tempo" || S.lehrerModus === "lzk") && window.BT_KLASSENBOSS && BT_KLASSENBOSS.setupFuer && BT_KLASSENBOSS.setupFuer(S.lehrerModus).aktiv;
+  let gewThemen = lsThemenGewaehlt();
+  if (kbAktiv && (!gewThemen.length || (BT_KLASSENBOSS.aktuelleThemen && BT_KLASSENBOSS.aktuelleThemen(S.lehrerModus).length))) {
+    const bossThemen = BT_KLASSENBOSS.aktuelleThemen(S.lehrerModus);
+    if (bossThemen.length) gewThemen = bossThemen;
+  }
+  const plan = lsMischPlan(gewThemen, zahl || lsGewuenschteZahl());
   if (!plan.length) {
     S.lsLosHinweis = lsThemenGewaehlt().length
       ? "In den gewählten Themen gibt es gerade keine passenden Aufgaben."
@@ -7693,8 +7729,26 @@ function hueDekodieren(roh) {
   return { titel: s.slice(0, i).trim() || "Hausübung", je: !!(m && m[1] === "j"), stufe: m ? ({ l: "leicht", m: "mittel", s: "schwer" }[m[2]] || "") : "", art: m ? ({ m: "mit", o: "ohne" }[m[3]] || "") : "" };
 }
 const HUE_STUFE_TEXT = { leicht: "Leicht", mittel: "Mittel", schwer: "Schwer" };
+function lsHueBossLink(cfg) {
+  const u = new URL("index.html", location.href); u.search = ""; u.hash = "";
+  const id = (cfg && cfg.bossId) || "etappe-4";
+  u.searchParams.set("hue_boss", id);
+  const stufe = (cfg && cfg.stufe) || "selbst";
+  u.searchParams.set("bs", stufe);
+  if (id === "eigen") {
+    const t = (cfg && Array.isArray(cfg.eigeneThemen) && cfg.eigeneThemen.length) ? cfg.eigeneThemen : ["qs-01", "qs-03"];
+    u.searchParams.set("bt", t.join("."));
+  }
+  const bn = cfg && parseInt(cfg.belege, 10);
+  if (isFinite(bn) && bn >= 2 && bn <= 10) u.searchParams.set("bn", String(bn));
+  return u.href;
+}
 function lsKlasseHueOeffnen(klasse) {
-  S.lsKH = { klasse, hue: null, name: "Hausübung", themen: [], n: 3, art: "gesamt", stufe: "selbst", bart: "mit", weitereAuf: false, freiMsg: "" };
+  S.lsKH = {
+    klasse, hue: null, hueTyp: "normal",
+    boss: { bossId: "etappe-4", monsterId: "skonto-drache", stufe: "selbst", belege: 0, eigeneThemen: ["qs-01", "qs-03", "qs-17", "qs-18"], link: "" },
+    name: "Hausübung", themen: [], n: 3, art: "gesamt", stufe: "selbst", bart: "mit", weitereAuf: false, freiMsg: ""
+  };
   S.lehrerScreen = "klassen-hue";
   renderKlasseHue();
 }
@@ -7731,6 +7785,70 @@ function renderKlasseHue() {
       ${kannFrei ? `<div class="kh-chips kh-weitere-liste">${weitere.map(t => `<button type="button" class="kh-chip kh-frei" data-kh-frei="${esc(t.id)}" aria-label="${esc(t.titel)} für die Klasse freischalten"><span aria-hidden="true">+</span> ${esc(t.titel)}</button>`).join("")}</div>`
         : `<p class="kh-hinweis">Dafür melde dich bitte als Lehrkraft an.</p>`}
     </details>` : "";
+  const istBossHue = se.hueTyp === "boss";
+  if (!se.boss) se.boss = { bossId: "etappe-4", monsterId: "skonto-drache", stufe: "selbst", belege: 0, eigeneThemen: ["qs-01", "qs-03", "qs-17", "qs-18"], link: "" };
+  const tabLeiste = `<div class="kh-boss-tabs" role="tablist" aria-label="Art der Hausübung">
+    <button type="button" class="kh-boss-tab${!istBossHue ? " an" : ""}" role="tab" aria-selected="${!istBossHue}" data-kh-typ="normal">Normale Hausübung</button>
+    <button type="button" class="kh-boss-tab${istBossHue ? " an" : ""}" role="tab" aria-selected="${istBossHue}" data-kh-typ="boss">Solo-Boss als Hausübung</button>
+  </div>`;
+  if (istBossHue && window.BT_KLASSENBOSS && BT_KLASSENBOSS.pickerHtml) {
+    const bCfg = se.boss;
+    const bObj = window.BT_BOSS ? window.BT_BOSS.nachId(bCfg.bossId) : null;
+    const bName = bCfg.bossId === "eigen" ? "Eigener Boss (Beleg-Chamäleon)" : ((bObj && bObj.monster && bObj.monster.name) || "Boss");
+    const bBelege = bCfg.belege || (bObj && bObj.belege) || 4;
+    const bLink = bCfg.link || "";
+    app().innerHTML = `<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh kh">
+      ${lsEinstiegKopfHtml(se.klasse)}
+      <div class="ls-kopf kh-kopf"><div><h1>Hausübung</h1><p class="ls-lead">Klasse ${esc(se.klasse.name)}</p></div>
+        <button type="button" class="btn" id="ls-kh-zurueck">Zurück zur Klasse</button></div>
+      <section class="leb-karte leb-hue kh-neu" id="leb-hue">
+        <h2>Neue Hausübung</h2>
+        ${tabLeiste}
+        <p class="ls-mini-hinweis" style="margin-top:0">Schülerinnen und Schüler spielen das konfigurierte Solo-Boss-Duell (3 ♥ vs. Boss) direkt über den Link oder QR-Code – ohne Anmeldung.</p>
+        <div id="kh-boss-picker">${BT_KLASSENBOSS.pickerHtml(bCfg, { art: "solo", prefix: "kh-boss" })}</div>
+        <p class="ls-fehler" id="kh-boss-msg" role="alert" hidden></p>
+        <div class="hld-akt">
+          <button type="button" class="btn primary" id="kh-boss-erstellen">Boss-Hausübung erstellen (Link &amp; QR-Code)</button>
+        </div>
+        ${bLink ? `<div class="kh-boss-ergebnis" id="kh-boss-ergebnis">
+          ${lsQrBild(bLink) ? `<img class="leb-hue-qr" alt="QR-Code zur Boss-Hausübung" src="${lsQrBild(bLink)}">` : ""}
+          <div class="kh-boss-erg-info">
+            <p><b>${esc(bName)}</b> · ${bBelege} Belege · Stufe: <b>${esc(BT_KLASSENBOSS.stufeLabel(bCfg.stufe))}</b></p>
+            <input class="leb-hue-url" id="kh-boss-url" readonly value="${esc(bLink)}" aria-label="Link zur Boss-Hausübung">
+            <div class="kh-boss-erg-akt">
+              <button type="button" class="btn" id="kh-boss-kopieren">Link kopieren</button>
+              <a class="btn primary" href="${esc(bLink)}" target="_blank" rel="noopener noreferrer">Als Schüler öffnen ↗</a>
+              <span class="ls-mini-hinweis" id="kh-boss-kopiert" role="status"></span>
+            </div>
+          </div>
+        </div>` : ""}
+      </section>
+    </div>`;
+    const $i = id => document.getElementById(id);
+    if ($i("ls-kh-zurueck")) $i("ls-kh-zurueck").onclick = () => { S.lsKH = null; S.lehrerScreen = "hub"; renderLehrerHub(); };
+  app().querySelectorAll("[data-kh-typ]").forEach(b => { b.onclick = () => { se.hueTyp = b.dataset.khTyp; renderKlasseHue(); }; });
+    app().querySelectorAll("[data-kh-typ]").forEach(b => { b.onclick = () => { se.hueTyp = b.dataset.khTyp; renderKlasseHue(); }; });
+    BT_KLASSENBOSS.pickerBinden($i("kh-boss-picker"), bCfg, { art: "solo", onChange: () => { bCfg.link = ""; renderKlasseHue(); } });
+    $i("kh-boss-erstellen").onclick = () => {
+      const m = $i("kh-boss-msg");
+      if (bCfg.bossId === "eigen" && (!bCfg.eigeneThemen || !bCfg.eigeneThemen.length)) {
+        m.hidden = false; m.textContent = "Bitte wähle mindestens einen Geschäftsfalltyp für deinen eigenen Boss."; return;
+      }
+      m.hidden = true;
+      bCfg.link = lsHueBossLink(bCfg);
+      renderKlasseHue();
+      const z = $i("kh-boss-ergebnis"); if (z) z.scrollIntoView({ block: "center" });
+    };
+    const ko = $i("kh-boss-kopieren");
+    if (ko) ko.onclick = () => {
+      const f = $i("kh-boss-url"), t = $i("kh-boss-kopiert");
+      const ok = () => { t.textContent = "Link kopiert."; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(f.value).then(ok, () => { f.select(); t.textContent = "Link markiert."; });
+      else { f.select(); t.textContent = "Link markiert."; }
+    };
+    if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
+    return;
+  }
   const schnell = [2, 3, 5, 8, 10, 15, 20].map(z => `<button type="button" class="kh-schnell${se.n === z ? " an" : ""}" data-kh-n="${z}" aria-pressed="${se.n === z}">${z}</button>`).join("");
   app().innerHTML = `<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh kh">
     ${lsEinstiegKopfHtml(se.klasse)}
@@ -7738,6 +7856,7 @@ function renderKlasseHue() {
       <button type="button" class="btn" id="ls-kh-zurueck">Zurück zur Klasse</button></div>
     <section class="leb-karte leb-hue kh-neu" id="leb-hue">
       <h2>Neue Hausübung</h2>
+      ${tabLeiste}
       <div class="leb-hue-form kh-form">
         <div class="kh-zeile kh-name-zeile"><label class="kh-lab" for="leb-hue-name">Name</label><input id="leb-hue-name" maxlength="40" value="${esc(se.name)}" autocomplete="off" spellcheck="false"></div>
 
@@ -14215,15 +14334,35 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
   }
   function renderLzk(o, n) {
     const faelle = lzkFaelle();
+    if (window.BT_KLASSENBOSS && BT_KLASSENBOSS.liveIstAktiv()) {
+      const kId = (sitz && sitz.klasse && sitz.klasse.id) || 0;
+      const kName = (sitz && sitz.klasse && sitz.klasse.name) || "";
+      BT_KLASSENBOSS.liveDatenVerarbeiten({ daten, dabei: n, klasseId: kId }, o, () => render());
+      if (BT_KLASSENBOSS.liveZeigtBoss()) {
+        BT_KLASSENBOSS.liveRender(o, {
+          dabei: n,
+          klasseId: kId,
+          klasseName: kName,
+          onUebersicht: () => render(),
+          onBeenden: () => aktion("ende")
+        });
+        return;
+      }
+    }
     o.innerHTML = kopf("Lernzielkontrolle", daten ? `${n} dabei` : "verbinde …", { titelZusatz: sitz.titel, keinKopfCode: true, ohneNav: true, endeText: "Auswertung beenden", standText: "Auswertung beendet" }) + `
       <div class="lk-tempo lk-lzk" id="lklzk">
         <div>${klassenKarte()}
           <p class="lk-klein">Je Fall 3 Punkte. Jeder Tipp und jeder falsche Versuch kostet 1 Punkt, mindestens 0. Keine Musterlösung auf den Schülergeräten. Die Punkte sieht jede Schülerin und jeder Schüler nur auf dem eigenen Gerät. Du siehst nur Summen der Klasse, ohne Namen.</p>
           <div class="lk-msg" id="lkmsg">${msgHtml()}</div>
         </div>
-        <div><div class="lk-karte" id="lkfortschritt">${summenHtml(faelle)}</div></div>
+        <div>
+          ${window.BT_KLASSENBOSS && BT_KLASSENBOSS.liveIstAktiv() ? `<div style="margin-bottom:10px;text-align:right"><button type="button" class="lk-knopf" id="lk-zurueck-boss">Zurück zum Klassen-Boss</button></div>` : ""}
+          <div class="lk-karte" id="lkfortschritt">${summenHtml(faelle)}</div>
+        </div>
       </div>`;
     binden(o);
+    const bossBtn = o.querySelector("#lk-zurueck-boss");
+    if (bossBtn && window.BT_KLASSENBOSS) bossBtn.onclick = () => { BT_KLASSENBOSS.liveAnsichtSetzen("boss"); render(); };
   }
   /* Vorschau-Kachel: dieselbe Belegdarstellung wie am Beamer, nur verkleinert (kein extra Bild, keine externen Ressourcen). Ohne Beleg: Anfang der Aufgabe. */
   /* Fall zur ID: auch ähnliche Fälle (V…-IDs aus dem Generator) nach Neuladen der Seite wieder erzeugen, sonst fehlen Vorschau und Großansicht */
@@ -14307,6 +14446,16 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     if (bossBtn && window.BT_KLASSENBOSS) bossBtn.onclick = () => { BT_KLASSENBOSS.liveAnsichtSetzen("boss"); render(); };
     passeKachelnAn(o);
   }
+  function bossStufeFuer(modus, opts) {
+    const o = opts && opts.stufe;
+    if (o === "leicht" || o === "mittel" || o === "schwer") return o;
+    if (o === "selbst") return "";
+    if ((modus === "tempo" || modus === "lzk") && window.BT_KLASSENBOSS && typeof BT_KLASSENBOSS.setupFuer === "function") {
+      const st = BT_KLASSENBOSS.setupFuer(modus);
+      if (st && st.aktiv && (st.stufe === "leicht" || st.stufe === "mittel" || st.stufe === "schwer")) return st.stufe;
+    }
+    return "";
+  }
   async function starten(opts) {
     opts = opts || {};
     const liste = (opts.plan && opts.plan.length ? opts.plan : aktuelleAuswahl()).slice(0, 40);
@@ -14317,7 +14466,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     fehlerSetzen("");
     try {
       const body = { aktion: "neu" };
-      if (opts.modus === "tempo" || istLzk) { body.modus = istLzk ? "lzk" : "tempo"; body.faelle = liste; body.versuche = 1; }   // versuche: 1 Versuch je Beleg (ältere Server ignorieren das Feld)
+      if (opts.modus === "tempo" || istLzk) { body.modus = istLzk ? "lzk" : "tempo"; body.faelle = liste; body.versuche = 1; const bs = bossStufeFuer(body.modus, opts); if (bs) body.stufe = bs; }   // versuche + fixe Stufe (ältere Server ignorieren unbekannte Felder)
       let { r, j } = await post(body, false);
       if (istLzk && (!r.ok || !j.ok) && (j.grund === "modus_ungueltig" || r.status === 400)) {
         body.modus = "tempo";
@@ -14328,15 +14477,19 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
       sitz.qr = "";
       merken(); daten = null; bekannt = null;
       ansicht = istLzk ? "lzk" : (sitz.modus === "tempo" ? "tempo" : "lobby");
-      if (sitz.modus === "tempo" && window.BT_KLASSENBOSS) BT_KLASSENBOSS.liveStarten(0, (sitz.klasse && sitz.klasse.id) || (typeof S === "object" && S.lsKlasse && S.lsKlasse.id) || 0);
+      if ((sitz.modus === "tempo" || sitz.modus === "lzk") && window.BT_KLASSENBOSS) BT_KLASSENBOSS.liveStarten(0, (sitz.klasse && sitz.klasse.id) || (typeof S === "object" && S.lsKlasse && S.lsKlasse.id) || 0, sitz.modus);
       ov().hidden = false; render(); poll();
       return true;
     } catch (x) { fehlerSetzen(stundeFehlerText(x), () => starten(opts)); ov().hidden = false; render(); return false; }
   }
   async function direktLos() {
     if (!sitz) return oeffnen();
-    if (sitz.modus === "lzk") { ansicht = "lzk"; ov().hidden = false; render(); renderBar(); poll(); return; }
-    if (sitz.modus === "tempo") { ansicht = "tempo"; ov().hidden = false; render(); renderBar(); poll(); return; }
+    if (sitz.modus === "lzk" || sitz.modus === "tempo") {
+      if (window.BT_KLASSENBOSS && !BT_KLASSENBOSS.liveIstAktiv()) {
+        BT_KLASSENBOSS.liveStarten(0, (sitz.klasse && sitz.klasse.id) || (typeof S === "object" && S.lsKlasse && S.lsKlasse.id) || 0, sitz.modus);
+      }
+      ansicht = sitz.modus; ov().hidden = false; render(); renderBar(); poll(); return;
+    }
     const n = naechster();
     if (n) return verteilen(n);
     oeffnen();
@@ -14387,7 +14540,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     }
     try {
       const body = { aktion: "neu" };
-      if (modus === "tempo" || modus === "lzk") { body.modus = modus; body.versuche = 1; }   // 1 Versuch je Beleg (ältere Server ignorieren das Feld)
+      if (modus === "tempo" || modus === "lzk") { body.modus = modus; body.versuche = 1; const bs = bossStufeFuer(modus, opts); if (bs) body.stufe = bs; }   // 1 Versuch je Beleg + fixe Stufe (ältere Server ignorieren unbekannte Felder)
       const { r, j } = await post(body, false);
       if (!r.ok || !j.ok) {
         const grund = (j && j.grund) || "";
@@ -14417,7 +14570,9 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     }
     sitz.plan = liste; wahlFaelle = liste.slice(); sitz.begonnen = true; merken();
     try {
-      const { r, j } = await post({ aktion: "reihe", code: sitz.code, faelle: liste }, true);
+      const reiheBody = { aktion: "reihe", code: sitz.code, faelle: liste };
+      if (sitz.modus === "tempo" || sitz.modus === "lzk") reiheBody.stufe = bossStufeFuer(sitz.modus);
+      const { r, j } = await post(reiheBody, true);
       if (r && r.ok && j && j.ok) return true;
       if (r && nichtMehrDa(r.status)) { stopp(); sitz = null; daten = null; bekannt = null; merken(); setzeLeisteSichtbar(false); lobbyStartFehler = MSG_NICHT_OFFEN; }   // alter Code ist tot: weg damit, „Nochmal versuchen“ öffnet eine neue Stunde
       else lobbyStartFehler = (r && r.status === 429) ? MSG_ZU_VIELE : MSG_SONST;
@@ -15486,5 +15641,152 @@ const BVT = (() => {
 </script>
 
 <script src="hilfe.js" data-art="beamer"></script>
+
+<script>
+(function () {
+  "use strict";
+  function istHueLzkDemo() {
+    try { return new URLSearchParams(location.search).get("hue_lzk_demo") === "1"; } catch (e) { return false; }
+  }
+  if (!istHueLzkDemo()) return;
+  const _stHide = document.createElement("style"); _stHide.textContent = "#bt-btour-knopf,.bt-btour-blase,.neu-hier,.neu-hier-blase,[id*=\"btour\"]{display:none!important}"; document.head.appendChild(_stHide);
+
+  const state = {
+    tab: "hue", // "hue" | "tempo" | "lzk"
+    hueBoss: {
+      bossId: "etappe-4",
+      monsterId: "skonto-drache",
+      stufe: "mittel",
+      belege: 0,
+      eigeneThemen: ["qs-01", "qs-03", "qs-17", "qs-18"],
+      link: ""
+    }
+  };
+
+  function renderCockpit() {
+    const root = document.getElementById("app");
+    if (!root || !window.BT_KLASSENBOSS || !window.BT_BOSS) return;
+    if (typeof lsSetHubClass === "function") lsSetHubClass(true);
+    if (typeof bmChromeMitteSetzen === "function") bmChromeMitteSetzen("");
+    const kb = window.BT_KLASSENBOSS;
+    const escH = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+    const tabsHtml = '<div class="hld-tabs" role="tablist" aria-label="Boss-Bereiche in der Lehreransicht">'
+      + '<button type="button" class="hld-tab' + (state.tab === "hue" ? ' an' : '') + '" role="tab" aria-selected="' + (state.tab === "hue") + '" data-hld-tab="hue"><strong>1. Hausübung (HÜ)</strong><small>Solo-Boss für Schülerinnen &amp; Schüler</small></button>'
+      + '<button type="button" class="hld-tab' + (state.tab === "tempo" ? ' an' : '') + '" role="tab" aria-selected="' + (state.tab === "tempo") + '" data-hld-tab="tempo"><strong>2. Im eigenen Tempo</strong><small>Gemeinsamer Klassen-Boss am Beamer</small></button>'
+      + '<button type="button" class="hld-tab' + (state.tab === "lzk" ? ' an' : '') + '" role="tab" aria-selected="' + (state.tab === "lzk") + '" data-hld-tab="lzk"><strong>3. Lernzielkontrolle (LZK)</strong><small>Gemeinsamer Klassen-Boss am Beamer</small></button>'
+      + '</div>';
+
+    let inhalt = "";
+    if (state.tab === "hue") {
+      const cfg = state.hueBoss;
+      if (!cfg.link && typeof lsHueBossLink === "function") cfg.link = lsHueBossLink(cfg);
+      const bObj = window.BT_BOSS.nachId(cfg.bossId);
+      const bName = cfg.bossId === "eigen" ? "Eigener Boss (Beleg-Chamäleon)" : ((bObj && bObj.monster && bObj.monster.name) || "Boss");
+      const bBelege = cfg.belege || (bObj && bObj.belege) || 4;
+      const qrSrc = (typeof lsQrBild === "function" && cfg.link) ? lsQrBild(cfg.link) : "";
+      inhalt = '<section class="hld-karte" id="hld-panel-hue">'
+        + '<h2>Hausübung · Solo-Boss einrichten</h2>'
+        + '<p class="hld-lead">Wähle einen der 6 bestehenden Bosse (inkl. Themen-Überblick) oder stelle dir deinen eigenen Boss zusammen. Der erzeugte Link öffnet bei Schülerinnen und Schülern direkt das Solo-Boss-Duell.</p>'
+        + '<div id="hld-picker">' + kb.pickerHtml(cfg, { art: "solo", prefix: "hld-hue" }) + '</div>'
+        + '<p class="ls-fehler" id="hld-msg" role="alert" hidden></p>'
+        + '<div class="hld-akt"><button type="button" class="btn primary" id="hld-hue-build">HÜ-Boss-Link aktualisieren</button></div>'
+        + (cfg.link ? '<div class="kh-boss-ergebnis" id="hld-hue-ergebnis">'
+          + (qrSrc ? '<img class="leb-hue-qr" alt="QR-Code zur Boss-Hausübung" src="' + qrSrc + '">' : '')
+          + '<div class="kh-boss-erg-info">'
+          + '<p><b>' + escH(bName) + '</b> · ' + bBelege + ' Belege · Stufe: <b>' + escH(kb.stufeLabel(cfg.stufe)) + '</b></p>'
+          + '<input class="leb-hue-url" id="hld-hue-url" readonly value="' + escH(cfg.link) + '" aria-label="Link zur Boss-Hausübung">'
+          + '<div class="kh-boss-erg-akt">'
+          + '<button type="button" class="btn" id="hld-hue-copy">Link kopieren</button>'
+          + '<a class="btn primary" id="hld-hue-open" href="' + escH(cfg.link) + '" target="_blank" rel="noopener noreferrer">Als Schüler testen ↗</a>'
+          + '<span class="ls-mini-hinweis" id="hld-hue-copied" role="status"></span>'
+          + '</div></div></div>' : '')
+        + '</section>';
+    } else {
+      const modus = state.tab === "lzk" ? "lzk" : "tempo";
+      const st = kb.setupFuer(modus);
+      st.aktiv = true;
+      const titel = modus === "lzk" ? "Lernzielkontrolle (LZK) · Gemeinsamer Klassen-Boss" : "Im eigenen Tempo · Gemeinsamer Klassen-Boss";
+      const lead = modus === "lzk"
+        ? "In der Lernzielkontrolle kämpft die ganze Klasse gemeinsam gegen den Boss vorne am Beamer. Jeder richtige Beleg zieht dem Monster 1 Herz ab – ohne Klarnamen."
+        : "Beim Üben im eigenen Tempo kämpft die Klasse als Team gegen den Boss vorne am Beamer. Jeder richtige Beleg zieht dem Monster 1 Herz ab – ohne Klarnamen.";
+      inhalt = '<section class="hld-karte" id="hld-panel-' + modus + '">'
+        + '<h2>' + escH(titel) + '</h2>'
+        + '<p class="hld-lead">' + escH(lead) + '</p>'
+        + '<div id="hld-picker">' + kb.pickerHtml(st, { art: "klasse", demo: true, prefix: "hld-" + modus }) + '</div>'
+        + '<p class="ls-fehler" id="hld-msg" role="alert" hidden></p>'
+        + '<div class="hld-akt"><button type="button" class="btn primary" id="hld-kb-start">Klassen-Boss am Beamer starten</button></div>'
+        + '</section>';
+    }
+
+    root.innerHTML = '<div class="hld-wrap" id="hld-cockpit">'
+      + '<header class="hld-kopf"><span class="hld-kicker">Lehrer-Vorschau · Direkt testbar ohne Anmeldung</span>'
+      + '<h1>Boss-Kämpfe für Hausübung, Eigenes Tempo &amp; LZK</h1>'
+      + '<p>Alle drei Bereiche nutzen dieselbe Boss-Auswahl (6 Bosse mit Themen-Überblick + „Eigener Boss“) und die neue Schwierigkeits-Steuerung.</p></header>'
+      + tabsHtml + inhalt + '</div>';
+
+    root.querySelectorAll("[data-hld-tab]").forEach(btn => {
+      btn.onclick = () => { state.tab = btn.getAttribute("data-hld-tab"); renderCockpit(); };
+    });
+
+    if (state.tab === "hue") {
+      const cfg = state.hueBoss;
+      kb.pickerBinden(document.getElementById("hld-picker"), cfg, {
+        art: "solo",
+        onChange: () => {
+          cfg.link = (cfg.bossId === "eigen" && (!cfg.eigeneThemen || !cfg.eigeneThemen.length)) ? "" : lsHueBossLink(cfg);
+          renderCockpit();
+        }
+      });
+      const bBtn = document.getElementById("hld-hue-build");
+      if (bBtn) bBtn.onclick = () => {
+        const m = document.getElementById("hld-msg");
+        if (cfg.bossId === "eigen" && (!cfg.eigeneThemen || !cfg.eigeneThemen.length)) {
+          m.hidden = false; m.textContent = "Bitte wähle mindestens einen Geschäftsfalltyp für deinen eigenen Boss."; return;
+        }
+        m.hidden = true;
+        cfg.link = lsHueBossLink(cfg);
+        renderCockpit();
+      };
+      const cBtn = document.getElementById("hld-hue-copy");
+      if (cBtn) cBtn.onclick = () => {
+        const f = document.getElementById("hld-hue-url"), t = document.getElementById("hld-hue-copied");
+        const ok = () => { t.textContent = "Link kopiert."; };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(f.value).then(ok, () => { f.select(); t.textContent = "Link markiert."; });
+        else { f.select(); t.textContent = "Link markiert."; }
+      };
+    } else {
+      const modus = state.tab === "lzk" ? "lzk" : "tempo";
+      const st = kb.setupFuer(modus);
+      kb.pickerBinden(document.getElementById("hld-picker"), st, {
+        art: "klasse",
+        demo: true,
+        onChange: () => renderCockpit()
+      });
+      const sBtn = document.getElementById("hld-kb-start");
+      if (sBtn) sBtn.onclick = () => {
+        const m = document.getElementById("hld-msg");
+        if (st.bossId === "eigen" && (!st.eigeneThemen || !st.eigeneThemen.length)) {
+          m.hidden = false; m.textContent = "Bitte wähle mindestens einen Geschäftsfalltyp für deinen eigenen Boss."; return;
+        }
+        m.hidden = true;
+        kb.demoOeffnen({
+          modus,
+          bossId: st.bossId,
+          monsterId: st.monsterId,
+          stufe: st.stufe,
+          herzenModus: st.herzenModus,
+          eigeneThemen: st.eigeneThemen,
+          onClose: () => renderCockpit()
+        });
+      };
+    }
+  }
+
+  function boot() { setTimeout(renderCockpit, 60); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
 </body>
 </html>
