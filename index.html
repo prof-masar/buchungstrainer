@@ -183,6 +183,32 @@ details.tipp[open] summary::after{transform:rotate(-135deg)}
 .serie{display:flex;justify-content:flex-end;align-items:center;gap:5px;min-height:22px;margin-top:6px;font-size:.85rem;font-weight:600;color:#b4690e}
 .serie.leer{min-height:6px}
 .lobzeile{display:flex;align-items:center;gap:10px}
+.stern-pop{position:relative;flex:0 0 auto;width:34px;height:34px;overflow:visible;display:inline-block;pointer-events:none}
+.stern-svg{display:block;transform-origin:50% 55%;animation:sternPop .72s cubic-bezier(.2,1.5,.4,1) both;will-change:transform}
+.stern-pop .funke{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;background:#F7B500;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;pointer-events:none;animation:funke .7s ease-out .12s both;will-change:transform,opacity}
+.stern-pop .f0{--r:0deg}.stern-pop .f1{--r:60deg}.stern-pop .f2{--r:120deg}.stern-pop .f3{--r:180deg}.stern-pop .f4{--r:240deg}.stern-pop .f5{--r:300deg}
+@keyframes sternPop{0%{transform:scale(.2) rotate(-35deg);opacity:0}55%{transform:scale(1.22) rotate(12deg);opacity:1}78%{transform:scale(.94) rotate(-4deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes funke{0%{transform:rotate(var(--r)) translateY(0) scale(.3);opacity:0}25%{opacity:1}100%{transform:rotate(var(--r)) translateY(-24px) scale(1);opacity:0}}
+@media (prefers-reduced-motion: reduce){.stern-svg{animation:none}.stern-pop .funke{display:none}}
+.msg.ok:has(.stern-pop){overflow:visible}
+.tv-karte{display:flex;align-items:center;gap:8px;width:100%;max-width:100%;margin:2px 0 8px;padding:4px 10px 4px 4px;border:1px solid #e3e7ee;border-radius:10px;background:#fff;text-align:left;cursor:pointer;font:inherit;font-size:.9em;line-height:1.2;color:inherit;box-sizing:border-box;min-height:36px}
+.tv-karte[hidden],body:not([data-stufe="leicht"]) .tv-karte,body.boss-kampf .tv-karte{display:none}
+.tv-karte:hover{border-color:#b9c6da}
+.tv-bild{position:relative;flex:0 0 48px;width:48px;height:27px;border-radius:6px;overflow:hidden;background:#e9eef5}
+.tv-bild .vt-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(0,0,0,.28)}.tv-bild .vt-play svg{width:14px;height:14px}
+.tv-bild img{width:100%;height:100%;object-fit:cover;display:block}
+.hinweis.diag{font-weight:600}
+.hinweis.diag b{font-weight:800}
+.erkl-liste{margin:6px 0 0;padding-left:18px}
+.erkl-liste li{margin:3px 0;line-height:1.4}
+.fb-mehr{margin:8px 2px 0;font-size:.88em;color:#667}
+.fb-mehr .linkbtn{font-size:inherit;padding:0}
+.tv-play{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:rgba(15,23,42,.62);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
+.tv-play svg{width:10px;height:10px;margin-left:1px;color:#fff;display:block}
+.tv-tx{min-width:0;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.tv-tx small{color:#667;font-size:.82em}
+.tv-tx b{overflow-wrap:anywhere}
+
 .msg.ok .pop{color:var(--ok);flex:0 0 auto;animation:pop .45s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes pop{0%{transform:scale(.2);opacity:0}70%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}
 .msg .mut{font-weight:500;color:var(--text);margin-top:4px}
@@ -4184,6 +4210,17 @@ function impressumKontaktFuss() {
   });
 }
 new MutationObserver(() => impressumKontaktFuss()).observe(document.getElementById("app"), { childList: true, subtree: true });
+/* Erklärvideo zum aktuellen Thema ganz unten beim normalen Üben (Vorschau 19.12.2026): nur in Stufe Leicht, nur mit passendem Video, nicht im Boss-Kampf, nicht während einer Live-Stunde. */
+function themaVideoErlaubt() { try { return stufeLesen() === "leicht" && !vtLiveAktiv() && !document.body.classList.contains("boss-kampf"); } catch (e) { return false; } }
+function themaVideoHtml(istBoss, LK) {
+  if (istBoss || !LK || vtLiveAktiv()) return "";
+  const v = qsVideo(LK); if (!v) return "";
+  const t = v.titel || LK.titel;
+  return '<button type="button" class="tv-karte" id="thema-video" data-qs-video="' + esc(LK.id) + '" aria-label="Erklärvideo ansehen: ' + esc(t) + '"><span class="tv-bild">'
+    + (v.vorschaubild ? '<img src="' + esc(btMedienPfad(v.vorschaubild)) + '" alt="" loading="lazy" decoding="async" width="640" height="360">' : "")
+    + '<span class="tv-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg></span></span>'
+    + '<span class="tv-tx"><b>Video: ' + esc(t) + '</b>' + (v.dauer ? '<small>' + esc(v.dauer) + '</small>' : '') + '</span></button>';
+}
 function drawAufgabe() {
   if (S.cur && S.cur.qs0 && typeof QS0 === "object") { QS0.zeige(qs0Host()); return; }
   const c = S.cur, a = c.a, e = EINHEITEN.find(x => x.nr === a.einheit), L = S.lauf, LK = L ? qsKachel(laufThema(L, a.id)) : null;
@@ -4201,7 +4238,7 @@ function drawAufgabe() {
     <div class="progress"><i style="width:${((istBoss ? (L.herzenMax - L.herzen) : S.idx) / S.queue.length) * 100}%"></i></div>${istBoss ? BOSS.barHtml(L) : ""}${typeof KL === "object" && KL.lzkBanner ? KL.lzkBanner() : ""}${typeof KL === "object" ? KL.endeHtml(c) : ""}
     <div class="serie ${S.serie ? "" : "leer"}" id="serie" data-serie="${S.serie}">${S.serie ? `${FLAMME}<span>${S.serie} richtig in Folge</span>` : ""}</div>
     <div class="wir wir-aussen" id="wir-aussen">${wirSchildHtml(a.wir)}</div>
-    ${stufenWahlHtml("aufgabe")}
+    ${stufenWahlHtml("aufgabe")}${themaVideoHtml(istBoss, LK)}
     <div class="ul-layout${(a.beleg || a.zusatzbeleg) ? " mit-beleg" : ""}">
     <div class="card" id="aufgabe" data-id="${esc(a.id)}"><div class="ul-angabe">
       ${hilfeObenHtml(c)}
@@ -4727,6 +4764,7 @@ function pruefen() {
 }
 const LOB = ["Super!", "Richtig gebucht!", "Stark, weiter so!", "Sehr gut!", "Genau so!", "Sauber gebucht!", "Perfekt!", "Gut gemacht!"];
 const FLAMME = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2c1 3.5 5 5.5 5 10.5A5 5 0 0 1 7 12.5c0-2 1-3.5 2-4.5.2 1.6 1 2.6 2 3 0-3.5-.5-6 1-9z" fill="currentColor"/></svg>`;
+const STERN_LOB = '<span class="stern-pop" aria-hidden="true"><svg class="stern-svg" viewBox="0 0 40 40" width="34" height="34"><defs><linearGradient id="sternGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset=".55" stop-color="#F7B500"/><stop offset="1" stop-color="#E08A00"/></linearGradient></defs><path d="M20 2.8l5.1 10.6 11.6 1.6-8.5 8.1 2.1 11.5L20 29.1 9.7 34.6l2.1-11.5-8.5-8.1 11.6-1.6z" fill="url(#sternGold)" stroke="#B86B00" stroke-width="1.6" stroke-linejoin="round"/><ellipse cx="15.5" cy="13.5" rx="3" ry="1.8" fill="#fff" opacity=".75" transform="rotate(-30 15.5 13.5)"/></svg>' + [0,1,2,3,4,5].map(i => '<i class="funke f' + i + '"></i>').join("") + '</span>';
 const HAKEN = `<svg class="pop" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 function meilensteinText(n) {
   return n === 3 ? "3 richtig in Folge. Läuft bei dir!" : n === 5 ? "5 richtig in Folge. Richtig stark!" : n === 10 ? "10 richtig in Folge. Beeindruckend!" : `${n} richtig in Folge. Weiter so!`;
@@ -4768,7 +4806,84 @@ function setzeAndere(n) {
   const satz = andereSatz(n);
   if (el && satz) { el.hidden = false; el.textContent = satz; }
 }
-function konkreterHinweis(c, mitLoesung) {
+
+/* Gezielte Fehler-Diagnose (Vorschau 19.12.2026): typische Schülerfehler mit einem klaren Satz oben in der roten Box. */
+function diagKontoArt(k) {
+  k = String(k || "");
+  if (k === "2700") return "kassa";
+  if (k === "2800" || k === "2870") return "bank";
+  if (k === "2880" || k === "3180") return "kredit";
+  if (k === "2885" || k === "3190") return "debit";
+  if (k === "2500") return "vst";
+  if (k === "3500") return "ust";
+  if (/^33\d{3}$/.test(k)) return "lief";
+  if (/^20\d{3}$/.test(k)) return "kunde";
+  return "";
+}
+function diagKto(k) { return "<b>" + esc(k) + " " + esc(KONTO[k] || "") + "</b>"; }
+function diagZahlweg(t) { return t === "kassa" ? "<b>bar</b>" : t === "bank" ? "<b>per Banküberweisung</b>" : t === "kredit" ? "mit <b>Kreditkarte</b>" : t === "debit" ? "mit <b>Debitkarte</b>" : ""; }
+function diagKontoSatz(ist, soll) {
+  const ti = diagKontoArt(ist), ts = diagKontoArt(soll);
+  if (!ti || !ts) return "";
+  if (ts === "kassa" && ti === "lief") return "Wir haben <b>bar bezahlt</b> – daher <b>2700 Kassa</b> statt eines Lieferantenkontos (kein Kauf auf Ziel).";
+  if (ts === "kassa" && ti === "kunde") return "Es wurde <b>bar bezahlt</b> – daher <b>2700 Kassa</b> statt eines Kundenkontos (kein Verkauf auf Ziel).";
+  if (ts === "lief" && ti === "lief") return "Auf dem Beleg steht ein anderer Lieferant – richtig ist " + diagKto(soll) + ".";
+  if (ts === "kunde" && ti === "kunde") return "Auf dem Beleg steht ein anderer Kunde – richtig ist " + diagKto(soll) + ".";
+  if (ts === "lief" && diagZahlweg(ti)) return "Hier wird <b>auf Ziel</b> (später) bezahlt – daher das <b>Lieferantenkonto " + esc(soll) + "</b> statt " + esc(ist) + " " + esc(KONTO[ist] || "") + ".";
+  if (ts === "kunde" && diagZahlweg(ti)) return "Hier wird <b>auf Ziel</b> (später) bezahlt – daher das <b>Kundenkonto " + esc(soll) + "</b> statt " + esc(ist) + " " + esc(KONTO[ist] || "") + ".";
+  if (diagZahlweg(ts) && diagZahlweg(ti)) return "Es wurde " + diagZahlweg(ts) + " bezahlt – daher " + diagKto(soll) + " statt " + esc(ist) + " " + esc(KONTO[ist] || "") + ".";
+  if (diagZahlweg(ts) && (ti === "lief" || ti === "kunde")) return "Es wurde " + diagZahlweg(ts) + " bezahlt – daher " + diagKto(soll) + " statt eines " + (ti === "lief" ? "Lieferantenkontos" : "Kundenkontos") + " (nicht auf Ziel).";
+  if ((ts === "vst" && ti === "ust") || (ts === "ust" && ti === "vst")) return "Beim Einkauf buchen wir <b>2500 Vorsteuer</b>, beim Verkauf <b>3500 Umsatzsteuer</b>.";
+  return "";
+}
+function diagBetragSatz(konto, ist, soll) {
+  if (!soll || !ist) return "";
+  const nah = (x, y) => Math.abs(x - y) <= 0.011 + Math.abs(y) * 0.0005;
+  for (const q of [0.2, 0.13, 0.1]) {
+    if (nah(ist, soll * (1 + q))) return "Bei " + diagKto(konto) + " gehört der <b>Nettobetrag</b> (" + esc(eur(soll)) + ") hin – du hast den Bruttobetrag genommen.";
+    if (nah(ist * (1 + q), soll)) return "Bei " + diagKto(konto) + " gehört der <b>Bruttobetrag</b> (" + esc(eur(soll)) + ") hin – du hast den Nettobetrag genommen.";
+    if (nah(ist, soll * q) || nah(ist, soll * q / (1 + q))) return "Bei " + diagKto(konto) + " hast du den <b>Steuerbetrag</b> eingesetzt – richtig sind " + esc(eur(soll)) + ".";
+  }
+  return "";
+}
+function diagnose(c) {
+  const res = c.res || {}, a = c.a || {}, L = a.loesung || [], saetze = [], erledigt = new Set();
+  ["Soll", "Haben"].forEach(s => {
+    const anders = s === "Soll" ? "Haben" : "Soll";
+    (res[s] || []).filter(e => !e.ok && e.r).forEach(e => {
+      const k = e.r.konto;
+      let t = "";
+      if (e.art === "seite") t = diagKto(k) + " gehört ins <b>" + anders + "</b>, nicht ins " + s + ".";
+      else if (e.art === "konto" || e.art === "falsch") {
+        const fehlend = L.filter(l => l.seite === s && !(c.rows[s] || []).some(r => r.konto === l.konto));
+        const ziel = fehlend.find(l => cents(l.betrag) === cents(e.r.betrag)) || (fehlend.length === 1 ? fehlend[0] : null);
+        if (ziel) t = diagKontoSatz(k, ziel.konto);
+      } else if (e.art === "betrag") {
+        const l = L.find(x => x.seite === s && x.konto === k);
+        if (l) t = diagBetragSatz(k, e.r.betrag, l.betrag);
+      }
+      if (t) { erledigt.add(e); if (saetze.indexOf(t) < 0) saetze.push(t); }
+    });
+  });
+  return { saetze, erledigt };
+}
+function hinweiseHtml(c, mitLoesung) {
+  const d = diagnose(c);
+  const rest = konkreterHinweis(c, mitLoesung, d.erledigt);
+  return d.saetze.map(t => '<p class="hinweis diag">' + t + '</p>').join("") + rest.map(tx => '<p class="hinweis">' + esc(tx) + '</p>').join("");
+}
+/* Erklärung unter der Lösung kurz und lesbar: ohne Kontenliste, „Nicht 3300.“ und „Beleggruppe …“, als kurze Punkte. */
+function erklHtml(text) {
+  let t = String(text || "").replace(/Beleggruppe\s+[A-Za-zÄÖÜ0-9]+\.?/g, "").replace(/\s+/g, " ").trim();
+  if (!t) return "";
+  const saetze = t.split(/(?<=[.!?])\s+(?=[A-ZÄÖÜ0-9])/).map(x => x.trim()).filter(Boolean)
+    .filter(x => !/^Nicht\s/.test(x))
+    .filter(x => !(/^(Soll |Haben )?\d{4,5}\b/.test(x) && x.indexOf(",") >= 0 && x.indexOf(":") < 0 && x.indexOf("→") < 0));
+  const liste = saetze.slice(0, 4);
+  if (!liste.length) return "";
+  return '<div class="erkl"><b>Kurz erklärt</b><ul class="erkl-liste">' + liste.map(x => '<li>' + esc(x) + '</li>').join("") + '</ul></div>';
+}
+function konkreterHinweis(c, mitLoesung, erledigt) {
   const res = c.res || {}, a = c.a || {};
   const zeilen = [...(res.Soll || []), ...(res.Haben || [])];
   const okN = zeilen.filter(e => e.ok).length;
@@ -4776,12 +4891,12 @@ function konkreterHinweis(c, mitLoesung) {
   const teile = [];
   if (okN && falsch.length) teile.push(okN === 1 ? "Eine Zeile stimmt schon." : okN === 2 ? "Zwei Zeilen stimmen schon." : okN + " Zeilen stimmen schon.");
   falsch.forEach(e => {
-    if (e.art === "vorrat") return;
+    if (e.art === "vorrat" || (erledigt && erledigt.has(e))) return;
     let t = e.hint || "";
     const konto = e.r && e.r.konto;
     if (e.art === "konto") {
       const soll = (a.loesung || []).find(l => typeof cents === "function" && cents(l.betrag) === cents(e.r.betrag));
-      if (konto && soll && soll.konto !== konto) t = mitLoesung ? `Der Betrag passt, aber das Konto nicht. Du hast ${konto} gewählt, richtig ist ${soll.konto}.` : `Der Betrag passt, aber das Konto nicht. Du hast ${konto} gewählt.`;
+      if (konto && soll && soll.konto !== konto) t = mitLoesung ? `Du hast ${konto} gewählt, richtig ist ${soll.konto}.` : `Du hast hier ${konto} gewählt. Schau noch einmal auf den Beleg.`;
     } else if (e.art === "betrag") {
       const soll = (a.loesung || []).find(l => l.konto === konto);
       if (soll && typeof eur === "function") t = mitLoesung ? `Konto ${konto} stimmt, aber der Betrag ist falsch. Du hast ${eur(e.r.betrag)} eingesetzt, richtig sind ${eur(soll.betrag)}.` : `Konto ${konto} stimmt, aber der Betrag ist falsch. Rechne noch einmal nach.`;
@@ -4808,40 +4923,42 @@ function feedbackHtml() {
     ${c.ok && c.meilenstein ? `<div class="meilenstein" id="meilenstein">${FLAMME}<span>${esc(meilensteinText(c.meilenstein))}</span></div>` : ""}`;
   }
   const hinweise = konkreterHinweis(c, !ohneLoesung);
+  const hinweisHtmlFertig = hinweiseHtml(c, !ohneLoesung);
   const vorrat = (c.res && c.res.hinweisVorrat) || [];
   const vorratHtml = vorrat.map(tx => `<p class="hinweis-vorrat">${esc(tx)}</p>`).join("");
   const andere = andereSatz(c.andere);
-  const loesungTeil = ohneLoesung ? "" : `<div class="loesung"><div style="font-weight:700;margin-bottom:6px">Lösung</div>${loesungHtml(c.a, c.res && c.res.order)}</div>${c.a.erklaerung ? `<div class="erkl"><b>Erklärung:</b> ${esc(c.a.erklaerung)}</div>` : ""}`;
+  const loesungTeil = ohneLoesung ? "" : `<div class="loesung"><div style="font-weight:700;margin-bottom:6px">Lösung</div>${loesungHtml(c.a, c.res && c.res.order)}</div>${erklHtml(c.a.erklaerung)}`;
   if (c.teilVorrat) {
     const mut = ohneLoesung
       ? "Das Aufwandskonto kannst du beim nächsten Versuch gleich richtig setzen. Die Lösung zeigt die Lehrkraft."
       : "Schau dir in der Lösung das Aufwandskonto an. Beim nächsten Einkauf buchst du es direkt.";
-    return `<div class="msg teil" id="ergebnis" data-ok="false" data-art="vorrat" data-teil="vorrat"><b>Guter Ansatz – ½ Punkt.</b>${vorratHtml}${hinweise.map(tx => `<p class="hinweis">${esc(tx)}</p>`).join("")}${andere ? `<p class="andere" id="lkandere">${esc(andere)}</p>` : `<p class="andere" id="lkandere" hidden></p>`}<p class="mut">${esc(mut)}</p></div>
+    return `<div class="msg teil" id="ergebnis" data-ok="false" data-art="vorrat" data-teil="vorrat"><b>Guter Ansatz – ½ Punkt.</b>${vorratHtml}${hinweisHtmlFertig}${andere ? `<p class="andere" id="lkandere">${esc(andere)}</p>` : `<p class="andere" id="lkandere" hidden></p>`}<p class="mut">${esc(mut)}</p></div>
     ${loesungTeil}`;
   }
   const mut = ohneLoesung
     ? "Schau noch einmal auf den Beleg und versuche es erneut. Die Lösung zeigt die Lehrkraft."
     : "Kein Problem. Schau dir die Lösung an und versuche es beim nächsten Beleg gleich so.";
-  return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(c.res && c.res.art || "")}"><b>Noch nicht ganz richtig.</b>${hinweise.map(tx => `<p class="hinweis">${esc(tx)}</p>`).join("")}${vorratHtml}${andere ? `<p class="andere" id="lkandere">${esc(andere)}</p>` : `<p class="andere" id="lkandere" hidden></p>`}<p class="mut">${esc(mut)}</p></div>
+  return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(c.res && c.res.art || "")}"><b>Noch nicht ganz richtig.</b>${hinweisHtmlFertig}${vorratHtml}${andere ? `<p class="andere" id="lkandere">${esc(andere)}</p>` : `<p class="andere" id="lkandere" hidden></p>`}<p class="mut">${esc(mut)}</p></div>
     ${loesungTeil}`;
 }
 
 /* Rückmeldung im Themen-Durchlauf (1 Versuch): richtig -> Stern + Lösung; falsch -> Hinweise, Lösung und Erklärvideo zum Thema (wenn es eines gibt) */
 function feedbackLaufHtml(c) {
   const k = qsKachel(laufThema(S.lauf, c.a.id)), v = k ? qsVideo(k) : null;
-  const loesung = `<div class="loesung"><div style="font-weight:700;margin-bottom:6px">Lösung</div>${loesungHtml(c.a, c.res && c.res.order)}</div>${c.a.erklaerung ? `<div class="erkl"><b>Erklärung:</b> ${esc(c.a.erklaerung)}</div>` : ""}`;
+  const loesung = `<div class="loesung"><div style="font-weight:700;margin-bottom:6px">Lösung</div>${loesungHtml(c.a, c.res && c.res.order)}</div>${erklHtml(c.a.erklaerung)}`;
   const vorrat = ((c.res && c.res.hinweisVorrat) || []).map(tx => `<p class="hinweis-vorrat">${esc(tx)}</p>`).join("");
   if (c.ok) {
-    return `<div class="msg ok" id="ergebnis" data-ok="true" data-versuch="${c.versuch}"><span class="lobzeile">${HAKEN}<span><b>${esc(c.lob || "Richtig gebucht!")}</b> Dafür bekommst du einen Stern.</span></span></div>
+    return `<div class="msg ok" id="ergebnis" data-ok="true" data-versuch="${c.versuch}"><span class="lobzeile">${STERN_LOB}<span><b>${esc(c.lob || "Richtig gebucht!")}</b> Dafür bekommst du einen Stern.</span></span></div>
     ${c.meilenstein ? `<div class="meilenstein" id="meilenstein">${FLAMME}<span>${esc(meilensteinText(c.meilenstein))}</span></div>` : ""}`;
   }
-  const hinweise = konkreterHinweis(c, false).map(tx => `<p class="hinweis">${esc(tx)}</p>`).join("");
-  const video = v ? `<div class="card lauf-video" id="lauf-video"><b>Unsicher? Schau dir das Erklärvideo an, bevor es weitergeht.</b><p class="small muted">Es erklärt das Thema ${esc(k.titel)} von Anfang an.</p>
-      <button type="button" class="btn" data-qs-video="${esc(k.id)}" id="lauf-video-btn">Erklärvideo ansehen${v.dauer ? ` (${esc(v.dauer)})` : ""}</button></div>` : "";
-  const hilfe = qsErstesThema() === k.id && typeof QS0 === "object" ? `<div class="card lauf-video lauf-hilfe" id="lauf-hilfe"><b>Neu beim Buchen? Die kurze Startlektion zeigt dir Schritt für Schritt, wie Buchen funktioniert.</b><p class="small muted">Freiwillig. Danach geht es mit ${S.lauf && S.lauf.wort === "Aufgabe" ? "der nächsten Aufgabe" : "dem nächsten Beleg"} weiter.</p>
-      <button type="button" class="btn" id="lauf-hilfe-btn">So funktioniert Buchen</button></div>` : "";
+  const hinweise = hinweiseHtml(c, false);
+  const videoOben = (typeof themaVideoErlaubt === "function") && themaVideoErlaubt() && !!document.getElementById("thema-video");
+  const links = [];
+  if (qsErstesThema() === k.id && typeof QS0 === "object") links.push('<button type="button" class="linkbtn" id="lauf-hilfe-btn">Neu beim Buchen? So funktioniert Buchen</button>');
+  if (v && !videoOben) links.push('<button type="button" class="linkbtn" data-qs-video="' + esc(k.id) + '" id="lauf-video-btn">Erklärvideo: ' + esc(v.titel || k.titel) + (v.dauer ? ' (' + esc(v.dauer) + ')' : '') + '</button>');
+  const mehr = links.length ? '<p class="fb-mehr">' + links.join('<span aria-hidden="true"> · </span>') + '</p>' : "";
   return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(c.res && c.res.art || "")}" data-versuch="${c.versuch}" data-fertig="true"><b>Leider nicht richtig.</b>${hinweise}${vorrat}<p class="mut">${S.lauf && S.lauf.wort === "Aufgabe" ? "Diese Aufgabe" : "Dieser Beleg"} zählt nicht. Schau dir die Lösung genau an.</p></div>
-    ${hilfe}${video}${loesung}`;
+    ${loesung}${mehr}`;
 }
 /* Erstes Thema der Liste (ohne die Startlektion qs-00): nur dort wird nach einem Fehler „So funktioniert Buchen“ angeboten */
 function qsErstesThema() {
@@ -6477,6 +6594,7 @@ try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplas
   function pruefen() {
     const live = !!document.querySelector("#kl.an");
     document.querySelectorAll(".vt-leiste").forEach(l => { if (l.hidden !== live) l.hidden = live; });
+    const tv = document.getElementById("thema-video"); if (tv && typeof themaVideoErlaubt === "function") { const aus = !themaVideoErlaubt(); if (tv.hidden !== aus) tv.hidden = aus; }
     if (typeof VT === "object" && VT.istOffen() && typeof vtLiveAktiv === "function" && vtLiveAktiv()) { VT.verlassen(); renderStart({ oben: true }); }
   }
   let t = 0;
