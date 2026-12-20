@@ -439,7 +439,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       else if (art === "GS") n = "GS-2026-" + String(randInt(rng, 10000, 99999));
       else if (art === "K") n = "K" + String(randInt(rng, 1, 99)).padStart(2, "0") + "-2026-" + String(randInt(rng, 100000, 999999));
       else if (art === "KA") n = "KA-2026-Q3-" + String(randInt(rng, 1000, 9999));
-      else if (art === "M") n = "M-" + String(randInt(rng, 1000, 9999)) + "-2026";
+      else if (art === "M") n = "2026-" + String(randInt(rng, 1000, 9999));
       else if (art === "AUS") n = String(randInt(rng, 10, 99)) + "/2026";
       else if (art === "INV") n = "INV-2026-" + String(randInt(rng, 10, 99));
       else if (art === "INV25") n = "INV-2025-" + String(randInt(rng, 10, 99));
@@ -1570,8 +1570,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
         beleg = a4Beleg("Mahnung", wir, partner, {
           nummer: neueNummer("M", rng, opts, wir), datum: datum,
           positionen: positionen, ust_satz: 0, netto: bet, ust: 0, brutto: bet,
-          zahlungsbedingungen: "Sofort fällig, ohne Umsatzsteuer.",
-          faellig_am: plusTage(datum, 8), bezug: "Offene Rechnung"
+          zahlungsbedingungen: "Ohne Umsatzsteuer (echter Schadenersatz).",
+          faellig_am: plusTage(datum, 7), bezug: "Offene Rechnung"
         });
         beleg.aussteller = party(wir); beleg.empfaenger = party(partner);
         g = { was: "Wir mahnen " + partner.name + " (" + (art === "verzugszinsen" ? "Verzugszinsen" : "Mahnspesen") + ").",
@@ -1605,7 +1605,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
         beleg = a4Beleg("Mahnung", partner, wir, {
           nummer: neueNummer("M", rng, opts, wir), datum: datum,
           positionen: positionen, ust_satz: 0, netto: sum, ust: 0, brutto: sum,
-          zahlungsbedingungen: "Zahlbar sofort ohne Abzug",
+          zahlungsbedingungen: "Ohne Umsatzsteuer (echter Schadenersatz).",
           faellig_am: faelligAm,
           bezug: "2. Mahnung: Rechnung " + reNr + " vom " + reDatum + ", fällig am " + reFaellig,
           konto: { iban: bank.iban, bic: bank.bic }
@@ -1625,8 +1625,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
         beleg = a4Beleg("Mahnung", partner, wir, {
           nummer: neueNummer("M", rng, opts, wir), datum: datum,
           positionen: positionen, ust_satz: 0, netto: bet, ust: 0, brutto: bet,
-          zahlungsbedingungen: "Sofort fällig, ohne Umsatzsteuer.",
-          faellig_am: plusTage(datum, 8), bezug: "Offene Rechnung"
+          zahlungsbedingungen: "Ohne Umsatzsteuer (echter Schadenersatz).",
+          faellig_am: plusTage(datum, 7), bezug: "Offene Rechnung"
         });
         g = { was: partner.name + " mahnt uns (" + (art === "verzugszinsen" ? "Verzugszinsen" : "Mahnspesen") + ").",
           konten: "Soll " + sollKto + ", Haben " + partner.konto + ".",

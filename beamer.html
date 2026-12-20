@@ -2191,6 +2191,7 @@ body.bm-kompakt .bm-neben-satz .bm-wirzeile{display:flex;-webkit-line-clamp:unse
 .bl.eigenbeleg .eb-unterschrift{display:flex;justify-content:space-between;gap:24px;margin:22px 0 8px;padding-top:6px;font-size:11.5px;color:#4f5f70}
 .bl.eigenbeleg .eb-unterschrift>div{flex:1;border-top:1px solid #6b7b8c;padding-top:4px}
 
+.mahnung .mahn-bezug{font-weight:600}.mahnung .mahn-gesamt{margin-top:10px}.mahnung .mahn-hinweis{margin-top:6px;color:#4f5f70;font-size:.92em}
 </style>
 <link rel="stylesheet" href="bf.css?v=2026121521">
 <style>.top-logo{display:block;height:24px;width:auto;margin:0 0 6px}@media (max-width:480px){.top-logo{height:20px}}</style>
@@ -2835,7 +2836,60 @@ const ABR = {
   Bankabrechnung: { titel: "Kontoabrechnung", lead: "Abrechnung Ihres Kontos:", sum: "Summe", vz: true },
   Zahlungsaufforderung: { titel: "Zahlungsaufforderung", lead: "Folgender Betrag ist zu zahlen:", sum: "Zu zahlen" }
 };
+/* 20.12.2026: Mahnung einheitlich – Bezug zur Ursprungsrechnung, nur neue Posten in der Tabelle, Gesamtbetrag darunter */
+function mahnungDaten(b) {
+  const pd = s => { const m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(String(s || "")); return m ? new Date(Date.UTC(+m[3], +m[2] - 1, +m[1])) : null; };
+  const fd = d => String(d.getUTCDate()).padStart(2, "0") + "." + String(d.getUTCMonth() + 1).padStart(2, "0") + "." + d.getUTCFullYear();
+  const plus = (d, n) => new Date(d.getTime() + n * 86400000);
+  const eu = v => Number(v).toLocaleString("de-AT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/[\u202f\u00a0\s]/g, ".") + " €";
+  const r2 = v => Math.round(v * 100) / 100;
+  let hsh = 0; const s0 = String(b.nummer || "") + "|" + String(b.datum || "") + "|" + String(b.bezug || ""); for (let i = 0; i < s0.length; i++) hsh = (hsh * 31 + s0.charCodeAt(i)) >>> 0;
+  const vier = (s, salt) => { const z = String(s || "").replace(/\D/g, ""); return z.length >= 4 ? z.slice(-4) : String(1000 + ((hsh >>> salt) % 9000)); };
+  const md = pd(b.datum) || new Date(Date.UTC(2026, 10, 3));
+  const M = b.mahnung || {};
+  const bz = String(b.bezug || "");
+  const reNrRoh = M.re_nr || ((/Rechnung\s+(?:Nr\.\s*)?(\S+?)[,\s]/.exec(bz) || [])[1]) || "";
+  const betragRoh = M.re_betrag != null ? M.re_betrag : (() => { const m = /über\s+([\d.]+,\d{2})/.exec(bz); return m ? Number(m[1].replace(/\./g, "").replace(",", ".")) : null; })();
+  const reDatum = pd(M.re_datum) || plus(md, -(21 + (hsh % 15)));
+  const reFaellig = pd(M.re_faellig) || plus(reDatum, 14);
+  const reBetrag = r2(betragRoh != null && betragRoh > 0 ? betragRoh : 600 + ((hsh >>> 3) % 340) * 10);
+  const pos = (b.positionen || []).filter(p => p && p.betrag);
+  const neu = r2(pos.reduce((s, p) => s + Number(p.betrag || 0), 0));
+  const hatZ = pos.some(p => /verzugszins/i.test(p.bezeichnung || "")), hatS = pos.some(p => /mahnspesen|mahngeb/i.test(p.bezeichnung || ""));
+  const posten = hatZ && hatS ? "Verzugszinsen & Mahnspesen" : hatZ ? "Verzugszinsen" : hatS ? "Mahnspesen" : "Mahnposten";
+  const gesamt = r2(reBetrag + neu);
+  const frist = plus(md, 7);
+  return {
+    nummer: "2026-" + vier(b.nummer, 0), mahndatum: fd(md), frist: fd(frist),
+    reNr: "2026-" + vier(reNrRoh, 7), reDatum: fd(reDatum), reFaellig: fd(reFaellig), reBetrag, neu, gesamt, posten, eu,
+    bezug: "Betrifft: Rechnung Nr. 2026-" + vier(reNrRoh, 7) + " vom " + fd(reDatum) + " (fällig am " + fd(reFaellig) + ") über " + eu(reBetrag) + " – bisher kein Zahlungseingang.",
+    zahlung: "Bitte überweisen Sie den offenen Gesamtbetrag von " + eu(gesamt) + " (Rechnung " + eu(reBetrag) + " + " + posten + " " + eu(neu) + ") bis zum " + fd(frist) + ".",
+    hinweis: "Ohne Umsatzsteuer (echter Schadenersatz)."
+  };
+}
+function mahnungHtml(b) {
+  const f = FIRMEN[b.aussteller.name] || {}, e = b.empfaenger || {}, k = b.konto || {};
+  const m = mahnungDaten(b);
+  const zeilen = (b.positionen || []).filter(p => p && p.betrag).map((p, i) => `<tr><td>${i + 1}</td><td>${esc(p.bezeichnung)}</td><td class="num">${eur(p.betrag)}</td></tr>`).join("");
+  const meta = [["Nummer", m.nummer, "nummer"], ["Mahndatum", m.mahndatum, "datum"], ["Zahlungsfrist", m.frist, "faellig"], ["IBAN", k.iban, "iban"], ["BIC", k.bic, "iban"]]
+    .filter(x => x[1]).map(x => `<tr><td>${x[0]}</td><td><b>${belegHit(x[2], esc(x[1]))}</b></td></tr>`).join("");
+  return `<div class="bl a4 abr mahnung" data-typ="Mahnung" style="${bStil(f, "#444")}">
+  <div class="kopf">${logoHtml(b.aussteller.name)}
+    <div class="absender">${belegHit("aussteller", `<b>${esc(b.aussteller.name)}</b>`)}<br>${esc(b.aussteller.adresse).replace(/, /, "<br>")}${b.aussteller.uid ? `<br>UID: ${esc(b.aussteller.uid)}` : ""}</div></div>
+  <div class="fenster"><div><div class="empf">${belegHit("empfaenger", esc(e.name))}<br>${esc(e.adresse).replace(/, /, "<br>")}${e.uid ? `<br>UID: ${esc(e.uid)}` : ""}</div></div>
+    <table class="meta">${meta}</table></div>
+  <h4>Mahnung</h4>
+  <div class="bezug mahn-bezug">${esc(m.bezug)}</div>
+  <div class="lead">Für die verspätete Zahlung verrechnen wir:</div>
+  <table class="pos"><thead><tr><th style="width:34px">Pos.</th><th>Bezeichnung</th><th class="num">Betrag</th></tr></thead><tbody>${zeilen}</tbody></table>
+  <table class="sum"><tr class="tot"><td><b>Neu verrechnet</b></td><td class="num"><b>${eur(m.neu)}</b></td></tr></table>
+  <div class="zb mahn-gesamt">${esc(m.zahlung)}</div>
+  <div class="zb mahn-hinweis">${esc(m.hinweis)}</div>
+  <div class="fuss">${f.fn ? `<span>${esc(f.fn)}</span>` : ""}${f.iban ? `<span>Bankverbindung<br>IBAN ${esc(f.iban)}${f.bic ? `<br>BIC ${esc(f.bic)}` : ""}</span>` : ""}</div>
+</div>`;
+}
 function abrechnungHtml(b) {
+  if (b.typ === "Mahnung") return mahnungHtml(b);
   const T = ABR[b.typ], f = FIRMEN[b.aussteller.name] || {}, e = b.empfaenger || {}, k = b.konto || {};
   const pos = b.positionen || [];
   const vz = v => T.vz ? (v > 0 ? "+" : "") + eur(v) : eur(v);
@@ -9472,7 +9526,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       else if (art === "GS") n = "GS-2026-" + String(randInt(rng, 10000, 99999));
       else if (art === "K") n = "K" + String(randInt(rng, 1, 99)).padStart(2, "0") + "-2026-" + String(randInt(rng, 100000, 999999));
       else if (art === "KA") n = "KA-2026-Q3-" + String(randInt(rng, 1000, 9999));
-      else if (art === "M") n = "M-" + String(randInt(rng, 1000, 9999)) + "-2026";
+      else if (art === "M") n = "2026-" + String(randInt(rng, 1000, 9999));
       else if (art === "AUS") n = String(randInt(rng, 10, 99)) + "/2026";
       else if (art === "INV") n = "INV-2026-" + String(randInt(rng, 10, 99));
       else if (art === "INV25") n = "INV-2025-" + String(randInt(rng, 10, 99));
@@ -10592,8 +10646,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
         beleg = a4Beleg("Mahnung", wir, partner, {
           nummer: neueNummer("M", rng, opts, wir), datum: datum,
           positionen: positionen, ust_satz: 0, netto: bet, ust: 0, brutto: bet,
-          zahlungsbedingungen: "Sofort fällig, ohne Umsatzsteuer.",
-          faellig_am: plusTage(datum, 8), bezug: "Offene Rechnung"
+          zahlungsbedingungen: "Ohne Umsatzsteuer (echter Schadenersatz).",
+          faellig_am: plusTage(datum, 7), bezug: "Offene Rechnung"
         });
         beleg.aussteller = party(wir); beleg.empfaenger = party(partner);
         g = { was: "Wir mahnen " + partner.name + " (" + (art === "verzugszinsen" ? "Verzugszinsen" : "Mahnspesen") + ").",
@@ -10627,7 +10681,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
         beleg = a4Beleg("Mahnung", partner, wir, {
           nummer: neueNummer("M", rng, opts, wir), datum: datum,
           positionen: positionen, ust_satz: 0, netto: sum, ust: 0, brutto: sum,
-          zahlungsbedingungen: "Zahlbar sofort ohne Abzug",
+          zahlungsbedingungen: "Ohne Umsatzsteuer (echter Schadenersatz).",
           faellig_am: faelligAm,
           bezug: "2. Mahnung: Rechnung " + reNr + " vom " + reDatum + ", fällig am " + reFaellig,
           konto: { iban: bank.iban, bic: bank.bic }
@@ -10647,8 +10701,8 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
         beleg = a4Beleg("Mahnung", partner, wir, {
           nummer: neueNummer("M", rng, opts, wir), datum: datum,
           positionen: positionen, ust_satz: 0, netto: bet, ust: 0, brutto: bet,
-          zahlungsbedingungen: "Sofort fällig, ohne Umsatzsteuer.",
-          faellig_am: plusTage(datum, 8), bezug: "Offene Rechnung"
+          zahlungsbedingungen: "Ohne Umsatzsteuer (echter Schadenersatz).",
+          faellig_am: plusTage(datum, 7), bezug: "Offene Rechnung"
         });
         g = { was: partner.name + " mahnt uns (" + (art === "verzugszinsen" ? "Verzugszinsen" : "Mahnspesen") + ").",
           konten: "Soll " + sollKto + ", Haben " + partner.konto + ".",

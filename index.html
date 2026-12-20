@@ -1691,6 +1691,19 @@ body[data-stufe="schwer"] .hilfzeile,body[data-stufe="schwer"] .hk-hinweis,body.
 @keyframes kzNewsGlow{0%{box-shadow:0 0 0 0 rgba(240,168,0,0);background:#fdfaf2}30%{box-shadow:0 0 0 3px rgba(246,200,76,.35),0 0 18px rgba(240,168,0,.25);background:#fff6dc}100%{box-shadow:0 0 0 0 rgba(240,168,0,0);background:#fdfaf2}}
 @keyframes kzNewsIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 @keyframes kzIcon{0%,100%{color:#8a6b35}35%{color:#e09a00}}
+.kz-stufe{display:inline-block;border-radius:999px;padding:0 6px;margin-left:1px;background:#eef7f6;color:#24575a}
+.kz-stufe.kz-stufe-neu{animation:kzStufe 1.8s ease-out}
+@keyframes kzStufe{0%{background:#eef7f6;box-shadow:0 0 0 0 rgba(240,168,0,0)}25%{background:#ffe08a;color:#6b4300;box-shadow:0 0 0 3px rgba(246,200,76,.45),0 0 14px rgba(240,168,0,.45)}100%{background:#eef7f6;box-shadow:0 0 0 0 rgba(240,168,0,0)}}
+@media (prefers-reduced-motion:reduce){.kz-stufe.kz-stufe-neu{animation:none!important}}
+.boss-sieg-ergebnis{display:inline-block;margin:2px auto 20px;padding:6px 14px;border-radius:99px;background:#eef7f4;color:#0b5e54;font-size:.9rem;font-weight:800}
+.boss-sieg-aktion{display:flex;flex-direction:column;align-items:center;gap:10px}
+.boss-sieg-aktion .btn.primary{min-width:min(100%,260px)}
+.boss-sieg-link{appearance:none;border:0;background:none;padding:6px 10px;font:inherit;font-size:.92rem;font-weight:700;color:#1e4d50;text-decoration:underline;text-underline-offset:3px;cursor:pointer;border-radius:8px}
+.boss-sieg-link:hover,.boss-sieg-link:focus-visible{color:#0b5e54;outline:2px solid #2f6f73;outline-offset:2px}
+.boss-sieg-super .sieg-pokal{filter:drop-shadow(0 0 10px rgba(246,195,62,.55))}
+.mahnung .mahn-bezug{font-weight:600}
+.mahnung .mahn-gesamt{margin-top:10px}
+.mahnung .mahn-hinweis{margin-top:6px;color:#4f5f70;font-size:.92em}
 @media (prefers-reduced-motion:reduce){.xp-toast,.rang-up-box{animation:none}.kz-balken i{transition:none}.kz-zuwachs,.kz-boss-dot.kz-pop,.kz-boss-dot.kz-pop::after,.kz-news.kz-news-neu,.kz-news.kz-news-neu .kz-news-zeile,.kz-news.kz-news-neu .kz-news-kopf svg{animation:none!important;transition:none!important}}
 html.bf-ruhig .kz-zuwachs,html.bf-ruhig .kz-boss-dot.kz-pop,html.bf-ruhig .kz-news.kz-news-neu,html.bf-ruhig .kz-news.kz-news-neu .kz-news-zeile{animation:none!important}
 html.bf-ruhig .xp-toast,html.bf-ruhig .rang-up-box{animation:none}
@@ -1717,7 +1730,7 @@ html.bf-kontrast .kz-karte,html.bf-kontrast .kz-news{border:2px solid #111;backg
 <script src="bf.js?v=2026121703"></script>
 <script src="kopf.js?v=2026121522"></script>
 <script src="tastatur.js?v=2026121521"></script>
-<script src="bema-gen.js?v=2026122003"></script>
+<script src="bema-gen.js?v=2026122004"></script>
 <script src="startlektion.js?v=2026121704"></script>
 <script src="lizenz-test.js?v=2026121521"></script>
 <script>
@@ -2610,6 +2623,11 @@ const BELEG_TIPS = {
   titel_kassabeleg: { titel: "Kassabeleg", erklaerung: "Nachweis über einen Barverkauf oder Bareinkauf an der Kassa." },
   titel_kartenbeleg: { titel: "Kartenbeleg", erklaerung: "Nachweis über eine Zahlung mit Debit- oder Kreditkarte an der Kassa." },
   titel_kontoauszug: { titel: "Bankkontoauszug", erklaerung: "Übersicht der Bank über Einzahlungen, Auszahlungen und den aktuellen Stand des Bankkontos." },
+  mahndatum: { titel: "Mahndatum", erklaerung: "An diesem Tag wurde die Mahnung geschrieben und verschickt." },
+  zahlungsfrist: { titel: "Zahlungsfrist", erklaerung: "Bis zu diesem Tag soll der offene Betrag spätestens am Konto sein – hier eine Woche nach dem Mahndatum." },
+  neu_verrechnet: { titel: "Neu verrechnet", erklaerung: "Nur diese Beträge kommen mit der Mahnung neu dazu. Die ursprüngliche Rechnung ist schon vorher entstanden." },
+  gesamtbetrag_mahnung: { titel: "Offener Gesamtbetrag", erklaerung: "So viel soll jetzt insgesamt überwiesen werden: die alte Rechnung plus die neu verrechneten Beträge." },
+  echter_schadenersatz: { titel: "Echter Schadenersatz", erklaerung: "Verzugszinsen und Mahnspesen sind ein Ausgleich für die verspätete Zahlung und keine Lieferung oder Leistung – deshalb ohne Umsatzsteuer." },
   titel_mahnung: { titel: "Mahnung", erklaerung: "Schriftliche Erinnerung an eine überfällige Rechnung, oft mit zusätzlichen Mahnspesen oder Verzugszinsen." },
   titel_bankabrechnung: { titel: "Kontoabrechnung", erklaerung: "Abrechnung der Bank über Zinsen, Kapitalertragsteuer (KESt) und Bankspesen für einen bestimmten Zeitraum." },
   titel_zahlungsaufforderung: { titel: "Zahlungsaufforderung", erklaerung: "Schriftliche Aufforderung einer Behörde oder Stelle, eine Abgabe oder Steuer fristgerecht zu bezahlen." },
@@ -2631,7 +2649,7 @@ const BELEG_TIPS = {
   zeitraum: { titel: "Abrechnungszeitraum", erklaerung: "Die Zeitspanne, für die diese Abrechnung oder Abgabe gilt." },
   kassen_id: { titel: "Kassen-ID", erklaerung: "Eindeutige Kennung der Registrierkasse, die diesen Beleg erstellt hat." },
   iban_bic: { titel: "Bankverbindung (IBAN / BIC)", erklaerung: "Eindeutige Kontonummer (IBAN) und Bankkennung (BIC) für Überweisungen." },
-  bezug: { titel: "Bezug", erklaerung: "Hinweis auf die ursprüngliche Rechnung, auf die sich dieser Beleg (z. B. Mahnung oder Gutschrift) bezieht." },
+  bezug: { titel: "Bezug", erklaerung: "Hinweis auf die ursprüngliche Rechnung, auf die sich dieser Beleg bezieht – bei einer Mahnung mit Nummer, Datum, Fälligkeit und Betrag." },
   materialart: { titel: "Materialart", erklaerung: "Gibt an, welche Art von Vorräten auf dieser Inventurliste gezählt wurde." },
   positionen: { titel: "Position (Menge × Einzelpreis)", erklaerung: "Zeigt genau, welche Ware oder Leistung in welcher Menge und zu welchem Stückpreis verrechnet wird." },
   pos_versand: { titel: "Versand- / Transportkosten", erklaerung: "Nebenkosten für Transport, Lieferung, Fracht oder Versand der Ware." },
@@ -2805,7 +2823,60 @@ const ABR = {
   Bankabrechnung: { titel: "Kontoabrechnung", lead: "Abrechnung Ihres Kontos:", sum: "Summe", vz: true, tip: "titel_bankabrechnung" },
   Zahlungsaufforderung: { titel: "Zahlungsaufforderung", lead: "Folgender Betrag ist zu zahlen:", sum: "Zu zahlen", tip: "titel_zahlungsaufforderung" }
 };
+/* 20.12.2026: Mahnung einheitlich – Bezug zur Ursprungsrechnung, nur neue Posten in der Tabelle, Gesamtbetrag darunter */
+function mahnungDaten(b) {
+  const pd = s => { const m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(String(s || "")); return m ? new Date(Date.UTC(+m[3], +m[2] - 1, +m[1])) : null; };
+  const fd = d => String(d.getUTCDate()).padStart(2, "0") + "." + String(d.getUTCMonth() + 1).padStart(2, "0") + "." + d.getUTCFullYear();
+  const plus = (d, n) => new Date(d.getTime() + n * 86400000);
+  const eu = v => Number(v).toLocaleString("de-AT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).replace(/[\u202f\u00a0\s]/g, ".") + " €";
+  const r2 = v => Math.round(v * 100) / 100;
+  let hsh = 0; const s0 = String(b.nummer || "") + "|" + String(b.datum || "") + "|" + String(b.bezug || ""); for (let i = 0; i < s0.length; i++) hsh = (hsh * 31 + s0.charCodeAt(i)) >>> 0;
+  const vier = (s, salt) => { const z = String(s || "").replace(/\D/g, ""); return z.length >= 4 ? z.slice(-4) : String(1000 + ((hsh >>> salt) % 9000)); };
+  const md = pd(b.datum) || new Date(Date.UTC(2026, 10, 3));
+  const M = b.mahnung || {};
+  const bz = String(b.bezug || "");
+  const reNrRoh = M.re_nr || ((/Rechnung\s+(?:Nr\.\s*)?(\S+?)[,\s]/.exec(bz) || [])[1]) || "";
+  const betragRoh = M.re_betrag != null ? M.re_betrag : (() => { const m = /über\s+([\d.]+,\d{2})/.exec(bz); return m ? Number(m[1].replace(/\./g, "").replace(",", ".")) : null; })();
+  const reDatum = pd(M.re_datum) || plus(md, -(21 + (hsh % 15)));
+  const reFaellig = pd(M.re_faellig) || plus(reDatum, 14);
+  const reBetrag = r2(betragRoh != null && betragRoh > 0 ? betragRoh : 600 + ((hsh >>> 3) % 340) * 10);
+  const pos = (b.positionen || []).filter(p => p && p.betrag);
+  const neu = r2(pos.reduce((s, p) => s + Number(p.betrag || 0), 0));
+  const hatZ = pos.some(p => /verzugszins/i.test(p.bezeichnung || "")), hatS = pos.some(p => /mahnspesen|mahngeb/i.test(p.bezeichnung || ""));
+  const posten = hatZ && hatS ? "Verzugszinsen & Mahnspesen" : hatZ ? "Verzugszinsen" : hatS ? "Mahnspesen" : "Mahnposten";
+  const gesamt = r2(reBetrag + neu);
+  const frist = plus(md, 7);
+  return {
+    nummer: "2026-" + vier(b.nummer, 0), mahndatum: fd(md), frist: fd(frist),
+    reNr: "2026-" + vier(reNrRoh, 7), reDatum: fd(reDatum), reFaellig: fd(reFaellig), reBetrag, neu, gesamt, posten, eu,
+    bezug: "Betrifft: Rechnung Nr. 2026-" + vier(reNrRoh, 7) + " vom " + fd(reDatum) + " (fällig am " + fd(reFaellig) + ") über " + eu(reBetrag) + " – bisher kein Zahlungseingang.",
+    zahlung: "Bitte überweisen Sie den offenen Gesamtbetrag von " + eu(gesamt) + " (Rechnung " + eu(reBetrag) + " + " + posten + " " + eu(neu) + ") bis zum " + fd(frist) + ".",
+    hinweis: "Ohne Umsatzsteuer (echter Schadenersatz)."
+  };
+}
+function mahnungHtml(b) {
+  const f = FIRMEN[b.aussteller.name] || {}, e = b.empfaenger || {}, k = b.konto || {};
+  const m = mahnungDaten(b);
+  const zeilen = (b.positionen || []).filter(p => p && p.betrag).map((p, i) => `<tr${btTipAttr(btPosTipId(p.bezeichnung, b.typ))}><td>${i + 1}</td><td>${esc(p.bezeichnung)}</td><td class="num">${eur(p.betrag)}</td></tr>`).join("");
+  const meta = [["Nummer", m.nummer, "belegnummer"], ["Mahndatum", m.mahndatum, "mahndatum"], ["Zahlungsfrist", m.frist, "zahlungsfrist"], ["IBAN", k.iban, "iban_bic"], ["BIC", k.bic, "iban_bic"]]
+    .filter(x => x[1]).map(x => `<tr${btTipAttr(x[2])}><td>${x[0]}</td><td><b>${esc(x[1])}</b></td></tr>`).join("");
+  return `<div class="bl a4 abr mahnung" data-typ="Mahnung" style="${bStil(f, "#444")}">
+  <div class="kopf">${logoHtml(b.aussteller.name)}
+    <div class="absender"${btTipAttr("aussteller_re")}><b>${esc(b.aussteller.name)}</b><br>${esc(b.aussteller.adresse).replace(/, /, "<br>")}${b.aussteller.uid ? `<br>UID: ${esc(b.aussteller.uid)}` : ""}</div></div>
+  <div class="fenster"><div><div class="empf"${btTipAttr("empfaenger_re")}>${esc(e.name)}<br>${esc(e.adresse).replace(/, /, "<br>")}${e.uid ? `<br>UID: ${esc(e.uid)}` : ""}</div></div>
+    <table class="meta">${meta}</table></div>
+  <h4${btTipAttr("titel_mahnung")}>Mahnung</h4>
+  <div class="bezug mahn-bezug"${btTipAttr("bezug")}>${esc(m.bezug)}</div>
+  <div class="lead">Für die verspätete Zahlung verrechnen wir:</div>
+  <table class="pos"><thead><tr><th style="width:34px">Pos.</th><th>Bezeichnung</th><th class="num">Betrag</th></tr></thead><tbody>${zeilen}</tbody></table>
+  <table class="sum"><tr class="tot"${btTipAttr("neu_verrechnet")}><td><b>Neu verrechnet</b></td><td class="num"><b>${eur(m.neu)}</b></td></tr></table>
+  <div class="zb mahn-gesamt"${btTipAttr("gesamtbetrag_mahnung")}>${esc(m.zahlung)}</div>
+  <div class="zb mahn-hinweis"${btTipAttr("echter_schadenersatz")}>${esc(m.hinweis)}</div>
+  <div class="fuss">${f.fn ? `<span>${esc(f.fn)}</span>` : ""}${f.iban ? `<span${btTipAttr("bankverbindung")}>Bankverbindung<br>IBAN ${esc(f.iban)}${f.bic ? `<br>BIC ${esc(f.bic)}` : ""}</span>` : ""}</div>
+</div>`;
+}
 function abrechnungHtml(b) {
+  if (b.typ === "Mahnung") return mahnungHtml(b);
   const T = ABR[b.typ], f = FIRMEN[b.aussteller.name] || {}, e = b.empfaenger || {}, k = b.konto || {};
   const pos = b.positionen || [];
   const vz = v => T.vz ? (v > 0 ? "+" : "") + eur(v) : eur(v);
@@ -4070,22 +4141,23 @@ const BOSS = (() => {
     if (!L || !L.etappe || !window.BT_BOSS) { renderStart({ oben: true }); return; }
     const e = L.etappe;
     if (!L.hueCfg && !e.eigen) speichereSieg(e.id, L.bossStufe);
+    let xpNeu = 0;
     if (!L._xpVergeben && typeof MOT === "object" && MOT.xpDazu) {
       L._xpVergeben = true;
+      xpNeu = e.superboss ? 100 : 50;
       MOT.xpDazu(e.superboss ? 100 : 50, e.superboss ? "superboss" : "boss", { id: e.id, name: e.monster ? e.monster.name : "Boss" });
     }
     S.cur = null; S.lauf = null;
     document.body.classList.remove("boss-kampf");
     qsStartLeisteWeg();
-    app().innerHTML = '<section class="boss-sieg" id="boss-sieg" aria-label="Boss besiegt">'
+    app().innerHTML = '<section class="boss-sieg' + (e.superboss ? ' boss-sieg-super' : '') + '" id="boss-sieg" aria-label="Boss besiegt">'
       + '<div class="sieg-buehne" aria-hidden="true"><span class="sieg-boss">' + window.BT_BOSS.svg(e, 104, false) + '</span><span class="sieg-puff"><i></i><i></i><i></i><i></i><i></i><b class="puff-txt">Puff!</b><em></em><em></em><em></em><em></em></span><span class="sieg-pokal"><svg class="sieg-trophy" viewBox="0 0 64 64" width="96" height="96" aria-hidden="true"><path d="M20 10h24v14a12 12 0 0 1-24 0z" fill="#f6c33e" stroke="#b97d10" stroke-width="2"/><path d="M20 14h-7a7 7 0 0 0 9 10M44 14h7a7 7 0 0 1-9 10" fill="none" stroke="#b97d10" stroke-width="2.4" stroke-linecap="round"/><rect x="29" y="35" width="6" height="9" fill="#e0a82e" stroke="#b97d10" stroke-width="1.6"/><rect x="21" y="44" width="22" height="7" rx="2" fill="#8a5a12"/><path d="M32 15l2 4 4.4.6-3.2 3 .8 4.4-4-2.1-4 2.1.8-4.4-3.2-3 4.4-.6z" fill="#fff6d0"/></svg></span></div>'
-      + '<div class="boss-sieg-kicker">👑 Boss-Challenge geschafft</div>'
-      + '<h1>' + esc(e.monster.name) + ' besiegt!</h1><p class="boss-sieg-stufe"><b>Besiegt · ' + (STUFE_TXT[L.bossStufe] || "Mittel") + '</b></p>'
-      + '<p class="sieg-spruch" id="sieg-spruch">Geschafft! ' + esc((e.monster.artikel || "Der") + " " + e.monster.name) + ' löst sich in einer Rauchwolke auf.</p>'
-      + '<div class="boss-sieg-pills"><span>' + (e.eigen ? 'Hausübung · Eigener Boss' : e.superboss ? 'Superboss · Alle Themen' : ('Etappe ' + e.nr + ': ' + esc(e.titel))) + '</span><span>' + L.herzenMax + ' von ' + L.herzenMax + ' Belegen richtig</span></div>'
-      + '<div class="boss-sieg-btns">'
+      + '<h1>' + esc(e.monster.name) + ' besiegt!</h1>'
+      + '<p class="sieg-spruch" id="sieg-spruch">' + esc((e.monster.artikel || "Der") + " " + e.monster.name) + ' löst sich in einer Rauchwolke auf.</p>'
+      + '<div class="boss-sieg-ergebnis" id="boss-sieg-ergebnis">' + (STUFE_TXT[L.bossStufe] || "Mittel") + ' · ' + L.herzenMax + '/' + L.herzenMax + ' richtig' + (xpNeu > 0 ? ' · +' + xpNeu + ' XP' : '') + '</div>'
+      + '<div class="boss-sieg-aktion">'
       + '<button type="button" class="btn primary" id="boss-sieg-zurueck">Zurück zum Lernweg</button>'
-      + '<button type="button" class="btn" id="boss-sieg-nochmal">Nochmal spielen</button>'
+      + '<button type="button" class="boss-sieg-link" id="boss-sieg-nochmal">Nochmal spielen</button>'
       + '</div></section>';
     window.scrollTo(0, 0);
     setTimeout(konfetti, 1300);
@@ -7835,7 +7907,18 @@ const MOT = (() => {
 const KZ = (() => {
   const DEMO_PARAM = (() => { try { return new URLSearchParams(location.search).get("demo_klasse") === "1"; } catch (e) { return false; } })();
   const ZIEL_XP = 600, ZIEL_BOSSE = 5;
-  const BASIS_XP = 420, BASIS_BOSSE = 3;
+  const BASIS_XP = 620, BASIS_BOSSE = 5;
+  /* 20.12.2026: fortlaufende Gesamtsammlung mit wachsenden Stufen (600, 1.500, 3.000, 5.000, 8.000, danach je +4.000) */
+  const STUFEN = [600, 1500, 3000, 5000, 8000];
+  function stufeVon(xp) {
+    const x = Math.max(0, Number(xp) || 0);
+    let start = 0, ziel = STUFEN[0], stufe = 1;
+    while (x >= ziel) { start = ziel; ziel = stufe < STUFEN.length ? STUFEN[stufe] : ziel + 4000; stufe++; }
+    const prozent = Math.max(0, Math.min(100, (x - start) / Math.max(1, ziel - start) * 100));
+    return { stufe, start, ziel, prozent };
+  }
+  const bossRunde = n => n <= 0 ? 0 : ((n - 1) % 5) + 1;
+  const zahl = n => { try { return Number(n).toLocaleString("de-AT").replace(/\u202f|\s/g, "."); } catch (e) { return String(n); } };
   let srvStand = null, srvGeladen = false;
   function istEchteKlasse() { return !DEMO_PARAM && typeof LZ === "object" && LZ.hatKlasse && LZ.hatKlasse(); }
   function serverLaden(rotieren) {
@@ -7844,8 +7927,8 @@ const KZ = (() => {
     LZ.klassenzielStand(rotieren !== false).then(r => {
       if (r && r.ok) {
         srvStand = {
-          xp: Math.max(0, Number(r.woche_xp) || 0),
-          bosse: Math.max(0, Number(r.woche_bosse) || 0),
+          xp: Math.max(0, Number(r.gesamt_xp != null ? r.gesamt_xp : r.woche_xp) || 0),
+          bosse: Math.max(0, Number(r.gesamt_bosse != null ? r.gesamt_bosse : r.woche_bosse) || 0),
           zielXp: Math.max(100, Number(r.woche_ziel_xp) || ZIEL_XP),
           zielBosse: Math.max(1, Number(r.woche_ziel_bosse) || ZIEL_BOSSE),
           news: (r.news && r.news.avatar_id && r.news.text) ? { avatarId: r.news.avatar_id, name: r.news.avatar_name || r.news.avatar_id, text: r.news.text } : null
@@ -7974,8 +8057,8 @@ const KZ = (() => {
       LZ.klassenzielMelden({ dxp: delta, dbosse, avatar_id: av.id, text: st.eigeneLeistung }).then(r => {
         if (r && r.ok) {
           srvStand = {
-            xp: Math.max(0, Number(r.woche_xp) || 0),
-            bosse: Math.max(0, Number(r.woche_bosse) || 0),
+            xp: Math.max(0, Number(r.gesamt_xp != null ? r.gesamt_xp : r.woche_xp) || 0),
+            bosse: Math.max(0, Number(r.gesamt_bosse != null ? r.gesamt_bosse : r.woche_bosse) || 0),
             zielXp: Math.max(100, Number(r.woche_ziel_xp) || ZIEL_XP),
             zielBosse: Math.max(1, Number(r.woche_ziel_bosse) || ZIEL_BOSSE),
             news: (r.news && r.news.avatar_id && r.news.text) ? { avatarId: r.news.avatar_id, name: r.news.avatar_name || r.news.avatar_id, text: r.news.text } : (srvStand ? srvStand.news : null)
@@ -8003,28 +8086,26 @@ const KZ = (() => {
     const echt = istEchteKlasse();
     if (echt && !srvGeladen) serverLaden(true);
     const { aktuell: demoAktuell } = sicherstellen(st);
-    const zielXp = (echt && srvStand) ? srvStand.zielXp : ZIEL_XP;
-    const demoMinusXp = (DEMO_PARAM && demoPhase === 0) ? 50 : 0, demoMinusB = (DEMO_PARAM && demoPhase === 0) ? 1 : 0;
+    const demoMinusXp = (DEMO_PARAM && demoPhase === 0) ? 60 : 0, demoMinusB = (DEMO_PARAM && demoPhase === 0) ? 1 : 0;
     const gesamtXp = echt ? (srvStand ? srvStand.xp : st.eigeneXp) : (BASIS_XP - demoMinusXp + st.eigeneXp);
     const gesamtBosse = echt ? (srvStand ? srvStand.bosse : st.eigeneBosse) : (BASIS_BOSSE - demoMinusB + st.eigeneBosse);
-    const anteil = Math.min(1, gesamtXp / zielXp);
-    const geschafft = gesamtXp >= zielXp;
+    const sf = stufeVon(gesamtXp), zielXp = sf.ziel;
+    const anteil = sf.prozent / 100;
+    const bAnz = bossRunde(gesamtBosse);
     let aktuell = echt ? (srvStand && srvStand.news ? srvStand.news : (st.eigeneLeistung ? { avatarId: eigenerAvatar().id, name: eigenerAvatar().name, text: st.eigeneLeistung } : null)) : demoAktuell;
     if (DEMO_PARAM && !st.eigeneLeistung) aktuell = demoPhase === 0 ? DEMO_POOL[3] : DEMO_POOL[0];
-    zuletztNeu = { xp: gesamtXp, bosse: Math.min(ZIEL_BOSSE, gesamtBosse), zielXp, news: aktuell ? (aktuell.avatarId + "|" + aktuell.text) : "" };
+    zuletztNeu = { xp: gesamtXp, bosse: bAnz, bosseGesamt: gesamtBosse, stufe: sf.stufe, start: sf.start, zielXp, news: aktuell ? (aktuell.avatarId + "|" + aktuell.text) : "" };
     const knRaw = (typeof FG === "object" && FG.klassenName && FG.klassenName()) ? FG.klassenName() : "2AK";
     const kn = knRaw.replace(/\s*\(Demo-Klasse\)$/i, "");
     let beitragHtml = "";
     if (st.eigeneXp > 0) {
-      beitragHtml = '<p class="kz-beitrag" id="kz-beitrag">' + (geschafft ? '<b>Wochenziel gemeinsam geschafft!</b> · ' : '') + 'Dein Beitrag diese Woche: <b>⚡ ' + st.eigeneXp + ' XP</b></p>';
-    } else if (geschafft) {
-      beitragHtml = '<p class="kz-beitrag" id="kz-beitrag"><b>Wochenziel gemeinsam geschafft!</b></p>';
+      beitragHtml = '<p class="kz-beitrag" id="kz-beitrag">Du hast <b>⚡ ' + zahl(st.eigeneXp) + ' XP</b> beigetragen</p>';
     }
     return '<div class="kz-ziel">'
-      + '<div class="kz-kicker"><span>Gemeinsames Klassenziel · ' + esc(kn) + '</span>' + '</div>'
-      + '<div class="kz-ziel-kopf"><span class="kz-ziel-zahl" id="kz-ziel-xp">⚡ ' + gesamtXp + ' / ' + zielXp + ' XP</span>'
-      + bossePunkteHtml(gesamtBosse) + '</div>'
-      + '<div class="kz-balken" role="progressbar" aria-label="Gemeinsames Wochenziel der Klasse" aria-valuemin="0" aria-valuemax="' + ZIEL_XP + '" aria-valuenow="' + Math.min(gesamtXp, ZIEL_XP) + '"><i style="width:' + (anteil * 100).toFixed(1) + '%"></i></div>'
+      + '<div class="kz-kicker"><span>Gemeinsames Klassenziel · ' + esc(kn) + ' · <span class="kz-stufe" id="kz-stufe">Stufe ' + sf.stufe + '</span></span></div>'
+      + '<div class="kz-ziel-kopf"><span class="kz-ziel-zahl" id="kz-ziel-xp">⚡ ' + zahl(gesamtXp) + ' / ' + zahl(zielXp) + ' XP</span>'
+      + bossePunkteHtml(bAnz) + '</div>'
+      + '<div class="kz-balken" role="progressbar" aria-label="Gemeinsames Klassenziel, Stufe ' + sf.stufe + '" aria-valuemin="' + sf.start + '" aria-valuemax="' + zielXp + '" aria-valuenow="' + gesamtXp + '"><i style="width:' + (anteil * 100).toFixed(1) + '%"></i></div>'
       + beitragHtml
       + '</div>'
       + (aktuell ? ('<aside class="kz-news" aria-live="polite" aria-label="Klassen-News">'
@@ -8033,7 +8114,7 @@ const KZ = (() => {
       + '<span class="kz-news-av" aria-hidden="true">' + avSvg(aktuell.avatarId) + '</span>'
       + '<div class="kz-news-tx"><b>' + esc(aktuell.name) + '</b> ' + esc(aktuell.text) + '</div>'
       + '</div>'
-      + '</aside>') : '<aside class="kz-news" aria-live="polite" aria-label="Klassen-News"><div class="kz-news-kopf">' + NEWS_ICON + '<span>Klassen-News</span></div><div class="kz-news-tx">Neue Woche – sammelt gemeinsam eure ersten XP!</div></aside>');
+      + '</aside>') : '<aside class="kz-news" aria-live="polite" aria-label="Klassen-News"><div class="kz-news-kopf">' + NEWS_ICON + '<span>Klassen-News</span></div><div class="kz-news-tx">Sammelt gemeinsam eure ersten XP!</div></aside>');
   }
   /* 20.12.2026: ruhige Neuigkeiten-Animationen (XP-Zuwachs-Segment, Boss-Pop, News-Einblendung) */
   let demoPhase = DEMO_PARAM ? 0 : 1, demoTimer = 0, demoGestartet = false, zuletztNeu = null, zuletztGezeigt = null;
@@ -8047,10 +8128,16 @@ const KZ = (() => {
     const el = document.getElementById("kz-karte");
     if (!el || !alt || !neu) return { xp: false, boss: false, news: false };
     const still = ruhig();
-    const res = { xp: false, boss: false, news: false };
+    const res = { xp: false, boss: false, news: false, stufe: false };
     const bk = el.querySelector(".kz-balken"), bar = bk && bk.querySelector("i");
+    const altStufe = alt.stufe || stufeVon(alt.xp).stufe, aufstieg = (neu.stufe || 1) > altStufe;
+    if (aufstieg) {
+      res.stufe = true;
+      const sb = el.querySelector(".kz-stufe"); if (sb) { sb.classList.add("kz-stufe-neu"); setTimeout(() => sb.classList.remove("kz-stufe-neu"), still ? 0 : 1800); }
+    }
     if (bk && bar && neu.xp > alt.xp) {
-      const pA = Math.min(100, alt.xp / neu.zielXp * 100), pN = Math.min(100, neu.xp / neu.zielXp * 100);
+      const spanN = Math.max(1, neu.zielXp - (neu.start || 0));
+      const pA = aufstieg ? 0 : Math.max(0, Math.min(100, (alt.xp - (neu.start || 0)) / spanN * 100)), pN = Math.max(0, Math.min(100, (neu.xp - (neu.start || 0)) / spanN * 100));
       res.xp = true;
       const seg = document.createElement("b");
       seg.className = "kz-zuwachs";
@@ -8069,9 +8156,12 @@ const KZ = (() => {
       setTimeout(() => { seg.classList.add("aus"); bk.classList.remove("kz-balken-neu"); }, still ? 0 : 1800);
       setTimeout(() => { if (seg.parentNode) seg.parentNode.removeChild(seg); }, still ? 0 : 2400);
     }
-    if (neu.bosse > alt.bosse) {
+    const altBG = alt.bosseGesamt != null ? alt.bosseGesamt : alt.bosse, neuBG = neu.bosseGesamt != null ? neu.bosseGesamt : neu.bosse;
+    if (neuBG > altBG) {
       const dots = el.querySelectorAll(".kz-boss-dot");
-      for (let i = Math.max(0, alt.bosse); i < Math.min(neu.bosse, dots.length); i++) { dots[i].classList.add("kz-pop"); res.boss = true; }
+      const neueRunde = Math.ceil(neuBG / 5) > Math.ceil(Math.max(0, altBG) / 5) && altBG > 0;
+      const von = neueRunde ? 0 : Math.max(0, alt.bosse);
+      for (let i = von; i < Math.min(neu.bosse, dots.length); i++) { dots[i].classList.add("kz-pop"); res.boss = true; }
       setTimeout(() => el.querySelectorAll(".kz-pop").forEach(d => d.classList.remove("kz-pop")), still ? 0 : 1600);
     }
     const news = el.querySelector(".kz-news");
