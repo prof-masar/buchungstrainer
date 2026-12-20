@@ -4802,7 +4802,7 @@ window.btBeenden = function () {
   try { if (kpOffen) schliesseKontenplan(); } catch (e) { }
   try { schliesseVideo(); } catch (e) { }
   if (bmAmStart()) { const p = document.getElementById("bmport"); if (p) p.scrollTop = 0; window.scrollTo(0, 0); return; }
-  /* Übung am Lehrgerät (z. B. Lehrgerät solo) mit gelösten Aufgaben: wie das frühere mittlere „Beenden“ in der Leiste —
+  /* Übung am Lehrergerät (z. B. Lehrergerät solo) mit gelösten Aufgaben: wie das frühere mittlere „Beenden“ in der Leiste —
      nachfragen, dann Auswertung: Stunde als letzte Stunde merken, Gratulation, zurück zur Kachelübersicht. Ohne gelöste Aufgabe direkt zur Kachelübersicht. */
   const live = !!(window.LIVE && LIVE.sitzung && LIVE.sitzung.code);
   if (!live && S.cur && document.getElementById("aufgabe") && S.ergebnisse && S.ergebnisse.length) {
@@ -5736,7 +5736,7 @@ function lsThemenTitel() {
 }
 function lsModusTitel(modus) {
   const m = modus || S.lehrerModus;
-  return ({ solo: "Lehrgerät solo", live: "Gemeinsam üben", tempo: "Im eigenen Tempo üben", lzk: "Lernzielkontrolle" })[m] || "Übung";
+  return ({ solo: "Lehrergerät solo", live: "Gemeinsam üben", tempo: "Im eigenen Tempo üben", lzk: "Lernzielkontrolle" })[m] || "Übung";
 }
 function lsFaelleWort(n) {
   n = +n || 0;
@@ -6042,9 +6042,6 @@ function lsStarteMitThemen(zahl) {
 
 /* ===== Lehrer-Start und Klassen (Paket 1, nur lokal, Schema serverfähig) =====
    Speicher: localStorage, Schlüssel buchungstrainer:lehrer-klassen.
-   Die JSON-Struktur (version, updatedAt, classes mit id/name/Historie)
-   kann später an einen Server mit Lehrer-Login per E-Mail auf profmasar.at
-   übertragen werden. Kein Netzwerk in dieser Stufe.
    Schüler werden NICHT der Klasse zugeordnet und nicht gespeichert.
    In der Live-Klasse gehört, wer über Klassencode/QR (ohne Namen) verbunden ist,
    nur für diese Einheit dazu (bestehender Ablauf). */
@@ -6733,7 +6730,7 @@ function lsHubNeu(fokusSel) {
 /* ===== Klassenansicht (Entwurf 30.11.2026, Stefans Wunsch): Klasse oben antippen oder mit „+“ anlegen öffnet die Klasse.
    Dort stehen groß der Klassencode (8 Zeichen) und der QR-Code zum Einsteigen und alle Modi der Lehrkraft für diese Klasse:
    Einheit (Lehrvideo, gemeinsamer Beleg, eigenes Tempo), Gemeinsam üben, Im eigenen Tempo, Lernzielkontrolle, Hausübung mit Rückmeldung,
-   Themen freigeben und Lehrgerät solo. Live-Stunden laufen nur über die Klasse: Wer in der Klasse ist, sieht die laufende Stunde auf der
+   Themen freigeben und Lehrergerät solo. Live-Stunden laufen nur über die Klasse: Wer in der Klasse ist, sieht die laufende Stunde auf der
    Startseite und macht mit einem Tipp mit. Einen eigenen Code für die Live-Stunde gibt es nicht mehr. Ohne Klasse: „Erst eine Klasse anlegen“. */
 function lsKlassenCode(k) {
   if (!k || !window.LS_KW) return "";
@@ -6913,7 +6910,7 @@ function lsKaModiHtml(k) {
         <span class="ls-ka-einh-liste">${einh}<button type="button" class="btn${l.length ? "" : " primary"}" id="ls-einh-neu">+ Einheit bauen</button></span></span>
       </div>`,
     gemein: kachel("ls-gemein", "gemein", "Gemeinsam üben", "Ein Beleg für alle, am Beamer und auf den Schülergeräten.").replace("ls-ka-gemein", "ls-gemein"),
-    solo: kachel("ls-quick", "solo", "Lehrgerät solo", "Nur am Beamer, ohne Schülergeräte."),
+    solo: kachel("ls-quick", "solo", "Lehrergerät solo", "Nur am Beamer, ohne Schülergeräte."),
     tempo: kachel("ls-tempo", "tempo", "Im eigenen Tempo üben", "Du gibst Themen vor, jede(r) arbeitet im eigenen Tempo."),
     hue: kachel("ls-ka-hue", "hue", "Hausübung", "Der Klasse geben und die Rückmeldung ansehen."),
     lzk: kachel("ls-lzk", "lzk", "Lernzielkontrolle", "Belege mit Sternen, ohne Musterlösung."),
@@ -6921,7 +6918,7 @@ function lsKaModiHtml(k) {
     frei: kachel("ls-kl-freigeben", "frei", "Themen freigeben", esc(lsFreigabeText(k)), ` id="ls-kl-frei-text"`),
     fort: kachel("ls-ka-fort", "fort", "Fortschritt", "Wie die Klasse übt, aus Datenschutzgründen reduziert.")
   };
-  // Gruppen und Reihenfolge: Im Unterricht (Lehrgerät solo, Im eigenen Tempo), Zu Hause (Hausübung), Prüfen (Lernzielkontrolle), Verwalten (Themen freigeben, Fortschritt – klein, zuletzt)
+  // Gruppen und Reihenfolge: Im Unterricht (Lehrergerät solo, Im eigenen Tempo), Zu Hause (Hausübung), Prüfen (Lernzielkontrolle), Verwalten (Themen freigeben, Fortschritt – klein, zuletzt)
   const gruppen = [
     { cls: "unterricht", titel: "Im Unterricht", n: [LS_MODI_SICHTBAR.einheit && "einheit", "solo", LS_MODI_SICHTBAR.gemeinsam && "gemein", "tempo"].filter(Boolean) },
     { cls: "zuhause", titel: "Zu Hause", n: ["hue"] },
@@ -6944,11 +6941,11 @@ function lsKlassenansichtHtml() {
       <p class="ls-lead" id="ls-hub-lead">Was möchtest du mit der Klasse ${esc(k.name)} machen?</p>${lsKaModiHtml(k)}</div>`;
   }
   if (h.status === "laden" || h.status === "") return "";
-  // Ohne Anmeldung oder ohne Verbindung gibt es keine Klassen: nur das Lehrgerät allein (keine Schülergeräte)
-  return `<p class="ls-lead" id="ls-hub-lead">Ohne Klasse gehen das Lehrgerät allein und der Schularbeiten-Generator.</p>
+  // Ohne Anmeldung oder ohne Verbindung gibt es keine Klassen: nur das Lehrergerät allein (keine Schülergeräte)
+  return `<p class="ls-lead" id="ls-hub-lead">Ohne Klasse gehen das Lehrergerät allein und der Schularbeiten-Generator.</p>
     <div class="ls-modi-start" id="ls-modi"><button type="button" class="ls-karte ls-modus" id="ls-quick">
       <span id="ls-modus-solo" hidden></span>${lsSvgPlay()}
-      <h2>Lehrgerät solo</h2>
+      <h2>Lehrergerät solo</h2>
       <p class="ls-erkl">Nur am Beamer, ohne Schülergeräte.</p></button>
     <button type="button" class="ls-karte ls-modus" id="ls-sa">${lsKaSym("sa")}
       <h2>Schularbeiten-Generator</h2>
@@ -7368,7 +7365,7 @@ function renderLzkThemenwahl() {
    Je Thema drei Schritte: 1 Lehrvideo (Erklärvideo am Beamer), 2 Gemeinsamer Beleg (bestehendes „Gemeinsam üben“, Live-Server),
    3 Eigenes Tempo (bestehendes „Im eigenen Tempo“, Live-Server). Am Ende: Hausübung als Link/QR-Code (Länge und Themen wählbar).
    Ab der zweiten Einheit: freiwillige Lernzielkontrolle über die vorherige Einheit (3 Belege, bestehende LZK).
-   Gespeichert nur auf diesem Lehrgerät (localStorage buchungstrainer:lehrkraft:einheiten), je Klasse (Klassen-ID des Lizenzservers).
+   Gespeichert nur auf diesem Lehrergerät (localStorage buchungstrainer:lehrkraft:einheiten), je Klasse (Klassen-ID des Lizenzservers).
    Keine Schülernamen, nichts wird zusätzlich gesendet. */
 const LS_EINH_KEY = "buchungstrainer:lehrkraft:einheiten";
 const LS_EINH = (() => {
@@ -8287,7 +8284,7 @@ function renderFortschritt() {
 /* ===== Klassenwahl vor „Gemeinsam üben“, „Im eigenen Tempo üben“ und „Lernzielkontrolle“ (klassenwahl.js) =====
    Die Lehrkraft wählt eine IHRER Klassen von der Lizenzseite (strikt getrennt: der Lizenzserver liefert nur die Klassen des eigenen Zugangs).
    Genau eine Klasse: vorausgewählt, wechselbar. Keine Klasse: eigener Bildschirm mit „Klasse anlegen“ oder „Solo starten“ (gleichwertig).
-   „Lehrgerät solo“ startet ohne Klasse. Keine deaktivierten Knöpfe: Fehlt eine Auswahl, sagt eine Meldung, was zu tun ist. */
+   „Lehrergerät solo“ startet ohne Klasse. Keine deaktivierten Knöpfe: Fehlt eine Auswahl, sagt eine Meldung, was zu tun ist. */
 function lsKlasseDerStunde(sitz) {
   if (sitz && sitz.klasse) return sitz.klasse;
   return S.lsKlasse ? { id: S.lsKlasse.id, name: S.lsKlasse.name, status: "binde" } : null;
@@ -8383,7 +8380,7 @@ function renderKlassenwahl(fokusKopf) {
       <p class="ls-lead" id="ls-kw-offline" role="alert">Die Klassen konnten nicht geladen werden. Vielleicht ist das Internet weg oder der Lizenzserver antwortet gerade nicht.</p>
       <div class="ls-kw-zwei" id="ls-kw-zwei">
         <button type="button" class="ls-karte" id="ls-kw-nochmal"><h2>Neu laden</h2><p class="ls-erkl">Die Klassen noch einmal laden.</p></button>
-        <button type="button" class="ls-karte ls-quick" id="ls-kw-solo"><h2>Solo starten</h2><p class="ls-erkl">Lehrgerät solo: nur dieses Gerät, ohne Schülergeräte.</p></button>
+        <button type="button" class="ls-karte ls-quick" id="ls-kw-solo"><h2>Solo starten</h2><p class="ls-erkl">Lehrergerät solo: nur dieses Gerät, ohne Schülergeräte.</p></button>
       </div>`;
   } else {
     // keine Klasse (oder auf diesem Gerät nicht mit dem Lehrkraft-Zugang angemeldet): zwei gleichwertige Wege
@@ -8395,7 +8392,7 @@ function renderKlassenwahl(fokusKopf) {
       <p class="ls-lead" id="ls-kw-leer">${ab ? "Auf diesem Gerät bist du noch nicht mit deinem Lehrkraft-Zugang angemeldet. " : ""}Bei „${esc(titel)}“ machen nur die Schülergeräte einer Klasse mit.</p>
       <div class="ls-kw-zwei" id="ls-kw-zwei">
         ${anlegen}
-        <button type="button" class="ls-karte" id="ls-kw-solo"><h2>Solo starten</h2><p class="ls-erkl">Lehrgerät solo: nur dieses Gerät, Tafel oder Beamer, ohne Schülergeräte.</p></button>
+        <button type="button" class="ls-karte" id="ls-kw-solo"><h2>Solo starten</h2><p class="ls-erkl">Lehrergerät solo: nur dieses Gerät, Tafel oder Beamer, ohne Schülergeräte.</p></button>
       </div>`;
   }
   app().innerHTML = `<div id="lehrerstart" class="ls-kw-schirm"><div id="startkarte" class="ls-kw" data-kw-status="${esc(kw.status)}">${inhalt}</div></div>`;
@@ -13690,7 +13687,7 @@ if (_hubClassChrome) lsSetHubClass = function (an) {
 };
 
 
-/* ===== Startlektion qs-00 (startlektion.js): eigener Aufgabentyp ohne Buchungszeilen, nur im Modus „Lehrgerät solo“ ===== */
+/* ===== Startlektion qs-00 (startlektion.js): eigener Aufgabentyp ohne Buchungszeilen, nur im Modus „Lehrergerät solo“ ===== */
 function qs0Host() {
   return { S, app, esc, punkteTxt, BULB, FLAMME, HAKEN, LOB, beamer: true,
     weiter: () => { S.idx++; if (S.idx < S.queue.length) renderAufgabe(); else { S.cur = null; renderAuswertung(); } },
@@ -13730,7 +13727,7 @@ lsMischPlan = function (themenIds, n) {
 const _lsStarteMitThemenQs0 = lsStarteMitThemen;
 lsStarteMitThemen = function (zahl) {
   if (lsThemenGewaehlt().indexOf("qs-00") >= 0 && S.lehrerModus && S.lehrerModus !== "solo") {
-    S.lsLosHinweis = "Die Startlektion läuft vorerst nur im Modus „Lehrgerät solo“. Wähle sie dort oder nimm das Thema ab.";
+    S.lsLosHinweis = "Die Startlektion läuft vorerst nur im Modus „Lehrergerät solo“. Wähle sie dort oder nimm das Thema ab.";
     const h = document.getElementById("ls-los-hinweis");
     if (h) { h.hidden = false; h.textContent = S.lsLosHinweis; }
     return;
@@ -14038,7 +14035,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     const codeHtml = !codeImKopf || !(sitz && sitz.klasse) ? "" : `<div class="lk-kopf-code"><span class="lk-code-label">Klasse</span><strong class="lk-kopf-codewert">${e(sitz.klasse.name)}</strong></div>`;
     const hinweis = opt.hinweis ? `<span class="lk-hint">${e(opt.hinweis)}</span>` : "";
     const zusatzRoh = String(opt.titelZusatz || "").trim(), titelRoh = String(titel || "").trim();
-    const modusNamen = ["gemeinsam üben", "lernzielkontrolle", "im eigenen tempo", "im eigenen tempo üben", "lehrgerät solo", "übung"];
+    const modusNamen = ["gemeinsam üben", "lernzielkontrolle", "im eigenen tempo", "im eigenen tempo üben", "lehrergerät solo", "übung"];
     const zusatzGleich = !zusatzRoh || modusNamen.includes(zusatzRoh.toLowerCase()) || zusatzRoh.toLowerCase() === titelRoh.toLowerCase() || zusatzRoh.toLowerCase().startsWith(titelRoh.toLowerCase()) || titelRoh.toLowerCase().startsWith(zusatzRoh.toLowerCase());
     const zusatz = zusatzGleich ? "" : `<p class="lk-kopf-zusatz">${e(zusatzRoh)}</p>`;
     return `<div class="lk-kopf lk-stapel"><div class="lk-kopf-oben"><div class="lk-kopf-ident"><h2 class="lk-kopf-titel${codeImKopf ? " lk-kopf-label" : ""}">${e(titel)}</h2>${zusatz}${codeHtml}</div><button type="button" class="lk-b" id="lkzu">Schließen</button></div>

@@ -44,7 +44,6 @@
     s.push({ ziel: () => erstes(["#weiter-mit", "#qs-themen"]), titel: "Themen wählen",
       text: () => hueAktiv() ? "Hier startest du direkt deine aktuelle Hausübung – oder wähle unten im Lernweg ein Thema frei aus." : "Tippe auf „Starte mit …“ oder wähle unten im Lernweg ein Thema frei aus." });
     if (erstes(["#sd-rang", ".sd-spieler"])) s.push({ ziel: () => erstes(["#sd-rang", ".sd-spieler"]), titel: "Sterne und Rang", text: "Für jeden richtig gebuchten Beleg bekommst du Sterne. Mit mehr Sternen steigst du im Rang auf." });
-    s.push({ ziel: null, titel: "Hilfe in jeder Aufgabe", text: "In jeder Aufgabe gibt es oben den Knopf „So geht’s“. Er zeigt dir jederzeit diese kurze Tour zur Aufgabe." });
     return s;
   }
   function aufgabenSchritte() {
@@ -256,7 +255,7 @@
 
   function autoStart() {
     autoGeplant = false;
-    const istDemoParam = (() => { try { const p = new URLSearchParams(location.search); return !!(p.get("boss_demo") || p.get("klasse_demo") || p.get("hue_boss") || p.get("hue_lzk_demo") || p.get("klassenboss_demo")); } catch (e) { return false; } })();
+    const istDemoParam = (() => { try { const p = new URLSearchParams(location.search); return !!(window._btHueLink || p.get("hue") || p.get("boss_demo") || p.get("klasse_demo") || p.get("hue_boss") || p.get("hue_lzk_demo") || p.get("klassenboss_demo")); } catch (e) { return false; } })();
     if (T || gesehen() || istDemoParam || imKlassenmodus() || !startseiteDa() || document.getElementById("av-geschenk-ov")) return;
     if (document.querySelector(".sheet.open, .kpview:not([hidden]), #vidmodal.open")) return;
     start("start");

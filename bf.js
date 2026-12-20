@@ -449,8 +449,8 @@
   (function leiste() {
     var chrome = document.getElementById("bmchrome");
     if (!chrome) return;
-    // Leiste als eigener Bereich mit Namen (Bildschirmleser: „Lehrgerät-Leiste“)
-    if (!chrome.getAttribute("role")) { chrome.setAttribute("role", "banner"); chrome.setAttribute("aria-label", "Lehrgerät-Leiste"); }
+    // Leiste als eigener Bereich mit Namen (Bildschirmleser: „Lehrergerät-Leiste“)
+    if (!chrome.getAttribute("role")) { chrome.setAttribute("role", "banner"); chrome.setAttribute("aria-label", "Lehrergerät-Leiste"); }
     var meta = document.querySelector('meta[name="theme-color"]');
     var hell = meta ? meta.getAttribute("content") : "#ffffff";
     function farbe() {

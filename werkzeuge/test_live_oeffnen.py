@@ -534,7 +534,7 @@ def test_beendete_stunde_beim_poll_verworfen(browser, base):
 
 
 def test_punkte_pille_im_live_modus_weg(browser, base):
-    """Punkt 6: „0 P.“ im Kopf sind die Punkte des Lehrgeräts, in einer Live-Stunde nur verwirrend -> dort ausgeblendet."""
+    """Punkt 6: „0 P.“ im Kopf sind die Punkte des Lehrergeräts, in einer Live-Stunde nur verwirrend -> dort ausgeblendet."""
     pg, z = zustand_seite(browser, base)
     stunde_starten(pg)
     pg.wait_for_function("() => window.LIVE && LIVE.daten && LIVE.daten.phase === 'fall'", timeout=15000)

@@ -122,7 +122,7 @@ footer.foot a{color:inherit;text-decoration:underline}
 .klist{display:flex;flex-direction:column;gap:8px}
 .kchip{display:flex;gap:12px;align-items:center;text-align:left;min-height:50px;padding:9px 14px;border-radius:12px;border:1px solid var(--line);background:#fff}
 .kchip .nr{font-weight:700;min-width:56px;font-variant-numeric:tabular-nums}
-.kt-sticky{position:sticky;top:-8px;z-index:3;background:#fff;padding:6px 0 8px;margin:0 -2px 6px;border-bottom:1px solid var(--line)}
+.kt-sticky{position:sticky;top:46px;z-index:3;background:#fff;padding:6px 0 8px;margin:0 -2px 6px;border-bottom:1px solid var(--line)}
 .kt-suchwrap{position:relative;display:flex;align-items:center}
 .kt-suchwrap .kt-filter{width:100%;font-size:16px;line-height:1.3;padding:10px 38px 10px 12px;border:1.5px solid #c5cdd8;border-radius:11px;background:#f8fafc;color:var(--text);-webkit-appearance:none}
 .kt-suchwrap .kt-filter:focus{outline:none;border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(47,111,115,.14)}
@@ -820,6 +820,9 @@ body.kpoffen{overflow:hidden;overscroll-behavior:none}
 .hilfzeile .hilfknopf{flex:1 1 0;min-width:0;width:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:44px;padding:8px 10px;border-radius:12px;font-weight:700;text-align:left;line-height:1.25}
 .hilfzeile .tippmore{border:1.5px solid #f0d58a;background:var(--tipp-soft);color:var(--tipp)}
 .hilfzeile .hk-haupt{display:flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0}
+.hilfzeile .tippmore.an{background:#f7d77a;border-color:#d9a92c;color:#5a3d00;box-shadow:inset 0 0 0 1px #d9a92c}
+.tipp-naechster{margin-top:6px;min-height:40px;width:auto}
+body.boss-kampf [data-tipp-toggle],body[data-stufe="schwer"] [data-tipp-toggle]{display:none!important}
 .hilfzeile .tippmore .bulb{width:20px;height:20px;flex:0 0 auto}
 .hilfzeile .tippmore .small{flex-basis:100%;font-size:.8rem;font-weight:500;line-height:1.3}
 .sogehts-knopf{border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--accent)}
@@ -875,13 +878,13 @@ body.kpoffen{overflow:hidden;overscroll-behavior:none}
   body.ul-an .sheet-bg{background:transparent;left:var(--ul-r-left,0)}
   body.ul-an .kpview{left:var(--ul-r-left,0);border-left:1px solid var(--line);box-shadow:-6px 0 24px rgba(15,20,30,.18)}
 }
-/* Schließen oben in der Kontenauswahl (nur Laptop-Zweispaltenansicht) */
-.sheet-kopf{display:contents}
-.sheet-zu-oben{display:none}
+/* Schließen oben in der Kontenauswahl (fixierter Kopf am Handy und am Laptop) */
+.sheet-kopf{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:-8px;z-index:5;background:#fff;margin:-8px -14px 8px;padding:10px 14px 8px;border-bottom:1px solid var(--line)}
+.sheet-kopf h3{margin:0;font-size:1rem;line-height:1.25;min-width:0}
+.sheet-zu-oben{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:0 0 auto;min-height:36px;padding:6px 12px;border:1.5px solid var(--line);border-radius:10px;font-weight:700;font-size:.9rem;white-space:nowrap}
 @media (min-width:1000px){
-  body.ul-an .sheet .sheet-kopf{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:2;background:#fff;margin:-8px -14px 8px;padding:10px 14px 8px;border-bottom:1px solid var(--line)}
-  body.ul-an .sheet .sheet-kopf h3{margin:0}
-  body.ul-an .sheet .sheet-zu-oben{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:1.5px solid var(--line);border-radius:10px;font-weight:700}
+  body.ul-an .sheet .sheet-kopf{top:0}
+  body.ul-an .sheet .sheet-zu-oben{min-height:40px;padding:6px 14px;font-size:.95rem}
   body.ul-an .sheet > #sheetzu{display:none}
   body.ul-an .sheet .grip{display:none}
 }
@@ -970,6 +973,11 @@ body.kpoffen{overflow:hidden;overscroll-behavior:none}
 /* Variante Lernkarte */
 :root{--sd:#0b7a6f;--sd-soft:#e3f4f1;--sd-line:#cfe7e3;--sd-gold:#f5b000;--sd-glow:rgba(242,165,22,.55);--sd-schatten:rgba(11,122,111,.28);--hue:#6b3fd0;--hue-soft:#f6f1ff}
 .sd-h2{margin:18px 0 0;font-size:1.25rem;letter-spacing:-.01em}
+.sd-h2-zeile{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 0}
+.sd-h2-zeile .sd-h2{margin:0}
+.start-neu-hier{appearance:none;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:6px 12px;border:1px solid #cfe0dd;border-radius:999px;background:#f4faf9;color:#1f5c57;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;white-space:nowrap;flex:0 0 auto}
+.start-neu-hier:hover{background:#e6f4f1;border-color:#9fc7c1}
+.start-neu-hier:focus-visible{outline:3px solid var(--sd,#0b7a6f);outline-offset:2px}
 .sd-weg-box{position:relative;padding:4px 0 8px}
 .sd-weg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
 .sd-weg path{fill:none;stroke-linecap:round}
@@ -1187,7 +1195,11 @@ html.bf-ruhig #app .sd-stn.sd-neu .sd-dot{animation:none}
 .kl .klkopf .kl-klasse{margin-left:4px}
 .kl-klassenzeile{display:flex;justify-content:flex-end;margin:2px 0 6px}
 .pill.kl-klasse-pill{background:#eef2f6;color:#334155}
-.kl-ende{border:2px solid #b45309;background:#fff7ed}
+.kl-ende{border:2px solid #b45309;background:#fff7ed;transition:opacity .45s ease,transform .45s ease}
+.kl-ende.kl-ende-weg{opacity:0;transform:translateY(-6px);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.kl-ende{transition:none}.kl-ende.kl-ende-weg{transform:none}}
+html.bf-ruhig .kl-ende{transition:none}
+html.bf-ruhig .kl-ende.kl-ende-weg{transform:none}
 .kl-ende .klkopf{color:#92400e}
 .kl-ende-toast{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:9999;background:#7c2d12;color:#fff;padding:10px 16px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.25);font-weight:700;max-width:92vw}
 .kt-lab{display:block;font-weight:700;margin:6px 0 4px}
@@ -1480,7 +1492,7 @@ header.top .top-zeile .vt-kopfknopf{position:static;margin-left:auto}
 .hilfzeile .hk-haupt{flex:0 1 auto;justify-content:center}
 .hilfzeile .hk-video{border:1.5px solid #b9d3ea;background:#eef5fc;color:#1f4f7a;font-weight:700;cursor:pointer}
 .hilfzeile .hk-video .hkv-ico{flex:0 0 auto}
-.hk-video[hidden],body:not([data-stufe="leicht"]) .hk-video,body.boss-kampf .hk-video{display:none!important}
+.hk-video[hidden],body[data-stufe="schwer"] .hk-video,body.boss-kampf .hk-video{display:none!important}
 body[data-stufe="schwer"] .hilfzeile,body[data-stufe="schwer"] .hk-hinweis,body.boss-kampf .hilfzeile,body.boss-kampf .hk-hinweis{display:none!important}
 .hk-hinweis{margin:4px 2px 0;font-size:.8rem}
 .hilfzeile .hilfknopf{flex:1 1 auto;min-width:max-content;gap:5px}
@@ -3234,7 +3246,7 @@ const SDV = (() => {
       });
       if (g.etappe && typeof BOSS === "object") h += BOSS.karteHtml(g.etappe);
     });
-    return `<section class="sd-karte" id="qs-themen" aria-label="Themen als Lernweg"><h2 class="sd-h2">Dein Lernweg</h2>${SD.regelHtml()}${belegWahlHtml()}<div class="sd-weg-box"><svg class="sd-weg" aria-hidden="true" focusable="false"><path class="sd-weg-zu"/><path class="sd-weg-auf"/></svg>${h}</div></section>`;
+    return `<section class="sd-karte" id="qs-themen" aria-label="Themen als Lernweg"><div class="sd-h2-zeile"><h2 class="sd-h2">Dein Lernweg</h2><button type="button" class="start-neu-hier" id="start-neu-hier" aria-label="Neu hier? Kurze Einführung starten">Neu hier?</button></div>${SD.regelHtml()}${belegWahlHtml()}<div class="sd-weg-box"><svg class="sd-weg" aria-hidden="true" focusable="false"><path class="sd-weg-zu"/><path class="sd-weg-auf"/></svg>${h}</div></section>`;
   }
   /* Weg zeichnen: geschwungene Linie durch die Mitte der Stationen; bis zur letzten offenen Station farbig, danach gestrichelt */
   function weg() {
@@ -3664,8 +3676,8 @@ const VT = (() => {
   function html() {
     const gr = gruppen(), alle = gr.reduce((n, g) => n + g.videos.length, 0);
     if (filter !== "alle" && !gr.some(g => g.id === filter)) filter = "alle";
-    const chips = gr.length > 1 ? '<div class="vt-chips" role="group" aria-label="Bereich wählen"><button type="button" class="vt-chip' + (filter === "alle" ? " an" : "") + '" data-vt-filter="alle" aria-pressed="' + (filter === "alle") + '">Alle<small>' + alle + '</small></button>'
-      + gr.map(g => '<button type="button" class="vt-chip' + (filter === g.id ? " an" : "") + '" data-vt-filter="' + esc(g.id) + '" aria-pressed="' + (filter === g.id) + '">' + esc(g.titel) + '<small>' + g.videos.length + '</small></button>').join("") + '</div>' : "";
+    const chips = gr.length > 1 ? '<div class="vt-chips" role="group" aria-label="Bereich wählen"><button type="button" class="vt-chip' + (filter === "alle" ? " an" : "") + '" data-vt-filter="alle" aria-pressed="' + (filter === "alle") + '" aria-label="Alle (' + alle + ')">Alle <small aria-hidden="true">' + alle + '</small></button>'
+      + gr.map(g => '<button type="button" class="vt-chip' + (filter === g.id ? " an" : "") + '" data-vt-filter="' + esc(g.id) + '" aria-pressed="' + (filter === g.id) + '" aria-label="' + esc(g.titel) + ' (' + g.videos.length + ')">' + esc(g.titel) + ' <small aria-hidden="true">' + g.videos.length + '</small></button>').join("") + '</div>' : "";
     return tabsHtml("vid") + '<div class="vt" id="vt">'
       + '<div class="vt-kopf"><button type="button" class="vt-zurueck" id="vt-zu">' + ZURUECK + '<span>Zum Lernweg</span></button>'
       + '<div class="vt-titel"><h2 id="vt-h" tabindex="-1">Videothek</h2><p>Schau dir ein Thema in Ruhe an. Danach kannst du es gleich üben.</p></div></div>'
@@ -3753,6 +3765,8 @@ function renderStart(opt) {
   const nochmal = document.getElementById("lauf-nochmal");
   if (nochmal && nochmal.dataset.thema) nochmal.onclick = () => starteThema(nochmal.dataset.thema);
   HUE.bind();
+  const snh = document.getElementById("start-neu-hier");
+  if (snh) snh.onclick = () => { if (window.BT_TOUR && window.BT_TOUR.start) window.BT_TOUR.start("start"); };
   const lzu = document.getElementById("lauf-zu");
   if (lzu) lzu.onclick = () => { S.laufEnde = null; renderStart(); };
   if (S.laufEnde && S.laufEnde.hue) { HUE.fertigAnimation(S.laufEnde); S.laufEnde = null; }   // Hausübung fertig: kurze Animation, dann nur noch die eingeklappte Zeile   // Hausübung fertig: kurzes Aufpoppen, kein großes Ergebnis
@@ -4238,7 +4252,7 @@ function impressumKontaktFuss() {
 }
 new MutationObserver(() => impressumKontaktFuss()).observe(document.getElementById("app"), { childList: true, subtree: true });
 /* Erklärvideo zum aktuellen Thema ganz unten beim normalen Üben (Vorschau 19.12.2026): nur in Stufe Leicht, nur mit passendem Video, nicht im Boss-Kampf, nicht während einer Live-Stunde. */
-function themaVideoErlaubt() { try { return stufeLesen() === "leicht" && !vtLiveAktiv() && !document.body.classList.contains("boss-kampf"); } catch (e) { return false; } }
+function themaVideoErlaubt() { try { return stufeLesen() !== "schwer" && !vtLiveAktiv() && !document.body.classList.contains("boss-kampf"); } catch (e) { return false; } }
 function themaVideoHtml(istBoss, LK) {
   if (istBoss || !LK || vtLiveAktiv()) return "";
   const v = qsVideo(LK); if (!v) return "";
@@ -4285,12 +4299,12 @@ function drawAufgabe() {
     </div>`}${typeof KL === "object" && KL.ruheHtml ? KL.ruheHtml(c) : ""}
     </div>${fehlerMeldenHtml()}`;
   h += `<div class="sticky"><div class="inner">${typeof KL === "object" && KL.sticky(c) ? KL.sticky(c) : c.rz && !c.rz.fertig
-      ? `<button class="btn tippbtn" data-tipp ${c.tipps >= 3 ? "disabled" : ""} aria-label="Tipp anzeigen">${BULB}<span>${c.tipps === 0 ? "Tipp" : c.tipps < 3 ? "Tipp " + (c.tipps + 1) : "Tipps"}</span></button><button class="btn primary" id="rzpruefen" ${rzBereit() ? "" : "disabled"}>Rechnung prüfen</button>`
+      ? `<button class="btn primary" id="rzpruefen" ${rzBereit() ? "" : "disabled"}>Rechnung prüfen</button>`
       : c.geprueft && istBoss && !c.ok
       ? `<button class="btn primary" id="boss-neu">${L.spielerHerzen > 0 ? "Nächster Beleg →" : "Weiter"}</button>`
       : c.geprueft
       ? `<button class="btn primary" id="weiter">${istBoss ? (L.herzen <= 0 ? "Sieg feiern!" : "Nächster Beleg") : (S.idx + 1 < S.queue.length ? (L ? "Nächster Beleg" : "Weiter") : (L ? "Zur Übersicht" : "Zur Auswertung"))}</button>`
-      : `<button class="btn tippbtn" data-tipp ${c.tipps >= 3 ? "disabled" : ""} aria-label="Tipp anzeigen">${BULB}<span>${c.tipps === 0 ? "Tipp" : c.tipps < 3 ? "Tipp " + (c.tipps + 1) : "Tipps"}</span></button><button class="btn primary" id="pruefen" ${bereit() ? "" : "disabled"}>Prüfen</button>`}</div></div>`;
+      : `<button class="btn primary" id="pruefen" ${bereit() ? "" : "disabled"}>Prüfen</button>`}</div></div>`;
   app().innerHTML = h;
   if (c.geprueft) {
     const lzkFb = typeof KL === "object" && KL.feedbackHtmlLzk ? KL.feedbackHtmlLzk(c) : "";
@@ -4352,6 +4366,7 @@ function bindAufgabe() {
   const p = $("#pruefen"); if (p) p.onclick = () => { if (bereit()) pruefen(); };
   if (S.cur.rz) bindRechenzeile();
   app().querySelectorAll("[data-tipp]").forEach(b => b.onclick = naechsterTipp);
+  app().querySelectorAll("[data-tipp-toggle]").forEach(b => b.onclick = () => { const c = S.cur; if (!c || c.geprueft) return; if (!c.tipps) { naechsterTipp(); return; } c.tippBlockZu = !c.tippBlockZu; drawKeepScroll(); });
   app().querySelectorAll("#tipps details").forEach(d => d.addEventListener("toggle", () => { S.cur.tippZu[d.dataset.stufe] = !d.open; }));
   const w = $("#weiter"); if (w) w.onclick = () => {
     if (S.lauf && S.lauf.boss) {
@@ -4466,7 +4481,7 @@ function bereit() {
 }
 function naechsterTipp() {
   const c = S.cur; if (c.geprueft || c.tipps >= 3) return;
-  c.tipps++;
+  c.tipps++; c.tippBlockZu = false;
   if (typeof AV === "object" && AV.nachTipp) AV.nachTipp();
   if (typeof KL === "object" && KL.imLzk && KL.imLzk()) KL.versuch(c.a.id, "tipp", false, "");
   drawKeepScroll();
@@ -4489,15 +4504,16 @@ function soGehtsKnopfHtml(c) {
 }
 function tippKnopfHtml() {
   const c = S.cur, n = c.tipps;
-  if (c.geprueft || n >= 3) return "";
+  if (c.geprueft) return "";
   const lzk = typeof KL === "object" && KL.imLzk && KL.imLzk();
   const hinweis = lzk ? (n === 0 ? "Jeder Tipp kostet 1 Punkt (von 3 in diesem Fall)." : "Noch ein Tipp kostet wieder 1 Punkt.") : (n === 0 && !S.lauf ? "Richtig mit Tipp = ½ Punkt" : "");
   tippKnopfHtml.hinweis = hinweis;
-  return `<button type="button" class="hilfknopf tippmore" data-tipp aria-label="${n === 0 ? "Tipp anzeigen" : `Nächster Tipp (${n + 1} von 3)`}"><span class="hk-haupt">${BULB}<span>${n === 0 ? "Tipp" : `Tipp ${n + 1}/3`}</span></span></button>`;
+  const offen = n > 0 && !c.tippBlockZu;
+  return `<button type="button" class="hilfknopf tippmore${offen ? " an" : ""}" data-tipp-toggle aria-expanded="${offen}" aria-controls="tipps" aria-label="${offen ? "Tipps einklappen" : "Tipp anzeigen"}"><span class="hk-haupt">${BULB}<span>Tipp</span></span></button>`;
 }
 function tippListeHtml() {
   const c = S.cur, a = c.a, n = c.tipps;
-  if (!n) return "";
+  if (!n || c.tippBlockZu) return "";
   const e = EINHEITEN.find(x => x.nr === a.einheit);
   const lzk = typeof KL === "object" && KL.imLzk && KL.imLzk();
   const konten = [...new Set(a.loesung.map(l => l.konto))].sort(kontoSort);
@@ -4512,6 +4528,7 @@ function tippListeHtml() {
   ];
   let h = typeof KL === "object" ? KL.zahlHtml(c) : "";
   for (let i = 0; i < n; i++) h += `<details class="tipp" data-stufe="${i + 1}" ${c.tippZu[i + 1] ? "" : "open"}><summary>${BULB}${st[i][0]}</summary><div class="tbody">${st[i][1]}</div></details>`;
+  if (n < 3 && !c.geprueft) h += `<button type="button" class="tippmore tipp-naechster" data-tipp aria-label="Nächster Tipp (${n + 1} von 3)">${BULB}<span>Nächster Tipp (${n + 1}/3)</span></button>`;
   return h;
 }
 function soGehtsText() {
@@ -4519,7 +4536,7 @@ function soGehtsText() {
   const ohne = S.lauf && S.lauf.wort === "Aufgabe" && c && !qsHatBeleg(c.a);
   return (ohne ? "Lies zuerst die Aufgabe" : "Lies zuerst den Beleg") + SOGEHTS_TEXT.slice("Lies zuerst den Beleg".length);
 }
-/* 3er-Hilfeleiste über dem Beleg (Vorschau 19.12.2026): Video (nur Leicht, mit Video, ohne Live-Stunde) · So geht’s · Tipp. Schwer: keine Leiste. */
+/* 3er-Hilfeleiste über dem Beleg (Vorschau 19.12.2026): Video (Leicht und Mittel, mit Video, ohne Live-Stunde) · So geht’s · Tipp. Schwer: keine Leiste. */
 function videoKnopfHtml(c) {
   try {
     const L = S.lauf; if (!c || c.qs0 || !L || L.boss || vtLiveAktiv()) return "";
@@ -4560,7 +4577,7 @@ function openSheet(seite, i, art) {
   const c = S.cur, r = c.rows[seite][i];
   const sc = seite === "Soll" ? "s" : "h";
   const sortiert = art === "konto" ? c.konten.slice().sort(kontoSort) : [];
-  let h = `<div class="grip"></div><div class="sheet-kopf"><h3><span class="${sc}">${seite}</span>, Zeile ${i + 1}: ${art === "konto" ? "Konto wählen" : "Betrag wählen"}</h3><button type="button" class="btn ghost sheet-zu-oben" id="sheetzu-oben">Schließen</button></div>`;
+  let h = `<div class="grip"></div><div class="sheet-kopf"><h3><span class="${sc}">${seite}</span>, Zeile ${i + 1}: ${art === "konto" ? "Konto wählen" : "Betrag wählen"}</h3><button type="button" class="btn ghost sheet-zu-oben" id="sheetzu-oben" aria-label="Auswahl schließen"><span aria-hidden="true">×</span> Schließen</button></div>`;
   const tippen = art === "konto" && kontenTippen();
   const mitSuche = art === "konto" && (tippen || sortiert.length > 8);
   let aktivKl = "";
@@ -5125,6 +5142,7 @@ const HUE = (() => {
   (function ausLink() {
     let u; try { u = new URL(location.href); } catch (e) { return; }
     if (!u.searchParams.has("hue")) return;
+    try { window._btHueLink = true; } catch (e) { }
     const a = lesen(u.searchParams.get("hue"), u.searchParams.get("hn"), { je: u.searchParams.get("hj") === "1", stufe: u.searchParams.get("hs"), art: u.searchParams.get("hb") });
     u.searchParams.delete("hue"); u.searchParams.delete("hn"); u.searchParams.delete("hj"); u.searchParams.delete("hs"); u.searchParams.delete("hb");
     try { history.replaceState(null, "", u.pathname + u.search + u.hash); } catch (e) { }
@@ -5224,12 +5242,13 @@ const HUE = (() => {
     return ids.length ? { ids, von, ersatz, art, wort, gesperrt: a.themen.length - frei.length } : null;
   }
   function starten(id) {
-    const a = finde(id); if (!a) return;
-    if (a.status === "abgeschlossen") return;
+    const a = finde(id); if (!a) return false;
+    if (a.status === "abgeschlossen") return false;
     const p = plan(a);
-    if (!p) { if (typeof FG === "object") FG.zuKlick(); return; }
+    if (!p) { if (typeof FG === "object") FG.zuKlick(); return false; }
     S.laufEnde = null; neuId = "";
     starte(p.ids, true, { hue: a.id, hueStufe: hueStufeOk(a.stufe), thema: "", themaVon: p.von, n: p.ids.length, richtig: 0, ohneTipp: true, belegart: p.art, ersatz: p.ersatz, wort: p.wort });
+    return true;
   }
   function fertig(id, sterne, richtig, n, fehler) {
     const a = finde(id); if (!a) return { beste: sterne };
@@ -5370,7 +5389,7 @@ const HUE = (() => {
     msg = "";
   }
   function loeschen() { L = []; speichern(); }
-  return { naechste: naechsteB, gezeigt: gezeigtB, html, bind, starten, fertig, endeHtml, toast, fertigAnimation, plan, lesen, loeschen, ausKlasse, get liste() { return L.slice(); } };
+  return { naechste: naechsteB, gezeigt: gezeigtB, html, bind, starten, fertig, endeHtml, toast, fertigAnimation, plan, lesen, loeschen, ausKlasse, linkId: () => neuId, get liste() { return L.slice(); } };
 })();
 
 /* ---------- Start ---------- */
@@ -5383,9 +5402,13 @@ function init() {
   document.addEventListener("keydown", ev => { if (ev.key === "Escape") { closeSheet(); schliesseVideo(); } });
   $("#vidmodal").onclick = ev => { if (ev.target.id === "vidmodal") schliesseVideo(); };
   const _hueBossInit = (typeof BOSS === "object" && BOSS.hueBossAusUrl) ? BOSS.hueBossAusUrl() : null;
+  const _hueLinkId = (typeof HUE === "object" && HUE.linkId) ? HUE.linkId() : "";
   if (_hueBossInit) {
     BOSS.zeigeHueBoss(_hueBossInit);
     qsVideosLaden();
+  } else if (_hueLinkId && HUE.starten(_hueLinkId)) {
+    qsVideosLaden();
+    if (typeof FG === "object") FG.start();
   } else {
     renderStart();
     qsVideosLaden();
@@ -5648,7 +5671,23 @@ const KL = (() => {
   const C = (CONFIG.klassenLive && CONFIG.klassenLive.live && CONFIG.klassenLive.server) ? CONFIG.klassenLive : null;
   const KEY = "buchungstrainer:klasse", NAME_KEY = "buchungstrainer:klasse-name", AUS_KEY = "buchungstrainer:klasse-aus", POLL_MS = 3000;
   const ALPH = /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}$/;
-  let st = null, msg = "", msgBad = false, busy = false, timer = null, verlassen = "", endeMsg = "", pause = false, letzterPoll = 0;
+  let st = null, msg = "", msgBad = false, busy = false, timer = null, verlassen = "", endeMsg = "", endeTimer = null, endeWegTimer = null, pause = false, letzterPoll = 0;
+  function endeTimerWeg() { if (endeTimer) { clearTimeout(endeTimer); endeTimer = null; } if (endeWegTimer) { clearTimeout(endeWegTimer); endeWegTimer = null; } }
+  function endePlanen() {
+    endeTimerWeg();
+    endeTimer = setTimeout(() => {
+      endeTimer = null;
+      endeMsg = "";
+      const el = document.getElementById("kl-ende");
+      if (!el) return;
+      el.classList.add("kl-ende-weg");
+      endeWegTimer = setTimeout(() => {
+        endeWegTimer = null;
+        const e2 = document.getElementById("kl-ende");
+        if (e2) e2.remove();
+      }, 480);
+    }, 4500);
+  }
   try { localStorage.removeItem(NAME_KEY); verlassen = localStorage.getItem(AUS_KEY) || ""; } catch (e) { }   // alter Live-Nickname wird nicht mehr gebraucht: lokal löschen
   let angebot = "";   // interner Code der laufenden Live-Stunde der eigenen Klasse (kommt beim Check-in vom Lizenzserver; wird nie gezeigt oder eingetippt)
   try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) { st = null; }
@@ -5667,6 +5706,7 @@ const KL = (() => {
     const alt = st;
     const liveAufgabe = !!(alt && S.cur && S.cur.a && !S.lauf && $("#aufgabe") && (alt.fall === S.cur.a.id || (alt.pfad || []).indexOf(S.cur.a.id) >= 0 || (alt.reihe || []).indexOf(S.cur.a.id) >= 0));
     stundeWeg(); pause = false;
+    if (typeof stufeAnwenden === "function") stufeAnwenden();
     if (!alt) { aktualisieren(); return; }
     if (meldung !== false) endeMsg = "Die Lehrkraft hat die Stunde beendet.";
     if (liveAufgabe || !$("#aufgabe")) {
@@ -5674,8 +5714,9 @@ const KL = (() => {
       try { if (typeof kpOffen !== "undefined" && kpOffen && typeof schliesseKontenplan === "function") schliesseKontenplan(); } catch (e) { }
       S.cur = null;
       if (typeof renderStart === "function") renderStart({ oben: true });
+      if (endeMsg) endePlanen();
       const k = document.getElementById("kl-ende"); if (k) { try { k.focus({ preventScroll: true }); } catch (e) { } }
-    } else if (endeMsg) endeToast(endeMsg);   // eigene Übung (Thema, Hausübung) läuft weiter: nur kurzer Hinweis
+    } else if (endeMsg) { const t = endeMsg; endeMsg = ""; endeTimerWeg(); endeToast(t); }   // eigene Übung (Thema, Hausübung) läuft weiter: nur kurzer Hinweis
   }
   function endeToast(t) {
     const alt = document.getElementById("kl-ende-toast"); if (alt) alt.remove();
@@ -5715,9 +5756,8 @@ const KL = (() => {
     }
     if (endeMsg) {
       const kn = typeof FG === "object" && FG.klassenName ? FG.klassenName() : "";
-      return `<div class="card kl kl-ende" id="kl-ende" tabindex="-1" role="alert"><div class="klkopf"><span>Live-Stunde</span>${kn ? `<span class="kl-klasse" id="kl-klasse">Klasse ${esc(kn)}</span>` : ""}</div>
-        <div class="klhinweis" id="klende-text"><b>${esc(endeMsg)}</b> Du kannst normal weiterüben.</div>
-        <div class="row-btns" style="margin-top:8px"><button type="button" class="btn" id="klendeok">OK</button></div></div>`;
+      return `<div class="card kl kl-ende" id="kl-ende" tabindex="-1" role="alert"><div class="klkopf"><span>Live-Stunde</span>${kn ? `<span class="kl-klasse">Klasse ${esc(kn)}</span>` : ""}</div>
+        <div class="klhinweis" id="klende-text"><b>${esc(endeMsg)}</b> Du kannst normal weiterüben.</div></div>`;
     }
     if (!msg) return "";
     return `<div class="card kl an" id="kl"><div class="klkopf">Live-Stunde</div><div class="klmsg ${msgBad ? "bad" : ""}" id="klmsg" role="status">${esc(msg)}</div></div>`;
@@ -5741,7 +5781,7 @@ const KL = (() => {
         const stufeOk = w => (w === "leicht" || w === "mittel" || w === "schwer") ? w : "";
         st = { code, t: j.t, fall: j.fall || "", phase: j.phase || "", stand: -1, status: "", modus: j.modus || "live", stufe: stufeOk(j.stufe), boss: !!j.boss };
         if (st.modus === "tempo" || st.modus === "lzk") { st.versuche = j.versuche === 1 ? 1 : 0; st.reihe = Array.isArray(j.reihe) ? j.reihe.filter(f => typeof f === "string") : []; tempoRechnen(); }
-        angebot = ""; msg = ""; endeMsg = ""; pause = false; speichern(); if (typeof stufeAnwenden === "function") stufeAnwenden(); busy = false;
+        angebot = ""; msg = ""; endeMsg = ""; endeTimerWeg(); pause = false; speichern(); if (typeof stufeAnwenden === "function") stufeAnwenden(); busy = false;
         if (st.fall && hatFall(st.fall) && (st.phase === "fall" || st.phase === "tempo" || st.modus === "tempo" || st.modus === "lzk")) { renderStart(); starte([st.fall]); poll(); return; }
         renderStart(); poll(); return;
       }
@@ -5844,7 +5884,6 @@ const KL = (() => {
   setInterval(() => { if (aktiv() && !document.hidden && Date.now() - letzterPoll > 8000) poll(); }, 4000);
   function pausieren() { if (aktiv()) pause = true; }
   function bind() {
-    const eo = $("#klendeok"); if (eo) eo.onclick = () => { endeMsg = ""; renderStart(); };
     if (!C) return;
     const w = $("#klweg"); if (w) w.onclick = () => { verlassen = st ? st.code : ""; try { verlassen ? localStorage.setItem(AUS_KEY, verlassen) : localStorage.removeItem(AUS_KEY); } catch (e) { } st = null; clearTimeout(timer); speichern(); renderStart(); };
     const zf = $("#klzumfall"); if (zf) zf.onclick = () => { pause = false; if (st && hatFall(st.fall)) starte([st.fall]); };
@@ -6026,8 +6065,7 @@ const KL = (() => {
       if (c.geprueft && c.ok) return `<button class="btn" id="klwarte" disabled>Richtig — nächster Fall folgt …</button>`;
       if (c.geprueft && st.versuche === 1) return einVersuchWeiter(c);
       if (c.geprueft) return `<button class="btn primary" id="klnochmal">Nochmal versuchen</button>`;
-      const tippBtn = `<button class="btn tippbtn" data-tipp ${c.tipps >= 3 ? "disabled" : ""} aria-label="Tipp anzeigen">${typeof BULB === "string" ? BULB : ""}<span>${c.tipps === 0 ? "Tipp" : c.tipps < 3 ? "Tipp " + (c.tipps + 1) : "Tipps"}</span></button>`;
-      return `${tippBtn}<button class="btn primary" id="pruefen" ${typeof bereit === "function" && bereit() ? "" : "disabled"}>Prüfen</button>`;
+      return `<button class="btn primary" id="pruefen" ${typeof bereit === "function" && bereit() ? "" : "disabled"}>Prüfen</button>`;
     }
     if (st.modus === "tempo") {
       if (st.fertig) return `<button class="btn" id="klwarte" disabled>Alle Belege dieser Einheit geschafft</button>`;
@@ -6437,7 +6475,7 @@ init();
 try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplashWeg(); }); } catch (e) { if (window.btSplashWeg) window.btSplashWeg(); }
 
 </script>
-<script src="tour.js?v=2026121901"></script>
+<script src="tour.js?v=2026122002"></script>
 <style id="bt-andock-stil">
 /* Tour-Karte als Sprechblase: Zeiger-Dreieck bzw. Verbindungspfeil (Vorschau 17.12.2026) */
 .bt-andock-zeiger{position:fixed;inset:0;z-index:9300;pointer-events:none}
