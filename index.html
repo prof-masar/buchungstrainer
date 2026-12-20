@@ -549,13 +549,6 @@ html.bf-kontrast .hue-toast-box{background:#000;border:2px solid #fff}
 .fg-sterne{margin:0 0 6px;font-size:1.2rem;letter-spacing:.04em;line-height:1.2}
 .fg-klasse{margin:0 0 2px;font-weight:600}
 .fg-platz{display:inline;margin:0 0 0 .45em;font-size:13px;font-weight:500;color:#5d6778}
-.hue-frueher{margin:10px 0 0;border-top:1px solid #dfe5ec}
-.hue-frueher>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:1rem;cursor:pointer}
-.hue-frueher>summary::-webkit-details-marker{display:none}
-.hue-frueher>summary::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s;flex:none}
-.hue-frueher[open]>summary::before{transform:rotate(45deg)}
-.hue-frueher>summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
-@media (prefers-reduced-motion:reduce){.hue-frueher>summary::before{transition:none}}
 .hue-auftrag .hue-stand[data-sterne]{margin:8px 0 6px;font-size:18px;font-weight:700;color:#1d2430}
 .hue-auftrag .hue-stand[data-sterne] .sterne{margin:0 8px 0 0;display:inline-flex;vertical-align:middle;transform:scale(1.15);transform-origin:left center}
 .fg-wechsel{margin:4px 16px 0;text-align:center}
@@ -718,7 +711,6 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 }
 @media (max-width:900px){.qs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:480px){.qs-grid{grid-template-columns:1fr}.qs-stufe-titel{font-size:1.2rem}}
-.qs-stufe-titel{font-size:1.2rem}}
 /* Belegwahl im freien Üben */
 .bw-wahl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:6px 0 2px;flex:1 1 100%}
 .bw-label{font-weight:650;font-size:.92rem}
@@ -734,6 +726,7 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 /* Themen-Durchlauf (30.11.2026): 3 Belege, je 1 Versuch, Sterne je Thema */
 .qs-regel{margin:2px 0 10px;color:var(--muted);font-size:.92rem;line-height:1.35}
 .qs-fort.leer{color:var(--muted)}
+.zu-kurz .qs-zu-rest{display:none}
 .lauf-ende{position:relative;text-align:center;padding-top:18px}
 .lauf-ende .big{font-size:1.5rem}
 .lauf-sterne .sterne{justify-content:center;color:#d59a12;gap:6px;margin:6px 0 2px}
@@ -983,6 +976,9 @@ body.boss-kampf [data-tipp-toggle],body[data-stufe="schwer"] [data-tipp-toggle]{
 .sd-weg path{fill:none;stroke-linecap:round}
 .sd-weg-zu{stroke:#d6dce3;stroke-width:4;stroke-dasharray:2 10}
 .sd-weg-auf{stroke:var(--sd);stroke-width:6;opacity:.85}
+.sd-weg-aus{stroke:url(#sd-nebel-fade);stroke-width:4;stroke-dasharray:2 10}
+.sd-weg-box.sd-teil{padding-bottom:96px}
+.sd-wolke{position:absolute;bottom:0;width:160px;height:70px;pointer-events:none}
 .sd-etappe{position:relative;z-index:1;display:flex;align-items:baseline;gap:8px;margin:26px 0 10px;padding:0 2px}
 .sd-etappe:first-child{margin-top:10px}
 .sd-etappe-nr{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--sd);background:var(--bg);padding-right:2px;flex:none}
@@ -1033,7 +1029,7 @@ body.boss-kampf [data-tipp],body.boss-kampf .tippbtn,body.boss-kampf .tippmore,b
 .boss-start-stufen{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 0 20px}
 .boss-stufe-fix{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:#e6f4f4;color:#15474a;border:1.5px solid #9fd0d3;font-size:.88rem;font-weight:700}
 .boss-sieg p.boss-hue-themen,.boss-hue-themen{margin:-4px auto 10px;max-width:44ch;font-size:.76rem;color:#6b7785;line-height:1.3}
-.boss-start .stufen-knoepfe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%;max-width:340px}
+.boss-start .stufen-knoepfe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;width:100%;max-width:340px}
 .boss-start .stufen-btn[data-boss-stufe]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:52px;padding:6px 4px;line-height:1.15;text-align:center}
 .boss-start .stufen-btn .stufe-name{font-weight:800;white-space:nowrap}
 .boss-start .stufen-btn .stufe-herz{font-size:.78em;font-weight:600;white-space:nowrap;opacity:.85}
@@ -1078,6 +1074,12 @@ body.boss-kampf [data-tipp],body.boss-kampf .tippbtn,body.boss-kampf .tippmore,b
 @keyframes schwindel{0%{transform:scaleX(1) rotate(0)}100%{transform:scaleX(1) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.sieg-boss{animation:siegweg .6s ease .3s forwards}.sieg-puff i,.sieg-puff em{display:none}.puff-txt{animation:pufftxt 1s ease .3s forwards}.sieg-pokal{animation:pokal .5s ease .8s forwards}.nl-kipp{animation:none;transform:rotate(12deg)}.nl-kreis{animation:none}}
 .boss-karte.besiegt{border-width:2px}
+.boss-karte.boss-super{margin:20px 0 10px;padding:16px;gap:16px;border:2px solid #e0a83a;background:linear-gradient(135deg,#fffdf6 0%,#fff1c9 100%);box-shadow:0 8px 22px rgba(217,155,30,.22),inset 0 1px 0 #fff}
+.boss-karte.boss-super .boss-karte-ico{width:92px;height:92px}
+.boss-karte.boss-super .boss-karte-kicker{color:#a16207;letter-spacing:.06em}
+.boss-karte.boss-super .boss-karte-name{font-size:1.3rem}
+.boss-super-neu{margin:6px 0 0;font-size:.86rem;line-height:1.35;color:#92400e}
+@media (max-width:420px){.boss-karte.boss-super .boss-karte-ico,.boss-karte.boss-super .boss-karte-ico svg{width:84px;height:84px}}
 .boss-karte.rang-bronze{border-color:#b8692c;background:linear-gradient(135deg,#fff 0%,#fbeee2 100%)}
 .boss-karte.rang-silber{border-color:#8a96a3;background:linear-gradient(135deg,#fff 0%,#eef1f5 100%)}
 .boss-karte.rang-gold{border-color:#d4a017;background:linear-gradient(135deg,#fffdf3 0%,#fdf0c4 100%);box-shadow:0 6px 18px rgba(212,160,23,.22)}
@@ -1135,6 +1137,32 @@ body.boss-kampf [data-tipp],body.boss-kampf .tippbtn,body.boss-kampf .tippmore,b
 @media (hover:hover){#app .sd-stn.offen .qs-kachel-wahl:hover .sd-dot{transform:scale(1.04)}}
 @media (prefers-reduced-motion:reduce){#app .sd-stn.sd-neu .sd-dot{animation:none}}
 html.bf-ruhig #app .sd-stn.sd-neu .sd-dot{animation:none}
+.sd-reihe{display:contents}
+@media (min-width:860px){
+  body.qs-start-sicht #app.qs-start{max-width:1120px}
+  .sd-weg-box{padding:4px 0 10px}
+  .sd-weg-box.sd-teil{padding-bottom:94px}
+  .sd-etappe{width:max-content;max-width:340px;margin:10px 0 2px 130px;gap:6px;align-items:baseline;padding:4px 12px;border-radius:999px;background:#fff;border:1px solid #cfe3df;box-shadow:0 2px 8px rgba(20,60,55,.08);transform:rotate(-6deg);transform-origin:center}
+  .sd-etappe[data-seite="r"]{margin-left:auto;margin-right:130px;transform:rotate(6deg)}
+  .sd-etappe:first-child{margin-top:6px}
+  .sd-etappe::before,.sd-etappe::after{display:none}
+  .sd-etappe-nr,.sd-etappe-t{padding:0;background:transparent}
+  .sd-etappe-t{font-size:.86rem}
+  .sd-reihe{position:relative;z-index:1;display:flex;align-items:flex-start;justify-content:space-evenly;gap:12px;padding:14px 84px 6px}
+  .sd-reihe[data-dir="rtl"]{flex-direction:row-reverse}
+  #app .sd-reihe .sd-stn.qs-kachel{padding:0;width:205px;flex:0 1 205px;justify-content:center;margin-top:var(--vy,0px)}
+  #app .sd-reihe .sd-stn .qs-kachel-wahl{flex-direction:column;align-items:center;gap:10px;min-height:0;padding:4px;text-align:center}
+  #app .sd-reihe .sd-stn:not(.aktuell) .sd-dot{margin-top:5px;margin-bottom:5px}
+  #app .sd-reihe .sd-stn.aktuell .sd-dot{margin:0}
+  #app .sd-reihe .sd-txt{align-items:center;flex:none;padding:2px 6px;max-width:196px}
+  #app .sd-reihe .sd-stn h3{text-align:center}
+  #app .sd-reihe .sd-st{justify-content:center}
+  #app .sd-reihe .sd-hier{align-self:center}
+  .sd-weg-box .boss-karte{width:320px;max-width:320px;margin:12px auto 10px;padding:12px 14px;box-sizing:border-box}
+  .sd-weg-box .boss-karte.boss-super{width:370px;max-width:370px;margin:16px auto 10px;padding:14px 16px}
+  .sd-weg-box .boss-karte .boss-karte-tx{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+  .sd-weg-box .boss-karte .boss-karte-act{margin-top:6px}
+}
 @media (min-width:900px){.sd-weiter-btn{min-height:92px}.sd-weiter-tx b{font-size:1.4rem}}
 /* Rang-Karte (aus Variante Abzeichen), Medaille wechselt je Rang Farbe */
 .sd-spieler{background:#fff;border-radius:22px;padding:14px 14px 12px;margin:6px 0 10px;box-shadow:0 1px 2px rgba(20,30,50,.05),0 10px 28px rgba(20,30,50,.07)}
@@ -1273,7 +1301,8 @@ html.bf-ruhig .sogehts-knopf.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(7
 .stufen-knoepfe{display:flex;flex:1 1 auto;min-width:0;border:1px solid #c9d2dc;border-radius:10px;overflow:hidden;background:#fff}
 .stufen-btn{flex:1 1 0;min-width:0;min-height:40px;border:0;border-left:1px solid #c9d2dc;background:#fff;color:#1d2430;font:inherit;font-size:.95rem;font-weight:600;padding:4px 6px;cursor:pointer}
 .stufen-btn:first-child{border-left:0}
-.stufen-btn.an{background:#0B5ED7;color:#fff}
+.stufen-btn.an{background:#0B5ED7;color:#fff;border-left-color:#0B5ED7}
+.stufen-btn.an + .stufen-btn{border-left-color:#0B5ED7}
 .stufen-btn:focus-visible{outline:3px solid #f2b134;outline-offset:-3px}
 .stufen-aufgabe{margin:0 0 8px}
 .stufen-start{margin:10px 0 4px}
@@ -1517,6 +1546,12 @@ body[data-stufe="schwer"] .hilfzeile,body[data-stufe="schwer"] .hk-hinweis,body.
 .we-pop-pfeil{position:absolute;width:10px;height:10px;background:#fff;border-left:1px solid #cbd5e1;border-top:1px solid #cbd5e1;transform:rotate(45deg);pointer-events:none}
 .we-pop[data-pos="unten"] .we-pop-pfeil{top:-6px}
 .we-pop[data-pos="oben"] .we-pop-pfeil{bottom:-6px;transform:rotate(225deg)}
+.bt-tip-hinweis{display:flex;align-items:center;gap:7px;margin:4px 0 8px;padding:6px 10px;border-radius:9px;background:#f3f7fe;border:1px solid #d4e3fb;color:#1e40af;font-size:.82rem;font-weight:600;line-height:1.3}
+.bt-tip-hinweis .bt-tip-ico{flex:0 0 18px;width:18px;height:18px;border-radius:50%;background:#0b57d0;color:#fff;font-size:.74rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;font-style:normal}
+.bl [data-beleg-tip]{cursor:pointer;border-radius:4px;outline:none;transition:background-color .14s ease}
+.bl [data-beleg-tip],.bl [data-beleg-tip]:focus,.bl [data-beleg-tip]:focus-visible{outline:none!important;box-shadow:none}
+.bl [data-beleg-tip]:hover,.bl [data-beleg-tip]:focus-visible,.bl [data-beleg-tip][aria-expanded="true"]{background-color:rgba(11,87,208,.10)}
+.bl .invband[data-beleg-tip]:hover,.bl .invband[data-beleg-tip]:focus-visible,.bl .invband[data-beleg-tip][aria-expanded="true"]{background-color:inherit;filter:brightness(1.12)}
 .rh-wrap{margin-top:10px}
 .rh-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px;padding:8px 12px;border-radius:11px;border:1.5px solid #bfd7d9;background:#f2f8f8;color:#1d4e52;font-weight:700;font-size:.94rem;text-align:left}
 .rh-toggle:hover{background:#e7f3f3}
@@ -2477,6 +2512,107 @@ function logoHtml(name, h) {
 }
 // Schul-Belegsymbol (E, A, K, B, S + Nummer) aus dem Aufgabentext, z. B. "Buche diesen Beleg (E 3)."
 function belegSymbol(text) { const m = /\((E|A|K|B|S|I) (\d+)\)/.exec(text || ""); return m ? m[1] + "\u00a0" + m[2] : ""; }
+/* ---------- Interaktive Belege (nur Schwierigkeitsgrad Leicht, keine Buchungshinweise) ---------- */
+const BELEG_TIPS = {
+  stempel: { titel: "Belegsymbol", erklaerung: "Kürzel für die Beleggruppe und fortlaufende Nummer, z. B. E (Eingangsrechnung), A (Ausgangsrechnung), K (Kassa), B (Bank), S (Sonstiges) oder I (Inventur)." },
+  aussteller_re: { titel: "Aussteller (Absender)", erklaerung: "Das Unternehmen, das diesen Beleg ausgestellt hat. Vergleiche den Namen mit „Wir sind“ oben, um zu erkennen, ob wir kaufen oder verkaufen." },
+  aussteller_bank: { titel: "Aussteller (Bank)", erklaerung: "Die Bank, die diesen Kontoauszug bzw. diese Kontoabrechnung erstellt hat." },
+  aussteller_inv: { titel: "Unternehmen (Aussteller)", erklaerung: "Unser eigener Betrieb, für den diese Inventurliste erstellt wurde." },
+  aussteller_bon: { titel: "Aussteller (Geschäft)", erklaerung: "Das Unternehmen, das diesen Kassen- oder Kartenbeleg ausgestellt hat." },
+  empfaenger_re: { titel: "Empfänger", erklaerung: "Das Unternehmen oder die Person, an die dieser Beleg gerichtet ist. Steht hier unser eigener Firmenname, geht der Beleg an uns (z. B. beim Einkauf)." },
+  kontoinhaber: { titel: "Kontoinhaber", erklaerung: "Der Betrieb, dem dieses Bankkonto gehört." },
+  titel_rechnung: { titel: "Rechnung", erklaerung: "Offizielle Zahlungsaufforderung über gelieferte Waren oder erbrachte Leistungen." },
+  titel_gutschrift: { titel: "Gutschrift", erklaerung: "Beleg über eine Rücksendung oder einen nachträglichen Preisnachlass: Ein Betrag wird gutgeschrieben bzw. angerechnet." },
+  titel_kassabeleg: { titel: "Kassabeleg", erklaerung: "Nachweis über einen Barverkauf oder Bareinkauf an der Kassa." },
+  titel_kartenbeleg: { titel: "Kartenbeleg", erklaerung: "Nachweis über eine Zahlung mit Debit- oder Kreditkarte an der Kassa." },
+  titel_kontoauszug: { titel: "Bankkontoauszug", erklaerung: "Übersicht der Bank über Einzahlungen, Auszahlungen und den aktuellen Stand des Bankkontos." },
+  titel_mahnung: { titel: "Mahnung", erklaerung: "Schriftliche Erinnerung an eine überfällige Rechnung, oft mit zusätzlichen Mahnspesen oder Verzugszinsen." },
+  titel_bankabrechnung: { titel: "Kontoabrechnung", erklaerung: "Abrechnung der Bank über Zinsen, Kapitalertragsteuer (KESt) und Bankspesen für einen bestimmten Zeitraum." },
+  titel_zahlungsaufforderung: { titel: "Zahlungsaufforderung", erklaerung: "Schriftliche Aufforderung einer Behörde oder Stelle, eine Abgabe oder Steuer fristgerecht zu bezahlen." },
+  titel_inventur: { titel: "Inventurliste", erklaerung: "Zählliste aller am Stichtag tatsächlich vorhandenen Vorräte samt ihrem Gesamtwert." },
+  inv_anfangsbestand: { titel: "Anfangsbestand", erklaerung: "Vorrat aus dem Vorjahr, mit dem der Betrieb in das neue Geschäftsjahr startet." },
+  inv_endbestand: { titel: "Endbestand", erklaerung: "Vorrat am Jahresende laut aktueller Zählung (Inventur)." },
+  belegnummer: { titel: "Belegnummer", erklaerung: "Eindeutige Nummer dieses Belegs, damit er klar zugeordnet und später wiedergefunden werden kann." },
+  datum: { titel: "Belegdatum", erklaerung: "Der Tag, an dem dieser Beleg ausgestellt wurde." },
+  leistungsdatum: { titel: "Liefer- / Leistungsdatum", erklaerung: "Der Tag, an dem die Ware tatsächlich geliefert oder die Leistung erbracht wurde." },
+  faellig_am: { titel: "Fälligkeitsdatum", erklaerung: "Bis zu diesem Tag muss der offene Betrag spätestens bezahlt werden." },
+  zeitraum: { titel: "Abrechnungszeitraum", erklaerung: "Die Zeitspanne, für die diese Abrechnung oder Abgabe gilt." },
+  kassen_id: { titel: "Kassen-ID", erklaerung: "Eindeutige Kennung der Registrierkasse, die diesen Beleg erstellt hat." },
+  iban_bic: { titel: "Bankverbindung (IBAN / BIC)", erklaerung: "Eindeutige Kontonummer (IBAN) und Bankkennung (BIC) für Überweisungen." },
+  bezug: { titel: "Bezug", erklaerung: "Hinweis auf die ursprüngliche Rechnung, auf die sich dieser Beleg (z. B. Mahnung oder Gutschrift) bezieht." },
+  materialart: { titel: "Materialart", erklaerung: "Gibt an, welche Art von Vorräten auf dieser Inventurliste gezählt wurde." },
+  positionen: { titel: "Position (Menge × Einzelpreis)", erklaerung: "Zeigt genau, welche Ware oder Leistung in welcher Menge und zu welchem Stückpreis verrechnet wird." },
+  pos_versand: { titel: "Versand- / Transportkosten", erklaerung: "Nebenkosten für Transport, Lieferung, Fracht oder Versand der Ware." },
+  pos_mahnspesen: { titel: "Mahnspesen", erklaerung: "Zusätzliche Gebühr wegen verspäteter Zahlung einer fälligen Rechnung." },
+  pos_verzugszinsen: { titel: "Verzugszinsen", erklaerung: "Zinsen, die für die Tage nach Ablauf der Zahlungsfrist zusätzlich verrechnet werden." },
+  pos_habenzinsen: { titel: "Habenzinsen", erklaerung: "Zinsen, die die Bank für Guthaben am Bankkonto gutschreibt." },
+  pos_sollzinsen: { titel: "Sollzinsen", erklaerung: "Zinsen, die die Bank verlangt, wenn das Bankkonto überzogen ist." },
+  pos_kest: { titel: "KESt (Kapitalertragsteuer)", erklaerung: "Steuer auf Zinserträge, die die Bank direkt abzieht und an das Finanzamt abführt." },
+  pos_bankspesen: { titel: "Bankspesen", erklaerung: "Gebühren der Bank für die Kontoführung oder für einzelne Überweisungen." },
+  positionen_mahnung: { titel: "Mahnposten", erklaerung: "Einzelner Betrag auf dieser Mahnung, zum Beispiel Mahnspesen oder Verzugszinsen." },
+  positionen_bankabr: { titel: "Abrechnungsposten", erklaerung: "Einzelner Posten dieser Kontoabrechnung (Zinsen, KESt oder Bankspesen)." },
+  positionen_zahlung: { titel: "Verrechnete Abgabe", erklaerung: "Zeigt, welche konkrete Steuer oder Abgabe mit welchem Betrag fällig ist." },
+  positionen_inv: { titel: "Gezählter Vorrat", erklaerung: "Einzelner gezählter Artikel mit Menge, Einzelpreis und Gesamtwert." },
+  ka_zeile_eingang: { titel: "Zahlungseingang (+)", erklaerung: "Geld ist auf dem Bankkonto eingegangen – der Kontostand steigt. Im Buchungstext steht, wer gezahlt hat und wofür." },
+  ka_zeile_ausgang: { titel: "Zahlungsausgang (−)", erklaerung: "Geld wurde vom Bankkonto überwiesen oder abgezogen – der Kontostand sinkt. Im Buchungstext steht, an wen und wofür gezahlt wurde." },
+  ka_zeile_skonto: { titel: "Zahlung mit Skonto", erklaerung: "Eine Rechnung wurde rasch bezahlt und dabei ein prozentueller Preisnachlass (Skonto) abgezogen." },
+  ka_saldo_alt: { titel: "Alter Kontostand", erklaerung: "Der Stand des Bankkontos vor den Ein- und Ausgängen auf diesem Auszug." },
+  ka_saldo_neu: { titel: "Neuer Kontostand", erklaerung: "Der aktuelle Stand des Bankkontos nach allen Bewegungen auf diesem Auszug." },
+  summe_pos: { titel: "Summe Positionen", erklaerung: "Zwischensumme aller Artikel oder Leistungen vor Abzug eines Rabatts." },
+  rabatt: { titel: "Sofortrabatt", erklaerung: "Preisnachlass vom Listenpreis, der direkt auf dem Beleg abgezogen wird." },
+  skonto_zeile: { titel: "Skontoabzug", erklaerung: "Preisnachlass für rasche Zahlung innerhalb der Skontofrist." },
+  netto: { titel: "Nettobetrag", erklaerung: "Der reine Waren- oder Leistungswert ohne Umsatzsteuer." },
+  ust: { titel: "Umsatzsteuer (USt)", erklaerung: "Gesetzliche Steuer auf Waren und Leistungen (in Österreich meist 20 % oder ermäßigt 10 %)." },
+  ust_null: { titel: "Umsatzsteuer 0 %", erklaerung: "Für diese Leistung fällt keine Umsatzsteuer an (steuerbefreit)." },
+  nova: { titel: "NoVA (Normverbrauchsabgabe)", erklaerung: "Einmalige Steuer bei der erstmaligen Zulassung eines Pkw in Österreich – sie wird ohne Umsatzsteuer aufgeschlagen." },
+  brutto: { titel: "Bruttobetrag (Gesamtbetrag)", erklaerung: "Der volle Endbetrag inklusive Umsatzsteuer, der insgesamt zu bezahlen bzw. zu begleichen ist." },
+  brutto_gs: { titel: "Gutschriftsbetrag", erklaerung: "Der gesamte Betrag inklusive Umsatzsteuer, der gutgeschrieben wird." },
+  brutto_abr: { titel: "Gesamtbetrag", erklaerung: "Die Summe aller Posten auf dieser Abrechnung (bei Plus eine Gutschrift, bei Minus eine Belastung)." },
+  inv_summe: { titel: "Gesamtwert laut Inventur", erklaerung: "Zusammengezählter Wert aller gezählten Vorräte am Inventurstichtag." },
+  steuer_tabelle: { titel: "Steuerübersicht (Netto / USt / Brutto)", erklaerung: "Schlüsselt die Gesamtsumme nach Steuersatz in Nettobetrag, Umsatzsteuer und Bruttobetrag auf." },
+  steuerbefreiung: { titel: "Hinweis zur Steuerbefreiung", erklaerung: "Begründung, warum auf diesem Beleg keine Umsatzsteuer verrechnet wird." },
+  zb_ziel: { titel: "Zahlungsbedingung (auf Ziel)", erklaerung: "Die Rechnung wird nicht sofort bezahlt, sondern innerhalb der genannten Frist überwiesen." },
+  zb_skonto: { titel: "Zahlungsbedingung mit Skonto", erklaerung: "Bei rascher Zahlung innerhalb der kürzeren Frist darf ein Preisnachlass (Skonto) abgezogen werden; sonst gilt der volle Betrag bis zur längeren Frist." },
+  zb_bar: { titel: "Zahlungsart: Barzahlung", erklaerung: "Der Betrag wurde sofort in bar an der Kassa bezahlt." },
+  zb_karte: { titel: "Zahlungsart: Kartenzahlung", erklaerung: "Der Betrag wurde direkt mit Debit- oder Kreditkarte am Kartenterminal bezahlt." },
+  zb_verrechnung: { titel: "Verrechnung mit offener Rechnung", erklaerung: "Der Betrag wird nicht extra überwiesen, sondern direkt von der genannten offenen Rechnung abgezogen." },
+  zb_allgemein: { titel: "Zahlungsbedingung", erklaerung: "Gibt an, wie und bis wann dieser Beleg bezahlt oder ausgeglichen wird." },
+  karte_info: { titel: "Kartendaten", erklaerung: "Zeigt die verwendete Kartenart (Debit- oder Kreditkarte) und das Zahlungsterminal." },
+  rksv_qr: { titel: "RKSV-QR-Code", erklaerung: "Pflicht-Code auf österreichischen Registrierkassen-Belegen zur Fälschungssicherheit." },
+  bankverbindung: { titel: "Bankverbindung (IBAN)", erklaerung: "Kontodaten des Ausstellers für die Überweisung." }
+};
+function belegErklaerungAktiv() {
+  return typeof stufeLesen === "function" && stufeLesen() === "leicht";
+}
+function btTipAttr(id) {
+  if (!belegErklaerungAktiv() || !id || !BELEG_TIPS[id]) return "";
+  return ` data-beleg-tip="${id}" role="button" tabindex="0" aria-expanded="false"`;
+}
+function btPosTipId(bez, typ) {
+  const s = String(bez || "").toLowerCase();
+  if (/versand|fracht|transport|lieferkosten|paketgeb|zustell/.test(s)) return "pos_versand";
+  if (/mahnspesen|mahngeb/.test(s)) return "pos_mahnspesen";
+  if (/verzugszins/.test(s)) return "pos_verzugszinsen";
+  if (/habenzins/.test(s)) return "pos_habenzinsen";
+  if (/sollzins|überziehungszins/.test(s)) return "pos_sollzinsen";
+  if (/kest|kapitalertragsteuer/.test(s)) return "pos_kest";
+  if (/spesen|kontoführ|buchungsgeb|entgelt/.test(s)) return "pos_bankspesen";
+  if (typ === "Mahnung") return "positionen_mahnung";
+  if (typ === "Bankabrechnung") return "positionen_bankabr";
+  if (typ === "Zahlungsaufforderung") return "positionen_zahlung";
+  if (typ === "Inventurliste") return "positionen_inv";
+  return "positionen";
+}
+function btZbTipId(zb, hatKarte) {
+  if (hatKarte) return "zb_karte";
+  const s = String(zb || "").toLowerCase();
+  if (/skonto/.test(s)) return "zb_skonto";
+  if (/karte|debit|kreditkarte/.test(s)) return "zb_karte";
+  if (/bar|bar bezahlt/.test(s)) return "zb_bar";
+  if (/verrechnet|gutschrift/.test(s)) return "zb_verrechnung";
+  if (/tag|ziel|überweis|zahlbar|fällig/.test(s)) return "zb_ziel";
+  return "zb_allgemein";
+}
 function belegHtml(b, sym) {
   const typ = b.typ || "Rechnung";
   /* Beleg-Vermerk (OeAD, 18.12.2026): nur Behörden-Belege tragen den neutralen Hinweis BEHOERDE_HINWEIS; alle anderen Belege ohne Vermerk. */
@@ -2484,10 +2620,10 @@ function belegHtml(b, sym) {
   let html = typ === "Inventurliste" ? inventurHtml(b) : ABR[typ] ? abrechnungHtml(b) : /kassa|karte/i.test(typ) ? bonHtml(b) : /konto/i.test(typ) ? kontoauszugHtml(b) : a4Html(b);
   if (vermerk) {
     if (/<h4[\s>]/.test(html)) html = html.replace(/<h4([^>]*)>([\s\S]*?)<\/h4>/, `<h4$1>$2 <span class="uebungsbeleg-vermerk">${vermerk}</span></h4>`);
-    else if (/<b>(KASSABELEG|KARTENBELEG)<\/b>/.test(html)) html = html.replace(/(<div class="c"><b>(?:KASSABELEG|KARTENBELEG)<\/b>)(<\/div>)/, `$1<div class="uebungsbeleg-vermerk">${vermerk}</div>$2`);
+    else if (/<b>(KASSABELEG|KARTENBELEG)<\/b>/.test(html)) html = html.replace(/(<div class="c"[^>]*><b>(?:KASSABELEG|KARTENBELEG)<\/b>)(<\/div>)/, `$1<div class="uebungsbeleg-vermerk">${vermerk}</div>$2`);
     else html = html.replace(/^(<div class="bl(?:\s[^"]*)?"[^>]*>)/, `$1<div class="uebungsbeleg-vermerk">${vermerk}</div>`);
   }
-  const extra = sym ? `<div class="stempel" aria-label="Belegsymbol">${esc(sym)}</div>` : "";
+  const extra = sym ? `<div class="stempel" aria-label="Belegsymbol"${btTipAttr("stempel")}>${esc(sym)}</div>` : "";
   return extra ? html.replace(/^(<div class="bl(?:\s[^"]*)?"[^>]*>)/, `$1${extra}`) : html;
 }
 /* v10: Inventurliste (E17) – gleiche Vorlage für heuer (beleg, Symbol I, ENDBESTAND) und Vorjahr (zusatzbeleg, Symbol V, ANFANGSBESTAND).
@@ -2497,22 +2633,23 @@ function inventurHtml(b) {
   const f = FIRMEN[b.aussteller.name] || {};
   const su = b.summe || { bezeichnung: `Endbestand ${kurzDatum((b.endbestand || {}).datum)}`, betrag: (b.endbestand || {}).betrag };
   const kz = String(b.kennzeichnung || "").toUpperCase(), art = kz === "ANFANGSBESTAND" ? "ab" : kz === "ENDBESTAND" ? "eb" : "";
+  const kzTip = kz === "ANFANGSBESTAND" ? "inv_anfangsbestand" : kz === "ENDBESTAND" ? "inv_endbestand" : "";
   return `<div class="bl a4 inv${art ? " inv-" + art : ""}" style="${bStil(f, "#5a4a3a")}">
   <div class="kopf">${logoHtml(b.aussteller.name)}
-    <div class="absender"><b>${esc(b.aussteller.name)}</b><br>${esc(b.aussteller.adresse).replace(/, /, "<br>")}</div></div>
-  ${kz ? `<div class="invband" data-kz="${esc(kz)}">${esc(kz)}</div>` : ""}
-  <h4>Inventurliste</h4>
-  <table class="meta invmeta"><tr><td>Nummer</td><td><b>${esc(b.nummer)}</b></td></tr><tr><td>Inventurdatum</td><td>${esc(b.datum)}</td></tr><tr><td>Materialart</td><td><b>${esc(b.materialart)}</b></td></tr></table>
+    <div class="absender"${btTipAttr("aussteller_inv")}><b>${esc(b.aussteller.name)}</b><br>${esc(b.aussteller.adresse).replace(/, /, "<br>")}</div></div>
+  ${kz ? `<div class="invband" data-kz="${esc(kz)}"${btTipAttr(kzTip)}>${esc(kz)}</div>` : ""}
+  <h4${btTipAttr("titel_inventur")}>Inventurliste</h4>
+  <table class="meta invmeta"><tr${btTipAttr("belegnummer")}><td>Nummer</td><td><b>${esc(b.nummer)}</b></td></tr><tr${btTipAttr("datum")}><td>Inventurdatum</td><td>${esc(b.datum)}</td></tr><tr${btTipAttr("materialart")}><td>Materialart</td><td><b>${esc(b.materialart)}</b></td></tr></table>
   <div class="lead">Zählliste: Was ist am ${esc(kurzDatum(b.datum))} noch da?</div>
   <table class="pos"><thead><tr><th style="width:34px">Pos.</th><th>Bezeichnung</th><th class="num">Menge</th><th class="num">Einzelpreis</th><th class="num">Wert</th></tr></thead><tbody>${posRows(b)}</tbody></table>
-  <table class="sum invsum"><tr class="eb"><td>${esc(su.bezeichnung)}</td><td class="num">${eur(su.betrag)}</td></tr></table>
+  <table class="sum invsum"><tr class="eb"${btTipAttr("inv_summe")}><td>${esc(su.bezeichnung)}</td><td class="num">${eur(su.betrag)}</td></tr></table>
   <div class="fuss"><span>Aufgenommen von: ${esc(b.aufgenommen_von || "")}</span><span>${esc(b.datum)}</span></div>
 </div>`;
 }
 /* Symbol des Zusatzbelegs (Inventurliste Vorjahr „V n“) aus dem Aufgabentext, sonst aus dem Feld symbol */
 const zusatzSymbol = (z, text) => { if (!z) return ""; const sy = z.symbol || "V"; const m = new RegExp("\\(" + sy + " (\\d+)\\)").exec(text || ""); return m ? sy + "\u00a0" + m[1] : ""; };
 function posRows(b) {
-  return (b.positionen || []).map((p, i) => `<tr><td>${i + 1}</td><td>${esc(p.bezeichnung)}</td><td class="num">${menge(p.menge)}</td><td class="num">${eur(p.einzelpreis)}</td><td class="num">${eur(p.menge * p.einzelpreis)}</td></tr>`).join("");
+  return (b.positionen || []).map((p, i) => `<tr${btTipAttr(btPosTipId(p.bezeichnung, b.typ))}><td>${i + 1}</td><td>${esc(p.bezeichnung)}</td><td class="num">${menge(p.menge)}</td><td class="num">${eur(p.einzelpreis)}</td><td class="num">${eur(p.menge * p.einzelpreis)}</td></tr>`).join("");
 }
 function a4Html(b) {
   const f = FIRMEN[b.aussteller.name] || {};
@@ -2521,97 +2658,100 @@ function a4Html(b) {
   const summe = (b.positionen || []).reduce((s, p) => s + p.menge * p.einzelpreis, 0);
   let sum = "";
   if (b.rabatt) {
-    sum += `<tr><td>Summe Positionen</td><td class="num">${eur(summe)}</td></tr>`;
-    sum += `<tr><td>− ${menge(b.rabatt.prozent)} % Rabatt</td><td class="num">−${eur(b.rabatt.betrag)}</td></tr>`;
+    sum += `<tr${btTipAttr("summe_pos")}><td>Summe Positionen</td><td class="num">${eur(summe)}</td></tr>`;
+    sum += `<tr${btTipAttr("rabatt")}><td>− ${menge(b.rabatt.prozent)} % Rabatt</td><td class="num">−${eur(b.rabatt.betrag)}</td></tr>`;
   }
-  if (b.skonto) sum += `<tr><td>− ${menge(b.skonto.prozent)} % Skonto</td><td class="num">−${eur(b.skonto.betrag)}</td></tr>`;
-  sum += `<tr><td>${gs ? "Gutschrift netto" : "Nettobetrag"}</td><td class="num">${eur(b.netto)}</td></tr>`;
-  sum += `<tr><td>${b.ust_satz ? `zuzüglich ${menge(b.ust_satz)} % USt` : "USt 0 %"}</td><td class="num">${eur(b.ust)}</td></tr>`;
-  if (b.nova) sum += `<tr class="nova"><td>NoVA ${menge(b.nova.prozent)} % (ohne USt)</td><td class="num">${eur(b.nova.betrag)}</td></tr>`;
-  sum += `<tr class="tot"><td>${gs ? "Gutschriftsbetrag" : "Rechnungsbetrag"}</td><td class="num">${eur(b.brutto)}</td></tr>`;
+  if (b.skonto) sum += `<tr${btTipAttr("skonto_zeile")}><td>− ${menge(b.skonto.prozent)} % Skonto</td><td class="num">−${eur(b.skonto.betrag)}</td></tr>`;
+  sum += `<tr${btTipAttr("netto")}><td>${gs ? "Gutschrift netto" : "Nettobetrag"}</td><td class="num">${eur(b.netto)}</td></tr>`;
+  sum += `<tr${btTipAttr(b.ust_satz ? "ust" : "ust_null")}><td>${b.ust_satz ? `zuzüglich ${menge(b.ust_satz)} % USt` : "USt 0 %"}</td><td class="num">${eur(b.ust)}</td></tr>`;
+  if (b.nova) sum += `<tr class="nova"${btTipAttr("nova")}><td>NoVA ${menge(b.nova.prozent)} % (ohne USt)</td><td class="num">${eur(b.nova.betrag)}</td></tr>`;
+  sum += `<tr class="tot"${btTipAttr(gs ? "brutto_gs" : "brutto")}><td>${gs ? "Gutschriftsbetrag" : "Rechnungsbetrag"}</td><td class="num">${eur(b.brutto)}</td></tr>`;
   const e = b.empfaenger || {};
   return `<div class="bl a4" style="${bStil(f, "#444")}">
   <div class="kopf">${logoHtml(b.aussteller.name)}
-    <div class="absender"><b>${esc(b.aussteller.name)}</b><br>${esc(b.aussteller.adresse).replace(/, /, "<br>")}<br>UID: ${esc(b.aussteller.uid)}</div></div>
-  <div class="fenster"><div><div class="empf">${esc(e.name)}<br>${esc(e.adresse).replace(/, /, "<br>")}${e.uid ? `<br>UID: ${esc(e.uid)}` : ""}</div></div>
-    <table class="meta"><tr><td>${titel}snummer</td><td><b>${esc(b.nummer)}</b></td></tr><tr><td>${titel}sdatum</td><td>${esc(b.datum)}</td></tr>${gs ? "" : `<tr><td>Liefer-/Leistungsdatum</td><td>${esc(b.leistungsdatum || b.datum)}</td></tr>`}<tr><td>Seite</td><td>1 von 1</td></tr></table></div>
-  <h4>${titel}</h4>
+    <div class="absender"${btTipAttr("aussteller_re")}><b>${esc(b.aussteller.name)}</b><br>${esc(b.aussteller.adresse).replace(/, /, "<br>")}<br>UID: ${esc(b.aussteller.uid)}</div></div>
+  <div class="fenster"><div><div class="empf"${btTipAttr("empfaenger_re")}>${esc(e.name)}<br>${esc(e.adresse).replace(/, /, "<br>")}${e.uid ? `<br>UID: ${esc(e.uid)}` : ""}</div></div>
+    <table class="meta"><tr${btTipAttr("belegnummer")}><td>${titel}snummer</td><td><b>${esc(b.nummer)}</b></td></tr><tr${btTipAttr("datum")}><td>${titel}sdatum</td><td>${esc(b.datum)}</td></tr>${gs ? "" : `<tr${btTipAttr("leistungsdatum")}><td>Liefer-/Leistungsdatum</td><td>${esc(b.leistungsdatum || b.datum)}</td></tr>`}<tr><td>Seite</td><td>1 von 1</td></tr></table></div>
+  <h4${btTipAttr(gs ? "titel_gutschrift" : "titel_rechnung")}>${titel}</h4>
   <div class="lead">${gs ? "Wir schreiben Ihnen folgende Beträge gut:" : "Für unsere Lieferungen und Leistungen erlauben wir uns zu verrechnen:"}</div>
   <table class="pos"><thead><tr><th style="width:34px">Pos.</th><th>Bezeichnung</th><th class="num">Menge</th><th class="num">Einzelpreis</th><th class="num">Gesamt</th></tr></thead><tbody>${posRows(b)}</tbody></table>
   <table class="sum">${sum}</table>
-  ${b.zahlungsbedingungen ? `<div class="zb">${esc(b.zahlungsbedingungen)}</div>` : ""}
-  <div class="fuss">${f.fn ? `<span>${esc(f.fn)}</span>` : ""}${b.bankverbindung ? `<span>Bankverbindung<br>IBAN ${esc(b.bankverbindung.iban)}</span>` : ""}</div>
+  ${b.zahlungsbedingungen ? `<div class="zb"${btTipAttr(btZbTipId(b.zahlungsbedingungen, false))}>${esc(b.zahlungsbedingungen)}</div>` : ""}
+  <div class="fuss">${f.fn ? `<span>${esc(f.fn)}</span>` : ""}${b.bankverbindung ? `<span${btTipAttr("bankverbindung")}>Bankverbindung<br>IBAN ${esc(b.bankverbindung.iban)}</span>` : ""}</div>
 </div>`;
 }
 /* Mahnung, Bankabrechnung, Zahlungsaufforderung: A4-Optik, Positionen mit Betrag, Summe = brutto */
 const ABR = {
-  Mahnung: { titel: "Mahnung", lead: "Für die verspätete Zahlung verrechnen wir:", sum: "Summe" },
-  Bankabrechnung: { titel: "Kontoabrechnung", lead: "Abrechnung Ihres Kontos:", sum: "Summe", vz: true },
-  Zahlungsaufforderung: { titel: "Zahlungsaufforderung", lead: "Folgender Betrag ist zu zahlen:", sum: "Zu zahlen" }
+  Mahnung: { titel: "Mahnung", lead: "Für die verspätete Zahlung verrechnen wir:", sum: "Summe", tip: "titel_mahnung" },
+  Bankabrechnung: { titel: "Kontoabrechnung", lead: "Abrechnung Ihres Kontos:", sum: "Summe", vz: true, tip: "titel_bankabrechnung" },
+  Zahlungsaufforderung: { titel: "Zahlungsaufforderung", lead: "Folgender Betrag ist zu zahlen:", sum: "Zu zahlen", tip: "titel_zahlungsaufforderung" }
 };
 function abrechnungHtml(b) {
   const T = ABR[b.typ], f = FIRMEN[b.aussteller.name] || {}, e = b.empfaenger || {}, k = b.konto || {};
   const pos = b.positionen || [];
   const vz = v => T.vz ? (v > 0 ? "+" : "") + eur(v) : eur(v);
   const summe = pos.reduce((s, p) => s + (p.betrag || 0), 0);
-  const zeilen = pos.map((p, i) => `<tr><td>${i + 1}</td><td>${esc(p.bezeichnung)}</td><td class="num ${T.vz ? (p.betrag < 0 ? "neg" : "pos") : ""}">${vz(p.betrag)}</td></tr>`).join("");
+  const zeilen = pos.map((p, i) => `<tr${btTipAttr(btPosTipId(p.bezeichnung, b.typ))}><td>${i + 1}</td><td>${esc(p.bezeichnung)}</td><td class="num ${T.vz ? (p.betrag < 0 ? "neg" : "pos") : ""}">${vz(p.betrag)}</td></tr>`).join("");
   let sum = "";
-  if (b.ust_satz) sum += `<tr><td>Nettobetrag</td><td class="num">${eur(b.netto)}</td></tr><tr><td>zuzüglich ${menge(b.ust_satz)} % USt</td><td class="num">${eur(b.ust)}</td></tr>`;
-  sum += `<tr class="tot"><td>${T.vz ? (summe < 0 ? "Belastung" : "Gutschrift") : T.sum}</td><td class="num">${T.vz ? vz(summe) : eur(b.brutto)}</td></tr>`;
+  if (b.ust_satz) sum += `<tr${btTipAttr("netto")}><td>Nettobetrag</td><td class="num">${eur(b.netto)}</td></tr><tr${btTipAttr("ust")}><td>zuzüglich ${menge(b.ust_satz)} % USt</td><td class="num">${eur(b.ust)}</td></tr>`;
+  sum += `<tr class="tot"${btTipAttr(T.vz ? "brutto_abr" : "brutto")}><td>${T.vz ? (summe < 0 ? "Belastung" : "Gutschrift") : T.sum}</td><td class="num">${T.vz ? vz(summe) : eur(b.brutto)}</td></tr>`;
+  const metaTips = { "Nummer": "belegnummer", "Datum": "datum", "Zeitraum": "zeitraum", "Fällig am": "faellig_am", "IBAN": "iban_bic", "BIC": "iban_bic" };
   const meta = [["Nummer", b.nummer], ["Datum", b.datum], ["Zeitraum", b.zeitraum], ["Fällig am", b.faellig_am], ["IBAN", k.iban], ["BIC", k.bic]]
-    .filter(m => m[1]).map(m => `<tr><td>${m[0]}</td><td><b>${esc(m[1])}</b></td></tr>`).join("");
+    .filter(m => m[1]).map(m => `<tr${btTipAttr(metaTips[m[0]])}><td>${m[0]}</td><td><b>${esc(m[1])}</b></td></tr>`).join("");
   return `<div class="bl a4 abr" data-typ="${esc(b.typ)}" style="${bStil(f, "#444")}">
   <div class="kopf">${logoHtml(b.aussteller.name)}
-    <div class="absender"><b>${esc(b.aussteller.name)}</b><br>${esc(b.aussteller.adresse).replace(/, /, "<br>")}${b.aussteller.uid ? `<br>UID: ${esc(b.aussteller.uid)}` : ""}</div></div>
-  <div class="fenster"><div><div class="empf">${esc(e.name)}<br>${esc(e.adresse).replace(/, /, "<br>")}${e.uid ? `<br>UID: ${esc(e.uid)}` : ""}</div></div>
+    <div class="absender"${btTipAttr(b.typ === "Bankabrechnung" ? "aussteller_bank" : "aussteller_re")}><b>${esc(b.aussteller.name)}</b><br>${esc(b.aussteller.adresse).replace(/, /, "<br>")}${b.aussteller.uid ? `<br>UID: ${esc(b.aussteller.uid)}` : ""}</div></div>
+  <div class="fenster"><div><div class="empf"${btTipAttr(b.typ === "Bankabrechnung" ? "kontoinhaber" : "empfaenger_re")}>${esc(e.name)}<br>${esc(e.adresse).replace(/, /, "<br>")}${e.uid ? `<br>UID: ${esc(e.uid)}` : ""}</div></div>
     <table class="meta">${meta}</table></div>
-  <h4>${T.titel}</h4>
-  ${b.bezug ? `<div class="bezug">${esc(b.bezug)}</div>` : ""}
+  <h4${btTipAttr(T.tip)}>${T.titel}</h4>
+  ${b.bezug ? `<div class="bezug"${btTipAttr("bezug")}>${esc(b.bezug)}</div>` : ""}
   <div class="lead">${T.lead}</div>
   <table class="pos"><thead><tr><th style="width:34px">Pos.</th><th>Bezeichnung</th><th class="num">Betrag</th></tr></thead><tbody>${zeilen}</tbody></table>
   <table class="sum">${sum}</table>
-  ${b.zahlungsbedingungen ? `<div class="zb">${esc(b.zahlungsbedingungen)}</div>` : ""}
-  <div class="fuss">${f.fn ? `<span>${esc(f.fn)}</span>` : ""}${f.iban ? `<span>${b.typ === "Bankabrechnung" ? "Bankverbindung der Bank" : "Bankverbindung"}<br>IBAN ${esc(f.iban)}${f.bic ? `<br>BIC ${esc(f.bic)}` : ""}</span>` : ""}</div>
+  ${b.zahlungsbedingungen ? `<div class="zb"${btTipAttr(btZbTipId(b.zahlungsbedingungen, false))}>${esc(b.zahlungsbedingungen)}</div>` : ""}
+  <div class="fuss">${f.fn ? `<span>${esc(f.fn)}</span>` : ""}${f.iban ? `<span${btTipAttr("bankverbindung")}>${b.typ === "Bankabrechnung" ? "Bankverbindung der Bank" : "Bankverbindung"}<br>IBAN ${esc(f.iban)}${f.bic ? `<br>BIC ${esc(f.bic)}` : ""}</span>` : ""}</div>
 </div>`;
 }
 function bonHtml(b) {
   const f = FIRMEN[b.aussteller.name] || {};
   const k = b.kasse || {};
   const kz = b.ust_satz ? "A" : "D";   // Steuerkennzeichen wie auf Registrierkassen-Belegen
-  const rows = (b.positionen || []).map(p => `<tr><td class="bez">${esc(p.bezeichnung)}${p.menge !== 1 ? `<div class="kl">${menge(p.menge)} × ${eur(p.einzelpreis, false)}</div>` : ""}</td><td class="num">${eur(p.menge * p.einzelpreis, false)} ${kz}</td></tr>`).join("");
+  const rows = (b.positionen || []).map(p => `<tr${btTipAttr(btPosTipId(p.bezeichnung, b.typ))}><td class="bez">${esc(p.bezeichnung)}${p.menge !== 1 ? `<div class="kl">${menge(p.menge)} × ${eur(p.einzelpreis, false)}</div>` : ""}</td><td class="num">${eur(p.menge * p.einzelpreis, false)} ${kz}</td></tr>`).join("");
   const e = b.empfaenger || {};
   const qr = k.rksv && QR && QR[b.nummer];
+  const istKarte = /karte/i.test(b.typ || "");
   return `<div class="bl bon" style="${bStil(f, "#222", 1)}">
   ${logoHtml(b.aussteller.name, .9)}
-  <div class="c"><div>${esc(b.aussteller.adresse)}</div>${b.aussteller_zusatz ? `<div>${esc(b.aussteller_zusatz)}</div>` : ""}<div>UID: ${esc(b.aussteller.uid)}</div></div>
-  <hr><div class="c"><b>${/karte/i.test(b.typ || "") ? "KARTENBELEG" : "KASSABELEG"}</b></div>
-  <table>${k.id ? `<tr><td>Kassen-ID</td><td class="num">${esc(k.id)}</td></tr>` : ""}<tr><td>Beleg-Nr.</td><td class="num">${esc(b.nummer)}</td></tr><tr><td>Datum</td><td class="num">${esc(b.datum)}${k.zeit ? " " + esc(k.zeit) : ""}</td></tr>${b.brutto > 400 && (b.leistungsdatum || b.datum) ? `<tr><td>Liefer-/Leistungsdatum</td><td class="num">${esc(b.leistungsdatum || b.datum)}</td></tr>` : ""}</table>
-  ${e.name ? `<div class="kl" style="margin-top:4px">Kunde: ${esc(e.name)}, ${esc(e.adresse)}${b.brutto > 400 && e.uid ? `, UID: ${esc(e.uid)}` : ""}</div>` : ""}
+  <div class="c"${btTipAttr("aussteller_bon")}><div>${esc(b.aussteller.adresse)}</div>${b.aussteller_zusatz ? `<div>${esc(b.aussteller_zusatz)}</div>` : ""}<div>UID: ${esc(b.aussteller.uid)}</div></div>
+  <hr><div class="c"${btTipAttr(istKarte ? "titel_kartenbeleg" : "titel_kassabeleg")}><b>${istKarte ? "KARTENBELEG" : "KASSABELEG"}</b></div>
+  <table>${k.id ? `<tr${btTipAttr("kassen_id")}><td>Kassen-ID</td><td class="num">${esc(k.id)}</td></tr>` : ""}<tr${btTipAttr("belegnummer")}><td>Beleg-Nr.</td><td class="num">${esc(b.nummer)}</td></tr><tr${btTipAttr("datum")}><td>Datum</td><td class="num">${esc(b.datum)}${k.zeit ? " " + esc(k.zeit) : ""}</td></tr>${b.brutto > 400 && (b.leistungsdatum || b.datum) ? `<tr${btTipAttr("leistungsdatum")}><td>Liefer-/Leistungsdatum</td><td class="num">${esc(b.leistungsdatum || b.datum)}</td></tr>` : ""}</table>
+  ${e.name ? `<div class="kl" style="margin-top:4px"${btTipAttr("empfaenger_re")}>Kunde: ${esc(e.name)}, ${esc(e.adresse)}${b.brutto > 400 && e.uid ? `, UID: ${esc(e.uid)}` : ""}</div>` : ""}
   <hr><table>${rows}</table><hr>
-  <table>${b.rabatt ? `<tr><td>Rabatt ${menge(b.rabatt.prozent)} %</td><td class="num">−${eur(b.rabatt.betrag, false)}</td></tr>` : ""}
-  <tr class="tot"><td>SUMME EUR</td><td class="num">${eur(b.brutto, false)}</td></tr></table>
-  <table class="steuer"><tr><td>Satz</td><td class="num">Netto</td><td class="num">USt</td><td class="num">Brutto</td></tr>
+  <table>${b.rabatt ? `<tr${btTipAttr("rabatt")}><td>Rabatt ${menge(b.rabatt.prozent)} %</td><td class="num">−${eur(b.rabatt.betrag, false)}</td></tr>` : ""}
+  <tr class="tot"${btTipAttr("brutto")}><td>SUMME EUR</td><td class="num">${eur(b.brutto, false)}</td></tr></table>
+  <table class="steuer"${btTipAttr("steuer_tabelle")}><tr><td>Satz</td><td class="num">Netto</td><td class="num">USt</td><td class="num">Brutto</td></tr>
   <tr><td>${kz} ${menge(b.ust_satz)} %</td><td class="num">${eur(b.netto, false)}</td><td class="num">${eur(b.ust, false)}</td><td class="num">${eur(b.brutto, false)}</td></tr></table>
-  ${b.steuerbefreiung ? `<div class="c kl" style="margin-top:4px">${esc(b.steuerbefreiung)}</div>` : ""}
-  ${k.karte ? `<table class="karte"><tr><td>Karte</td><td class="num">${esc(k.karte)}</td></tr>${k.terminal ? `<tr><td>Terminal</td><td class="num">${esc(k.terminal)}</td></tr>` : ""}</table>` : ""}
-  <hr><div class="c">${k.karte ? `<b>Bezahlt mit ${esc(k.karte.replace(/\s*\*.*$/, "").trim())}</b>${b.zahlungsbedingungen && !/^bezahlt mit/i.test(b.zahlungsbedingungen) ? `<br>${esc(b.zahlungsbedingungen)}` : ""}` : esc(b.zahlungsbedingungen || "Bar bezahlt")}</div>
+  ${b.steuerbefreiung ? `<div class="c kl" style="margin-top:4px"${btTipAttr("steuerbefreiung")}>${esc(b.steuerbefreiung)}</div>` : ""}
+  ${k.karte ? `<table class="karte"${btTipAttr("karte_info")}><tr><td>Karte</td><td class="num">${esc(k.karte)}</td></tr>${k.terminal ? `<tr><td>Terminal</td><td class="num">${esc(k.terminal)}</td></tr>` : ""}</table>` : ""}
+  <hr><div class="c"${btTipAttr(btZbTipId(b.zahlungsbedingungen, !!k.karte))}>${k.karte ? `<b>Bezahlt mit ${esc(k.karte.replace(/\s*\*.*$/, "").trim())}</b>${b.zahlungsbedingungen && !/^bezahlt mit/i.test(b.zahlungsbedingungen) ? `<br>${esc(b.zahlungsbedingungen)}` : ""}` : esc(b.zahlungsbedingungen || "Bar bezahlt")}</div>
   <div class="c kl" style="margin-top:6px">Vielen Dank!${f.fn ? `<br>${esc(f.fn)}` : ""}</div>
   <hr class="rksv-trenn">
-  <div class="rksv-block"><svg class="rksv-qr" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 29 29" width="70" height="70" shape-rendering="crispEdges" role="img" aria-label="RKSV-Muster-QR-Code" focusable="false"><path fill="#2A2926" d="M0 0h7v1h-7zM8 0h2v1h-2zM11 0h1v1h-1zM13 0h3v1h-3zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM11 1h3v1h-3zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h2v1h-2zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM14 3h2v1h-2zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM11 4h2v1h-2zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM11 5h3v1h-3zM15 5h2v1h-2zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM8 7h1v1h-1zM10 7h2v1h-2zM15 7h2v1h-2zM0 8h1v1h-1zM2 8h2v1h-2zM5 8h3v1h-3zM9 8h2v1h-2zM13 8h1v1h-1zM15 8h1v1h-1zM18 8h1v1h-1zM21 8h1v1h-1zM23 8h2v1h-2zM0 9h3v1h-3zM4 9h2v1h-2zM11 9h1v1h-1zM13 9h3v1h-3zM19 9h1v1h-1zM21 9h1v1h-1zM23 9h2v1h-2zM0 10h1v1h-1zM2 10h3v1h-3zM6 10h2v1h-2zM9 10h3v1h-3zM13 10h1v1h-1zM16 10h1v1h-1zM20 10h3v1h-3zM0 11h1v1h-1zM2 11h1v1h-1zM5 11h1v1h-1zM7 11h2v1h-2zM10 11h1v1h-1zM16 11h2v1h-2zM21 11h4v1h-4zM1 12h2v1h-2zM6 12h2v1h-2zM9 12h4v1h-4zM14 12h2v1h-2zM17 12h4v1h-4zM5 13h1v1h-1zM7 13h1v1h-1zM11 13h2v1h-2zM14 13h1v1h-1zM16 13h1v1h-1zM18 13h4v1h-4zM23 13h1v1h-1zM1 14h2v1h-2zM4 14h4v1h-4zM10 14h2v1h-2zM13 14h1v1h-1zM15 14h2v1h-2zM20 14h1v1h-1zM23 14h1v1h-1zM0 15h1v1h-1zM3 15h2v1h-2zM7 15h1v1h-1zM10 15h2v1h-2zM14 15h1v1h-1zM16 15h1v1h-1zM21 15h1v1h-1zM2 16h1v1h-1zM5 16h4v1h-4zM10 16h1v1h-1zM12 16h1v1h-1zM14 16h7v1h-7zM22 16h2v1h-2zM8 17h1v1h-1zM10 17h1v1h-1zM14 17h3v1h-3zM20 17h2v1h-2zM23 17h1v1h-1zM0 18h7v1h-7zM8 18h1v1h-1zM13 18h4v1h-4zM18 18h1v1h-1zM20 18h1v1h-1zM23 18h2v1h-2zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h2v1h-2zM11 19h1v1h-1zM13 19h2v1h-2zM16 19h1v1h-1zM20 19h2v1h-2zM24 19h1v1h-1zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM9 20h1v1h-1zM13 20h2v1h-2zM16 20h5v1h-5zM22 20h1v1h-1zM24 20h1v1h-1zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM8 21h1v1h-1zM18 21h3v1h-3zM22 21h1v1h-1zM24 21h1v1h-1zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h2v1h-2zM14 22h1v1h-1zM17 22h1v1h-1zM19 22h3v1h-3zM23 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM11 23h4v1h-4zM16 23h3v1h-3zM21 23h2v1h-2zM0 24h7v1h-7zM8 24h1v1h-1zM10 24h2v1h-2zM16 24h1v1h-1zM19 24h1v1h-1zM22 24h3v1h-3z"/></svg></div>
+  <div class="rksv-block"${btTipAttr("rksv_qr")}><svg class="rksv-qr" xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 29 29" width="70" height="70" shape-rendering="crispEdges" role="img" aria-label="RKSV-Muster-QR-Code" focusable="false"><path fill="#2A2926" d="M0 0h7v1h-7zM8 0h2v1h-2zM11 0h1v1h-1zM13 0h3v1h-3zM18 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM11 1h3v1h-3zM16 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM9 2h2v1h-2zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h3v1h-3zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM14 3h2v1h-2zM18 3h1v1h-1zM20 3h3v1h-3zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM11 4h2v1h-2zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h3v1h-3zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM11 5h3v1h-3zM15 5h2v1h-2zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h7v1h-7zM8 7h1v1h-1zM10 7h2v1h-2zM15 7h2v1h-2zM0 8h1v1h-1zM2 8h2v1h-2zM5 8h3v1h-3zM9 8h2v1h-2zM13 8h1v1h-1zM15 8h1v1h-1zM18 8h1v1h-1zM21 8h1v1h-1zM23 8h2v1h-2zM0 9h3v1h-3zM4 9h2v1h-2zM11 9h1v1h-1zM13 9h3v1h-3zM19 9h1v1h-1zM21 9h1v1h-1zM23 9h2v1h-2zM0 10h1v1h-1zM2 10h3v1h-3zM6 10h2v1h-2zM9 10h3v1h-3zM13 10h1v1h-1zM16 10h1v1h-1zM20 10h3v1h-3zM0 11h1v1h-1zM2 11h1v1h-1zM5 11h1v1h-1zM7 11h2v1h-2zM10 11h1v1h-1zM16 11h2v1h-2zM21 11h4v1h-4zM1 12h2v1h-2zM6 12h2v1h-2zM9 12h4v1h-4zM14 12h2v1h-2zM17 12h4v1h-4zM5 13h1v1h-1zM7 13h1v1h-1zM11 13h2v1h-2zM14 13h1v1h-1zM16 13h1v1h-1zM18 13h4v1h-4zM23 13h1v1h-1zM1 14h2v1h-2zM4 14h4v1h-4zM10 14h2v1h-2zM13 14h1v1h-1zM15 14h2v1h-2zM20 14h1v1h-1zM23 14h1v1h-1zM0 15h1v1h-1zM3 15h2v1h-2zM7 15h1v1h-1zM10 15h2v1h-2zM14 15h1v1h-1zM16 15h1v1h-1zM21 15h1v1h-1zM2 16h1v1h-1zM5 16h4v1h-4zM10 16h1v1h-1zM12 16h1v1h-1zM14 16h7v1h-7zM22 16h2v1h-2zM8 17h1v1h-1zM10 17h1v1h-1zM14 17h3v1h-3zM20 17h2v1h-2zM23 17h1v1h-1zM0 18h7v1h-7zM8 18h1v1h-1zM13 18h4v1h-4zM18 18h1v1h-1zM20 18h1v1h-1zM23 18h2v1h-2zM0 19h1v1h-1zM6 19h1v1h-1zM8 19h2v1h-2zM11 19h1v1h-1zM13 19h2v1h-2zM16 19h1v1h-1zM20 19h2v1h-2zM24 19h1v1h-1zM0 20h1v1h-1zM2 20h3v1h-3zM6 20h1v1h-1zM9 20h1v1h-1zM13 20h2v1h-2zM16 20h5v1h-5zM22 20h1v1h-1zM24 20h1v1h-1zM0 21h1v1h-1zM2 21h3v1h-3zM6 21h1v1h-1zM8 21h1v1h-1zM18 21h3v1h-3zM22 21h1v1h-1zM24 21h1v1h-1zM0 22h1v1h-1zM2 22h3v1h-3zM6 22h1v1h-1zM8 22h2v1h-2zM14 22h1v1h-1zM17 22h1v1h-1zM19 22h3v1h-3zM23 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM11 23h4v1h-4zM16 23h3v1h-3zM21 23h2v1h-2zM0 24h7v1h-7zM8 24h1v1h-1zM10 24h2v1h-2zM16 24h1v1h-1zM19 24h1v1h-1zM22 24h3v1h-3z"/></svg></div>
 </div>`;
 }
 function kontoauszugHtml(b) {
   const f = FIRMEN[b.aussteller.name] || {};
   const e = b.empfaenger || {}; const k = b.konto || {};
   const rows = (b.positionen || []).map(p => { const v = p.betrag != null ? p.betrag : p.menge * p.einzelpreis;
-    return `<tr><td>${esc(p.datum || b.datum)}</td><td>${esc(p.bezeichnung)}</td><td>${esc(p.valuta || p.datum || b.datum)}</td><td class="num ${v < 0 ? "neg" : "pos"}">${v > 0 ? "+" : ""}${eur(v)}</td></tr>`; }).join("");
+    const tip = /skonto/i.test(p.bezeichnung || "") ? "ka_zeile_skonto" : (v > 0 ? "ka_zeile_eingang" : "ka_zeile_ausgang");
+    return `<tr${btTipAttr(tip)}><td>${esc(p.datum || b.datum)}</td><td>${esc(p.bezeichnung)}</td><td>${esc(p.valuta || p.datum || b.datum)}</td><td class="num ${v < 0 ? "neg" : "pos"}">${v > 0 ? "+" : ""}${eur(v)}</td></tr>`; }).join("");
   return `<div class="bl ka" style="${bStil(f, "#1b4f72")}">
-  <div class="kopf">${logoHtml(b.aussteller.name, .8)}<div class="absender small" style="text-align:right;font-size:13.5px">${esc(b.aussteller.name)}<br>${esc(b.aussteller.adresse)}${b.aussteller.uid ? `<br>UID: ${esc(b.aussteller.uid)}` : ""}</div></div>
-  <h4>Kontoauszug Nr. ${esc(b.nummer)}</h4>
-  <table class="kinfo"><tr><td>Kontoinhaber</td><td><b>${esc(k.inhaber || e.name)}</b>${e.adresse ? ", " + esc(e.adresse) : ""}</td><td>Auszugsdatum</td><td class="num">${esc(b.datum)}</td></tr>
-  ${k.iban ? `<tr><td>IBAN</td><td>${esc(k.iban)}</td><td>Blatt</td><td class="num">${esc(b.blatt || "1 von 1")}</td></tr><tr><td>BIC</td><td>${esc(k.bic || "")}</td><td>Währung</td><td class="num">EUR</td></tr>` : ""}</table>
-  <table><thead><tr><th>Buchung</th><th>Buchungstext</th><th>Valuta</th><th class="num" style="text-align:right">Betrag</th></tr></thead><tbody>${b.saldo_alt != null ? `<tr class="saldo"><td></td><td>Alter Kontostand</td><td></td><td class="num">${eur(b.saldo_alt)}</td></tr>` : ""}${rows}${b.saldo_neu != null ? `<tr class="saldo neu"><td></td><td>Neuer Kontostand</td><td></td><td class="num">${eur(b.saldo_neu)}</td></tr>` : ""}</tbody></table>
-  ${b.zahlungsbedingungen ? `<div style="margin-top:12px;font-size:13.5px;color:#555">${esc(b.zahlungsbedingungen)}</div>` : ""}
+  <div class="kopf">${logoHtml(b.aussteller.name, .8)}<div class="absender small" style="text-align:right;font-size:13.5px"${btTipAttr("aussteller_bank")}>${esc(b.aussteller.name)}<br>${esc(b.aussteller.adresse)}${b.aussteller.uid ? `<br>UID: ${esc(b.aussteller.uid)}` : ""}</div></div>
+  <h4${btTipAttr("titel_kontoauszug")}>Kontoauszug Nr. ${esc(b.nummer)}</h4>
+  <table class="kinfo"><tr${btTipAttr("kontoinhaber")}><td>Kontoinhaber</td><td><b>${esc(k.inhaber || e.name)}</b>${e.adresse ? ", " + esc(e.adresse) : ""}</td><td>Auszugsdatum</td><td class="num">${esc(b.datum)}</td></tr>
+  ${k.iban ? `<tr${btTipAttr("iban_bic")}><td>IBAN</td><td>${esc(k.iban)}</td><td>Blatt</td><td class="num">${esc(b.blatt || "1 von 1")}</td></tr><tr${btTipAttr("iban_bic")}><td>BIC</td><td>${esc(k.bic || "")}</td><td>Währung</td><td class="num">EUR</td></tr>` : ""}</table>
+  <table><thead><tr><th>Buchung</th><th>Buchungstext</th><th>Valuta</th><th class="num" style="text-align:right">Betrag</th></tr></thead><tbody>${b.saldo_alt != null ? `<tr class="saldo"${btTipAttr("ka_saldo_alt")}><td></td><td>Alter Kontostand</td><td></td><td class="num">${eur(b.saldo_alt)}</td></tr>` : ""}${rows}${b.saldo_neu != null ? `<tr class="saldo neu"${btTipAttr("ka_saldo_neu")}><td></td><td>Neuer Kontostand</td><td></td><td class="num">${eur(b.saldo_neu)}</td></tr>` : ""}</tbody></table>
+  ${b.zahlungsbedingungen ? `<div style="margin-top:12px;font-size:13.5px;color:#555"${btTipAttr(btZbTipId(b.zahlungsbedingungen, false))}>${esc(b.zahlungsbedingungen)}</div>` : ""}
   <div class="kfuss">${[f.fn ? esc(f.fn) : "", k.bic ? "BIC " + esc(k.bic) : ""].filter(Boolean).join(" · ")}</div>
 </div>`;
 }
@@ -2698,7 +2838,9 @@ function fitBelege() {
     const hoeheBeiBreite = nat.reduce((t, x, i) => t + x.h * basis[i], 0) + gap;
     const bzEl = $("#belegzoom");
     const bzH = bzEl && !bzEl.hidden && lp.bl.contains(bzEl) ? bzEl.offsetHeight + 12 : 0;
-    const sichtbarH = lp.bl.clientHeight - 8 - bzH;
+    const tipEl = $("#bt-tip-hinweis");
+    const tipH = tipEl && lp.bl.contains(tipEl) ? tipEl.offsetHeight + 10 : 0;
+    const sichtbarH = lp.bl.clientHeight - 8 - bzH - tipH;
     const zMin = hoeheBeiBreite > 0 ? Math.min(1, sichtbarH / hoeheBeiBreite) : 1;
     let z = bzLesen();
     if (!(z >= zMin)) z = Math.max(zMin, Math.min(1, z || 1));
@@ -3176,6 +3318,87 @@ function qsStufenHtml() {
 
 /* Startdesign (Vorschau 9.12.2026): oben genau eine Hauptaktion „Weiter mit“, darüber die Hausübung (violett), darunter die Themen.
    Nur Darstellung: Freigabe-Regeln (FG.gesperrt, FG.kette), Demo und Übungslogik bleiben unverändert. Symbole sind eigene Inline-SVGs, nichts wird nachgeladen. */
+/* 20.12.2026: Teilfreigabe per Klassencode – freigegebene Themen in Lernweg-Reihenfolge als 4er-Etappen, Boss nur bei vollem Block.
+   Boss-Fortschritt hängt an der Block-Signatur "dyn:" + 4 Themen-IDs. Ohne Klasse oder bei voller Freigabe: null (6 Etappen wie bisher). */
+function btDynEtappen() {
+  const frei = (typeof FG === "object" && FG.freiListe) ? FG.freiListe() : null;
+  const E = window.BT_BOSS && Array.isArray(window.BT_BOSS.ETAPPEN) ? window.BT_BOSS.ETAPPEN : null;
+  if (!frei || !E) return null;
+  const reihe = E.reduce((r, e) => r.concat(e.themen), []);
+  const sicht = reihe.filter(id => frei.indexOf(id) >= 0 && qsKachel(id));
+  if (!sicht.length || sicht.length >= reihe.length) return null;
+  const bl = [];
+  for (let i = 0; i < sicht.length; i += 4) {
+    const t = sicht.slice(i, i + 4), n = bl.length, m = E[n % E.length];
+    bl.push(Object.assign({}, m, { id: "dyn:" + t.join("."), nr: n + 1, titel: "", themen: t, belege: 4, dyn: true }));
+  }
+  return bl;
+}
+if (window.BT_BOSS && typeof window.BT_BOSS.nachId === "function" && !window.BT_BOSS.dynOk) {
+  const alt = window.BT_BOSS.nachId;
+  window.BT_BOSS.nachId = id => (typeof id === "string" && id.indexOf("dyn:") === 0) ? ((btDynEtappen() || []).find(e => e.id === id) || null) : alt(id);
+  window.BT_BOSS.dynOk = true;
+}
+/* 20.12.2026: Superboss "Buchungs-Kaiser" – Finale über alle sichtbaren Themen (Klasse: ab 5 freigegebenen Themen) */
+const BT_SUPER_MONSTER = { id: "bilanz-koloss", artikel: "Der", name: "Bilanz-Koloss", bg: "#1b1029", ring: "#f5b82e", farbe: "#6b21a8",
+  spruchStart: "Hahaha! Alle deine Themen gegen mich – zeig, was du kannst!", spruchSieg: "Der Bilanz-Koloss bröckelt – du beherrschst alle Themen!",
+  treffer: ["Volltreffer! Der Koloss knurrt.", "Sauber gebucht! Seine Krone bekommt Risse.", "Stark! Die Glut in seinen Augen flackert.", "Er wankt! Noch ein Treffer …", "Letztes Herz weg! Der Bilanz-Koloss ist besiegt!"] };
+function btSuperboss() {
+  const E = window.BT_BOSS && Array.isArray(window.BT_BOSS.ETAPPEN) ? window.BT_BOSS.ETAPPEN : null;
+  if (!E) return null;
+  const dyn = btDynEtappen();
+  let t;
+  if (dyn) { t = dyn.reduce((r, e) => r.concat(e.themen), []); if (t.length < 5) return null; }
+  else {
+    if (typeof FG === "object" && FG.begrenzt && FG.begrenzt() && !(FG.freiListe && FG.freiListe())) return null;
+    t = E.reduce((r, e) => r.concat(e.themen), []).filter(id => qsKachel(id));
+  }
+  return { id: "superboss", nr: "", titel: "Alle Themen", themen: t, belege: 5, dyn: true, superboss: true, monster: BT_SUPER_MONSTER };
+}
+function btSuperSvg(sz, done) {
+  const augen = done
+    ? '<path d="M23.5 30.5l5 3M28.5 30.5l-5 3M35.5 30.5l5 3M40.5 30.5l-5 3" stroke="#f5b82e" stroke-width="1.6" stroke-linecap="round"/>'
+    : '<circle cx="26" cy="32" r="4.6" fill="#ffb703" opacity=".35"/><circle cx="38" cy="32" r="4.6" fill="#ffb703" opacity=".35"/>'
+      + '<path d="M22.6 31.2l7 1.6-1.6 2.6q-3.6.4-5.4-4.2z" fill="#ffd23f" stroke="#ff8c00" stroke-width=".6"/><path d="M41.4 31.2l-7 1.6 1.6 2.6q3.6.4 5.4-4.2z" fill="#ffd23f" stroke="#ff8c00" stroke-width=".6"/>'
+      + '<rect x="26.6" y="31.6" width="1" height="3" rx=".5" fill="#7c2d12"/><rect x="36.4" y="31.6" width="1" height="3" rx=".5" fill="#7c2d12"/>';
+  return '<svg class="boss-svg boss-super-svg' + (done ? ' besiegt' : '') + '" viewBox="0 0 64 64" width="' + sz + '" height="' + sz + '" aria-hidden="true" focusable="false">'
+    + '<defs><radialGradient id="bko-bg" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#3b1d5c"/><stop offset="1" stop-color="#140a22"/></radialGradient>'
+    + '<linearGradient id="bko-kopf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b4bb3"/><stop offset="1" stop-color="#2b1645"/></linearGradient>'
+    + '<linearGradient id="bko-glut" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff6a00"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></linearGradient></defs>'
+    + '<circle cx="32" cy="32" r="30.5" fill="url(#bko-bg)" stroke="#f5b82e" stroke-width="2.4"/>'
+    + (done ? '' : '<path d="M12 50q-3-10 3-17-1 6 3 8-2-9 5-15-1 7 3 9q1-8 6-12 5 4 6 12 4-2 3-9 7 6 5 15 4-2 3-8 6 7 3 17z" fill="url(#bko-glut)" opacity=".9"/>')
+    + '<path d="M21 25C13 22 8 14 9 5c4 7 9 11 15 14z" fill="#e8dcc0" stroke="#5c4a2e" stroke-width="1.1" stroke-linejoin="round"/>'
+    + '<path d="M43 25C51 22 56 14 55 5c-4 7-9 11-15 14z" fill="#e8dcc0" stroke="#5c4a2e" stroke-width="1.1" stroke-linejoin="round"/>'
+    + '<path d="M13 9.5l3 1.4M11.6 14l3.4.6M51 9.5l-3 1.4M52.4 14l-3.4.6" stroke="#5c4a2e" stroke-width=".9" stroke-linecap="round"/>'
+    + '<path d="M18 31Q18 18 32 17Q46 18 46 31L44.5 42Q39 50.5 32 50.5Q25 50.5 19.5 42Z" fill="url(#bko-kopf)" stroke="#120a1f" stroke-width="1.5"/>'
+    + '<path d="M19.5 42L16 45.5l5.2-.6M44.5 42l3.5 3.5-5.2-.6" fill="#2b1645" stroke="#120a1f" stroke-width="1.1" stroke-linejoin="round"/>'
+    + '<path d="M21 20.5L22.5 9.5l4 6 5.5-10 5.5 10 4-6 1.5 11z" fill="#1c1228" stroke="#f5b82e" stroke-width="1.3" stroke-linejoin="round"/>'
+    + '<path d="M32 10.5l1.8 3.2-1.8 3-1.8-3z" fill="#ef4444" stroke="#7f1d1d" stroke-width=".5"/>'
+    + '<path d="M21.5 27.5l8.5 3.2M42.5 27.5L34 30.7" stroke="#0d0716" stroke-width="2.8" stroke-linecap="round"/>'
+    + augen
+    + '<path d="M29.4 38.2q-.8-1 .2-1.4M34.6 38.2q.8-1-.2-1.4" stroke="#0d0716" stroke-width="1" fill="none" stroke-linecap="round"/>'
+    + (done ? '<path d="M26 44q6-3 12 0" stroke="#0d0716" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+      : '<path d="M23.5 41Q32 48.5 40.5 41Q32 44.6 23.5 41z" fill="#0d0716"/><path d="M27 42.6q5 3.6 10 0" stroke="#ff6a00" stroke-width="1" fill="none" opacity=".8"/>'
+        + '<path d="M25.4 41.6l1.8 4.6 1.4-3.6zM38.6 41.6l-1.8 4.6-1.4-3.6z" fill="#fff" stroke="#9ca3af" stroke-width=".3"/><path d="M30.2 43.4l.9 1.9.9-1.7M33.8 43.4l-.9 1.9-.9-1.7" fill="#fff"/>')
+    + '<path d="M11 61Q14 51 24 50L40 50Q50 51 53 61" fill="#241933" stroke="#f5b82e" stroke-width="1.2"/>'
+    + '<path d="M32 52.5l3.4 3.4-3.4 3.4-3.4-3.4z" fill="#f5b82e" stroke="#a16207" stroke-width=".6"/>'
+    + (done ? '<g fill="#f5b82e"><path d="M11 15l1.3 2.7 2.7 1.3-2.7 1.3L11 23l-1.3-2.7L7 19l2.7-1.3z"/><path d="M53 16l1.1 2.2 2.2 1.1-2.2 1.1L53 22.6l-1.1-2.2-2.2-1.1 2.2-1.1z"/></g>'
+      : '<g fill="#ffd23f"><circle cx="9" cy="40" r="1"/><circle cx="55" cy="38" r="1.2"/><circle cx="50" cy="26" r=".8"/><circle cx="14" cy="27" r=".8"/></g>')
+    + '</svg>';
+}
+if (window.BT_BOSS && !window.BT_BOSS.superOk) {
+  const altN = window.BT_BOSS.nachId, altS = window.BT_BOSS.svg;
+  window.BT_BOSS.nachId = id => id === "superboss" ? btSuperboss() : altN(id);
+  window.BT_BOSS.svg = (e, sz, done, rang) => ((e && e.superboss) || e === "superboss") ? btSuperSvg(sz || 64, done) : altS(e, sz, done, rang);
+  window.BT_BOSS.superOk = true;
+}
+/* 20.12.2026: Etappe auf die in der Klasse freigegebenen Themen einschränken (ohne Klassenfreigabe unverändert) */
+function btKlassenEtappe(e) {
+  const frei = (typeof FG === "object" && FG.freiListe) ? FG.freiListe() : null;
+  if (!e || !frei || !Array.isArray(e.themen) || e.eigen || e.dyn) return e;
+  const t = e.themen.filter(id => frei.indexOf(id) >= 0);
+  return t.length ? Object.assign({}, e, { themen: t }) : e;
+}
 const SD = (() => {
   const SVG = d => `<svg class="sd-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   const P = {
@@ -3216,9 +3439,19 @@ const SD = (() => {
     const v = f ? f.kette(k.id) : null;
     return { art: v ? "kette" : "offen", vor: v, sterne: x.sterne, geuebt: x.geuebt };
   }
+  /** 20.12.2026: Klassen-Lernweg – bei aktiver Freigabe nur freigegebene Themen; leere Etappen fallen weg */
+  function gruppenKlasse() {
+    const f = fg(), frei = f && f.freiListe ? f.freiListe() : null;
+    if (!frei || !(window.BT_BOSS && Array.isArray(window.BT_BOSS.ETAPPEN))) return null;
+    const dyn = btDynEtappen();
+    if (dyn) return dyn.map(e => ({ id: e.id, nr: e.nr, titel: "", kurz: "", klasse: true, etappe: e, themen: e.themen.map(id => qsKachel(id)).filter(Boolean) }));
+    return window.BT_BOSS.ETAPPEN.map(e => { const t = e.themen.filter(id => frei.indexOf(id) >= 0); return { id: e.id, nr: e.nr, titel: e.titel, kurz: "", klasse: true, etappe: Object.assign({}, e, { themen: t }), themen: t.map(id => qsKachel(id)).filter(Boolean) }; })
+      .filter(g => g.themen.length);
+  }
   /** Gruppen: 6 inhaltliche Etappen (alle bestehenden Themen in unveränderter Reihenfolge) */
   function gruppen() {
     const f = fg();
+    const gk = gruppenKlasse(); if (gk && gk.length) return gk;
     if (f && f.begrenzt()) return [{ id: "lehrkraft", titel: "Von deiner Lehrkraft freigegeben", kurz: "", themen: f.kacheln().filter(k => k.typ !== "auswahl") }];
     if (window.BT_BOSS && Array.isArray(window.BT_BOSS.ETAPPEN)) {
       return window.BT_BOSS.ETAPPEN.map(e => ({
@@ -3249,7 +3482,7 @@ const SD = (() => {
   const mitHinweis = (innen, h) => innen.indexOf("<!--H-->") >= 0 ? innen.replace("<!--H-->", h) : innen + h;
   function knopf(k, z, innen) {
     const f = fg();
-    if (z.art === "zu") return `<button type="button" class="qs-kachel-wahl" data-qs-zu="${esc(k.id)}">${mitHinweis(innen, `<span class="qs-zu">${SCHLOSS}<span>Gesperrt · Klassencode deiner Lehrkraft eingeben</span></span>`)}</button>`;
+    if (z.art === "zu") return `<button type="button" class="qs-kachel-wahl" data-qs-zu="${esc(k.id)}">${mitHinweis(innen, `<span class="qs-zu">${SCHLOSS}<span>Gesperrt<span class="qs-zu-rest"> · Klassencode deiner Lehrkraft eingeben</span></span></span>`)}</button>`;
     if (z.art === "kette") return `<button type="button" class="qs-kachel-wahl" data-qs-kette="${esc(k.id)}" aria-disabled="true" aria-describedby="kh-${esc(k.id)}">${mitHinweis(innen, `<span class="qs-zu" id="kh-${esc(k.id)}">${SCHLOSS}<span>Schaffe ${f.KETTE_STERNE} Sterne in „${esc(z.vor.titel)}“, dann geht dieses Thema auf.</span></span>`)}</button>`;
     innen = innen.replace("<!--H-->", "");
     return `<button type="button" class="qs-kachel-wahl" data-qs="${esc(k.id)}" title="${esc(k.gedanke || k.titel)}" aria-label="${esc(k.titel)}: ${MOT.themaText(k)}. Starten">${innen}</button>`;
@@ -3257,7 +3490,7 @@ const SD = (() => {
   /* Den vollen Hinweis zeigt nur das nächste Schloss (direkt nach einem offenen Thema); die anderen zeigen ihn beim Antippen. Für Screenreader steht er immer da. */
   const tor = z => z.art === "kette" && z.vor && zustand(z.vor).art === "offen";
   const klassen = (z, k, akt, neu) => ["qs-kachel", z.art === "offen" ? "offen" : "zu", z.art === "kette" ? "kette" : "", tor(z) ? "sd-tor" : "", akt && akt.id === k.id ? "aktuell" : "", neu === k.id ? "sd-neu" : "", z.art === "offen" && z.sterne >= 3 ? "voll" : ""].filter(Boolean).join(" ");
-  const sterneZeile = z => `<span class="sd-st">${MOT.sterneKlein(z.sterne, 3)}${z.geuebt ? "" : `<span class="sd-noch">Noch nicht geübt</span>`}</span>`;
+  const sterneZeile = z => z.geuebt ? `<span class="sd-st">${MOT.sterneKlein(z.sterne, 3)}</span>` : "";   /* 20.12.2026: ungeübt nur Icon + Titel */
   const videoLeiste = k => { const b = qsVideoBtnHtml(k, "sd-vidlink"); if (!b) return ""; const v = qsVideo(k) || {};
     return `<div class="sd-vidzeile">${b.replace(">Video</button>", `>${PLAY}<span>Erklärvideo ansehen${v.dauer ? ` <small>(${esc(v.dauer)})</small>` : ""}</span></button>`)}</div>`; };
   function weiterKnopf(akt, extra) {
@@ -3311,30 +3544,110 @@ const SDV = (() => {
         <p class="sd-rang-noch"><span class="sd-rang-sum">${summe} ★</span> ${text}</p></div></div>
       ${akt ? SD.weiterKnopf(akt) : ""}</section>`;
   };
+  function reihenTeilen(liste) {
+    const n = liste.length;
+    if (n <= 4) return [liste];
+    if (n === 5) return [liste.slice(0, 3), liste.slice(3)];
+    if (n === 6) return [liste.slice(0, 3), liste.slice(3)];
+    if (n === 7) return [liste.slice(0, 4), liste.slice(4)];
+    const r = []; for (let j = 0; j < n; j += 4) r.push(liste.slice(j, j + 4)); return r;
+  }
+  const WELLE = [[-14, 14, -10, 14], [12, -14, 14, -10]];
   function themenHtml(gr, akt, neu) {
-    let i = 0, h = "";
+    let i = 0, h = "", dirR = false, rNr = 0;
     gr.forEach(g => {
-      h += `<div class="sd-etappe" data-etappe="${esc(g.id)}">${g.nr ? `<span class="sd-etappe-nr">Etappe ${g.nr}</span>` : ""}<h3 class="sd-etappe-t">${esc(g.titel)}</h3></div>`;
-      g.themen.forEach(k => {
-        const z = SD.zustand(k), x = ((1 - Math.cos(i * Math.PI / 2.6)) / 2).toFixed(3); i++;
-        const innen = `<span class="sd-dot">${SD.symbol(k.id)}${z.art !== "offen" ? `<span class="sd-dot-zu">${SD.SCHLOSS}</span>` : ""}</span>
-          <span class="sd-txt">${akt && akt.id === k.id ? `<span class="sd-hier">Hier geht es weiter</span>` : ""}<h3>${esc(k.titel)}</h3>${z.art === "offen" ? SD.sterneZeile(z) : "<!--H-->"}</span>`;
-        h += `<div class="${SD.klassen(z, k, akt, neu)} sd-stn" style="--x:${x}" data-thema="${esc(k.id)}">${SD.knopf(k, z, innen)}</div>`;
+      if (!(g.etappe && g.etappe.dyn)) h += `<div class="sd-etappe" data-seite="${dirR ? "r" : "l"}" data-etappe="${esc(g.id)}">${g.nr ? `<span class="sd-etappe-nr">Etappe ${g.nr}</span>` : ""}${g.titel ? `<h3 class="sd-etappe-t">${esc(g.titel)}</h3>` : ""}</div>`;
+      reihenTeilen(g.themen).forEach(reihe => {
+        const dir = dirR ? "rtl" : "ltr", w = WELLE[rNr++ % 2];
+        h += `<div class="sd-reihe" data-dir="${dir}">`;
+        reihe.forEach((k, idx) => {
+          const z = SD.zustand(k), x = ((1 - Math.cos(i * Math.PI / 2.6)) / 2).toFixed(3); i++;
+          const vy = reihe.length === 1 ? 0 : (w[idx % w.length] || 0);
+          const innen = `<span class="sd-dot">${SD.symbol(k.id)}${z.art !== "offen" ? `<span class="sd-dot-zu">${SD.SCHLOSS}</span>` : ""}</span>
+            <span class="sd-txt">${akt && akt.id === k.id ? `<span class="sd-hier">Hier geht es weiter</span>` : ""}<h3>${esc(k.titel)}</h3>${z.art === "offen" ? SD.sterneZeile(z) : "<!--H-->"}</span>`;
+          h += `<div class="${SD.klassen(z, k, akt, neu)} sd-stn" style="--x:${x};--vy:${vy}px" data-thema="${esc(k.id)}">${SD.knopf(k, z, innen)}</div>`;
+        });
+        h += `</div>`;
+        dirR = !dirR;
       });
-      if (g.etappe && typeof BOSS === "object") h += BOSS.karteHtml(g.etappe);
+      /* 20.12.2026: im Klassen-Lernweg Boss nur, wenn mindestens so viele Themen freigegeben sind, wie der Boss Belege hat */
+      const hatBoss = g.etappe && typeof BOSS === "object" && (!g.klasse || g.themen.length >= (g.etappe.belege || 4));
+      if (hatBoss) { h += BOSS.karteHtml(g.etappe); dirR = !dirR; }
     });
-    return `<section class="sd-karte" id="qs-themen" aria-label="Themen als Lernweg"><div class="sd-h2-zeile"><h2 class="sd-h2">Dein Lernweg</h2><button type="button" class="start-neu-hier" id="start-neu-hier" aria-label="Neu hier? Kurze Einführung starten">Neu hier?</button></div>${belegWahlHtml()}<div class="sd-weg-box"><svg class="sd-weg" aria-hidden="true" focusable="false"><path class="sd-weg-zu"/><path class="sd-weg-auf"/></svg>${h}</div></section>`;
+    { const sb = (typeof BOSS === "object" && gr.some(g => g.etappe)) ? btSuperboss() : null; if (sb) h += BOSS.karteHtml(sb); }
+    return `<section class="sd-karte" id="qs-themen" aria-label="Themen als Lernweg"><div class="sd-h2-zeile"><h2 class="sd-h2">Dein Lernweg</h2><button type="button" class="start-neu-hier" id="start-neu-hier" aria-label="Neu hier? Kurze Einführung starten">Neu hier?</button></div>${belegWahlHtml()}<div class="sd-weg-box${btDynEtappen() ? " sd-teil" : ""}"><svg class="sd-weg" aria-hidden="true" focusable="false"><defs><linearGradient id="sd-nebel-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c2cd"/><stop offset="1" stop-color="#b9c2cd" stop-opacity="0"/></linearGradient></defs><path class="sd-weg-zu"/><path class="sd-weg-auf"/><path class="sd-weg-aus"/></svg>${h}${btDynEtappen() ? '<svg class="sd-wolke" aria-hidden="true" focusable="false" viewBox="0 0 160 70"><g fill="#e9edf2"><ellipse cx="80" cy="48" rx="72" ry="18" opacity=".6"/><circle cx="58" cy="40" r="19"/><circle cx="84" cy="32" r="24"/><circle cx="108" cy="42" r="16"/><rect x="40" y="40" width="86" height="18" rx="9"/></g></svg>' : ""}</div></section>`;
   }
   /* Weg zeichnen: geschwungene Linie durch die Mitte der Stationen; bis zur letzten offenen Station farbig, danach gestrichelt */
   function weg() {
     const box = document.querySelector(".sd-weg-box"); if (!box) return;
     const svg = box.querySelector(".sd-weg"), b = box.getBoundingClientRect();
-    const pkt = [...box.querySelectorAll(".sd-stn .sd-dot")].map(d => { const r = d.getBoundingClientRect(); return { x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2, auf: !d.closest(".zu") }; });
-    svg.setAttribute("width", b.width); svg.setAttribute("height", b.height); svg.setAttribute("viewBox", `0 0 ${b.width} ${b.height}`);
-    const pfad = l => l.map((p, j) => { if (!j) return `M${p.x.toFixed(1)} ${p.y.toFixed(1)}`; const q = l[j - 1], dy = (p.y - q.y) / 2; return `C${q.x.toFixed(1)} ${(q.y + dy).toFixed(1)} ${p.x.toFixed(1)} ${(p.y - dy).toFixed(1)} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`; }).join(" ");
-    let letzte = -1; pkt.forEach((p, j) => { if (p.auf) letzte = j; });
-    svg.querySelector(".sd-weg-zu").setAttribute("d", pfad(pkt));
-    svg.querySelector(".sd-weg-auf").setAttribute("d", letzte > 0 ? pfad(pkt.slice(0, letzte + 1)) : "");
+    const breit = window.matchMedia && window.matchMedia("(min-width: 860px)").matches;
+    svg.setAttribute("width", b.width); svg.setAttribute("height", b.height); svg.setAttribute("viewBox", "0 0 " + b.width + " " + b.height);
+    const F = n => n.toFixed(1);
+    let pkt = [];
+    if (breit) {
+      const knoten = [...box.querySelectorAll(".sd-stn .sd-dot, .boss-karte")].map(el => {
+        const r = el.getBoundingClientRect();
+        if (el.classList.contains("boss-karte")) {
+          return { art: "boss", x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2, l: r.left - b.left, r: r.right - b.left, t: r.top - b.top, bt: r.bottom - b.top, auf: !el.classList.contains("gesperrt") };
+        }
+        const reihe = el.closest(".sd-reihe");
+        return { art: "dot", x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2, reihe, dir: reihe ? reihe.dataset.dir : "ltr", auf: !el.closest(".zu") };
+      });
+      const bogen = (x1, y1, x2, y2, rechts) => {
+        const xOut = rechts ? Math.max(b.width - 26, Math.max(x1, x2) + 64) : Math.min(26, Math.min(x1, x2) - 64);
+        const xo = Math.max(14, Math.min(b.width - 14, xOut)), ym = (y1 + y2) / 2;
+        return "C" + F(x1 + (xo - x1) * 0.88) + " " + F(y1) + " " + F(xo) + " " + F(y1 + (ym - y1) * 0.14) + " " + F(xo) + " " + F(ym)
+          + " C" + F(xo) + " " + F(y2 - (y2 - ym) * 0.14) + " " + F(x2 + (xo - x2) * 0.88) + " " + F(y2) + " " + F(x2) + " " + F(y2);
+      };
+      const pfadB = l => {
+        let outSide = "left";
+        return l.map((p, j) => {
+          if (!j) return "M" + F(p.x) + " " + F(p.y);
+          const q = l[j - 1];
+          if (q.art === "dot" && p.art === "dot") {
+            if (q.reihe && q.reihe === p.reihe) {
+              const mx = (q.x + p.x) / 2;
+              return "C" + F(mx) + " " + F(q.y) + " " + F(mx) + " " + F(p.y) + " " + F(p.x) + " " + F(p.y);
+            }
+            return bogen(q.x, q.y, p.x, p.y, q.dir === "ltr");
+          }
+          if (q.art === "dot" && p.art === "boss") {
+            const rechts = q.dir === "ltr";
+            outSide = rechts ? "left" : "right";
+            const ex = rechts ? p.r : p.l;
+            return bogen(q.x, q.y, ex, p.y, rechts) + " L" + F(p.x) + " " + F(p.y);
+          }
+          if (q.art === "boss" && p.art === "dot") {
+            const rechts = outSide === "right";
+            const sx = rechts ? q.r : q.l;
+            return "L" + F(sx) + " " + F(q.y) + " " + bogen(sx, q.y, p.x, p.y, rechts);
+          }
+          return "L" + F(p.x) + " " + F(p.y);
+        }).join(" ");
+      };
+      let letzte = -1; knoten.forEach((p, j) => { if (p.auf) letzte = j; });
+      svg.querySelector(".sd-weg-zu").setAttribute("d", pfadB(knoten));
+      svg.querySelector(".sd-weg-auf").setAttribute("d", letzte > 0 ? pfadB(knoten.slice(0, letzte + 1)) : "");
+      pkt = knoten;
+    } else {
+      pkt = [...box.querySelectorAll(".sd-stn .sd-dot")].map(d => { const r = d.getBoundingClientRect(); return { x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2, auf: !d.closest(".zu") }; });
+      const pfad = l => l.map((p, j) => { if (!j) return "M" + F(p.x) + " " + F(p.y); const q = l[j - 1], dy = (p.y - q.y) / 2; return "C" + F(q.x) + " " + F(q.y + dy) + " " + F(p.x) + " " + F(p.y - dy) + " " + F(p.x) + " " + F(p.y); }).join(" ");
+      let letzte = -1; pkt.forEach((p, j) => { if (p.auf) letzte = j; });
+      svg.querySelector(".sd-weg-zu").setAttribute("d", pfad(pkt));
+      svg.querySelector(".sd-weg-auf").setAttribute("d", letzte > 0 ? pfad(pkt.slice(0, letzte + 1)) : "");
+    }
+    const aus = svg.querySelector(".sd-weg-aus"), wo = box.querySelector(".sd-wolke");
+    if (aus && wo && pkt.length) {
+      const L = Object.assign({}, pkt[pkt.length - 1]); let y0 = L.y;
+      box.querySelectorAll(".boss-karte").forEach(k => { const r = k.getBoundingClientRect(); y0 = Math.max(y0, r.bottom - b.top); });
+      const kn = [...box.querySelectorAll(".sd-stn, .boss-karte")].pop();
+      if (kn && kn.classList.contains("boss-karte")) { const r = kn.getBoundingClientRect(); L.x = r.left - b.left + r.width / 2; y0 = r.bottom - b.top; }
+      else if (breit && kn) { const r = kn.getBoundingClientRect(); y0 = Math.max(y0, r.bottom - b.top); }
+      const y1 = b.height - 30;
+      aus.setAttribute("d", y1 > y0 + 4 ? "M" + F(L.x) + " " + F(y0 + 4) + " L" + (L.x + 0.01).toFixed(2) + " " + F(y1) : "");
+      wo.style.left = Math.max(-b.left + 4, Math.min(b.width - 160, L.x - 80)) + "px";
+    }
   }
   let ro = null;
   function nachRender() {
@@ -3368,6 +3681,7 @@ const BOSS = (() => {
     const s = laden(), alt = s[id] && s[id].stufe;
     const best = (alt && (RANG[alt] || 0) >= (RANG[stufe] || 0)) ? alt : (stufe || alt || "");
     s[id] = { am: Date.now(), stufe: best };
+    if (id === "superboss") { const sb = btSuperboss(); s[id].themenAnzahl = sb ? sb.themen.length : 0; }
     speichern(s);
   }
   const RANG_FARBE = { leicht: "bronze", mittel: "silber", schwer: "gold" }, FARB_TXT = { bronze: "Bronze", silber: "Silber", gold: "Gold" };
@@ -3378,10 +3692,12 @@ const BOSS = (() => {
     if (!istDemo()) { try { localStorage.removeItem(KEY); } catch (e) { } }
   }
   function etappeOffen(e) {
+    e = btKlassenEtappe(e);
     if (!e || !Array.isArray(e.themen)) return false;
     return e.themen.every(id => { const k = qsKachel(id); return k && SD.zustand(k).art === "offen"; });
   }
   function etappeNurDemoZu(e) {
+    e = btKlassenEtappe(e);
     if (!e || !Array.isArray(e.themen)) return false;
     return e.themen.some(id => { const k = qsKachel(id); return k && SD.zustand(k).art === "zu"; });
   }
@@ -3391,25 +3707,27 @@ const BOSS = (() => {
     if (!window.BT_BOSS || !e) return "";
     const offen = etappeOffen(e), done = besiegt(e.id), demoZu = !offen && etappeNurDemoZu(e);
     const st = done ? (siegKey(e.id) || "mittel") : "", rang = RANG_FARBE[st] || "";
-    const cls = done ? ("besiegt rang-" + rang) : (offen ? "offen" : "gesperrt");
-    const svg = window.BT_BOSS.svg(e, 64, done, rang);
+    const cls = (done ? ("besiegt rang-" + rang) : (offen ? "offen" : "gesperrt")) + (e.superboss ? " boss-super" : "");
+    const svg = window.BT_BOSS.svg(e, e.superboss ? 92 : 64, done, rang);
+    const neuDa = e.superboss && done && ((laden()[e.id] || {}).themenAnzahl || 0) < e.themen.length;
     const badge = done ? '<span class="boss-karte-badge boss-haken" aria-hidden="true">✓</span>'
       : (!offen ? '<span class="boss-karte-badge" aria-hidden="true">' + SD.SCHLOSS + '</span>' : '');
     const kicker = done ? '<span class="boss-rang-abz" data-rang="' + rang + '">Besiegt · ' + STUFE_TXT[st] + '</span>'
-      : '<span class="boss-karte-kicker">Boss-Challenge · Etappe ' + e.nr + '</span>';
+      : '<span class="boss-karte-kicker">' + (e.superboss ? 'Superboss · Alle Themen' : 'Boss-Challenge · Etappe ' + e.nr) + '</span>';
     const sub = done
       ? (rang === "gold" ? "Gold geschafft – alle Stufen gemeistert!" : FARB_TXT[rang] + " geschafft · " + (rang === "bronze" ? "Mittel bringt Silber" : "Schwer bringt Gold"))
-      : (offen ? e.belege + " gemischte Belege ohne Themen-Hinweis"
-        : (demoZu ? "Mit Klassencode freischalten – dann kannst du den Boss herausfordern." : "Geht auf, sobald alle Themen dieser Etappe frei sind."));
+      : (offen ? ""
+        : (demoZu ? "Mit Klassencode freischalten – dann kannst du den Boss herausfordern." : (e.superboss ? "Geht auf, sobald alle Themen davor frei sind." : "Geht auf, sobald alle Themen dieser Etappe frei sind.")));
     const act = done
       ? '<button type="button" class="boss-btn' + (rang === "gold" ? " sek" : "") + '" data-boss-start="' + esc(e.id) + '">' + (rang === "gold" ? "Nochmal spielen" : "Aufsteigen") + '</button>'
-      : (offen ? '<button type="button" class="boss-btn" data-boss-start="' + esc(e.id) + '">Boss herausfordern</button>'
+      : (offen ? '<button type="button" class="boss-btn" data-boss-start="' + esc(e.id) + '">' + (e.superboss ? 'Superboss herausfordern' : 'Boss herausfordern') + '</button>'
         : (demoZu ? '<button type="button" class="boss-btn zu-btn" data-boss-zu="1">Klassencode eingeben</button>' : ''));
     return '<div class="boss-karte ' + cls + '" data-boss-karte="' + esc(e.id) + '"' + (rang ? ' data-rang="' + rang + '"' : '') + '>'
       + '<div class="boss-karte-ico">' + svg + badge + '</div>'
       + '<div class="boss-karte-tx">' + kicker
       + '<h4 class="boss-karte-name">' + esc(e.monster.name) + '</h4>'
-      + '<p class="boss-karte-sub">' + esc(sub) + '</p>'
+      + (sub ? '<p class="boss-karte-sub">' + esc(sub) + '</p>' : '')
+      + (neuDa ? '<p class="boss-super-neu">Neue Themen sind dazugekommen – fordere ihn erneut heraus!</p>' : '')
       + (act ? '<div class="boss-karte-act">' + act + '</div>' : '')
       + '</div></div>';
   }
@@ -3427,13 +3745,13 @@ const BOSS = (() => {
     if (!etappeOffen(e)) { if (etappeNurDemoZu(e) && typeof FG === "object") FG.zuKlick(); return; }
     if (typeof VT === "object") VT.verlassen();
     let wahl = stufeLesen();
-    app().classList.remove("qs-start");
+    qsStartLeisteWeg();
     document.body.classList.remove("boss-kampf");
-    const HERZ_STUFE = { leicht: 4, mittel: 3, schwer: 2 };
+    const HERZ_STUFE = e.superboss ? { leicht: 6, mittel: 5, schwer: 4 } : { leicht: 4, mittel: 3, schwer: 2 };
     const knoepfe = () => STUFEN.map(([w, t]) => '<button type="button" class="stufen-btn' + (w === wahl ? " an" : "") + '" role="radio" aria-checked="' + (w === wahl) + '" data-boss-stufe="' + w + '"><b class="stufe-name">' + t + '</b><small class="stufe-herz">' + (HERZ_STUFE[w] || 3) + ' ♥</small></button>').join("");
     app().innerHTML = '<section class="boss-sieg boss-start" id="boss-start" aria-label="Boss-Kampf vorbereiten">'
       + '<div class="boss-sieg-ico">' + window.BT_BOSS.svg(e, 104, false) + '</div>'
-      + '<div class="boss-sieg-kicker">Boss-Challenge · Etappe ' + e.nr + '</div>'
+      + '<div class="boss-sieg-kicker">' + (e.superboss ? 'Superboss · Alle Themen' : 'Boss-Challenge · Etappe ' + e.nr) + '</div>'
       + '<h1>' + esc(e.monster.name) + '</h1>'
       + '<p>' + e.belege + ' gemischte Belege</p>'
       + (siegKey(e.id) ? '<p class="boss-start-rang"><span class="boss-rang-abz" data-rang="' + RANG_FARBE[siegKey(e.id)] + '">Schon geschafft: ' + FARB_TXT[RANG_FARBE[siegKey(e.id)]] + ' · ' + STUFE_TXT[siegKey(e.id)] + '</span><br>' + (siegKey(e.id) === "schwer" ? "Alle Stufen gemeistert – spiel zum Spaß nochmal!" : (siegKey(e.id) === "leicht" ? "Mittel = Silber · Schwer = Gold wartet!" : "Schwer = Gold wartet!")) + '</p>' : '')
@@ -3447,6 +3765,7 @@ const BOSS = (() => {
   }
   function starteBossObjekt(e, stufe, hueCfg) {
     if (!window.BT_BOSS || !e) return;
+    if (!hueCfg) e = btKlassenEtappe(e);
     if (!hueCfg && !etappeOffen(e)) {
       if (etappeNurDemoZu(e) && typeof FG === "object") FG.zuKlick();
       return;
@@ -3471,7 +3790,7 @@ const BOSS = (() => {
     if (!plan.length) return;
     const reihenfolge = qsShuffle(plan);
     const gewStufe = hueStufeOk(stufe) || stufeLesen();
-    const spHerzen = gewStufe === "leicht" ? 4 : (gewStufe === "schwer" ? 2 : 3);
+    const spHerzen = e.superboss ? (gewStufe === "leicht" ? 6 : (gewStufe === "schwer" ? 4 : 5)) : (gewStufe === "leicht" ? 4 : (gewStufe === "schwer" ? 2 : 3));
     starte(reihenfolge, true, {
       boss: e.id,
       bossStufe: gewStufe,
@@ -3525,7 +3844,7 @@ const BOSS = (() => {
     const fix = cfg.stufe === "leicht" || cfg.stufe === "mittel" || cfg.stufe === "schwer";
     let wahl = fix ? cfg.stufe : stufeLesen();
     if (typeof VT === "object") VT.verlassen();
-    app().classList.remove("qs-start");
+    qsStartLeisteWeg();
     document.body.classList.remove("boss-kampf");
     const HERZ_STUFE = { leicht: 4, mittel: 3, schwer: 2 };
     const knoepfe = () => STUFEN.map(([w, t]) => '<button type="button" class="stufen-btn' + (w === wahl ? " an" : "") + '" role="radio" aria-checked="' + (w === wahl) + '" data-boss-stufe="' + w + '"><b class="stufe-name">' + t + '</b><small class="stufe-herz">' + (HERZ_STUFE[w] || 3) + ' ♥</small></button>').join("");
@@ -3636,13 +3955,13 @@ const BOSS = (() => {
     if (!L.hueCfg && !e.eigen) speichereSieg(e.id, L.bossStufe);
     S.cur = null; S.lauf = null;
     document.body.classList.remove("boss-kampf");
-    app().classList.remove("qs-start");
+    qsStartLeisteWeg();
     app().innerHTML = '<section class="boss-sieg" id="boss-sieg" aria-label="Boss besiegt">'
       + '<div class="sieg-buehne" aria-hidden="true"><span class="sieg-boss">' + window.BT_BOSS.svg(e, 104, false) + '</span><span class="sieg-puff"><i></i><i></i><i></i><i></i><i></i><b class="puff-txt">Puff!</b><em></em><em></em><em></em><em></em></span><span class="sieg-pokal"><svg class="sieg-trophy" viewBox="0 0 64 64" width="96" height="96" aria-hidden="true"><path d="M20 10h24v14a12 12 0 0 1-24 0z" fill="#f6c33e" stroke="#b97d10" stroke-width="2"/><path d="M20 14h-7a7 7 0 0 0 9 10M44 14h7a7 7 0 0 1-9 10" fill="none" stroke="#b97d10" stroke-width="2.4" stroke-linecap="round"/><rect x="29" y="35" width="6" height="9" fill="#e0a82e" stroke="#b97d10" stroke-width="1.6"/><rect x="21" y="44" width="22" height="7" rx="2" fill="#8a5a12"/><path d="M32 15l2 4 4.4.6-3.2 3 .8 4.4-4-2.1-4 2.1.8-4.4-3.2-3 4.4-.6z" fill="#fff6d0"/></svg></span></div>'
       + '<div class="boss-sieg-kicker">👑 Boss-Challenge geschafft</div>'
       + '<h1>' + esc(e.monster.name) + ' besiegt!</h1><p class="boss-sieg-stufe"><b>Besiegt · ' + (STUFE_TXT[L.bossStufe] || "Mittel") + '</b></p>'
       + '<p class="sieg-spruch" id="sieg-spruch">Geschafft! ' + esc((e.monster.artikel || "Der") + " " + e.monster.name) + ' löst sich in einer Rauchwolke auf.</p>'
-      + '<div class="boss-sieg-pills"><span>' + (e.eigen ? 'Hausübung · Eigener Boss' : ('Etappe ' + e.nr + ': ' + esc(e.titel))) + '</span><span>' + L.herzenMax + ' von ' + L.herzenMax + ' Belegen richtig</span></div>'
+      + '<div class="boss-sieg-pills"><span>' + (e.eigen ? 'Hausübung · Eigener Boss' : e.superboss ? 'Superboss · Alle Themen' : ('Etappe ' + e.nr + ': ' + esc(e.titel))) + '</span><span>' + L.herzenMax + ' von ' + L.herzenMax + ' Belegen richtig</span></div>'
       + '<div class="boss-sieg-btns">'
       + '<button type="button" class="btn primary" id="boss-sieg-zurueck">Zurück zum Lernweg</button>'
       + '<button type="button" class="btn" id="boss-sieg-nochmal">Nochmal spielen</button>'
@@ -3657,17 +3976,17 @@ const BOSS = (() => {
     const e = L.etappe, sp = spieler();
     S.cur = null; S.lauf = null;
     document.body.classList.remove("boss-kampf");
-    app().classList.remove("qs-start");
+    qsStartLeisteWeg();
     app().innerHTML = '<section class="boss-sieg boss-niederlage" id="boss-niederlage" aria-label="Nochmal versuchen">'
       + '<div class="boss-nl-duo"><span class="nl-avatar"><svg class="nl-sterne" viewBox="0 0 60 20" width="60" height="20" aria-hidden="true"><g class="nl-kreis"><path d="M10 4l1.6 3.4 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6L5 7.9l3.6-.5z" fill="#f5b82e"/><path d="M30 2l1.2 2.6 2.8.4-2 1.9.5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-1.9 2.8-.4z" fill="#fbbf24"/><path d="M50 4l1.6 3.4 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6L45 7.9l3.6-.5z" fill="#f59e0b"/></g></svg><span class="nl-kipp">' + sp.svg(72) + '</span></span><span class="duell-vs">VS</span>' + window.BT_BOSS.svg(e, 84, false) + '</div>'
-      + '<div class="boss-sieg-kicker">' + (e.eigen ? 'Hausübung · Eigener Boss' : ('Etappe ' + e.nr)) + ' · ' + (STUFE_TXT[L.bossStufe] || "Mittel") + '</div>'
+      + '<div class="boss-sieg-kicker">' + (e.eigen ? 'Hausübung · Eigener Boss' : e.superboss ? 'Superboss · Alle Themen' : ('Etappe ' + e.nr)) + ' · ' + (STUFE_TXT[L.bossStufe] || "Mittel") + '</div>'
       + '<h1 id="nl-spruch">Kurz benommen – aber gleich wieder fit! Revanche?</h1>'
       + '<div class="boss-sieg-btns"><button type="button" class="btn primary" id="boss-nl-nochmal">Revanche starten</button><button type="button" class="btn" id="boss-nl-zurueck">Zurück zum Lernweg</button></div></section>';
     window.scrollTo(0, 0);
     $("#boss-nl-nochmal").onclick = () => L.hueCfg ? starteBossObjekt(e, L.bossStufe, L.hueCfg) : starteBoss(e.id, L.bossStufe);
     $("#boss-nl-zurueck").onclick = () => renderStart({ oben: true });
   }
-  return { renderNiederlage, istDemo, besiegt, speichereSieg, loeschen, etappeOffen, karteHtml, starte: zeigeStart, hueBossAusUrl, zeigeHueBoss, barHtml, feedbackHtml, nochmalVersuchen, neuerBeleg, renderSieg };
+  return { stand: () => laden(), renderNiederlage, istDemo, besiegt, speichereSieg, loeschen, etappeOffen, karteHtml, starte: zeigeStart, hueBossAusUrl, zeigeHueBoss, barHtml, feedbackHtml, nochmalVersuchen, neuerBeleg, renderSieg };
 })();
 
 /* Testumgebung (konfig.js testmodus:true): klar beschrifteter Hinweis mit Testcodes oben auf der Startseite */
@@ -3785,6 +4104,7 @@ const VT = (() => {
   return { istOffen, einstiegsHtml, einstiegsBinden, html, bind, verlassen, gruppen, anzahl, tabsHtml, oeffnen, schliessen };
 })();
 function renderStart(opt) {
+  if (typeof weSchliessen === "function") weSchliessen();
   if (typeof stufeAnwenden === "function") stufeAnwenden();
   // Scrollposition bleibt, wenn die Startseite nur neu gezeichnet wird (Thema wählen, Fallzahl, Code-Antwort).
   // Nach oben nur, wenn man von einer anderen Seite kommt oder zwischen Themen- und Einheitenansicht wechselt.
@@ -3832,7 +4152,8 @@ function renderStart(opt) {
   qsStartLeisteWeg();
   app().innerHTML = h;
   app().querySelectorAll("[data-qs]").forEach(b => { b.onclick = () => starteThema(b.dataset.qs); });
-  app().querySelectorAll("[data-qs-zu]").forEach(b => { b.onclick = () => FG.zuKlick(); });
+  /* 20.12.2026: voller Sperr-Hinweis nur beim ersten gesperrten Thema, bei weiteren erst nach Klick */
+  app().querySelectorAll("[data-qs-zu]").forEach((b, i) => { if (i > 0 && b.dataset.qsZu !== window.btZuOffen && b.querySelector(".qs-zu-rest")) b.classList.add("zu-kurz"); b.onclick = () => { window.btZuOffen = b.dataset.qsZu; FG.zuKlick(); }; });
   app().querySelectorAll("[data-boss-start]").forEach(b => { b.onclick = () => BOSS.starte(b.dataset.bossStart); });
   app().querySelectorAll("[data-boss-zu]").forEach(b => { b.onclick = () => FG.zuKlick(); });
   app().querySelectorAll("[data-qs-kette]").forEach(b => { b.onclick = () => { const t = b.closest(".qs-kachel"); if (!t) return; t.classList.remove("hinweis"); void t.offsetWidth; t.classList.add("hinweis"); }; });
@@ -4366,6 +4687,7 @@ function drawAufgabe() {
     </div>
       <div class="ul-belege">
       <div class="bz" id="belegzoom" role="group" aria-label="Beleg-Zoom"><button type="button" class="bz-btn" id="bz-minus" aria-label="Beleg verkleinern">−</button><button type="button" class="bz-btn bz-ganz" id="bz-ganz" aria-label="Ganzen Beleg zeigen">Ganz zeigen</button><button type="button" class="bz-btn" id="bz-plus" aria-label="Beleg vergrößern">+</button></div>
+      ${belegErklaerungAktiv() && (a.beleg || a.zusatzbeleg) ? '<div class="bt-tip-hinweis" id="bt-tip-hinweis" role="note"><i class="bt-tip-ico" aria-hidden="true">i</i><span>Tippe auf einen Belegteil für eine Erklärung</span></div>' : ""}
       ${a.zusatzbeleg ? `<div class="beleg-frame zusatz" id="zusatzframe"><div class="scaler">${belegHtml(a.zusatzbeleg, zusatzSymbol(a.zusatzbeleg, a.text))}</div></div>` : ""}
       ${a.beleg ? `<div class="beleg-frame" id="belegframe"><div class="scaler">${belegHtml(a.beleg, belegSymbol(a.text))}</div></div>` : ""}
       </div>
@@ -4456,6 +4778,7 @@ function bindAufgabe() {
     drawKeepScroll();
   });
   if (rechenhilfeAktiv(S.cur)) { rhBind(); if (worterklaerungAktiv(S.cur)) weBind(); }
+  if (belegErklaerungAktiv() && (S.cur.a.beleg || S.cur.a.zusatzbeleg)) belegTipBind();
   app().querySelectorAll("[data-add]").forEach(b => b.onclick = () => { const s = b.dataset.add; S.cur.rows[s].push(neueZeile()); drawKeepScroll(); openSheet(s, S.cur.rows[s].length - 1, "konto"); });
   const p = $("#pruefen"); if (p) p.onclick = () => { if (bereit()) pruefen(); };
   if (S.cur.rz) bindRechenzeile();
@@ -5229,44 +5552,67 @@ function wePositioniere() {
     pfeil.style.left = Math.round(px) + "px";
   }
 }
-function weOeffnen(btn) {
+function weZeigePop(btn, titel, erklaerung) {
   if (weAktivBtn === btn) { weSchliessen(); return; }
-  const eintrag = WE_BY_ID[btn.dataset.weId];
-  if (!eintrag) return;
   if (weAktivBtn) weAktivBtn.setAttribute("aria-expanded", "false");
   weAktivBtn = btn;
   btn.setAttribute("aria-expanded", "true");
   const pop = wePopEl();
   pop.innerHTML = '<span class="we-pop-pfeil" aria-hidden="true"></span>'
     + '<div class="we-pop-kopf">'
-    + '<span class="we-pop-titel">' + esc(eintrag.titel) + '</span>'
+    + '<span class="we-pop-titel">' + esc(titel) + '</span>'
     + '<button type="button" class="we-pop-zu" aria-label="Erklärung schließen">&times;</button>'
     + '</div>'
-    + '<p class="we-pop-text">' + esc(eintrag.erklaerung) + '</p>';
+    + '<p class="we-pop-text">' + esc(erklaerung) + '</p>';
   pop.hidden = false;
   const zu = pop.querySelector(".we-pop-zu");
   if (zu) zu.onclick = () => { const b = weAktivBtn; weSchliessen(); if (b) try { b.focus({ preventScroll: true }); } catch (e) { } };
   wePositioniere();
 }
+function weOeffnen(btn) {
+  const eintrag = WE_BY_ID[btn.dataset.weId];
+  if (!eintrag) return;
+  weZeigePop(btn, eintrag.titel, eintrag.erklaerung);
+}
+function belegTipOeffnen(el) {
+  const eintrag = BELEG_TIPS[el.dataset.belegTip];
+  if (!eintrag) return;
+  weZeigePop(el, eintrag.titel, eintrag.erklaerung);
+}
 let weGlobalBound = false;
+function weEnsureGlobal() {
+  if (weGlobalBound) return;
+  weGlobalBound = true;
+  document.addEventListener("click", ev => {
+    if (!weAktivBtn) return;
+    const pop = document.getElementById("we-pop");
+    if (pop && pop.contains(ev.target)) return;
+    if (ev.target && ev.target.closest && ev.target.closest(".we-wort, [data-beleg-tip]")) return;
+    weSchliessen();
+  });
+  document.addEventListener("keydown", ev => {
+    if (ev.key === "Escape" && weAktivBtn) weSchliessen();
+  });
+  window.addEventListener("resize", () => { if (weAktivBtn) wePositioniere(); });
+  window.addEventListener("scroll", () => { if (weAktivBtn) wePositioniere(); }, true);
+}
 function weBind() {
-  if (!weGlobalBound) {
-    weGlobalBound = true;
-    document.addEventListener("click", ev => {
-      if (!weAktivBtn) return;
-      const pop = document.getElementById("we-pop");
-      if (pop && pop.contains(ev.target)) return;
-      if (ev.target && ev.target.closest && ev.target.closest(".we-wort")) return;
-      weSchliessen();
-    });
-    document.addEventListener("keydown", ev => {
-      if (ev.key === "Escape" && weAktivBtn) weSchliessen();
-    });
-    window.addEventListener("resize", () => { if (weAktivBtn) wePositioniere(); });
-    window.addEventListener("scroll", () => { if (weAktivBtn) wePositioniere(); }, true);
-  }
+  weEnsureGlobal();
   app().querySelectorAll(".fall .we-wort").forEach(b => {
     b.onclick = ev => { ev.stopPropagation(); weOeffnen(b); };
+  });
+}
+function belegTipBind() {
+  weEnsureGlobal();
+  app().querySelectorAll(".bl [data-beleg-tip]").forEach(el => {
+    el.onclick = ev => { ev.stopPropagation(); belegTipOeffnen(el); };
+    el.onkeydown = ev => {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        ev.stopPropagation();
+        belegTipOeffnen(el);
+      }
+    };
   });
 }
 function rhFallHtml(c) {
@@ -6164,7 +6510,6 @@ const HUE = (() => {
     if (/^HÜ\b/i.test(t)) return t;
     return "HÜ " + t;
   };
-  let frueherAuf = false;   // „Frühere Hausübungen“ sind zugeklappt, aufgeklappt bleibt es nur in dieser Sitzung
   const lernAuf = new Set();   // nur in dieser Sitzung: aufgeklappt bleibt beim Neuzeichnen aufgeklappt
   function lernHtml(a) {
     const ids = Array.isArray(a.fehler) ? a.fehler : [];
@@ -6223,19 +6568,15 @@ const HUE = (() => {
       ${(knopf && knopf.indexOf("starten") < 0) || !a.klasse ? `<div class="row-btns">${knopf && knopf.indexOf("starten") < 0 ? knopf : ""}${!a.klasse ? `<button type="button" class="linkbtn" data-hue-weg="${esc(a.id)}">Entfernen</button>` : ""}</div>` : ""}</div>`;
   }
   function html() {
-    if (!L.length && !msg) return "";
-    const offen = L.filter(a => a.status !== "abgeschlossen"), frueher = L.filter(a => a.status === "abgeschlossen"), n = naechsteB();
-    const rest = offen.filter(a => a !== n);
-    if (!msg && !rest.length && !frueher.length && !n) return "";
-    if (!msg && !offen.length && !frueher.length) return "";
-    if (!msg && !offen.length) return `<section class="hue hs hs-b" id="hue" aria-label="Hausübung">
-      <details class="hue-frueher" id="hue-frueher"${frueherAuf ? " open" : ""}><summary>Frühere Hausübungen <span class="pill">${frueher.length}</span></summary>${frueher.map(detailB).join("")}</details></section>`;
-    const sum = n ? `Zur Hausübung: ${esc(gezeigtB(n))}` : `Hausübungen (${rest.length})`;
+    /* 20.12.2026: Nur wirklich offene Hausübungen (nicht abgeschlossen, noch nicht gemacht). Keine „Frühere Hausübungen“ mehr. */
+    const offen = L.filter(a => a.status !== "abgeschlossen" && a.s === null), n = offen[0] || null;
+    if (!msg && !n) return "";
+    const rest = offen.slice(1);
+    const sum = n ? `Zur Hausübung: ${esc(gezeigtB(n))}` : "Hausübung";
     return `<section class="hue hs hs-b" id="hue" aria-label="Hausübung">
       ${msg ? `<p class="klmsg bad" id="hue-msg" role="alert">${esc(msg)}</p>` : ""}
-      <details class="hb-det" id="hb-det"${detAuf ? " open" : ""}><summary>${sum}${(rest.length + frueher.length) && n ? ` <span class="pill">${rest.length + frueher.length} weitere</span>` : ""}</summary>
-        ${n ? detailB(n) : ""}${rest.map(detailB).join("")}
-        ${frueher.length ? `<details class="hue-frueher" id="hue-frueher"${frueherAuf ? " open" : ""}><summary>Frühere Hausübungen <span class="pill">${frueher.length}</span></summary>${frueher.map(detailB).join("")}</details>` : ""}</details></section>`;
+      ${n ? `<details class="hb-det" id="hb-det"${detAuf ? " open" : ""}><summary>${sum}${rest.length ? ` <span class="pill">${rest.length} weitere</span>` : ""}</summary>
+        ${detailB(n)}${rest.map(detailB).join("")}</details>` : ""}</section>`;
   }
   /* Hausübung fertig: im Hausübungsfeld kurz „Erledigt“ mit Haken (ca. 1 s), dann klappt es weg. Übrig bleibt die eingeklappte Zeile „Hausübungen (Anzahl)“. */
   function fertigAnimation(e) {
@@ -6273,7 +6614,6 @@ const HUE = (() => {
   }
   function bind() {
     document.querySelectorAll("[data-hue-start]").forEach(b => { b.onclick = () => starten(b.dataset.hueStart); });
-    const fr = document.getElementById("hue-frueher"); if (fr) fr.ontoggle = () => { frueherAuf = fr.open; };
     document.querySelectorAll("details[data-hue-lernen]").forEach(d => { d.ontoggle = () => { d.open ? lernAuf.add(d.dataset.hueLernen) : lernAuf.delete(d.dataset.hueLernen); }; });
     const hd = document.getElementById("hb-det"); if (hd) hd.ontoggle = () => { detAuf = hd.open; };
     document.querySelectorAll("[data-hue-weg]").forEach(b => {
@@ -6556,7 +6896,7 @@ const FG = (() => {
       };
     }
   }
-  return { klassenName: () => (st && st.name ? String(st.name) : ""), aktiv: () => !!C, begrenzt, hatFreigabe, wahlHtml, nurBox, blockiert, erlaubt, kacheln, htmlOben, htmlUnten, bind, start, nachfragen, nachfragenMs: NACHFRAGEN_MS, demo, gesperrt, zuKlick, DEMO, kette, neuOffen, KETTE_STERNE, get status() { return status; }, get stand() { return st; } };
+  return { freiListe: () => (hatFreigabe() ? st.themen.slice() : null), klassenName: () => (st && st.name ? String(st.name) : ""), aktiv: () => !!C, begrenzt, hatFreigabe, wahlHtml, nurBox, blockiert, erlaubt, kacheln, htmlOben, htmlUnten, bind, start, nachfragen, nachfragenMs: NACHFRAGEN_MS, demo, gesperrt, zuKlick, DEMO, kette, neuOffen, KETTE_STERNE, get status() { return status; }, get stand() { return st; } };
 })();
 
 /* ---------- KLASSE-LIVE: Live-Klasse über den Klassencode, ohne Namen und ohne Spitznamen ----------
@@ -7157,6 +7497,7 @@ const MOT = (() => {
   function themaHtml(k) {
     if (!k || k.typ === "auswahl") return "";
     const x = thema(k);
+    if (!x.geuebt) return "";
     return `<p class="qs-fort${x.geuebt ? "" : " leer"}" data-fort="${esc(k.id)}" data-sterne="${x.sterne}"><span class="sterne" aria-hidden="true">${STERNE(x.sterne, 3, 16)}</span><span>${x.geuebt ? `${x.sterne} von 3 Sternen` : "Noch nicht geübt"}</span></p>`;
   }
   const sterneKlein = (n, max) => `<span class="sterne" aria-hidden="true">${STERNE(n, max || 3, 14)}</span><span class="nur-sr">${n} von ${max || 3} Sternen</span>`;
