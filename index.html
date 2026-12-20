@@ -1675,7 +1675,24 @@ body[data-stufe="schwer"] .hilfzeile,body[data-stufe="schwer"] .hk-hinweis,body.
 .kz-news-tx{flex:1;min-width:0;font-size:.89rem;line-height:1.34;color:#2c2519}
 .kz-news-tx b{color:#1d4649}
 @media (min-width:860px){.kz-karte{grid-template-columns:minmax(0,1.08fr) minmax(0,.95fr);gap:16px;align-items:center;padding:13px 16px}}
-@media (prefers-reduced-motion:reduce){.xp-toast,.rang-up-box{animation:none}.kz-balken i{transition:none}}
+.kz-balken{position:relative}
+.kz-balken i{transition:width .9s cubic-bezier(.22,.8,.3,1)}
+.kz-zuwachs{position:absolute;top:0;bottom:0;border-radius:999px;background:linear-gradient(90deg,#f6c84c,#ffe08a,#f0a800);box-shadow:0 0 10px rgba(240,168,0,.65);animation:kzGlow 1.8s ease-in-out;transition:opacity .6s ease;pointer-events:none}
+.kz-zuwachs.aus{opacity:0}
+.kz-balken-neu{overflow:visible}
+@keyframes kzGlow{0%{opacity:0;filter:brightness(1)}20%{opacity:1;filter:brightness(1.25)}60%{opacity:1;filter:brightness(1.1)}100%{opacity:.85;filter:brightness(1)}}
+.kz-boss-dot.kz-pop{animation:kzPop .7s cubic-bezier(.34,1.56,.64,1);box-shadow:0 0 0 3px rgba(246,200,76,.55),0 0 12px rgba(240,168,0,.55)}
+.kz-boss-dot.kz-pop::after{animation:kzHaken .5s .25s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes kzPop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes kzHaken{0%{transform:scale(0)}100%{transform:scale(1)}}
+.kz-news.kz-news-neu{animation:kzNewsGlow 1.4s ease-out}
+.kz-news.kz-news-neu .kz-news-zeile{animation:kzNewsIn .6s ease-out both}
+.kz-news.kz-news-neu .kz-news-kopf svg{animation:kzIcon 1.4s ease-out}
+@keyframes kzNewsGlow{0%{box-shadow:0 0 0 0 rgba(240,168,0,0);background:#fdfaf2}30%{box-shadow:0 0 0 3px rgba(246,200,76,.35),0 0 18px rgba(240,168,0,.25);background:#fff6dc}100%{box-shadow:0 0 0 0 rgba(240,168,0,0);background:#fdfaf2}}
+@keyframes kzNewsIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes kzIcon{0%,100%{color:#8a6b35}35%{color:#e09a00}}
+@media (prefers-reduced-motion:reduce){.xp-toast,.rang-up-box{animation:none}.kz-balken i{transition:none}.kz-zuwachs,.kz-boss-dot.kz-pop,.kz-boss-dot.kz-pop::after,.kz-news.kz-news-neu,.kz-news.kz-news-neu .kz-news-zeile,.kz-news.kz-news-neu .kz-news-kopf svg{animation:none!important;transition:none!important}}
+html.bf-ruhig .kz-zuwachs,html.bf-ruhig .kz-boss-dot.kz-pop,html.bf-ruhig .kz-news.kz-news-neu,html.bf-ruhig .kz-news.kz-news-neu .kz-news-zeile{animation:none!important}
 html.bf-ruhig .xp-toast,html.bf-ruhig .rang-up-box{animation:none}
 html.bf-kontrast .rang-up-box{background:#000;color:#fff;border:2px solid #fff}
 html.bf-kontrast .kz-karte,html.bf-kontrast .kz-news{border:2px solid #111;background:#fff}
@@ -7987,11 +8004,14 @@ const KZ = (() => {
     if (echt && !srvGeladen) serverLaden(true);
     const { aktuell: demoAktuell } = sicherstellen(st);
     const zielXp = (echt && srvStand) ? srvStand.zielXp : ZIEL_XP;
-    const gesamtXp = echt ? (srvStand ? srvStand.xp : st.eigeneXp) : (BASIS_XP + st.eigeneXp);
-    const gesamtBosse = echt ? (srvStand ? srvStand.bosse : st.eigeneBosse) : (BASIS_BOSSE + st.eigeneBosse);
+    const demoMinusXp = (DEMO_PARAM && demoPhase === 0) ? 50 : 0, demoMinusB = (DEMO_PARAM && demoPhase === 0) ? 1 : 0;
+    const gesamtXp = echt ? (srvStand ? srvStand.xp : st.eigeneXp) : (BASIS_XP - demoMinusXp + st.eigeneXp);
+    const gesamtBosse = echt ? (srvStand ? srvStand.bosse : st.eigeneBosse) : (BASIS_BOSSE - demoMinusB + st.eigeneBosse);
     const anteil = Math.min(1, gesamtXp / zielXp);
     const geschafft = gesamtXp >= zielXp;
-    const aktuell = echt ? (srvStand && srvStand.news ? srvStand.news : (st.eigeneLeistung ? { avatarId: eigenerAvatar().id, name: eigenerAvatar().name, text: st.eigeneLeistung } : null)) : demoAktuell;
+    let aktuell = echt ? (srvStand && srvStand.news ? srvStand.news : (st.eigeneLeistung ? { avatarId: eigenerAvatar().id, name: eigenerAvatar().name, text: st.eigeneLeistung } : null)) : demoAktuell;
+    if (DEMO_PARAM && !st.eigeneLeistung) aktuell = demoPhase === 0 ? DEMO_POOL[3] : DEMO_POOL[0];
+    zuletztNeu = { xp: gesamtXp, bosse: Math.min(ZIEL_BOSSE, gesamtBosse), zielXp, news: aktuell ? (aktuell.avatarId + "|" + aktuell.text) : "" };
     const knRaw = (typeof FG === "object" && FG.klassenName && FG.klassenName()) ? FG.klassenName() : "2AK";
     const kn = knRaw.replace(/\s*\(Demo-Klasse\)$/i, "");
     let beitragHtml = "";
@@ -8001,7 +8021,7 @@ const KZ = (() => {
       beitragHtml = '<p class="kz-beitrag" id="kz-beitrag"><b>Wochenziel gemeinsam geschafft!</b></p>';
     }
     return '<div class="kz-ziel">'
-      + '<div class="kz-kicker"><span>Gemeinsames Klassenziel · ' + esc(kn) + '</span></div>'
+      + '<div class="kz-kicker"><span>Gemeinsames Klassenziel · ' + esc(kn) + '</span>' + '</div>'
       + '<div class="kz-ziel-kopf"><span class="kz-ziel-zahl" id="kz-ziel-xp">⚡ ' + gesamtXp + ' / ' + zielXp + ' XP</span>'
       + bossePunkteHtml(gesamtBosse) + '</div>'
       + '<div class="kz-balken" role="progressbar" aria-label="Gemeinsames Wochenziel der Klasse" aria-valuemin="0" aria-valuemax="' + ZIEL_XP + '" aria-valuenow="' + Math.min(gesamtXp, ZIEL_XP) + '"><i style="width:' + (anteil * 100).toFixed(1) + '%"></i></div>'
@@ -8015,15 +8035,82 @@ const KZ = (() => {
       + '</div>'
       + '</aside>') : '<aside class="kz-news" aria-live="polite" aria-label="Klassen-News"><div class="kz-news-kopf">' + NEWS_ICON + '<span>Klassen-News</span></div><div class="kz-news-tx">Neue Woche – sammelt gemeinsam eure ersten XP!</div></aside>');
   }
+  /* 20.12.2026: ruhige Neuigkeiten-Animationen (XP-Zuwachs-Segment, Boss-Pop, News-Einblendung) */
+  let demoPhase = DEMO_PARAM ? 0 : 1, demoTimer = 0, demoGestartet = false, zuletztNeu = null, zuletztGezeigt = null;
+  const ruhig = () => { try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("bf-ruhig"); } catch (e) { return false; } };
+  const gesehenKey = () => key() + ":gesehen";
+  function gesehenLesen() {
+    try { const r = JSON.parse(localStorage.getItem(gesehenKey()) || "null"); return (r && typeof r.xp === "number") ? r : null; } catch (e) { return null; }
+  }
+  function gesehenSpeichern(s) { try { localStorage.setItem(gesehenKey(), JSON.stringify(s)); } catch (e) { } }
+  function animieren(alt, neu) {
+    const el = document.getElementById("kz-karte");
+    if (!el || !alt || !neu) return { xp: false, boss: false, news: false };
+    const still = ruhig();
+    const res = { xp: false, boss: false, news: false };
+    const bk = el.querySelector(".kz-balken"), bar = bk && bk.querySelector("i");
+    if (bk && bar && neu.xp > alt.xp) {
+      const pA = Math.min(100, alt.xp / neu.zielXp * 100), pN = Math.min(100, neu.xp / neu.zielXp * 100);
+      res.xp = true;
+      const seg = document.createElement("b");
+      seg.className = "kz-zuwachs";
+      seg.setAttribute("aria-hidden", "true");
+      seg.style.left = pA.toFixed(1) + "%";
+      seg.style.width = Math.max(0.5, pN - pA).toFixed(1) + "%";
+      bk.appendChild(seg);
+      bk.classList.add("kz-balken-neu");
+      if (!still) {
+        bar.style.transition = "none";
+        bar.style.width = pA.toFixed(1) + "%";
+        void bar.offsetWidth;
+        bar.style.transition = "";
+        bar.style.width = pN.toFixed(1) + "%";
+      }
+      setTimeout(() => { seg.classList.add("aus"); bk.classList.remove("kz-balken-neu"); }, still ? 0 : 1800);
+      setTimeout(() => { if (seg.parentNode) seg.parentNode.removeChild(seg); }, still ? 0 : 2400);
+    }
+    if (neu.bosse > alt.bosse) {
+      const dots = el.querySelectorAll(".kz-boss-dot");
+      for (let i = Math.max(0, alt.bosse); i < Math.min(neu.bosse, dots.length); i++) { dots[i].classList.add("kz-pop"); res.boss = true; }
+      setTimeout(() => el.querySelectorAll(".kz-pop").forEach(d => d.classList.remove("kz-pop")), still ? 0 : 1600);
+    }
+    const news = el.querySelector(".kz-news");
+    if (news && neu.news && neu.news !== alt.news) {
+      news.classList.add("kz-news-neu");
+      res.news = true;
+      setTimeout(() => news.classList.remove("kz-news-neu"), still ? 0 : 1500);
+    }
+    return res;
+  }
+  function nachRender() {
+    const el = document.getElementById("kz-karte");
+    if (!el || !zuletztNeu) return;
+    const neu = zuletztNeu;
+    let res = null;
+    if (DEMO_PARAM) {
+      if (zuletztGezeigt) res = animieren(zuletztGezeigt, neu);
+      zuletztGezeigt = neu;
+      if (!demoGestartet) { demoGestartet = true; demoTimer = setTimeout(() => { demoPhase = 1; aktualisieren(); }, 700); }
+    } else {
+      const alt = zuletztGezeigt || gesehenLesen();
+      if (alt) res = animieren(alt, neu);
+      zuletztGezeigt = neu;
+      gesehenSpeichern(neu);
+    }
+    return res;
+  }
   function html() {
     if (!aktiv()) return "";
-    return '<section class="kz-karte" id="kz-karte" aria-label="Gemeinsames Klassenziel und Klassen-News">' + innenHtml() + '</section>';
+    const s = '<section class="kz-karte" id="kz-karte" aria-label="Gemeinsames Klassenziel und Klassen-News">' + innenHtml() + '</section>';
+    setTimeout(nachRender, 0);
+    return s;
   }
   function bind() {}
   function aktualisieren() {
     const el = document.getElementById("kz-karte");
     if (!el || !aktiv()) return;
     el.innerHTML = innenHtml();
+    return nachRender();
   }
   function loeschen() {
     try { localStorage.removeItem(key()); } catch (e) { }
