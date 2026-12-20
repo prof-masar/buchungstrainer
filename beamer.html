@@ -5468,20 +5468,29 @@ function lsClampZahl(n) {
   if (n > LS_ZAHL_MAX) n = LS_ZAHL_MAX;
   return n;
 }
-function lsMaxZahl(themenIds) {
-  themenIds = themenIds || lsThemenGewaehlt();
+function lsThemaPool(kat) {
+  if (!kat || typeof bmPool !== "function") return [];
   const vorher = S.bmModus;
   S.bmModus = "mit";
+  let list = bmPool(kat);
+  if (S.lehrerModus === "lzk") list = list.filter(a => a.beleg || a.zusatzbeleg);
+  if (!list.length) {
+    // Themen ohne eigene Beleg-Aufgaben (z. B. Privatentnahme Waren, Grundstückkauf): Textaufgaben nutzen statt leer zu starten
+    S.bmModus = "ohne";
+    list = bmPool(kat);
+  }
+  S.bmModus = vorher;
+  return list;
+}
+function lsMaxZahl(themenIds) {
+  themenIds = themenIds || lsThemenGewaehlt();
   const used = new Set();
   (themenIds || []).forEach(id => {
     const kat = (typeof bmKategorien === "function" ? bmKategorien() : []).find(k => k.id === id);
     if (!kat) return;
     if (id === "qs-00") { for (let u = 1; u <= 5; u++) used.add("Q0-" + u); return; }
-    let list = typeof bmPool === "function" ? bmPool(kat) : [];
-    if (S.lehrerModus === "lzk") list = list.filter(a => a.beleg || a.zusatzbeleg);
-    list.forEach(a => { if (a && a.id) used.add(a.id); });
+    lsThemaPool(kat).forEach(a => { if (a && a.id) used.add(a.id); });
   });
-  S.bmModus = vorher;
   return used.size;
 }
 function lsGewuenschteZahl() {
@@ -5655,15 +5664,12 @@ function qsVariantePasstZumTyp(aufg, typListe, artListe) {
 }
 function lsMischPlan(themenIds, n) {
   n = lsClampZahl(n || lsStandardZahl());
-  const vorher = S.bmModus;
-  S.bmModus = "mit";
   const pools = [];
   const quellen = [];
   (themenIds || []).forEach(id => {
     const kat = (typeof bmKategorien === "function" ? bmKategorien() : []).find(k => k.id === id);
     if (!kat) return;
-    let list = typeof bmPool === "function" ? bmPool(kat) : [];
-    if (S.lehrerModus === "lzk") list = list.filter(a => a.beleg || a.zusatzbeleg);
+    const list = lsThemaPool(kat);
     if (list.length) {
       list.forEach(a => quellen.push(a));
       const typenreinL = list.filter(a => typeof qsMahnungArtDerAufgabe !== "function" || qsMahnungArtDerAufgabe(a) !== "beide");
@@ -5671,7 +5677,6 @@ function lsMischPlan(themenIds, n) {
       pools.push(beideL.length ? lsShuffle(typenreinL.slice()).concat(lsShuffle(beideL.slice())) : lsShuffle(list.slice()));
     }
   });
-  S.bmModus = vorher;
   const ids = [], used = new Set();
   let added = true;
   while (ids.length < n && added) {
@@ -5883,7 +5888,7 @@ function renderThemenwahl() {
     if (!liste.length) return "";
     const kacheln = liste.map(k => {
       const an = lsThemaAn(k.id);
-      const nMax = (k.nMax != null) ? k.nMax : (() => { const vorher = S.bmModus; S.bmModus = "mit"; let list = typeof bmPool === "function" ? bmPool(k) : []; if (S.lehrerModus === "lzk") list = list.filter(a => a.beleg || a.zusatzbeleg); S.bmModus = vorher; return list.length; })();
+      const nMax = (k.nMax != null) ? k.nMax : lsThemaPool(k).length;
       const kachel = (typeof QS_KACHELN !== "undefined" ? QS_KACHELN.find(x => x.id === k.id) : k);
       return `<div class="ls-thema${an ? " an" : ""}">
         <button type="button" class="ls-thema-wahl" data-thema="${esc(k.id)}" aria-pressed="${an ? "true" : "false"}">
