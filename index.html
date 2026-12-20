@@ -973,7 +973,7 @@ body.boss-kampf [data-tipp-toggle],body[data-stufe="schwer"] [data-tipp-toggle]{
 /* Variante Lernkarte */
 :root{--sd:#0b7a6f;--sd-soft:#e3f4f1;--sd-line:#cfe7e3;--sd-gold:#f5b000;--sd-glow:rgba(242,165,22,.55);--sd-schatten:rgba(11,122,111,.28);--hue:#6b3fd0;--hue-soft:#f6f1ff}
 .sd-h2{margin:18px 0 0;font-size:1.25rem;letter-spacing:-.01em}
-.sd-h2-zeile{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 0}
+.sd-h2-zeile{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 12px}
 .sd-h2-zeile .sd-h2{margin:0}
 .start-neu-hier{appearance:none;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:6px 12px;border:1px solid #cfe0dd;border-radius:999px;background:#f4faf9;color:#1f5c57;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;white-space:nowrap;flex:0 0 auto}
 .start-neu-hier:hover{background:#e6f4f1;border-color:#9fc7c1}
@@ -1531,7 +1531,7 @@ body[data-stufe="schwer"] .hilfzeile,body[data-stufe="schwer"] .hk-hinweis,body.
 <script src="bf.js?v=2026121703"></script>
 <script src="kopf.js?v=2026121522"></script>
 <script src="tastatur.js?v=2026121521"></script>
-<script src="bema-gen.js?v=2026121622"></script>
+<script src="bema-gen.js?v=2026122001"></script>
 <script src="startlektion.js?v=2026121704"></script>
 <script src="lizenz-test.js?v=2026121521"></script>
 <script>
@@ -3246,7 +3246,7 @@ const SDV = (() => {
       });
       if (g.etappe && typeof BOSS === "object") h += BOSS.karteHtml(g.etappe);
     });
-    return `<section class="sd-karte" id="qs-themen" aria-label="Themen als Lernweg"><div class="sd-h2-zeile"><h2 class="sd-h2">Dein Lernweg</h2><button type="button" class="start-neu-hier" id="start-neu-hier" aria-label="Neu hier? Kurze Einführung starten">Neu hier?</button></div>${SD.regelHtml()}${belegWahlHtml()}<div class="sd-weg-box"><svg class="sd-weg" aria-hidden="true" focusable="false"><path class="sd-weg-zu"/><path class="sd-weg-auf"/></svg>${h}</div></section>`;
+    return `<section class="sd-karte" id="qs-themen" aria-label="Themen als Lernweg"><div class="sd-h2-zeile"><h2 class="sd-h2">Dein Lernweg</h2><button type="button" class="start-neu-hier" id="start-neu-hier" aria-label="Neu hier? Kurze Einführung starten">Neu hier?</button></div>${belegWahlHtml()}<div class="sd-weg-box"><svg class="sd-weg" aria-hidden="true" focusable="false"><path class="sd-weg-zu"/><path class="sd-weg-auf"/></svg>${h}</div></section>`;
   }
   /* Weg zeichnen: geschwungene Linie durch die Mitte der Stationen; bis zur letzten offenen Station farbig, danach gestrichelt */
   function weg() {

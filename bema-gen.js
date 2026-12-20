@@ -501,14 +501,59 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
         return listPos.menge + " Stück " + listPos.bezeichnung + " à " + euro(listPos.einzelpreis) + " = " + euro(listPos.menge * listPos.einzelpreis);
       return listPos.bezeichnung || "";
     }
-    if (typ === "E5_nachlass_kunde") {
+    function warenzeileOhnePrefix(re) {
+      if (!listPos) return "";
+      const bez = String(listPos.bezeichnung || "").replace(re, "").trim();
+      if (listPos.menge != null && listPos.einzelpreis != null)
+        return listPos.menge + " Stück " + bez + " à " + euro(listPos.einzelpreis) + " = " + euro(listPos.menge * listPos.einzelpreis);
+      return bez;
+    }
+    function wegText() {
+      return fall.zahlungsweg === "ziel" ? ", auf Ziel"
+        : (fall.zahlungsweg === "bar" ? ", bar bezahlt"
+        : (fall.zahlungsweg === "kreditkarte" ? ", Zahlung mit Kreditkarte"
+        : (fall.zahlungsweg === "debitkarte" ? ", Zahlung mit Debitkarte"
+        : (fall.zahlungsweg === "bank" ? ", Zahlung per Bank"
+        : (fall.zahlungsweg ? (", " + fall.zahlungsweg) : "")))));
+    }
+    function hatKonto(nr) {
+      return (fall.loesung || []).some(function (l) { return String(l.konto) === String(nr); });
+    }
+    function zahlungSatzWir() {
+      if (hatKonto("3180") || fall.zahlungsweg === "kreditkarte") return " Wir zahlen mit der Firmen-Kreditkarte.";
+      if (hatKonto("3190") || fall.zahlungsweg === "debitkarte") return " Wir zahlen mit der Firmen-Debitkarte.";
+      if (hatKonto("2800") || fall.zahlungsweg === "bank") return " Wir zahlen per Bank.";
+      if (hatKonto("2700") || fall.zahlungsweg === "bar") return " Wir zahlen bar.";
+      return "";
+    }
+    function kartenName() {
+      if (fall.karte) return fall.karte;
+      if (hatKonto("2880") || hatKonto("3180") || fall.zahlungsweg === "kreditkarte") return "Kreditkarte";
+      if (hatKonto("2885") || hatKonto("3190") || fall.zahlungsweg === "debitkarte") return "Debitkarte";
+      return (listPos && /Kredit/i.test(listPos.bezeichnung || "")) ? "Kreditkarte" : "Debitkarte";
+    }
+    if (typ === "E1_wareneinkauf_ziel" || typ === "E1_wareneinkauf_bar") {
+      s = "Einkauf bei " + p + ": " + warenzeile() + ". Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + wegText() + ".";
+    } else if (typ === "E2_warenverkauf_ziel" || typ === "E2_warenverkauf_bar") {
+      s = "Verkauf an " + p + ": " + warenzeile() + ". Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + wegText() + ".";
+    } else if (typ === "E1_ruecksendung_einkauf") {
+      s = "Rücksendung an den Lieferanten " + p + " (Gutschrift): " + warenzeileOhnePrefix(/^Rücksendung\s+/i) + ". Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ", auf Ziel.";
+    } else if (typ === "E2_ruecksendung_verkauf") {
+      s = "Rücksendung vom Kunden " + p + " (Gutschrift an den Kunden): " + warenzeileOhnePrefix(/^Rücksendung\s+/i) + ". Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ", auf Ziel.";
+    } else if (typ === "E2_eigenverbrauch") {
+      s = "Privatentnahme von Waren durch den Inhaber: " + warenzeileOhnePrefix(/^Eigenverbrauch\s+/i) + ". Warenwert netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ".";
+    } else if (typ === "E3_bezugskosten") {
+      s = "Eingangsrechnung von " + p + ": Fracht / Transport eingekaufter Ware zu uns. Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + wegText() + ".";
+    } else if (typ === "E4_versand_spedition") {
+      s = "Eingangsrechnung von " + p + ": Spedition / Versand verkaufter Ware an einen Kunden. Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + wegText() + ".";
+    } else if (typ === "E4_paket_20") {
+      s = "Versand verkaufter Ware an einen Kunden mit " + p + ": " + (listPos ? listPos.bezeichnung : "Paket über 10 kg") + ". Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + wegText() + ".";
+    } else if (typ === "E4_paket_0") {
+      s = "Versand verkaufter Ware an einen Kunden mit " + p + ": " + (listPos ? listPos.bezeichnung : "Paket bis 10 kg") + ", " + euro(fall.brutto) + " ohne USt" + wegText() + ".";
+    } else if (typ === "E5_nachlass_kunde") {
       s = "Nachträglicher Preisnachlass an " + p + " (Ware bleibt beim Kunden): Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ", auf Ziel.";
     } else if (typ === "E5_nachlass_lieferant") {
-      s = "Nachträglicher Preisnachlass von " + p + " (Ware bleibt bei uns): Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ".";
-    } else if (typ === "E1_ruecksendung_einkauf") {
-      s = "Gutschrift von " + p + ": " + warenzeile() + ". Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ".";
-    } else if (typ === "E2_ruecksendung_verkauf") {
-      s = "Gutschrift an " + p + ": " + warenzeile() + ". Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ".";
+      s = "Nachträglicher Preisnachlass von " + p + " (Ware bleibt bei uns): Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ", auf Ziel.";
     } else if (typ === "E5_sofortrabatt" || typ === "E5_sofortrabatt_verkauf") {
       const rp = rab && rab.prozent;
       const rb = rab && rab.betrag;
@@ -519,40 +564,74 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
         s = (typ === "E5_sofortrabatt" ? ("Eingangsrechnung von " + p + ": ") : ("Ausgangsrechnung an " + p + ": ")) + "Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ", auf Ziel.";
       }
     } else if (typ === "E16_material_weiterverkauf") {
-      s = "Eingangsrechnung von " + p + ": " + warenzeile() + ". Die Ware wird unverändert weiterverkauft. Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ".";
+      s = "Eingangsrechnung von " + p + ": " + warenzeile() + ". Die Ware wird unverändert weiterverkauft. Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + (wegText() || ", auf Ziel") + ".";
     } else if (typ === "E16_material_verbrauch") {
-      s = "Eingangsrechnung von " + p + ": " + warenzeile() + " für den eigenen Verbrauch. Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ".";
+      s = "Eingangsrechnung von " + p + ": " + (listPos && listPos.menge === 1 ? listPos.bezeichnung : warenzeile()) + " für den eigenen Verbrauch. Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + (wegText() || ", auf Ziel") + ".";
+    } else if (typ === "E10_mahnung_kunde" || typ === "E10_mahnung_lieferant") {
+      const posM = (fall.positionen || []).find(function (x) { return /Mahnspesen/i.test(x.bezeichnung || ""); });
+      const posZ = (fall.positionen || []).find(function (x) { return /Verzugszinsen/i.test(x.bezeichnung || ""); });
+      const teile = [];
+      if (posM) teile.push(euro(Math.abs(posM.betrag != null ? posM.betrag : fall.brutto)) + " Mahnspesen ohne USt");
+      if (posZ) teile.push(euro(Math.abs(posZ.betrag != null ? posZ.betrag : fall.brutto)) + " Verzugszinsen");
+      const was = teile.length ? teile.join(" und ") : (euro(fall.brutto) + " Mahnspesen ohne USt");
+      s = typ === "E10_mahnung_kunde"
+        ? ("Wir verrechnen dem Kunden " + p + " " + was + ".")
+        : ("Der Lieferant " + p + " verrechnet uns " + was + ".");
     } else if (typ === "E11_bareinzahlung" || typ === "E11_barbehebung") {
       const h = fall.haelfte || "K";
       s = typ === "E11_bareinzahlung"
-        ? (h === "K" ? "Wir zahlen " + euro(fall.brutto) + " bar aus der Kassa auf das Bankkonto ein." : "Die Bareinzahlung über " + euro(fall.brutto) + " geht am Bankkonto ein.")
-        : (h === "K" ? "Wir heben " + euro(fall.brutto) + " bar für die Kassa ab." : "Die Barbehebung über " + euro(fall.brutto) + " wird vom Bankkonto abgebucht.");
+        ? (h === "K" ? "Wir zahlen " + euro(fall.brutto) + " bar aus der Kassa auf das Bankkonto ein. Buche den Kassabeleg." : "Die Bareinzahlung über " + euro(fall.brutto) + " geht am Bankkonto ein. Buche den Bankbeleg.")
+        : (h === "K" ? "Wir heben " + euro(fall.brutto) + " bar für die Kassa ab. Buche den Kassabeleg." : "Die Barbehebung über " + euro(fall.brutto) + " wird vom Bankkonto abgebucht. Buche den Bankbeleg.");
     } else if (typ === "E12_kest_allein") {
       const hz = fall.habenzinsen || r2((fall.loesung.find(function (l) { return l.konto === "9600"; }) || {}).betrag / 0.25);
       s = "Die Bank bucht 25 % KESt auf Habenzinsen von " + euro(hz) + " vom Bankkonto ab.";
+    } else if (typ === "E12_habenzinsen_kest") {
+      s = "Bankabschluss: Die Bank schreibt uns " + euro(fall.brutto) + " Habenzinsen gut und behält davon 25 % KESt ein.";
+    } else if (typ === "E12_sollzinsen") {
+      s = "Unser Bankkonto war überzogen. Die Bank belastet " + euro(fall.brutto) + " Sollzinsen vom Bankkonto.";
+    } else if (typ === "E12_bankspesen") {
+      s = "Die Bank belastet unser Bankkonto mit " + euro(fall.brutto) + " Kontoführung / Bankspesen.";
+    } else if (typ === "E13_einkommensteuer") {
+      s = "Wir zahlen die Einkommensteuer-Vorauszahlung des Inhabers vom Betriebskonto: " + euro(fall.brutto) + ".";
+    } else if (typ === "E13_ust_zahllast") {
+      s = "Die USt-Zahllast beträgt " + euro(fall.brutto) + ". Wir überweisen die Zahllast per Bank an das Finanzamt.";
+    } else if (typ === "E13_grundsteuer") {
+      s = "Wir überweisen die Grundsteuer für das Betriebsgrundstück per Bank: " + euro(fall.brutto) + ".";
+    } else if (typ === "E13_kammerumlage") {
+      s = "Wir zahlen die Kammerumlage per Bank: " + euro(fall.brutto) + ".";
+    } else if (typ === "E14_lkw_betrieb") {
+      s = "Treibstoff für unseren Lkw bei " + p + ": Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + "." + zahlungSatzWir();
+    } else if (typ === "E14_pkw_betrieb") {
+      s = "Treibstoff für unseren Firmen-Pkw (Benzin/Diesel, kein Elektro) bei " + p + ": " + euro(fall.brutto) + " inkl. USt." + zahlungSatzWir();
+    } else if (typ === "E14_versicherung") {
+      s = "Wir überweisen die Kfz-Versicherung für unseren " + (hatKonto("7330") ? "Lkw" : "Firmen-Pkw") + " (mit motorbezogener Versicherungssteuer, ohne USt) per Bank: " + euro(fall.brutto) + ".";
+    } else if (typ === "E15_lkw_kauf") {
+      s = "Wir kaufen einen neuen Lkw (" + (listPos ? listPos.bezeichnung : "Lkw") + ") bei " + p + ": Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + wegText() + ".";
+    } else if (typ === "E7_kunde_debitkarte" || typ === "E7_kunde_kreditkarte") {
+      s = "Verkauf an Kunden (" + p + "): " + warenzeile() + ". Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ". Der Kunde zahlt mit " + kartenName() + ".";
+    } else if (typ === "E7_eigene_firmenkarte") {
+      s = "Einkauf bei " + p + ": " + warenzeile() + ". Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + "." + zahlungSatzWir();
     } else if (typ === "E7_karteneingang_ohne_gebuehr") {
-      const kn = fall.karte || ((fall.positionen && fall.positionen[0] && /Kredit/i.test(fall.positionen[0].bezeichnung)) ? "Kreditkarte" : "Debitkarte");
-      s = "Gutschrift aus " + kn + "nzahlung am Bankkonto: " + euro(fall.brutto) + " (ohne Gebührenabzug).";
+      s = "Gutschrift aus " + kartenName() + "nzahlung am Bankkonto: " + euro(fall.brutto) + ", ohne Gebührenabzug.";
     } else if (typ === "E7_karteneingang_mit_gebuehr") {
-      s = "Karteneingang am Bankkonto: " + euro(fall.brutto) + " abzüglich Kartengebühr (Netto " + euro(fall.netto) + " + USt " + euro(fall.ust) + ").";
+      s = "Gutschrift aus " + kartenName() + "nzahlung am Bankkonto: " + euro(fall.brutto) + " abzüglich Kartengebühr (Netto " + euro(fall.netto) + " + " + (fall.ust_satz || 20) + " % USt " + euro(fall.ust) + ").";
     } else if (typ === "E7_firmenkarte_ausgleich") {
-      s = "Ausgleich der Firmenkarte über " + euro(fall.brutto) + " per Bank.";
+      s = "Ausgleich der Firmen-" + kartenName() + " über " + euro(fall.brutto) + " per Bank.";
     } else if (typ === "E7_kartengebuehr_gesondert") {
       s = "Monatliche Kartengebühr, gesondert per Bank abgebucht: Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + ".";
     } else if (typ === "E6_zahlung_lieferant") {
-      s = "Zahlung an " + p + " per Bank: " + euro(fall.brutto) + " (ohne Abzug).";
+      s = "Wir überweisen " + p + " per Bank: " + euro(fall.brutto) + " ohne Abzug.";
     } else if (typ === "E6_zahlung_kunde") {
-      s = "Zahlung von " + p + " per Bank: " + euro(fall.brutto) + " (ohne Abzug).";
+      s = p + " überweist uns per Bank: " + euro(fall.brutto) + " ohne Abzug.";
     } else if (typ === "E8_lieferantenskonto" || typ === "E9_kundenskonto") {
       s = (typ === "E8_lieferantenskonto" ? ("Wir zahlen die Rechnung von " + p + " per Bank") : (p + " zahlt unsere Rechnung per Bank")) +
         " in der Skontofrist, " + (fall.skonto_prozent || "") + " % Skonto vom Brutto " + euro(fall.brutto) + ".";
     } else if (fall.ust_satz && fall.netto != null) {
-      const weg = fall.zahlungsweg === "ziel" ? ", auf Ziel" : (fall.zahlungsweg === "bar" ? ", bar bezahlt" : (fall.zahlungsweg === "kreditkarte" ? ", Zahlung mit Kreditkarte" : (fall.zahlungsweg === "debitkarte" ? ", Zahlung mit Debitkarte" : (fall.zahlungsweg === "bank" ? ", Zahlung per Bank" : (fall.zahlungsweg ? (", " + fall.zahlungsweg) : "")))));
-      s = (p ? (p + ": ") : "") + (warenzeile() ? warenzeile() + ". " : "") + "Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + weg + ".";
+      s = (p ? (p + ": ") : "") + (warenzeile() ? warenzeile() + ". " : "") + "Netto " + euro(fall.netto) + " + " + fall.ust_satz + " % USt " + euro(fall.ust) + " = " + euro(fall.brutto) + wegText() + ".";
     } else {
       s = (p ? (p + ": ") : "") + euro(fall.brutto || fall.netto) + (fall.belegtyp ? " (" + fall.belegtyp + ")" : "") + ".";
     }
-    if (!/\bBuche\.\s*$/.test(s)) s = s.replace(/\s*$/, "") + " Buche.";
+    if (!/\bBuche\b[^.]*\.\s*$/.test(s)) s = s.replace(/\s*$/, "") + " Buche.";
     const wirS = "Wir sind " + fall.wir.name + (fall.wir.branche ? ", " + fall.wir.branche : "") + ".";
     return { mitWir: wirS + " " + s, ohneWir: s, wirSatz: wirS };
   }
