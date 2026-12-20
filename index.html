@@ -1499,6 +1499,69 @@ body[data-stufe="schwer"] .hilfzeile,body[data-stufe="schwer"] .hk-hinweis,body.
 .hilfzeile .sg-neu-wrap{flex:1 1 auto;min-width:max-content}
 .hilfzeile .sg-neu-wrap .neu-hier{font-size:.9rem;padding:5px 10px;margin-left:0}
 @media (max-width:400px){.hilfzeile{gap:6px}.hilfzeile .hilfknopf{padding:8px 6px;font-size:.9rem}}
+/* Rechen-Tipphilfe bei Aufgaben ohne Beleg + ⇄ Seitenwechsel + Übernahme-Umschalter (Vorschau 20.12.2026) */
+.inline-num{display:inline-flex;align-items:baseline;padding:1px 6px;margin:0 1px;border-radius:7px;border:1px solid #b8d5d7;background:var(--accent-soft);color:#1a4b4f;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.35;transition:background .12s,transform .1s}
+.inline-num:hover{background:#d7ebeb}
+.inline-num:active,.inline-num.flash{background:#2f6f73;color:#fff;transform:scale(.97)}
+.rh-wrap{margin-top:10px}
+.rh-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px;padding:8px 12px;border-radius:11px;border:1.5px solid #bfd7d9;background:#f2f8f8;color:#1d4e52;font-weight:700;font-size:.94rem;text-align:left}
+.rh-toggle:hover{background:#e7f3f3}
+.rh-toggle .rh-t-left{display:flex;align-items:center;gap:7px;min-width:0}
+.rh-toggle .rh-t-hint{font-size:.8rem;font-weight:500;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rh-toggle .rh-chev{flex:0 0 auto;font-size:.85rem;transition:transform .16s}
+.rh-toggle[aria-expanded="true"] .rh-chev{transform:rotate(180deg)}
+.rh-panel{margin-top:8px;padding:12px;border-radius:12px;border:1px solid #d5e2e4;background:#f9fbfb}
+.rh-panel[hidden]{display:none}
+.rh-display{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;min-height:54px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.rh-expr{font-size:.92rem;color:var(--muted);word-break:break-word;font-variant-numeric:tabular-nums}
+.rh-expr.empty{font-style:italic;color:#7a8494}
+.rh-live{font-size:1.25rem;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums;min-height:1.4em}
+.rh-live.err{font-size:.9rem;font-weight:600;color:var(--bad)}
+.rh-sec-lbl{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:10px 0 6px;font-size:.78rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+.rh-sec-lbl small{text-transform:none;letter-spacing:0;font-weight:500;font-size:.76rem}
+.rh-chips{display:flex;flex-wrap:wrap;gap:6px}
+.rh-chip{min-height:38px;padding:6px 10px;border-radius:10px;border:1px solid #c6d7da;background:#fff;color:var(--text);font-weight:700;font-size:.92rem;font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:5px}
+.rh-chip:hover{background:#eef6f6}
+.rh-chip:active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.rh-chip.helper{border-style:dashed;border-color:#8cb7bb;background:#f0f8f8;color:#1d4e52}
+.rh-chip.helper small{font-weight:500;font-size:.76rem;color:var(--muted)}
+.rh-ops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.rh-op{min-height:42px;padding:6px 4px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--text);font-size:1.08rem;font-weight:700;display:flex;align-items:center;justify-content:center}
+.rh-op:hover{background:#f0f3f6}
+.rh-op:active{background:#e2e8ef}
+.rh-op.eq{background:var(--accent);border-color:var(--accent);color:#fff}
+.rh-op.eq:hover{background:#255b5e}
+.rh-op.clr{color:var(--bad)}
+.rh-apply{margin-top:9px;width:100%;min-height:44px;padding:9px 12px;border-radius:11px;border:0;background:var(--accent);color:#fff;font-weight:700;font-size:.95rem;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center;gap:6px}
+.rh-apply:hover{background:#255b5e}
+.rh-apply[hidden]{display:none}
+.rh-apply:disabled{opacity:.45;cursor:not-allowed}
+.rh-mem{margin-top:10px;padding-top:8px;border-top:1px dashed #d3dde0}
+.rh-mem[hidden]{display:none}
+.rh-mem-chip{display:inline-flex;align-items:stretch;border-radius:10px;border:1px solid #bfd7d9;background:#fff;overflow:hidden}
+.rh-mem-val{border:0;background:transparent;padding:6px 9px;min-height:36px;font-weight:700;font-size:.88rem;font-variant-numeric:tabular-nums;color:var(--text)}
+.rh-mem-val:hover{background:#eef6f6}
+.rh-mem-use{border:0;border-left:1px solid #d5e4e6;background:#e6f1f1;color:#1d4e52;padding:6px 10px;min-height:36px;font-weight:800;font-size:.95rem}
+.rh-mem-use:hover{background:#2f6f73;color:#fff}
+.rh-mem-use:disabled{opacity:.45;cursor:not-allowed}
+/* Übernahme-Umschalter [ SOLL ] [ HABEN ] im echten Kontenwahl-Sheet */
+.rh-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+.rh-seg-btn{min-height:44px;padding:8px 12px;border-radius:11px;border:1.5px solid var(--line);background:#f6f7f9;color:var(--muted);font-weight:800;font-size:.95rem;letter-spacing:.03em;transition:.12s}
+.rh-seg-btn.soll.active{background:var(--soll);border-color:var(--soll);color:#fff}
+.rh-seg-btn.haben.active{background:var(--haben);border-color:var(--haben);color:#fff}
+/* ⇄ Seitenwechsel-Button in Buchungszeilen */
+.brow .slot.konto{min-width:0}
+.brow .swap{flex:0 0 34px;min-height:40px;padding:0;border:1px solid rgba(29,36,48,.14);background:rgba(255,255,255,.85);color:var(--muted);font-size:1rem;font-weight:700;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;align-self:center}
+.brow .swap:hover{background:#fff;color:var(--text);border-color:rgba(29,36,48,.28)}
+.brow .swap:active{background:var(--accent-soft);color:var(--accent)}
+@media (max-width:420px){
+  .brow{gap:4px;padding:5px}
+  .brow .slot{padding:8px 7px}
+  .brow .slot.betrag{flex:0 0 auto;min-width:78px}
+  .brow .swap{flex:0 0 30px;min-height:38px;font-size:.92rem}
+  .brow .rm{flex:0 0 28px;font-size:1.25rem}
+  .rh-toggle .rh-t-hint{display:none}
+}
 
 /* Treffer am Klassen-Boss (Vorschau 19.12.2026) */
 .kb-treffer{position:fixed;left:50%;top:76px;z-index:9000;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);box-sizing:border-box;padding:8px 14px 8px 10px;border-radius:999px;background:#fff;border:2px solid #f3b0b2;box-shadow:0 6px 20px rgba(180,40,50,.18);font-weight:700;font-size:.95rem;color:#7a1f25;white-space:nowrap;pointer-events:none;transform:translateX(-50%);animation:kbtIn 1.6s ease-out forwards;will-change:transform,opacity}
@@ -1531,7 +1594,7 @@ body[data-stufe="schwer"] .hilfzeile,body[data-stufe="schwer"] .hk-hinweis,body.
 <script src="bf.js?v=2026121703"></script>
 <script src="kopf.js?v=2026121522"></script>
 <script src="tastatur.js?v=2026121521"></script>
-<script src="bema-gen.js?v=2026122001"></script>
+<script src="bema-gen.js?v=2026122002"></script>
 <script src="startlektion.js?v=2026121704"></script>
 <script src="lizenz-test.js?v=2026121521"></script>
 <script>
@@ -4029,7 +4092,7 @@ function renderAufgabe() {
     return;
   }
   S.cur = { a, rows: { Soll: [neueZeile()], Haben: [neueZeile()] }, konten: stufenKonten(a), betraege: betraegeFuer(a), geprueft: false, res: null, tipps: 0, tippZu: {}, lzkFehl: 0, versuch: 1,
-    rz: a.rechenzeile ? { vz: null, wert: "", art: null, fertig: false, versuche: 0, hilfe: false, msg: null } : null };
+    rz: a.rechenzeile ? { vz: null, wert: "", art: null, fertig: false, versuche: 0, hilfe: false, msg: null } : null, rh: (!(a.beleg || a.zusatzbeleg) && !a.rechenzeile) ? { offen: false, tokens: [], justEvaluated: false, savedResults: [], letzteSeite: "Soll", teile: null, helpers: null } : null };
   window.scrollTo(0, 0);
   if (typeof qsStartLeisteWeg === "function") qsStartLeisteWeg();
   drawAufgabe();
@@ -4270,7 +4333,7 @@ function drawAufgabe() {
   const istBoss = !!(L && L.boss);
   document.body.classList.toggle("boss-kampf", istBoss);
   const auftragHtml = `<div class="bs-auftrag" id="bs-auftrag">${istBoss ? "" : `<div class="einheit-tag"${stufenThemaZeigen(a) ? "" : " hidden"}>${L && L.hue ? "Hausübung · " : ""}${LK ? esc(LK.titel) : esc(fallThemaTitel(a))}</div>`}
-      <div class="fall">${nbsp(esc(stufenText(a))).replace(/\(([A-Z]{1,2}) (\d+)\)/g, "($1\u00a0$2)")}</div>
+      <div class="fall">${rechenhilfeAktiv(c) ? rhFallHtml(c) : nbsp(esc(stufenText(a))).replace(/\(([A-Z]{1,2}) (\d+)\)/g, "($1\u00a0$2)")}</div>${rechenhilfeAktiv(c) ? rechenhilfeHtml(c) : ""}
       ${typeof LZ === "object" && LZ.lehrkraft() ? `<details class="lklsg" id="lklsg"><summary>Lösung anzeigen (Lehrkraft)</summary><div class="loesung">${loesungHtml(a)}</div>${a.erklaerung ? `<div class="erkl"><b>Erklärung:</b> ${esc(a.erklaerung)}</div>` : ""}</details>` : ""}</div>`;
   let h = `<div class="bar" style="margin-top:4px"><button class="linkbtn" id="ende"><span aria-hidden="true">✕</span> Beenden</button>
       ${istBoss ? `<span class="pill" id="belegpill">Boss-Kampf · ${lw(L).e} ${S.idx + 1} von ${L.n}</span>`
@@ -4326,7 +4389,7 @@ function seiteHtml(seite) {
       ${res ? `<span class="mark">${res.ok ? "✓" : (teil ? "i" : "✗")}</span>` : ""}${seite === "Haben" ? `<span class="an">an</span>` : ""}
       <button class="slot konto ${r.konto ? "filled" : ""}" data-pick="konto" ${c.geprueft ? "disabled" : ""}>${r.konto ? `<span class="nr">${esc(r.konto)}</span><span class="nm">${esc(KONTO[r.konto] || "")}</span>` : `<span class="ph">Konto wählen</span>`}</button>
       <button class="slot betrag ${r.betrag != null ? "filled" : ""}" data-pick="betrag" ${c.geprueft ? "disabled" : ""}>${r.betrag != null ? `<span class="nr">${eur(r.betrag)}</span>` : `<span class="ph">Betrag</span>`}</button>
-      ${!c.geprueft && c.rows[seite].length > 1 ? `<button class="rm" data-rm aria-label="Zeile entfernen">×</button>` : ""}
+      ${!c.geprueft && (r.konto != null || r.betrag != null) ? `<button type="button" class="swap" data-swap aria-label="Auf ${seite === "Soll" ? "Haben" : "Soll"}-Seite wechseln" title="Auf ${seite === "Soll" ? "Haben" : "Soll"}-Seite wechseln">⇄</button>` : ""}${!c.geprueft && c.rows[seite].length > 1 ? `<button class="rm" data-rm aria-label="Zeile entfernen">×</button>` : ""}
     </div>${res && res.hint ? `<div class="rowhint ${res.ok ? "ok" : (teil ? "teil" : "bad")}" data-art="${esc(res.art)}">${esc(res.hint)}</div>` : ""}`;
   }).join("");
   return `<div class="side ${cls}" data-side="${seite}"><div class="side-h"><span class="lbl"><span class="dot"></span>${seite.toUpperCase()}</span></div>${rows}
@@ -4362,6 +4425,21 @@ function bindAufgabe() {
   };
   app().querySelectorAll("[data-pick]").forEach(b => b.onclick = () => { const row = b.closest(".brow"); openSheet(row.dataset.seite, +row.dataset.i, b.dataset.pick); });
   app().querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { const row = b.closest(".brow"); S.cur.rows[row.dataset.seite].splice(+row.dataset.i, 1); drawKeepScroll(); });
+  app().querySelectorAll("[data-swap]").forEach(b => b.onclick = () => {
+    const row = b.closest(".brow");
+    if (!row || !S.cur || S.cur.geprueft) return;
+    const s = row.dataset.seite, idx = +row.dataset.i, andere = s === "Soll" ? "Haben" : "Soll";
+    const z = S.cur.rows[s][idx];
+    if (!z || (z.konto == null && z.betrag == null)) return;
+    const kopie = { konto: z.konto, betrag: z.betrag };
+    if (S.cur.rows[s].length > 1) S.cur.rows[s].splice(idx, 1);
+    else S.cur.rows[s][0] = neueZeile();
+    const leer = S.cur.rows[andere].findIndex(x => x.konto == null && x.betrag == null);
+    if (leer >= 0) S.cur.rows[andere][leer] = kopie;
+    else S.cur.rows[andere].push(kopie);
+    drawKeepScroll();
+  });
+  if (rechenhilfeAktiv(S.cur)) rhBind();
   app().querySelectorAll("[data-add]").forEach(b => b.onclick = () => { const s = b.dataset.add; S.cur.rows[s].push(neueZeile()); drawKeepScroll(); openSheet(s, S.cur.rows[s].length - 1, "konto"); });
   const p = $("#pruefen"); if (p) p.onclick = () => { if (bereit()) pruefen(); };
   if (S.cur.rz) bindRechenzeile();
@@ -4573,11 +4651,231 @@ const KONTO_KLASSEN_NAMEN = {
   "8": "Finanzerträge & -aufwendungen",
   "9": "Eigenkapital & Privat"
 };
-function openSheet(seite, i, art) {
-  const c = S.cur, r = c.rows[seite][i];
-  const sc = seite === "Soll" ? "s" : "h";
+/* ---------- Rechen-Tipphilfe für Aufgaben ohne Beleg (Vorschau 20.12.2026) ---------- */
+function rechenhilfeAktiv(c) {
+  return !!(c && c.rh && c.a && !c.qs0 && !c.rz && !(c.a.beleg || c.a.zusatzbeleg));
+}
+function rhParseAufgabe(c) {
+  const rh = c.rh;
+  if (rh.teile) return rh;
+  const text = stufenText(c.a);
+  const re = /(\d{1,3}(?:\.\d{3})*,\d{2})[\s\u00a0]*€|(\d+(?:,\d+)?)[\s\u00a0]*%|\b(\d{1,4})\s+Stück\b|\b(\d{1,4})(?=\s+[A-ZÄÖÜ][A-Za-zÄÖÜäöüß\- ]{1,30}\s+(?:zu\s+je|à)\s+\d)/g;
+  const teile = [];
+  const quellen = [];
+  let last = 0, m;
+  while ((m = re.exec(text)) !== null) {
+    if (m.index > last) teile.push({ text: text.slice(last, m.index) });
+    let item;
+    if (m[1]) {
+      const val = parseFloat(m[1].replace(/\./g, "").replace(",", "."));
+      item = { val, label: m[0].replace(/\s+€/g, "\u00a0€"), chip: eur(val), pct: false, idx: quellen.length };
+    } else if (m[2]) {
+      const val = parseFloat(m[2].replace(",", "."));
+      item = { val, label: m[0].replace(/\s+%/g, "\u00a0%"), chip: m[2] + "\u00a0%", pct: true, idx: quellen.length };
+    } else {
+      const n = parseInt(m[3] || m[4], 10);
+      item = { val: n, label: m[0], chip: String(n), pct: false, idx: quellen.length };
+    }
+    quellen.push(item);
+    teile.push(item);
+    last = re.lastIndex;
+  }
+  if (last < text.length) teile.push({ text: text.slice(last) });
+  const helpers = [];
+  const typId = (c.a.bema && c.a.bema.geschaeftstyp_id) || "";
+  const istPkw = typId === "E14_pkw_betrieb" || (/\bPkw\b/i.test(text) && !/\bLkw\b/i.test(text) && !/20\s*%\s*USt/i.test(text));
+  if (!istPkw) {
+    if (/inkl\.?\s*20\s*%|skonto.*20\s*%/i.test(text) || (/skonto/i.test(text) && !/10\s*%\s*USt/i.test(text) && !(c.a.bema && c.a.bema.ust_satz === 10))) {
+      helpers.push({ val: 1.2, chip: "1,2", hint: "USt-Faktor 20 %" });
+    } else if (/inkl\.?\s*10\s*%|skonto.*10\s*%/i.test(text) || (/skonto/i.test(text) && c.a.bema && c.a.bema.ust_satz === 10)) {
+      helpers.push({ val: 1.1, chip: "1,1", hint: "USt-Faktor 10 %" });
+    }
+  }
+  if (/nach Abzug von 25\s*%\s*KESt/i.test(text)) {
+    helpers.push({ val: 0.75, chip: "0,75", hint: "75 % nach KESt" });
+  }
+  rh.teile = teile;
+  rh.quellen = quellen;
+  rh.helpers = helpers;
+  return rh;
+}
+function rhFallHtml(c) {
+  const rh = rhParseAufgabe(c);
+  return rh.teile.map(p => {
+    if (p.text != null) return nbsp(esc(p.text)).replace(/\(([A-Z]{1,2}) (\d+)\)/g, "($1\u00a0$2)");
+    return `<button type="button" class="inline-num" data-rh-src="${p.idx}" title="In die Rechenhilfe übernehmen">${esc(p.label)}</button>`;
+  }).join("");
+}
+function rhEval(tokens) {
+  if (!tokens.length) return { valid: false, value: null, error: null };
+  let eff = tokens.slice();
+  if (eff.length && eff[eff.length - 1].type === "op") eff.pop();
+  if (!eff.length || eff[0].type !== "num") return { valid: false, value: null, error: null };
+  if (eff.length === 1 && eff[0].pct) return { valid: false, value: null, error: null };
+  let acc = eff[0].val;
+  for (let i = 1; i < eff.length; i += 2) {
+    const op = eff[i], num = eff[i + 1];
+    if (!op || op.type !== "op" || !num || num.type !== "num") break;
+    const b = num.val, isPct = !!num.pct;
+    if (op.op === "+") acc = isPct ? acc * (1 + b / 100) : acc + b;
+    else if (op.op === "−") acc = isPct ? acc * (1 - b / 100) : acc - b;
+    else if (op.op === "×") acc = isPct ? acc * (b / 100) : acc * b;
+    else if (op.op === "÷") {
+      const div = isPct ? b / 100 : b;
+      if (Math.abs(div) < 1e-12) return { valid: false, value: null, error: "Teilen durch 0 nicht möglich" };
+      acc = acc / div;
+    }
+  }
+  if (!Number.isFinite(acc)) return { valid: false, value: null, error: "Ungültige Rechnung" };
+  return { valid: true, value: r2(acc), error: null };
+}
+function rhSaveResult(rh, val) {
+  const r = r2(val);
+  if (!rh.savedResults.some(x => cents(x) === cents(r))) rh.savedResults.push(r);
+  return r;
+}
+function rhPushNum(rh, val, label, pct) {
+  if (rh.justEvaluated) { rh.tokens = []; rh.justEvaluated = false; }
+  const last = rh.tokens[rh.tokens.length - 1];
+  if (last && last.type === "num") rh.tokens[rh.tokens.length - 1] = { type: "num", val, pct: !!pct, label };
+  else rh.tokens.push({ type: "num", val, pct: !!pct, label });
+}
+function rhPushOp(rh, op) {
+  rh.justEvaluated = false;
+  if (!rh.tokens.length) return;
+  const last = rh.tokens[rh.tokens.length - 1];
+  if (last.type === "op") rh.tokens[rh.tokens.length - 1] = { type: "op", op };
+  else rh.tokens.push({ type: "op", op });
+}
+function rhApplyPct(rh) {
+  if (!rh.tokens.length) return;
+  const last = rh.tokens[rh.tokens.length - 1];
+  if (last.type === "num" && !last.pct) {
+    last.pct = true;
+    if (last.label.indexOf("%") < 0) last.label = last.label.replace(/[\s\u00a0]*€$/, "") + "\u00a0%";
+    rh.justEvaluated = false;
+  }
+}
+function rhPanelInnerHtml(c) {
+  const rh = rhParseAufgabe(c);
+  const res = rhEval(rh.tokens);
+  const exprText = rh.tokens.length ? rh.tokens.map(t => t.type === "num" ? t.label : t.op).join(" ") : "Tippe eine Zahl aus der Angabe …";
+  const liveText = res.error ? res.error : (res.valid && res.value != null ? ("= " + eur(res.value)) : "");
+  const kannUeb = !!(res.valid && res.value != null && res.value > 0);
+  const chipsHtml = rh.quellen.map(q => `<button type="button" class="rh-chip" data-rh-chip="${q.idx}">${esc(q.chip)}</button>`).join("")
+    + rh.helpers.map((h, i) => `<button type="button" class="rh-chip helper" data-rh-helper="${i}"><strong>${esc(h.chip)}</strong><small>${esc(h.hint)}</small></button>`).join("");
+  const memHtml = rh.savedResults.map((v, i) => `<div class="rh-mem-chip"><button type="button" class="rh-mem-val" data-rh-mem-val="${i}" title="Mit diesem Ergebnis weiterrechnen">${esc(eur(v))}</button><button type="button" class="rh-mem-use" data-rh-mem-use="${i}" aria-label="${esc(eur(v))} in Konto übernehmen" title="In Konto übernehmen"${c.geprueft ? " disabled" : ""}>↘</button></div>`).join("");
+  return `<div class="rh-display"><div class="rh-expr${rh.tokens.length ? "" : " empty"}">${esc(exprText)}</div><div class="rh-live${res.error ? " err" : ""}">${esc(liveText)}</div></div>
+    <div class="rh-sec-lbl"><span>Zahlen aus der Angabe</span><small>einfach antippen</small></div>
+    <div class="rh-chips">${chipsHtml}</div>
+    <div class="rh-ops" role="group" aria-label="Rechenzeichen">
+      <button type="button" class="rh-op" data-rh-op="+" aria-label="Plus">+</button>
+      <button type="button" class="rh-op" data-rh-op="−" aria-label="Minus">−</button>
+      <button type="button" class="rh-op" data-rh-op="×" aria-label="Mal">×</button>
+      <button type="button" class="rh-op" data-rh-op="÷" aria-label="Geteilt durch">÷</button>
+      <button type="button" class="rh-op" id="rh-pct" aria-label="Prozent">%</button>
+      <button type="button" class="rh-op" id="rh-back" aria-label="Letztes Zeichen löschen">⌫</button>
+      <button type="button" class="rh-op clr" id="rh-clear" aria-label="Rechnung leeren">C</button>
+      <button type="button" class="rh-op eq" id="rh-eq" aria-label="Ergebnis berechnen und merken">=</button>
+    </div>
+    <button type="button" class="rh-apply" id="rh-apply"${kannUeb ? "" : " hidden"}${c.geprueft ? " disabled" : ""}>↘ ${kannUeb ? esc(eur(res.value)) : ""} übernehmen in …</button>
+    <div class="rh-mem" id="rh-mem"${rh.savedResults.length ? "" : " hidden"}>
+      <div class="rh-sec-lbl" style="margin-top:0"><span>Meine Ergebnisse</span><small>Betrag = weiterrechnen · ↘ = übernehmen</small></div>
+      <div class="rh-chips">${memHtml}</div>
+    </div>`;
+}
+function rechenhilfeHtml(c) {
+  const rh = rhParseAufgabe(c);
+  return `<div class="rh-wrap" id="rh-wrap">
+    <button type="button" class="rh-toggle" id="rh-toggle" aria-expanded="${rh.offen}" aria-controls="rh-panel">
+      <span class="rh-t-left"><svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" focusable="false"><rect x="3" y="2" width="14" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="6" y="4.8" width="8" height="3.2" rx=".8" fill="currentColor"/><circle cx="6.8" cy="11.2" r="1" fill="currentColor"/><circle cx="10" cy="11.2" r="1" fill="currentColor"/><circle cx="13.2" cy="11.2" r="1" fill="currentColor"/><circle cx="6.8" cy="14.6" r="1" fill="currentColor"/><circle cx="10" cy="14.6" r="1" fill="currentColor"/><circle cx="13.2" cy="14.6" r="1" fill="currentColor"/></svg><span>Rechenhilfe</span></span>
+      <span class="rh-t-hint">Zahlen antippen &amp; direkt übernehmen</span>
+      <span class="rh-chev" aria-hidden="true">▾</span>
+    </button>
+    <div class="rh-panel" id="rh-panel"${rh.offen ? "" : " hidden"}>${rhPanelInnerHtml(c)}</div>
+  </div>`;
+}
+function rhUpdatePanel() {
+  const c = S.cur;
+  if (!rechenhilfeAktiv(c)) return;
+  const panel = $("#rh-panel"), tog = $("#rh-toggle");
+  if (!panel || !tog) return;
+  panel.hidden = !c.rh.offen;
+  tog.setAttribute("aria-expanded", String(c.rh.offen));
+  panel.innerHTML = rhPanelInnerHtml(c);
+  rhBindPanel();
+}
+function rhBindPanel() {
+  const c = S.cur; if (!rechenhilfeAktiv(c)) return;
+  const rh = c.rh, panel = $("#rh-panel"); if (!panel) return;
+  panel.querySelectorAll("[data-rh-chip]").forEach(b => b.onclick = () => {
+    const q = rh.quellen[+b.dataset.rhChip]; if (!q) return;
+    rhPushNum(rh, q.val, q.chip, q.pct); rhUpdatePanel();
+  });
+  panel.querySelectorAll("[data-rh-helper]").forEach(b => b.onclick = () => {
+    const h = rh.helpers[+b.dataset.rhHelper]; if (!h) return;
+    rhPushNum(rh, h.val, h.chip, false); rhUpdatePanel();
+  });
+  panel.querySelectorAll("[data-rh-op]").forEach(b => b.onclick = () => {
+    rhPushOp(rh, b.dataset.rhOp); rhUpdatePanel();
+  });
+  const pct = $("#rh-pct"); if (pct) pct.onclick = () => { rhApplyPct(rh); rhUpdatePanel(); };
+  const back = $("#rh-back"); if (back) back.onclick = () => { rh.justEvaluated = false; rh.tokens.pop(); rhUpdatePanel(); };
+  const clr = $("#rh-clear"); if (clr) clr.onclick = () => { rh.justEvaluated = false; rh.tokens = []; rhUpdatePanel(); };
+  const eq = $("#rh-eq"); if (eq) eq.onclick = () => {
+    const res = rhEval(rh.tokens);
+    if (!res.valid || res.value == null) return;
+    const r = rhSaveResult(rh, res.value);
+    rh.tokens = [{ type: "num", val: r, pct: false, label: eur(r) }];
+    rh.justEvaluated = true;
+    rhUpdatePanel();
+  };
+  const ap = $("#rh-apply"); if (ap) ap.onclick = () => {
+    if (c.geprueft) return;
+    const res = rhEval(rh.tokens);
+    if (!res.valid || res.value == null || res.value <= 0) return;
+    openSheet(rh.letzteSeite || "Soll", 0, "konto", { betrag: res.value, fromCalc: true });
+  };
+  panel.querySelectorAll("[data-rh-mem-val]").forEach(b => b.onclick = () => {
+    const v = rh.savedResults[+b.dataset.rhMemVal]; if (v == null) return;
+    rhPushNum(rh, v, eur(v), false); rhUpdatePanel();
+  });
+  panel.querySelectorAll("[data-rh-mem-use]").forEach(b => b.onclick = () => {
+    if (c.geprueft) return;
+    const val = rh.savedResults[+b.dataset.rhMemUse]; if (val == null) return;
+    openSheet(rh.letzteSeite || "Soll", 0, "konto", { betrag: val, fromCalc: false });
+  });
+}
+function rhBind() {
+  const c = S.cur; if (!rechenhilfeAktiv(c)) return;
+  const rh = c.rh;
+  const tog = $("#rh-toggle");
+  if (tog) tog.onclick = () => { rh.offen = !rh.offen; rhUpdatePanel(); };
+  app().querySelectorAll("[data-rh-src]").forEach(b => b.onclick = () => {
+    const q = rh.quellen[+b.dataset.rhSrc]; if (!q) return;
+    rh.offen = true;
+    rhPushNum(rh, q.val, q.chip, q.pct);
+    rhUpdatePanel();
+    b.classList.add("flash");
+    setTimeout(() => b.classList.remove("flash"), 160);
+  });
+  rhBindPanel();
+}
+
+function openSheet(seite, i, art, uebernahme) {
+  const c = S.cur;
+  const istUeb = !!(uebernahme && uebernahme.betrag != null);
+  let zielSeite = seite === "Haben" ? "Haben" : "Soll";
+  const r = istUeb ? { konto: null, betrag: null } : c.rows[seite][i];
+  const sc = zielSeite === "Soll" ? "s" : "h";
   const sortiert = art === "konto" ? c.konten.slice().sort(kontoSort) : [];
-  let h = `<div class="grip"></div><div class="sheet-kopf"><h3><span class="${sc}">${seite}</span>, Zeile ${i + 1}: ${art === "konto" ? "Konto wählen" : "Betrag wählen"}</h3><button type="button" class="btn ghost sheet-zu-oben" id="sheetzu-oben" aria-label="Auswahl schließen"><span aria-hidden="true">×</span> Schließen</button></div>`;
+  const kopfTitel = istUeb
+    ? `${esc(eur(uebernahme.betrag))} übernehmen in …`
+    : `<span class="${sc}">${seite}</span>, Zeile ${i + 1}: ${art === "konto" ? "Konto wählen" : "Betrag wählen"}`;
+  let h = `<div class="grip"></div><div class="sheet-kopf"><h3>${kopfTitel}</h3><button type="button" class="btn ghost sheet-zu-oben" id="sheetzu-oben" aria-label="Auswahl schließen"><span aria-hidden="true">×</span> Schließen</button></div>`;
+  if (istUeb) {
+    h += `<div class="rh-seg" id="rh-seg" role="group" aria-label="Soll oder Haben wählen"><button type="button" class="rh-seg-btn soll${zielSeite === "Soll" ? " active" : ""}" data-rh-side="Soll" aria-pressed="${zielSeite === "Soll"}">SOLL</button><button type="button" class="rh-seg-btn haben${zielSeite === "Haben" ? " active" : ""}" data-rh-side="Haben" aria-pressed="${zielSeite === "Haben"}">HABEN</button></div>`;
+  }
   const tippen = art === "konto" && kontenTippen();
   const mitSuche = art === "konto" && (tippen || sortiert.length > 8);
   let aktivKl = "";
@@ -4596,9 +4894,38 @@ function openSheet(seite, i, art) {
     h += `<div class="bgrid">${c.betraege.map(v => `<button class="bchip ${r.betrag != null && cents(r.betrag) === cents(v) ? "cur" : ""}" data-betrag="${v.toFixed(2)}">${eur(v)}</button>`).join("")}</div>`;
   }
   h += `<button class="btn block ghost" id="sheetzu">Schließen</button>`;
-  const sh = $("#sheet"); sh.innerHTML = h; sh.dataset.seite = seite; sh.dataset.i = i; sh.dataset.art = art;
+  const sh = $("#sheet"); sh.innerHTML = h; sh.dataset.seite = zielSeite; sh.dataset.i = i; sh.dataset.art = art;
   sh.classList.add("open"); $("#sheetbg").classList.add("open"); sh.scrollTop = 0;
+  if (istUeb) {
+    sh.querySelectorAll("[data-rh-side]").forEach(btn => btn.onclick = () => {
+      zielSeite = btn.dataset.rhSide === "Haben" ? "Haben" : "Soll";
+      sh.dataset.seite = zielSeite;
+      if (c.rh) c.rh.letzteSeite = zielSeite;
+      sh.querySelectorAll("[data-rh-side]").forEach(x => {
+        const an = x.dataset.rhSide === zielSeite;
+        x.classList.toggle("active", an);
+        x.setAttribute("aria-pressed", String(an));
+      });
+    });
+  }
   const kontoBinden = () => sh.querySelectorAll("[data-konto]").forEach(b => b.onclick = () => {
+    if (istUeb) {
+      const val = r2(uebernahme.betrag);
+      const liste = c.rows[zielSeite];
+      const leer = liste.findIndex(x => x.konto == null && x.betrag == null);
+      if (leer >= 0) { liste[leer].konto = b.dataset.konto; liste[leer].betrag = val; }
+      else { liste.push({ konto: b.dataset.konto, betrag: val }); }
+      if (c.rh) {
+        c.rh.letzteSeite = zielSeite;
+        rhSaveResult(c.rh, val);
+        if (uebernahme.fromCalc) {
+          c.rh.tokens = [{ type: "num", val: val, pct: false, label: eur(val) }];
+          c.rh.justEvaluated = true;
+        }
+      }
+      closeSheet(); drawKeepScroll();
+      return;
+    }
     r.konto = b.dataset.konto; closeSheet(); drawKeepScroll();  // Betrag wählt man separat über das Betragsfeld
   });
   kontoBinden();
