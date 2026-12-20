@@ -2294,6 +2294,7 @@ body.bvt-offen #bt-neu-hier,body.bvt-offen #bt-neu-blase,body:has(#bvt) #bt-neu-
 <script src="konfig.js?v=2026121801"></script>
 <script src="avatar-liste.js?v=2026121804"></script>
 <script src="boss-monster.js?v=2026121904"></script>
+<script src="theoriefragen.js?v=2026122003"></script>
 <script src="klassen-boss.js?v=2026121904"></script>
 <script src="bf.js?v=2026121521"></script>
 <script src="kopf.js?v=2026121522"></script>
@@ -5966,9 +5967,7 @@ function renderThemenwahl() {
       return `<div class="ls-thema${an ? " an" : ""}">
         <button type="button" class="ls-thema-wahl" data-thema="${esc(k.id)}" aria-pressed="${an ? "true" : "false"}">
           <h3>${esc(k.titel)}</h3>
-          <p>${k.typ === "auswahl" || k.id === "qs-00" ? nMax + " Übungen" : nMax + " Aufgabe" + (nMax === 1 ? "" : "n")}</p>
         </button>
-        ${typeof qsVideoBtnHtml === "function" ? qsVideoBtnHtml(kachel || k, "ls-video") : ""}
       </div>`;
     }).join("");
     return `<section class="ls-stufe" data-stufe="${esc(s.id)}">
@@ -8094,7 +8093,7 @@ function lsSaThemen() {
   });
 }
 function lsSchularbeitOeffnen() {
-  S.lsSA = S.lsSA || { n: {}, punkte: "jefall", je: 3 };   // Standard: 3 Punkte je Beleg
+  S.lsSA = S.lsSA || { n: {}, punkte: "jefall", je: 3, theorie: 0 };   // Standard: 3 Punkte je Beleg, optional Theoriefragen
   S.lehrerScreen = "schularbeit";
   renderSchularbeit();
 }
@@ -8125,6 +8124,7 @@ function renderSchularbeit() {
         <label for="sa-punkte">Punkte</label>
         <select id="sa-punkte"><option value="jefall">Gleich viele je Beleg (Standard: 3)</option><option value="vorschlag">Nach Aufwand (Vorschlag)</option><option value="frei">Ohne Punkte</option></select>
         <span class="sa-je" id="sa-je-wrap" hidden><label for="sa-je">Punkte je Beleg</label><input type="number" id="sa-je" min="1" max="10" step="1" value="${se.je}" inputmode="numeric"></span>
+        <span class="sa-je"><label for="sa-theorie">Theoriefragen (E01–E17)</label><select id="sa-theorie"><option value="0">Keine</option><option value="1">1 Frage</option><option value="2">2 Fragen</option><option value="3">3 Fragen</option><option value="4">4 Fragen</option><option value="5">5 Fragen</option><option value="6">6 Fragen</option></select></span><span class="sa-je"><label for="sa-sprache">Sprache der Theoriefragen</label><select id="sa-sprache"><option value="einfach">Einfache Sprache</option><option value="fach">Fachsprache</option></select></span>
       </div>
       <p class="sa-summe" id="sa-summe" aria-live="polite"></p>
       <p class="ls-fehler" id="sa-msg" role="alert" hidden></p>
@@ -8135,6 +8135,8 @@ function renderSchularbeit() {
   const $i = id => document.getElementById(id);
   $i("sa-zurueck").onclick = () => { S.lehrerScreen = "hub"; renderLehrerHub(); };
   $i("sa-punkte").value = se.punkte;
+  if ($i("sa-theorie")) $i("sa-theorie").value = String(se.theorie || 0);
+  if ($i("sa-sprache")) $i("sa-sprache").value = se.sprache === "fach" ? "fach" : "einfach";
   const melden = t => { const m = $i("sa-msg"); m.hidden = !t; m.textContent = t || ""; };
   const zeigen = () => {
     document.querySelectorAll(".sa-zeile").forEach(z => {
@@ -8157,6 +8159,8 @@ function renderSchularbeit() {
     };
   });
   $i("sa-punkte").onchange = () => { se.punkte = $i("sa-punkte").value; zeigen(); };
+  if ($i("sa-sprache")) $i("sa-sprache").onchange = () => { se.sprache = $i("sa-sprache").value === "fach" ? "fach" : "einfach"; };
+  if ($i("sa-theorie")) $i("sa-theorie").onchange = () => { se.theorie = parseInt($i("sa-theorie").value, 10) || 0; zeigen(); };
   $i("sa-je").oninput = () => { const v = parseInt($i("sa-je").value, 10); if (v >= 1 && v <= 10) se.je = v; };
   $i("sa-los").onclick = () => {
     melden(""); $i("sa-status").textContent = "";
@@ -8168,7 +8172,7 @@ function renderSchularbeit() {
     const titel = themen.map(t => t.titel).join(", ");
     const d = new Date(), p2 = x => String(x).padStart(2, "0");
     const pack = BEMA.schularbeitErzeugen({
-      themen, seed: Date.now() % 1e9, punkteModus: se.punkte, punkteJeFall: je,
+      themen, seed: Date.now() % 1e9, punkteModus: se.punkte, punkteJeFall: je, theorieAnzahl: se.theorie || 0, theorieSprache: se.sprache === "fach" ? "fach" : "einfach",
       themaText: titel.length > 80 ? titel.slice(0, 77).replace(/[,\s]+\S*$/, "") + " u. a." : titel,
       dateiname: `Schularbeit_${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`
     });
@@ -11807,11 +11811,65 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     faelle.forEach(function (f) {
       f.punkteVergeben = modus === "jefall" ? je : (modus === "vorschlag" ? f.punkte.summe : null);
     });
-    const summe = modus === "frei" ? null : faelle.reduce(function (a, f) { return a + f.punkteVergeben; }, 0);
+    const theorieAnzahl = Math.max(0, Math.min(6, Math.round(Number(opts.theorieAnzahl) || 0)));
+    const saFragen = [];
+    if (theorieAnzahl > 0 && typeof window !== "undefined" && Array.isArray(window.BT_THEORIEFRAGEN)) {
+      if (window.BT_THEORIE_META && window.BT_THEORIE_META.sprache) window.BT_THEORIE_META.sprache(opts.theorieSprache === "fach" ? "fach" : "einfach");
+      const aktiveTf = window.BT_THEORIEFRAGEN.filter(function (q) { return q && q.aktiv !== false && q.einheit !== "E18"; });
+      const chosenIds = new Set(themen.map(function (t) { return t.id; }));
+      const einhMap = (window.BT_THEORIE_META && window.BT_THEORIE_META.EINHEIT_THEMEN) || {};
+      const passend = aktiveTf.filter(function (q) {
+        const mapped = einhMap[q.einheit] || [];
+        return mapped.some(function (id) { return chosenIds.has(id); });
+      });
+      const poolTf = passend.length >= theorieAnzahl ? passend : passend.concat(aktiveTf.filter(function (q) { return passend.indexOf(q) < 0; }));
+      const gewaehlt = shuffled(rng, poolTf).slice(0, theorieAnzahl);
+      gewaehlt.forEach(function (q) {
+        const pktTf = modus === "frei" ? null : (q.punkte || 2);
+        if (q.typ === "rf") {
+          saFragen.push({
+            frage: q.frage + " (Kreuzen Sie an und begründen Sie kurz.)",
+            optionen: ["Richtig", "Falsch"],
+            richtig: q.loesung ? "Richtig" : "Falsch",
+            erwartung: (q.loesung ? "Richtig" : "Falsch") + " – " + (q.erklaerung || ""),
+            punkte: pktTf, punkteVergeben: pktTf
+          });
+        } else if (q.typ === "sc") {
+          const letters = ["A", "B", "C", "D", "E", "F"];
+          const optsSc = (q.optionen || []).map(function (t, i) { return { k: letters[i] || String(i + 1), t: t }; });
+          saFragen.push({
+            frage: q.frage,
+            optionen: optsSc,
+            richtig: letters[q.loesung] || "",
+            erwartung: q.erklaerung || "",
+            punkte: pktTf, punkteVergeben: pktTf
+          });
+        } else if (q.typ === "luecke") {
+          const wb = (q.chips || []).join(" · ");
+          saFragen.push({
+            frage: q.frage + (wb ? " (Wortbank: " + wb + ")" : ""),
+            erwartung: "Lösung: " + (q.loesung || q.luecken || []).join(" / ") + (q.erklaerung ? " – " + q.erklaerung : ""),
+            punkte: pktTf, punkteVergeben: pktTf
+          });
+        } else if (q.typ === "zuordnung") {
+          const kats = (q.kategorien || []).join(" | ");
+          const items = (q.paare || []).map(function (p, i) { return (i + 1) + ") " + p.begriff; }).join("  ·  ");
+          const sol = (q.paare || []).map(function (p, i) { return (i + 1) + ") " + ((q.kategorien && q.kategorien[p.loesung]) || ""); }).join("; ");
+          saFragen.push({
+            frage: q.frage + " Begriffe: " + items + " (Kategorien: " + kats + ")",
+            erwartung: "Lösung: " + sol + (q.erklaerung ? " – " + q.erklaerung : ""),
+            punkte: pktTf, punkteVergeben: pktTf
+          });
+        }
+      });
+    }
+    const summeBelege = modus === "frei" ? 0 : faelle.reduce(function (a, f) { return a + f.punkteVergeben; }, 0);
+    const summeTf = modus === "frei" ? 0 : saFragen.reduce(function (a, f) { return a + (f.punkteVergeben || 0); }, 0);
+    const summe = modus === "frei" ? null : (summeBelege + summeTf);
     const einheiten = Array.from(new Set(faelle.map(function (f) { return f.fall.einheit; }))).sort(function (a, b) { return a - b; });
     return {
       ok: true, profil: "SA", einheiten: einheiten, thema: opts.themaText || "Buchhaltung",
-      gruppen: [{ name: "A", faelle: faelle, fragen: [], punkte: summe, punkteModus: modus, punkteSumme: summe, wir: wir, wirSatz: faelle[0] && faelle[0].fall.wirSatz }],
+      gruppen: [{ name: "A", faelle: faelle, fragen: saFragen, punkte: summe, punkteModus: modus, punkteSumme: summe, wir: wir, wirSatz: faelle[0] && faelle[0].fall.wirSatz }],
       punkteModus: modus, mitDauer: false, notenschluessel: null, faelleN: faelle.length,
       titel: "Schularbeit", anweisung: "Verbuchen Sie die Geschäftsfälle mit Kontonummer und Kontenbezeichnung sowie korrekter Vorsteuer bzw. Umsatzsteuer.", generator: true,
       ohnePunkte: modus === "frei", dateiname: opts.dateiname || "Schularbeit",

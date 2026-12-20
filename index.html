@@ -1710,6 +1710,170 @@ html.bf-ruhig .xp-toast,html.bf-ruhig .rang-up-box{animation:none}
 html.bf-kontrast .rang-up-box{background:#000;color:#fff;border:2px solid #fff}
 html.bf-kontrast .kz-karte,html.bf-kontrast .kz-news{border:2px solid #111;background:#fff}
 
+/* 20.12.2026: Theoriefragen-Modus & Video-XP-Gewinn-Animation */
+.tf-einstieg{display:flex;align-items:center;gap:14px;width:100%;margin:12px 0 10px;padding:14px 16px;border-radius:18px;border:1.5px solid #cfe3e0;background:linear-gradient(135deg,#f4fbfa 0%,#ffffff 100%);color:#1d2430;text-align:left;cursor:pointer;box-shadow:0 2px 10px rgba(24,42,58,.05);transition:border-color .15s,box-shadow .15s,transform .12s}
+.tf-einstieg:hover,.tf-einstieg:focus-visible{border-color:#2f6f73;box-shadow:0 4px 14px rgba(47,111,115,.14);outline:none}
+.tf-einstieg:active{transform:scale(.99)}
+.tf-einstieg-ic{flex:0 0 44px;width:44px;height:44px;border-radius:13px;background:#e1f1ef;color:#2f6f73;display:flex;align-items:center;justify-content:center}
+.tf-einstieg-ic svg{width:24px;height:24px}
+.tf-einstieg-tx{flex:1;min-width:0}
+.tf-einstieg-tx b{display:block;font-size:1.02rem;line-height:1.25;color:#1d2430}
+.tf-einstieg-tx span{display:block;font-size:.86rem;color:#4a5565;margin-top:2px;line-height:1.35}
+.tf-einstieg-pf{flex:0 0 auto;color:#2f6f73;display:flex;align-items:center}
+.tf-einstieg-pf svg{width:20px;height:20px}
+
+.tf-wrap{max-width:760px;margin:0 auto;padding:4px 0 28px}
+.tf-kopf{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
+.tf-zurueck{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#fff;color:#1d2430;font:inherit;font-weight:600;cursor:pointer}
+.tf-zurueck:hover,.tf-zurueck:focus-visible{border-color:#2f6f73;color:#2f6f73;outline:none}
+.tf-titel-box{flex:1;min-width:200px}
+.tf-titel-box h2{margin:0;font-size:1.32rem;line-height:1.2;color:#1d2430}
+.tf-titel-box p{margin:3px 0 0;font-size:.9rem;color:#4a5565}
+.tf-karte{background:#fff;border:1px solid #dde4ec;border-radius:18px;padding:18px;box-shadow:0 2px 12px rgba(24,42,58,.05);margin-bottom:14px}
+.tf-filter-lbl{font-size:.8rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#4a5565;margin:0 0 8px}
+.tf-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.tf-chip{min-height:40px;padding:7px 13px;border-radius:999px;border:1.5px solid #cbd5e1;background:#fff;color:#2a3441;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;text-align:left}
+.tf-chip.an{background:#2f6f73;border-color:#2f6f73;color:#fff}
+.tf-chip:focus-visible{outline:2px solid #2f6f73;outline-offset:2px}
+.tf-start-zeile{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:10px;border-top:1px solid #edf1f6}
+.tf-meta-info{font-size:.88rem;color:#4a5565}
+.tf-start-btn{min-height:48px;padding:10px 20px;border-radius:13px;border:0;background:#2f6f73;color:#fff;font:inherit;font-weight:700;font-size:.98rem;cursor:pointer}
+.tf-start-btn:hover,.tf-start-btn:focus-visible{background:#255a5e;outline:2px solid #2f6f73;outline-offset:2px}
+.tf-start-btn:disabled{opacity:.5;cursor:not-allowed}
+
+.tf-fort{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.85rem;font-weight:700;color:#4a5565;margin-bottom:8px}
+.tf-fort-bar{height:7px;border-radius:999px;background:#e6edf2;overflow:hidden;margin-bottom:14px}
+.tf-fort-bar i{display:block;height:100%;background:#2f6f73;border-radius:999px;transition:width .25s ease}
+.tf-tag{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;color:#2f6f73;background:#eaf5f4;border-radius:999px;padding:4px 10px;margin-bottom:10px}
+.tf-frage{font-size:1.06rem;font-weight:700;line-height:1.45;color:#1d2430;margin:0 0 14px}
+.tf-rf-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tf-opt{display:flex;align-items:flex-start;gap:10px;width:100%;min-height:48px;padding:12px 14px;border-radius:13px;border:1.5px solid #cbd5e1;background:#fff;color:#1d2430;font:inherit;font-size:.95rem;line-height:1.38;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.tf-opt:hover:not(:disabled),.tf-opt:focus-visible:not(:disabled){border-color:#2f6f73;background:#f5fbfa;outline:none}
+.tf-opt:disabled{cursor:default}
+.tf-opt.ok{border-color:#1c8a56;background:#eaf8f0;color:#124d31;font-weight:700}
+.tf-opt.bad{border-color:#c93b3b;background:#fdf0f0;color:#7a1f1f}
+.tf-opt-list{display:flex;flex-direction:column;gap:9px}
+.tf-opt-k{flex:0 0 24px;height:24px;border-radius:999px;background:#eef3f7;color:#334155;font-size:.8rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.tf-opt.ok .tf-opt-k{background:#1c8a56;color:#fff}
+.tf-opt.bad .tf-opt-k{background:#c93b3b;color:#fff}
+
+.tf-luecke-satz{font-size:1.02rem;line-height:1.75;color:#1d2430;margin:0 0 14px}
+.tf-slot{display:inline-flex;align-items:center;justify-content:center;min-width:96px;min-height:34px;padding:2px 10px;margin:0 3px;border-radius:9px;border:1.5px dashed #7b96a3;background:#f7fafc;color:#1d2430;font:inherit;font-weight:700;font-size:.94rem;cursor:pointer;vertical-align:baseline}
+.tf-slot.voll{border-style:solid;border-color:#2f6f73;background:#e8f4f3;color:#1d4a4d}
+.tf-slot.ok{border-color:#1c8a56;background:#eaf8f0;color:#124d31}
+.tf-slot.bad{border-color:#c93b3b;background:#fdf0f0;color:#7a1f1f}
+.tf-wordbank{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.tf-wchip{min-height:42px;padding:7px 14px;border-radius:11px;border:1.5px solid #cbd5e1;background:#fff;color:#1d2430;font:inherit;font-size:.92rem;font-weight:600;cursor:pointer}
+.tf-wchip:hover:not(:disabled){border-color:#2f6f73;background:#f4fbfa}
+.tf-wchip:disabled{opacity:.42;cursor:default}
+
+.tf-zuord{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}
+.tf-zuord-row{display:flex;flex-direction:column;gap:6px;padding:11px 12px;border-radius:12px;border:1px solid #e1e8ef;background:#f9fbfd}
+.tf-zuord-row.ok{border-color:#1c8a56;background:#eaf8f0}
+.tf-zuord-row.bad{border-color:#c93b3b;background:#fdf0f0}
+.tf-zuord-txt{font-size:.94rem;font-weight:600;color:#1d2430;line-height:1.35}
+.tf-zuord-sel{min-height:44px;width:100%;max-width:100%;padding:8px 10px;border-radius:10px;border:1.5px solid #cbd5e1;background:#fff;color:#1d2430;font:inherit;font-size:.93rem}
+.tf-zuord-sol{font-size:.84rem;color:#124d31;font-weight:600;margin-top:2px}
+
+.tf-aktionen{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.tf-fb{margin-top:14px;padding:13px 15px;border-radius:14px;font-size:.94rem;line-height:1.45}
+.tf-fb.ok{background:#eaf8f0;border:1.5px solid #8fd1b0;color:#124d31}
+.tf-fb.bad{background:#fdf3f2;border:1.5px solid #e8b4b0;color:#6e2222}
+.tf-fb b{display:block;font-size:1rem;margin-bottom:4px}
+.tf-fb p{margin:4px 0 0;color:#27323f}
+.tf-ergebnis{text-align:center;padding:24px 18px}
+.tf-ergebnis-ico{font-size:2.2rem;line-height:1;margin-bottom:8px}
+.tf-ergebnis h3{margin:0 0 6px;font-size:1.3rem;color:#1d2430}
+.tf-ergebnis p{margin:0 0 16px;color:#4a5565;font-size:.95rem}
+.tf-ergebnis-pille{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:#fff5d6;border:1px solid #f2d58b;color:#8a4f00;font-weight:800;font-size:.92rem;margin-bottom:16px}
+.tf-ergebnis-btns{display:flex;flex-direction:column;align-items:center;gap:10px}
+.tf-link-btn{background:none;border:0;color:#2f6f73;font:inherit;font-weight:600;padding:8px 12px;cursor:pointer;text-decoration:underline}
+
+/* Video-XP-Gewinn-Animation */
+.vid-xp-pill{position:fixed;left:50%;top:max(18px,env(safe-area-inset-top,18px));transform:translateX(-50%);z-index:120;pointer-events:none;display:inline-flex;align-items:center;gap:8px;max-width:min(92vw,420px);padding:10px 18px;border-radius:999px;background:linear-gradient(135deg,#fff8dc 0%,#ffe58f 100%);border:1.5px solid #e0a800;color:#6e3f00;font-weight:800;font-size:.95rem;line-height:1.25;box-shadow:0 8px 26px rgba(180,120,0,.28),0 0 0 4px rgba(255,213,79,.32);animation:vidXpPop 2.6s cubic-bezier(.22,1,.36,1) forwards}
+.vid-xp-pill .vid-xp-ic{font-size:1.1rem;line-height:1}
+@keyframes vidXpPop{
+  0%{opacity:0;transform:translate(-50%,10px) scale(.88);box-shadow:0 2px 10px rgba(180,120,0,.15),0 0 0 0 rgba(255,213,79,0)}
+  14%{opacity:1;transform:translate(-50%,0) scale(1.03);box-shadow:0 10px 30px rgba(180,120,0,.34),0 0 0 8px rgba(255,213,79,.38)}
+  24%{opacity:1;transform:translate(-50%,0) scale(1);box-shadow:0 8px 24px rgba(180,120,0,.26),0 0 0 3px rgba(255,213,79,.22)}
+  82%{opacity:1;transform:translate(-50%,0) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-6px) scale(.97)}
+}
+@media (prefers-reduced-motion:reduce){
+  .vid-xp-pill{animation:vidXpFade 2.5s ease forwards}
+  .tf-fort-bar i{transition:none}
+}
+@keyframes vidXpFade{0%{opacity:0}12%{opacity:1}85%{opacity:1}100%{opacity:0}}
+html.bf-ruhig .vid-xp-pill{animation:vidXpFade 2.5s ease forwards}
+html.bf-kontrast .vid-xp-pill{background:#000;color:#fff;border:2px solid #fff;box-shadow:none}
+
+
+.tf-spr{display:flex;justify-content:flex-end;gap:0;margin:0 0 10px;align-self:flex-end}
+.tf-spr-btn{min-height:36px;padding:6px 13px;border:1.5px solid #cfe3e0;background:#fff;color:#2f6f73;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer}
+.tf-spr-btn:first-child{border-radius:999px 0 0 999px}.tf-spr-btn:last-child{border-radius:0 999px 999px 0;border-left:0}
+.tf-spr-btn.an{background:#2f6f73;border-color:#2f6f73;color:#fff}
+.tf-spr-btn:focus-visible{outline:2px solid #2f6f73;outline-offset:2px}
+/* 20.12.2026 b: Theoriefragen hübscher */
+.tf-fkarte{position:relative;overflow:hidden;padding:22px 20px 20px;border-radius:20px;box-shadow:0 6px 24px rgba(24,42,58,.07)}
+.tf-fkarte::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#2f6f73,#5fa8a0)}
+.tf-fort{min-height:30px}
+.tf-fort-bar{height:8px;background:#e9f0ef}
+.tf-fort-bar i{background:linear-gradient(90deg,#2f6f73,#4f9c94);transition:width .45s cubic-bezier(.22,1,.36,1)}
+.tf-frage{font-size:1.1rem;line-height:1.5;margin:4px 0 18px}
+.tf-xp-pille{display:inline-flex;align-items:center;gap:4px;padding:4px 11px;border-radius:999px;background:linear-gradient(135deg,#fff8dc,#ffe58f);border:1px solid #e9bf3c;color:#7a4500;font-weight:800;font-size:.84rem}
+.tf-xp-pille.pop{animation:tfXpPop .7s cubic-bezier(.22,1,.36,1)}
+@keyframes tfXpPop{0%{transform:scale(.6);opacity:0;box-shadow:0 0 0 0 rgba(255,200,60,.0)}55%{transform:scale(1.12);opacity:1;box-shadow:0 0 0 6px rgba(255,205,70,.35)}100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,205,70,0)}}
+.tf-rf-grid{gap:12px}
+.tf-rf{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:96px;padding:14px 10px;border-radius:18px;border:1.5px solid #d6dee6;background:linear-gradient(180deg,#fff,#f7faf9);color:#1d2430;font:inherit;font-weight:800;font-size:1.02rem;cursor:pointer;box-shadow:0 2px 0 #e1e8ee;transition:transform .12s,box-shadow .12s,border-color .15s,background .15s}
+.tf-rf-ic{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;font-size:1.25rem;line-height:1}
+.tf-rf-ja .tf-rf-ic{background:#e3f5ec;color:#16865a}
+.tf-rf-nein .tf-rf-ic{background:#fde9e6;color:#c8463a}
+.tf-rf:hover:not(:disabled){border-color:#2f6f73;transform:translateY(-1px);box-shadow:0 4px 12px rgba(24,42,58,.08)}
+.tf-rf:active:not(:disabled){transform:translateY(1px) scale(.985);box-shadow:0 1px 0 #e1e8ee}
+.tf-rf:focus-visible{outline:2px solid #2f6f73;outline-offset:3px}
+.tf-rf:disabled{cursor:default}
+.tf-rf.ok{border-color:#2fa572;background:#ecf9f2;color:#11593a}
+.tf-rf.ok .tf-rf-ic{background:#2fa572;color:#fff}
+.tf-rf.bad{border-color:#e0756a;background:#fdf1ef;color:#8a2a22}
+.tf-rf.bad .tf-rf-ic{background:#e0756a;color:#fff}
+.tf-opt{border-radius:16px;padding:14px 16px;gap:12px;align-items:center;box-shadow:0 1px 0 #e6ecf1;transition:transform .12s,border-color .15s,background .15s}
+.tf-opt:active:not(:disabled){transform:scale(.99)}
+.tf-opt-k{flex:0 0 30px;height:30px;font-size:.88rem;background:#e8f2f1;color:#2f6f73}
+.tf-opt.ok{border-color:#2fa572;background:#ecf9f2}
+.tf-opt.ok .tf-opt-k{background:#2fa572}
+.tf-opt.bad{border-color:#e0756a;background:#fdf1ef}
+.tf-opt.bad .tf-opt-k{background:#e0756a}
+.tf-m-begriffe{display:flex;flex-direction:column;gap:9px;margin:0 0 14px}
+.tf-m-begriff{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;width:100%;min-height:52px;padding:11px 14px;border-radius:14px;border:1.5px solid #d6dee6;background:#fff;color:#1d2430;font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,box-shadow .15s,background .15s}
+.tf-m-begriff.aktiv{border-color:#2f6f73;box-shadow:0 0 0 3px rgba(47,111,115,.16);background:#f4fbfa}
+.tf-m-begriff:focus-visible{outline:2px solid #2f6f73;outline-offset:2px}
+.tf-m-name{flex:1 1 180px;font-weight:700;font-size:.95rem;line-height:1.35}
+.tf-m-leer{font-size:.82rem;color:#8a96a3;font-style:italic}
+.tf-m-tag{display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;font-size:.84rem;font-weight:700;background:var(--tfb,#e8f2f1);color:var(--tfc,#1d4a4d);border:1px solid var(--tfr,#bcdcd8);animation:tfSnap .28s cubic-bezier(.22,1,.36,1)}
+@keyframes tfSnap{0%{transform:scale(.85);opacity:.3}100%{transform:scale(1);opacity:1}}
+.tf-m-sol{flex-basis:100%;font-size:.82rem;font-weight:600;color:#11593a}
+.tf-m-begriff.ok{border-color:#2fa572;background:#f1faf5}
+.tf-m-begriff.bad{border-color:#e0756a;background:#fdf3f1}
+.tf-m-hint{margin:0 0 8px;font-size:.84rem;color:#5a6676}
+.tf-m-kats{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.tf-m-kat{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--tfr,#bcdcd8);background:var(--tfb,#e8f2f1);color:var(--tfc,#1d4a4d);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;text-align:left;transition:transform .12s,box-shadow .12s}
+.tf-m-kat:hover{box-shadow:0 3px 10px rgba(24,42,58,.1)}
+.tf-m-kat:active{transform:scale(.97)}
+.tf-m-kat:focus-visible{outline:2px solid #2f6f73;outline-offset:2px}
+.tf-m-kat.benutzt{opacity:.62}
+.f0{--tfb:#e6f3f1;--tfc:#1d4a4d;--tfr:#b7dad5}
+.f1{--tfb:#fff3dc;--tfc:#7a4a00;--tfr:#f1d39a}
+.f2{--tfb:#ecebfb;--tfc:#3d3487;--tfr:#cbc7f0}
+.f3{--tfb:#fde9ec;--tfc:#8a2840;--tfr:#f2c3cd}
+.f4{--tfb:#e5f1fb;--tfc:#1f4f7a;--tfr:#bcd7ef}
+.f5{--tfb:#eef6e2;--tfc:#3e5f14;--tfr:#cfe2ae}
+.tf-ergebnis{padding:30px 20px 24px}
+.tf-pokal{width:72px;height:72px;margin:0 auto 12px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.3rem;background:#f3f8f7}
+.tf-pokal.gold{background:radial-gradient(circle,#fff6d6 0%,#fdecb2 70%);box-shadow:0 0 0 6px rgba(255,214,90,.18)}
+.tf-ergebnis h3{font-size:1.35rem}
+@media (max-width:420px){.tf-fkarte{padding:20px 15px 16px}.tf-rf{min-height:86px}}
+@media (prefers-reduced-motion:reduce){.tf-xp-pille.pop,.tf-m-tag{animation:none}.tf-rf,.tf-opt,.tf-m-kat{transition:none}.tf-rf:hover:not(:disabled),.tf-rf:active:not(:disabled){transform:none}}
+html.bf-ruhig .tf-xp-pille.pop,html.bf-ruhig .tf-m-tag{animation:none}
 </style>
 <link rel="stylesheet" href="bf.css?v=2026121521">
 </head>
@@ -1727,6 +1891,7 @@ html.bf-kontrast .kz-karte,html.bf-kontrast .kz-news{border:2px solid #111;backg
 <script src="konfig.js?v=2026121801"></script>
 <script src="avatar-liste.js?v=2026121804"></script>
 <script src="boss-monster.js?v=2026121904"></script>
+<script src="theoriefragen.js?v=2026122003"></script>
 <script src="bf.js?v=2026121703"></script>
 <script src="kopf.js?v=2026121522"></script>
 <script src="tastatur.js?v=2026121521"></script>
@@ -3137,10 +3302,22 @@ function oeffneKachelVideo(btn) {
   </div>`;
   m.classList.add("open"); document.body.classList.add("vidoffen");
   const el = $("#vid"), ende = $("#vidende");
-  el.addEventListener("play", () => { if (typeof MOT === "object" && MOT.videoXp) MOT.videoXp(k.id || v.src); });
+  let vidGesehenSek = 0, vidLetzteZeit = 0, vidSprungAnsEnde = false;
+  el.addEventListener("timeupdate", () => {
+    const t = Number(el.currentTime) || 0;
+    const d = t - vidLetzteZeit;
+    if (d > 0 && d < 2.2) vidGesehenSek += d;
+    vidLetzteZeit = t;
+  });
+  el.addEventListener("seeking", () => {
+    const t = Number(el.currentTime) || 0, dur = Number(el.duration) || 0;
+    if (dur > 5 && t >= dur - 1.5 && vidGesehenSek < Math.min(3, dur * 0.25)) vidSprungAnsEnde = true;
+    vidLetzteZeit = t;
+  });
   el.addEventListener("ended", () => {
     try { if (document.fullscreenElement) document.exitFullscreen(); else if (el.webkitDisplayingFullscreen && el.webkitExitFullscreen) el.webkitExitFullscreen(); } catch (e) { }
     ende.hidden = false; m.classList.add("fertig");
+    if (!vidSprungAnsEnde && typeof MOT === "object" && MOT.videoXp) MOT.videoXp(k.id || v.src);
   });
   $("#vidnochmal").onclick = () => { ende.hidden = true; m.classList.remove("fertig"); try { el.currentTime = 0; const p = el.play(); if (p && p.catch) p.catch(() => {}); } catch (e) { } };
   $("#vidzu").onclick = schliesseVideo; $("#vidzu").focus();
@@ -4110,8 +4287,13 @@ const BOSS = (() => {
       + '<span class="boss-fb-ico">' + sp.svg(40) + '</span>'
       + '<span class="boss-fb-tx"><b>' + (rest <= 0 ? 'Autsch! Dein letztes Herz ist weg.' : 'Autsch! Du verlierst 1 Herz') + '</b>'
       + '<span class="boss-herzen">' + reihe(rest, L.spielerMax, true) + '</span></span></div>'
-      + '<div class="msg bad" id="ergebnis" data-ok="false"><b>Noch nicht ganz richtig.</b>' + hinweise + vorrat
-      + '<p class="mut">' + (rest > 0 ? 'Schau dir die Lösung kurz an. Danach kommt ein neuer Beleg aus dieser Etappe.' : 'Schau dir die Lösung kurz an – dann geht es gleich weiter.') + '</p></div>' + loesung;
+      + '<div class="msg bad" id="ergebnis" data-ok="false" data-art="' + esc(c.res && c.res.art || '') + '">'
+      + (c.res && c.res.art === 'seiten_vertauscht'
+        ? '<b>Du hast Soll und Haben vertauscht.</b><p class="mut">Konten und Beträge haben genau gestimmt. Dieser Beleg zählt nicht – schau dir die Lösung kurz an.</p>'
+        : (c.res && c.res.art === 'seiten_vertauscht_betrag'
+          ? '<b>Du hast Soll und Haben vertauscht – und mindestens ein Betrag stimmt noch nicht.</b><p class="mut">Alle Konten passen seitenverkehrt. Schau dir die Lösung kurz an.</p>'
+          : '<b>Noch nicht ganz richtig.</b>' + hinweise + vorrat + '<p class="mut">' + (rest > 0 ? 'Schau dir die Lösung kurz an. Danach kommt ein neuer Beleg aus dieser Etappe.' : 'Schau dir die Lösung kurz an – dann geht es gleich weiter.') + '</p>'))
+      + '</div>' + loesung;
   }
   function nochmalVersuchen() {
     const c = S.cur; if (!c) return;
@@ -4296,6 +4478,393 @@ const VT = (() => {
   function verlassen() { offen = false; }
   return { istOffen, einstiegsHtml, einstiegsBinden, html, bind, verlassen, gruppen, anzahl, tabsHtml, oeffnen, schliessen };
 })();
+
+/* ---------- Theoriefragen-Modus (E01–E17, 45 RW-geprüfte aktive Fragen; E18 bleibt inaktiv) ---------- */
+const TF = (() => {
+  let offen = false;
+  let etappeFilter = "alle";
+  let rundeLen = 5;
+  let runde = null;
+  const BUCH = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8M8 11h6"/></svg>';
+  const WEITER = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+
+  function alleAktiven() {
+    const raw = Array.isArray(window.BT_THEORIEFRAGEN) ? window.BT_THEORIEFRAGEN : [];
+    return raw.filter(q => q && q.aktiv !== false && q.einheit !== "E18");
+  }
+  function erlaubteFragen(freiOverride) {
+    const meta = window.BT_THEORIE_META;
+    const frei = freiOverride !== undefined ? freiOverride : (typeof FG === "object" && FG.freiListe ? FG.freiListe() : null);
+    if (meta && typeof meta.erlaubteFragen === "function") return meta.erlaubteFragen(frei);
+    return alleAktiven();
+  }
+  function etappenUebersicht() {
+    const fragen = erlaubteFragen();
+    const map = {};
+    fragen.forEach(q => {
+      const e = Number(q.etappe) || 1;
+      map[e] = (map[e] || 0) + 1;
+    });
+    const titel = (window.BT_THEORIE_META && window.BT_THEORIE_META.ETAPPEN_TITEL) || {};
+    return Object.keys(map).map(Number).sort((a, b) => a - b).map(nr => ({
+      nr, anzahl: map[nr], titel: titel[nr] || ("Etappe " + nr)
+    }));
+  }
+  function gefilterteFragen() {
+    const fragen = erlaubteFragen();
+    if (etappeFilter === "alle") return fragen;
+    return fragen.filter(q => String(q.etappe) === String(etappeFilter));
+  }
+  function mischen(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+  function istOffen() { return offen; }
+  function verlassen() { offen = false; runde = null; }
+  function oeffnen() {
+    offen = true;
+    runde = null;
+    const et = etappenUebersicht();
+    if (etappeFilter !== "alle" && !et.some(x => String(x.nr) === String(etappeFilter))) etappeFilter = "alle";
+    renderStart({ oben: true });
+    const h = document.getElementById("tf-h");
+    if (h) h.focus({ preventScroll: true });
+  }
+  function schliessen() {
+    offen = false;
+    runde = null;
+    renderStart({ oben: true });
+  }
+  function einstiegsHtml() {
+    const n = erlaubteFragen().length;
+    if (!n) return "";
+    const klAktiv = typeof FG === "object" && FG.freiListe && Array.isArray(FG.freiListe());
+    const sub = klAktiv
+      ? (n + (n === 1 ? " kurze Frage" : " kurze Fragen") + " zu euren freigeschalteten Themen · +10 XP je Treffer")
+      : (n + " kurze Fragen zu allen Themen · +10 XP je Treffer");
+    return '<button type="button" class="tf-einstieg" id="tf-auf">'
+      + '<span class="tf-einstieg-ic">' + BUCH + '</span>'
+      + '<span class="tf-einstieg-tx"><b>Theoriefragen üben</b><span>' + esc(sub) + '</span></span>'
+      + '<span class="tf-einstieg-pf">' + WEITER + '</span></button>';
+  }
+  function einstiegsBinden() {
+    const b = document.getElementById("tf-auf");
+    if (b) b.onclick = oeffnen;
+  }
+  function rundeStarten() {
+    const pool = mischen(gefilterteFragen());
+    if (!pool.length) return;
+    const n = rundeLen === "alle" ? pool.length : Math.min(Number(rundeLen) || 5, pool.length);
+    runde = {
+      liste: pool.slice(0, n),
+      idx: 0,
+      richtig: 0,
+      xp: 0,
+      beantwortet: new Set(),
+      aktGeprueft: false,
+      aktOk: false,
+      aktAuswahl: null,
+      luecken: [],
+      zuordnung: [],
+      zAktiv: 0,
+      xpPop: false
+    };
+    initFrageState();
+    render();
+  }
+  function initFrageState() {
+    if (!runde || runde.idx >= runde.liste.length) return;
+    const q = runde.liste[runde.idx];
+    runde.aktGeprueft = false;
+    runde.aktOk = false;
+    runde.aktAuswahl = null;
+    if (q.typ === "luecke") {
+      const k = (q.loesung || q.luecken || []).length;
+      runde.luecken = Array(k).fill(null);
+    } else if (q.typ === "zuordnung") {
+      runde.zuordnung = (q.paare || []).map(() => "");
+      runde.zAktiv = 0;
+    }
+  }
+  function loesungText(q) {
+    if (q.typ === "rf") return q.loesung ? "Richtig" : "Falsch";
+    if (q.typ === "sc") return (q.optionen && q.optionen[q.loesung]) || "";
+    if (q.typ === "luecke") return (q.loesung || q.luecken || []).join(" · ");
+    if (q.typ === "zuordnung") {
+      return (q.paare || []).map(p => p.begriff + " → " + ((q.kategorien && q.kategorien[p.loesung]) || "")).join("; ");
+    }
+    return "";
+  }
+  function auswerten(ok) {
+    if (!runde || runde.aktGeprueft) return;
+    const q = runde.liste[runde.idx];
+    runde.aktGeprueft = true;
+    runde.aktOk = !!ok;
+    if (ok && !runde.beantwortet.has(q.id)) {
+      runde.beantwortet.add(q.id);
+      runde.richtig++;
+      runde.xp += 10;
+      runde.xpPop = true;
+      if (typeof MOT === "object" && MOT.xpDazu) MOT.xpDazu(10, "theorie", { id: q.id });
+    } else {
+      runde.beantwortet.add(q.id);
+    }
+    render();
+  }
+  function renderAuswahl() {
+    const et = etappenUebersicht();
+    const gef = gefilterteFragen();
+    const klAktiv = typeof FG === "object" && FG.freiListe && Array.isArray(FG.freiListe());
+    const etChips = '<button type="button" class="tf-chip' + (etappeFilter === "alle" ? " an" : "") + '" data-tf-et="alle">Alle Themen (' + erlaubteFragen().length + ')</button>'
+      + et.map(e => '<button type="button" class="tf-chip' + (String(etappeFilter) === String(e.nr) ? " an" : "") + '" data-tf-et="' + e.nr + '">Etappe ' + e.nr + ': ' + esc(e.titel) + ' (' + e.anzahl + ')</button>').join("");
+    const lenOpt = [5, 10, "alle"].map(v => {
+      const lbl = v === "alle" ? ("Alle (" + gef.length + ")") : (v + " Fragen");
+      return '<button type="button" class="tf-chip' + (String(rundeLen) === String(v) ? " an" : "") + '" data-tf-len="' + v + '">' + esc(lbl) + '</button>';
+    }).join("");
+    return '<div class="tf-wrap" id="tf-view">'
+      + '<div class="tf-kopf"><button type="button" class="tf-zurueck" id="tf-zurueck">← Zurück zum Lernweg</button>'
+      + '<div class="tf-titel-box"><h2 id="tf-h" tabindex="-1">Theoriefragen</h2>'
+      + '<p>' + (klAktiv ? "Fragen passend zu den freigeschalteten Themen deiner Klasse." : "Teste dein Buchhaltungswissen mit kurzen, klaren Fragen.") + '</p></div></div>'
+      + '<section class="tf-karte">'
+      + '<div class="tf-filter-lbl">Themenbereich wählen</div>'
+      + '<div class="tf-chips">' + etChips + '</div>'
+      + '<div class="tf-filter-lbl">Rundenlänge</div>'
+      + '<div class="tf-chips">' + lenOpt + '</div>'
+      + '<div class="tf-start-zeile"><span class="tf-meta-info" id="tf-pool-info">' + gef.length + (gef.length === 1 ? " Frage verfügbar" : " Fragen verfügbar") + ' · +10 XP pro richtiger Antwort</span>'
+      + '<button type="button" class="tf-start-btn" id="tf-start"' + (gef.length ? "" : " disabled") + '>Runde starten</button></div>'
+      + '</section></div>';
+  }
+  function renderFrage() {
+    const q = runde.liste[runde.idx];
+    const nr = runde.idx + 1, ges = runde.liste.length;
+    const pct = Math.round(((runde.aktGeprueft ? nr : nr - 1) / Math.max(1, ges)) * 100);
+    let body = "";
+    if (q.typ === "rf") {
+      const cls = val => {
+        if (!runde.aktGeprueft) return "";
+        if (val === q.loesung) return " ok";
+        if (runde.aktAuswahl === val) return " bad";
+        return "";
+      };
+      body = '<div class="tf-rf-grid">'
+        + '<button type="button" class="tf-rf tf-rf-ja' + cls(true) + '" data-tf-rf="true"' + (runde.aktGeprueft ? " disabled" : "") + ' aria-pressed="' + (runde.aktAuswahl === true) + '"><span class="tf-rf-ic" aria-hidden="true">✓</span><span>Richtig</span></button>'
+        + '<button type="button" class="tf-rf tf-rf-nein' + cls(false) + '" data-tf-rf="false"' + (runde.aktGeprueft ? " disabled" : "") + ' aria-pressed="' + (runde.aktAuswahl === false) + '"><span class="tf-rf-ic" aria-hidden="true">✗</span><span>Falsch</span></button>'
+        + '</div>';
+    } else if (q.typ === "sc") {
+      const letters = ["A", "B", "C", "D", "E", "F"];
+      body = '<div class="tf-opt-list">' + (q.optionen || []).map((opt, i) => {
+        let c = "";
+        if (runde.aktGeprueft) {
+          if (i === q.loesung) c = " ok";
+          else if (runde.aktAuswahl === i) c = " bad";
+        }
+        return '<button type="button" class="tf-opt' + c + '" data-tf-sc="' + i + '"' + (runde.aktGeprueft ? " disabled" : "") + '>'
+          + '<span class="tf-opt-k">' + (letters[i] || (i + 1)) + '</span><span>' + esc(opt) + '</span></button>';
+      }).join("") + '</div>';
+    } else if (q.typ === "luecke") {
+      const teile = String(q.frage || "").split("___");
+      const soll = q.loesung || q.luecken || [];
+      let satz = "";
+      teile.forEach((t, i) => {
+        satz += esc(t);
+        if (i < teile.length - 1) {
+          const val = runde.luecken[i];
+          let cls = val ? " voll" : "";
+          if (runde.aktGeprueft) cls += (val === soll[i] ? " ok" : " bad");
+          satz += '<button type="button" class="tf-slot' + cls + '" data-tf-slot="' + i + '"' + (runde.aktGeprueft ? " disabled" : "") + '>' + esc(val || "___") + '</button>';
+        }
+      });
+      const benutzt = new Set(runde.luecken.filter(Boolean));
+      const chips = (q.chips || []).map((ch, i) => {
+        const dis = runde.aktGeprueft || benutzt.has(ch);
+        return '<button type="button" class="tf-wchip" data-tf-chip="' + i + '"' + (dis ? " disabled" : "") + '>' + esc(ch) + '</button>';
+      }).join("");
+      const bereit = runde.luecken.length > 0 && runde.luecken.every(Boolean);
+      body = '<div class="tf-luecke-satz">' + satz + '</div>'
+        + '<div class="tf-wordbank">' + chips + '</div>'
+        + (!runde.aktGeprueft ? '<div class="tf-aktionen"><button type="button" class="tf-start-btn" id="tf-pruefen"' + (bereit ? "" : " disabled") + '>Antwort prüfen</button></div>' : "");
+    } else if (q.typ === "zuordnung") {
+      const kats = q.kategorien || [];
+      const FARBEN = 6;
+      const zl = runde.zuordnung;
+      if (!runde.aktGeprueft && (zl[runde.zAktiv] !== "" || runde.zAktiv >= zl.length)) { const f = zl.findIndex(v => v === ""); if (f >= 0) runde.zAktiv = f; }
+      const begriffe = (q.paare || []).map((p, i) => {
+        const val = zl[i], hat = val !== "";
+        let cls = hat ? " zu f" + (Number(val) % FARBEN) : "";
+        if (!runde.aktGeprueft && i === runde.zAktiv) cls += " aktiv";
+        if (runde.aktGeprueft) cls += String(val) === String(p.loesung) ? " ok" : " bad";
+        const tag = hat ? '<span class="tf-m-tag">' + esc(kats[val] || "") + '</span>' : '<span class="tf-m-leer">Bedeutung antippen …</span>';
+        const sol = (runde.aktGeprueft && String(val) !== String(p.loesung)) ? '<span class="tf-m-sol">Richtig: ' + esc(kats[p.loesung] || "") + '</span>' : "";
+        return '<button type="button" class="tf-m-begriff' + cls + '" data-tf-mb="' + i + '"' + (runde.aktGeprueft ? " disabled" : "") + ' aria-pressed="' + (!runde.aktGeprueft && i === runde.zAktiv) + '" aria-label="' + esc(p.begriff) + (hat ? ": zugeordnet zu " + esc(kats[val] || "") : ": noch offen") + '">'
+          + '<span class="tf-m-name">' + esc(p.begriff) + '</span>' + tag + sol + '</button>';
+      }).join("");
+      const kChips = runde.aktGeprueft ? "" : '<p class="tf-m-hint">Tippe oben einen Begriff an und dann unten die passende Bedeutung.</p><div class="tf-m-kats">' + kats.map((k, ki) => {
+        const n = zl.filter(v => String(v) === String(ki)).length;
+        return '<button type="button" class="tf-m-kat f' + (ki % FARBEN) + (n ? " benutzt" : "") + '" data-tf-mk="' + ki + '">' + esc(k) + '</button>';
+      }).join("") + '</div>';
+      const bereit = zl.length > 0 && zl.every(v => v !== "");
+      body = '<div class="tf-m-begriffe">' + begriffe + '</div>' + kChips
+        + (!runde.aktGeprueft ? '<div class="tf-aktionen"><button type="button" class="tf-start-btn" id="tf-pruefen"' + (bereit ? "" : " disabled") + '>Antwort prüfen</button></div>' : "");
+    }
+    let fb = "";
+    if (runde.aktGeprueft) {
+      const kopf = runde.aktOk ? "Richtig! +10 XP" : "Nicht ganz – schau kurz auf die Erklärung:";
+      const solZeile = (!runde.aktOk && (q.typ === "luecke" || q.typ === "rf"))
+        ? '<p><b>Richtige Lösung:</b> ' + esc(loesungText(q)) + '</p>' : "";
+      fb = '<div class="tf-fb ' + (runde.aktOk ? "ok" : "bad") + '" id="tf-fb" role="status">'
+        + '<b>' + esc(kopf) + '</b>' + solZeile
+        + '<p>' + esc(q.erklaerung || "") + '</p></div>'
+        + '<div class="tf-aktionen"><button type="button" class="tf-start-btn" id="tf-weiter">'
+        + (nr < ges ? "Nächste Frage →" : "Ergebnis ansehen") + '</button></div>';
+    }
+    return '<div class="tf-wrap" id="tf-view">'
+      + '<div class="tf-kopf"><button type="button" class="tf-zurueck" id="tf-abbrechen">← Themenwahl</button>'
+      + '<div class="tf-titel-box"><h2 id="tf-h" tabindex="-1">Theoriefragen</h2></div></div>'
+      + '<section class="tf-karte tf-fkarte">'
+      + '<div class="tf-fort"><span>Frage ' + nr + ' von ' + ges + '</span>' + (runde.xp > 0 ? '<span class="tf-xp-pille' + (runde.xpPop ? ' pop' : '') + '">⚡ +' + runde.xp + ' XP</span>' : '') + '</div>'
+      + '<div class="tf-fort-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div>'
+      + '<div class="tf-tag">Etappe ' + esc(String(q.etappe)) + ' · ' + esc(q.thema || q.einheit) + '</div>'
+      + (q.typ !== "luecke" ? '<p class="tf-frage" id="tf-frage-txt">' + esc(q.frage) + '</p>' : '<p class="tf-frage" id="tf-frage-txt">Tippe die passenden Begriffe in die Lücken:</p>')
+      + body + fb
+      + '</section></div>';
+  }
+  function renderErgebnis() {
+    const ges = runde.liste.length, ok = runde.richtig;
+    const satz = ok === ges ? "Alles richtig – stark gemacht!" : ok >= Math.ceil(ges * 0.7) ? "Sehr gut – das sitzt schon richtig fest." : "Gute Runde – mit jedem Durchgang wird es sicherer.";
+    const pille = ok + "/" + ges + " richtig" + (runde.xp > 0 ? " · +" + runde.xp + " XP" : "");
+    return '<div class="tf-wrap" id="tf-view">'
+      + '<section class="tf-karte tf-ergebnis">'
+      + '<div class="tf-pokal' + (ok === ges ? " gold" : "") + '" aria-hidden="true">' + (ok === ges ? "🏆" : "⭐") + '</div>'
+      + '<h3 id="tf-h" tabindex="-1">Runde geschafft!</h3>'
+      + '<p>' + esc(satz) + '</p>'
+      + '<div class="tf-ergebnis-pille">' + esc(pille) + '</div>'
+      + '<div class="tf-ergebnis-btns">'
+      + '<button type="button" class="tf-start-btn" id="tf-nochmal">Neue Runde</button>'
+      + '<button type="button" class="tf-link-btn" id="tf-zurueck">Zurück zum Lernweg</button>'
+      + '</div></section></div>';
+  }
+  function fokus(sel) { try { const el = app().querySelector(sel); if (el) el.focus({ preventScroll: true }); } catch (e) { } }
+  let tfSprache = "einfach";
+  try { tfSprache = localStorage.getItem("bt_tf_sprache") === "fach" ? "fach" : "einfach"; } catch (e) { }
+  if (window.BT_THEORIE_META && BT_THEORIE_META.sprache) BT_THEORIE_META.sprache(tfSprache);
+  function spracheHtml() {
+    const b = (w, t) => '<button type="button" class="tf-spr-btn' + (tfSprache === w ? ' an' : '') + '" data-tf-spr="' + w + '" aria-pressed="' + (tfSprache === w) + '">' + t + '</button>';
+    return '<div class="tf-spr" role="group" aria-label="Sprache der Fragen">' + b("einfach", "Einfache Sprache") + b("fach", "Fachsprache") + '</div>';
+  }
+  function render() {
+    qsStartLeisteWeg();
+    if (!runde) app().innerHTML = renderAuswahl();
+    else if (runde.idx >= runde.liste.length) app().innerHTML = renderErgebnis();
+    else app().innerHTML = renderFrage();
+    if (runde) runde.xpPop = false;
+    const tv = document.getElementById("tf-view");
+    if (tv && !(runde && runde.idx >= runde.liste.length)) tv.insertAdjacentHTML("afterbegin", spracheHtml());
+    app().querySelectorAll("[data-tf-spr]").forEach(b => b.onclick = () => {
+      tfSprache = b.dataset.tfSpr === "fach" ? "fach" : "einfach";
+      try { localStorage.setItem("bt_tf_sprache", tfSprache); } catch (e) { }
+      if (window.BT_THEORIE_META && BT_THEORIE_META.sprache) BT_THEORIE_META.sprache(tfSprache);
+      if (runde && !runde.aktGeprueft && Array.isArray(runde.luecken)) runde.luecken = runde.luecken.map(() => "");
+      render(); const f = app().querySelector('[data-tf-spr="' + tfSprache + '"]'); if (f) f.focus({ preventScroll: true });
+    });
+    bind();
+  }
+  function bind() {
+    const z = document.getElementById("tf-zurueck"); if (z) z.onclick = schliessen;
+    const ab = document.getElementById("tf-abbrechen"); if (ab) ab.onclick = () => { runde = null; render(); };
+    const tw = document.getElementById("tf-themenwahl"); if (tw) tw.onclick = () => { runde = null; render(); };
+    const nm = document.getElementById("tf-nochmal"); if (nm) nm.onclick = rundeStarten;
+    const st = document.getElementById("tf-start"); if (st) st.onclick = rundeStarten;
+    app().querySelectorAll("[data-tf-et]").forEach(b => {
+      b.onclick = () => { etappeFilter = b.dataset.tfEt; render(); };
+    });
+    app().querySelectorAll("[data-tf-len]").forEach(b => {
+      b.onclick = () => { rundeLen = b.dataset.tfLen; render(); };
+    });
+    app().querySelectorAll("[data-tf-rf]").forEach(b => {
+      b.onclick = () => {
+        if (!runde || runde.aktGeprueft) return;
+        const val = b.dataset.tfRf === "true";
+        runde.aktAuswahl = val;
+        const q = runde.liste[runde.idx];
+        auswerten(val === q.loesung);
+      };
+    });
+    app().querySelectorAll("[data-tf-sc]").forEach(b => {
+      b.onclick = () => {
+        if (!runde || runde.aktGeprueft) return;
+        const idx = Number(b.dataset.tfSc);
+        runde.aktAuswahl = idx;
+        const q = runde.liste[runde.idx];
+        auswerten(idx === q.loesung);
+      };
+    });
+    app().querySelectorAll("[data-tf-chip]").forEach(b => {
+      b.onclick = () => {
+        if (!runde || runde.aktGeprueft) return;
+        const q = runde.liste[runde.idx];
+        const ch = (q.chips || [])[Number(b.dataset.tfChip)];
+        const pos = runde.luecken.findIndex(x => !x);
+        if (pos >= 0 && ch) { runde.luecken[pos] = ch; render(); }
+      };
+    });
+    app().querySelectorAll("[data-tf-slot]").forEach(b => {
+      b.onclick = () => {
+        if (!runde || runde.aktGeprueft) return;
+        const pos = Number(b.dataset.tfSlot);
+        if (runde.luecken[pos]) { runde.luecken[pos] = null; render(); }
+      };
+    });
+    app().querySelectorAll("[data-tf-mb]").forEach(b => {
+      b.onclick = () => {
+        if (!runde || runde.aktGeprueft) return;
+        const i = Number(b.dataset.tfMb);
+        if (runde.zuordnung[i] !== "" && runde.zAktiv === i) runde.zuordnung[i] = "";
+        runde.zAktiv = i;
+        render(); fokus('[data-tf-mb="' + i + '"]');
+      };
+    });
+    app().querySelectorAll("[data-tf-mk]").forEach(b => {
+      b.onclick = () => {
+        if (!runde || runde.aktGeprueft) return;
+        const zl = runde.zuordnung; let i = runde.zAktiv;
+        if (i == null || i >= zl.length) i = zl.findIndex(v => v === "");
+        if (i < 0) return;
+        zl[i] = b.dataset.tfMk;
+        const n = zl.findIndex((v, j) => v === "" && j > i), n2 = zl.findIndex(v => v === "");
+        runde.zAktiv = n >= 0 ? n : (n2 >= 0 ? n2 : zl.length);
+        render();
+        fokus(runde.zAktiv < zl.length ? '[data-tf-mk="' + b.dataset.tfMk + '"]' : '#tf-pruefen');
+      };
+    });
+    const pr = document.getElementById("tf-pruefen");
+    if (pr) pr.onclick = () => {
+      if (!runde || runde.aktGeprueft) return;
+      const q = runde.liste[runde.idx];
+      if (q.typ === "luecke") {
+        const soll = q.loesung || q.luecken || [];
+        auswerten(soll.length === runde.luecken.length && soll.every((v, i) => runde.luecken[i] === v));
+      } else if (q.typ === "zuordnung") {
+        const paare = q.paare || [];
+        auswerten(paare.length === runde.zuordnung.length && paare.every((p, i) => String(runde.zuordnung[i]) === String(p.loesung)));
+      }
+    };
+    const w = document.getElementById("tf-weiter");
+    if (w) w.onclick = () => {
+      if (!runde) return;
+      runde.idx++;
+      if (runde.idx < runde.liste.length) initFrageState();
+      render();
+    };
+  }
+  const api = { istOffen, oeffnen, schliessen, verlassen, render, einstiegsHtml, einstiegsBinden, alleAktiven, erlaubteFragen };
+  window.BT_THEORIE_UI = api;
+  return api;
+})();
+
 function renderStart(opt) {
   if (typeof weSchliessen === "function") weSchliessen();
   if (typeof stufeAnwenden === "function") stufeAnwenden();
@@ -4328,7 +4897,9 @@ function renderStart(opt) {
   }
   document.body.classList.remove("boss-kampf");
   if (VT.istOffen() && vtLiveAktiv()) VT.verlassen();  /* Live-Stunde startet: zurück zur Startseite mit der Live-Box */
+  if (TF.istOffen() && vtLiveAktiv()) TF.verlassen();
   if (VT.istOffen()) { renderVideothek(); return; }
+  if (TF.istOffen()) { TF.render(); return; }
   const fuss = `<footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""}<br><a href="${esc(CONFIG.kontenplanPdf)}" id="kplink">Kontenplan Buchungstrainer (PDF)</a> · Keine Anmeldung, keine Namen, keine Werbe- oder Analyse-Tracker${CONFIG.fortschrittSpeichern && !(typeof FG === "object" && FG.stand && FG.stand.cid) ? " – Fortschritt bleibt nur auf diesem Gerät" : ""}.${MOT.hatFortschritt() || Object.keys(progress).length ? ` <button type="button" class="linkbtn" id="reset">Fortschritt löschen</button>` : ""}${typeof FB === "object" ? FB.footerHtml() : ""}</footer>`;
   // Startdesign: Hausübung (violett) und genau eine Hauptaktion oben, Themen darunter, Klasse/Schlüssel/Kontenplan eine Ebene tiefer
   const fgOben = typeof FG === "object" ? FG.htmlOben() : "";
@@ -4339,7 +4910,7 @@ function renderStart(opt) {
   const klZeile = knStart && klOben.indexOf('id="kl-klasse"') < 0 ? `<div class="kl-klassenzeile"><span class="kl-klasse" id="kl-klasse">Klasse ${esc(knStart)}</span></div>` : "";
   // Ohne Klasse: Feld für den Klassencode ganz oben (Wunsch 15.12.). In einer Klasse bleibt die Klassenkarte unter „Klasse, Schlüssel und Kontenplan“.
   const fgGanzOben = !!fgOben && !(typeof FG === "object" && FG.stand);
-  let h = VT.tabsHtml("ueben") + testHinweis() + laufEndeHtml() + (fgGanzOben ? fgOben : "") + klZeile + (typeof AV === "object" ? AV.html() : "") + klOben + SDV.kopfHtml(sdAkt, sdGr) + HUE.html() + (typeof KZ === "object" ? KZ.html() : "")
+  let h = VT.tabsHtml("ueben") + testHinweis() + laufEndeHtml() + (fgGanzOben ? fgOben : "") + klZeile + (typeof AV === "object" ? AV.html() : "") + klOben + SDV.kopfHtml(sdAkt, sdGr) + HUE.html() + (typeof KZ === "object" ? KZ.html() : "") + TF.einstiegsHtml()
     + (typeof FG === "object" ? FG.wahlHtml() : "") + SDV.themenHtml(sdGr, sdAkt, sdNeu) + SD.mehrHtml(fgGanzOben ? "" : fgOben, lernOben) + VT.einstiegsHtml();
   h += fuss + (typeof LZ === "object" ? LZ.html() : "") + (typeof FG === "object" && FG.htmlUnten ? FG.htmlUnten() : "");
   qsStartLeisteWeg();
@@ -4375,6 +4946,7 @@ function renderStart(opt) {
   kpBinden();
   SD.bindGemeinsam();
   VT.einstiegsBinden();
+  TF.einstiegsBinden();
   if (SDV.nachRender) SDV.nachRender();
 }
 function renderVideothek() {
@@ -5250,7 +5822,7 @@ const WE_LEXIKON = [
       "zuzüglich",
       "zzgl."
     ],
-    "erklaerung": "Kommt noch oben drauf – der nachfolgende Betrag (z. B. Umsatzsteuer oder Versandkosten) ist im genannten Preis noch nicht enthalten."
+    "erklaerung": "Kommt noch hinzu – der genannte Betrag (z. B. Umsatzsteuer oder Versandkosten) ist im Preis noch nicht enthalten."
   },
   {
     "id": "inklusive",
@@ -5259,7 +5831,7 @@ const WE_LEXIKON = [
       "inklusive",
       "inkl."
     ],
-    "erklaerung": "Ist schon eingerechnet – der genannte Betrag (z. B. Umsatzsteuer oder NoVA) steckt bereits im Preis drin."
+    "erklaerung": "Ist bereits im genannten Preis enthalten (z. B. Umsatzsteuer oder NoVA)."
   },
   {
     "id": "abzueglich",
@@ -5268,7 +5840,7 @@ const WE_LEXIKON = [
       "abzüglich",
       "abzgl."
     ],
-    "erklaerung": "Wird vorher weggerechnet bzw. abgezogen."
+    "erklaerung": "Wird vom genannten Betrag abgezogen (z. B. ein Rabatt oder Skonto)."
   },
   {
     "id": "netto",
@@ -5357,7 +5929,7 @@ const WE_LEXIKON = [
       "Skontofrist",
       "Skonto"
     ],
-    "erklaerung": "Preisabzug, weil eine offene Rechnung besonders rasch (innerhalb der vereinbarten Frist) bezahlt wird."
+    "erklaerung": "Preisabzug, wenn eine offene Rechnung innerhalb der Kassafrist bezahlt wird."
   },
   {
     "id": "rabatt",
@@ -5366,7 +5938,7 @@ const WE_LEXIKON = [
       "Sofortrabatt",
       "Rabatt"
     ],
-    "erklaerung": "Preisnachlass vom Listenpreis – als Sofortrabatt wird er direkt beim Kauf oder Verkauf abgezogen."
+    "erklaerung": "Preisnachlass vom Listenpreis – als Sofortrabatt wird er direkt auf der Rechnung abgezogen."
   },
   {
     "id": "preisnachlass",
@@ -5392,7 +5964,7 @@ const WE_LEXIKON = [
       "Privatentnahme",
       "Eigenverbrauch"
     ],
-    "erklaerung": "Der Unternehmer bzw. die Unternehmerin entnimmt Waren oder Geld aus dem Betrieb für private Zwecke."
+    "erklaerung": "Die Unternehmerin bzw. der Unternehmer entnimmt Geld oder Waren (Eigenverbrauch) aus dem Betrieb für private Zwecke."
   },
   {
     "id": "mahnspesen",
@@ -5419,7 +5991,7 @@ const WE_LEXIKON = [
       "Debitkartenzahlung",
       "Debitkarte"
     ],
-    "erklaerung": "Bankomatkarte: Der Betrag wird direkt vom Bankguthaben abgezogen (bei Kunden kommt das Geld mit kurzer Verzögerung an)."
+    "erklaerung": "Bankomatkarte: Bargeldlose Zahlung mit Karte. Der Betrag wird nicht sofort am Bankkonto verbucht, sondern kurz danach über das Kartenunternehmen abgerechnet."
   },
   {
     "id": "kreditkarte",
@@ -5429,7 +6001,7 @@ const WE_LEXIKON = [
       "Kreditkartenzahlung",
       "Kreditkarte"
     ],
-    "erklaerung": "Zahlung über ein Kartenunternehmen; die Abrechnung erfolgt gesammelt (oft mit Gebühr für den Händler)."
+    "erklaerung": "Bargeldlose Zahlung über ein Kreditkartenunternehmen. Der Betrag wird nicht sofort vom Bankkonto abgebucht, sondern erst später (meist monatlich gesammelt) abgerechnet."
   },
   {
     "id": "ueberweisung",
@@ -5503,7 +6075,7 @@ const WE_LEXIKON = [
     "formen": [
       "KESt"
     ],
-    "erklaerung": "Steuer auf Zinserträge (25 %), die die Bank automatisch einbehält und ans Finanzamt abführt."
+    "erklaerung": "Steuer auf Bankzinsen (25 %), die die Bank automatisch einbehält und ans Finanzamt abführt."
   },
   {
     "id": "habenzinsen",
@@ -5519,7 +6091,7 @@ const WE_LEXIKON = [
     "formen": [
       "Sollzinsen"
     ],
-    "erklaerung": "Zinsen, die die Bank verlangt, weil wir mehr Geld ausgegeben haben, als am Bankkonto war (überzogen)."
+    "erklaerung": "Zinsen, die die Bank verlangt, wenn das Bankkonto überzogen (im Minus) ist."
   },
   {
     "id": "bankspesen",
@@ -5625,7 +6197,7 @@ const WE_LEXIKON = [
       "Inventurliste",
       "Inventur"
     ],
-    "erklaerung": "Bestandsaufnahme (Zählen und Bewerten) aller vorhandenen Vorräte und Vermögensgegenstände am Jahresende."
+    "erklaerung": "Bestandsaufnahme (Zählen, Messen, Wiegen und Bewerten) aller Vermögensgegenstände, Vorräte und Schulden zum Bilanzstichtag."
   },
   {
     "id": "listenpreis",
@@ -6184,14 +6756,31 @@ function pruefen() {
     // Lösungsanzeige: richtige Zeilen in der Reihenfolge des Schülers, danach die übrigen
     res.order = res.order.concat(eintr[s].filter(e => e.ok).map(e => e.match), offen[s].filter(l => !l.used));
   }
-  // 3. Gesamtmeldung
+  // 3. Gesamtmeldung (inkl. Klassiker-Erkennung: Soll und Haben vertauscht)
   if (!alles) {
     const key = l => l.seite + "|" + l.konto;
+    const keyMitBetrag = l => l.seite + "|" + l.konto + "|" + cents(l.betrag);
     const schueler = SEITEN.flatMap(s => c.rows[s].map(r => ({ seite: s, konto: r.konto, betrag: r.betrag })));
     const gleich = (x, y) => x.length === y.length && x.every((v, i) => v === y[i]);
-    const kontenOk = gleich(schueler.map(key).sort(), a.loesung.map(key).sort());
+    const alleLoesungen = [a.loesung].concat(Array.isArray(a.alternativen) ? a.alternativen : []).filter(l => Array.isArray(l) && l.length);
+    const spiegelVon = loes => loes.map(l => ({ seite: l.seite === "Soll" ? "Haben" : "Soll", konto: l.konto, betrag: l.betrag }));
+    const schuelerKB = schueler.map(keyMitBetrag).sort();
+    const schuelerK = schueler.map(key).sort();
+    const seitenExaktVertauscht = alleLoesungen.some(loes => gleich(schuelerKB, spiegelVon(loes).map(keyMitBetrag).sort()));
+    const seitenKontenVertauscht = !seitenExaktVertauscht && alleLoesungen.some(loes => gleich(schuelerK, spiegelVon(loes).map(key).sort()));
+    const kontenOk = gleich(schuelerK, a.loesung.map(key).sort());
     const betraegeGleich = gleich(schueler.map(l => cents(l.betrag)).sort((p, q) => p - q), a.loesung.map(l => cents(l.betrag)).sort((p, q) => p - q));
-    if (kontenOk && betraegeGleich) { res.art = "vertauscht"; res.gesamt = "Die Konten stimmen, aber die Beträge sind vertauscht. Schau, welcher Betrag zu welchem Konto gehört."; }
+    if (seitenExaktVertauscht) {
+      res.art = "seiten_vertauscht";
+      res.gesamt = "Du hast Soll und Haben vertauscht.";
+      res.fehlt = {};
+      SEITEN.forEach(s => (res[s] || []).forEach(e => { e.hint = ""; e.art = "seiten_vertauscht"; }));
+    } else if (seitenKontenVertauscht) {
+      res.art = "seiten_vertauscht_betrag";
+      res.gesamt = "Du hast Soll und Haben vertauscht – und mindestens ein Betrag stimmt noch nicht.";
+      res.fehlt = {};
+      SEITEN.forEach(s => (res[s] || []).forEach(e => { e.hint = ""; e.art = "seiten_vertauscht_betrag"; }));
+    } else if (kontenOk && betraegeGleich) { res.art = "vertauscht"; res.gesamt = "Die Konten stimmen, aber die Beträge sind vertauscht. Schau, welcher Betrag zu welchem Konto gehört."; }
     else if (kontenOk) { res.art = "betraege"; res.gesamt = "Die Konten stimmen, aber die Beträge nicht."; }
     else { res.art = "falsch"; res.gesamt = "Noch nicht ganz richtig."; }
   }
@@ -6374,6 +6963,7 @@ function diagnose(c) {
   return { saetze, erledigt };
 }
 function hinweiseHtml(c, mitLoesung) {
+  if (c && c.res && (c.res.art === "seiten_vertauscht" || c.res.art === "seiten_vertauscht_betrag")) return "";
   const d = diagnose(c);
   const rest = konkreterHinweis(c, mitLoesung, d.erledigt);
   return d.saetze.map(t => '<p class="hinweis diag">' + t + '</p>').join("") + rest.map(tx => '<p class="hinweis">' + esc(tx) + '</p>').join("");
@@ -6391,6 +6981,7 @@ function erklHtml(text) {
 }
 function konkreterHinweis(c, mitLoesung, erledigt) {
   const res = c.res || {}, a = c.a || {};
+  if (res.art === "seiten_vertauscht" || res.art === "seiten_vertauscht_betrag") return [];
   const zeilen = [...(res.Soll || []), ...(res.Haben || [])];
   const okN = zeilen.filter(e => e.ok).length;
   const falsch = zeilen.filter(e => !e.ok);
@@ -6441,10 +7032,25 @@ function feedbackHtml() {
     return `<div class="msg teil" id="ergebnis" data-ok="false" data-art="vorrat" data-teil="vorrat"><b>Guter Ansatz – ½ Punkt.</b>${vorratHtml}${hinweisHtmlFertig}${andere ? `<p class="andere" id="lkandere">${esc(andere)}</p>` : `<p class="andere" id="lkandere" hidden></p>`}<p class="mut">${esc(mut)}</p></div>
     ${loesungTeil}`;
   }
+  const art = c.res && c.res.art || "";
+  if (art === "seiten_vertauscht") {
+    const titel = ohneLoesung ? "Fast – du hast Soll und Haben vertauscht!" : "Du hast Soll und Haben vertauscht.";
+    const satz = ohneLoesung
+      ? "Konten und Beträge stimmen schon. Dreh den Buchungssatz einfach um."
+      : "Konten und Beträge haben genau gestimmt. Dieser Beleg zählt nicht – schau dir die Lösung kurz an.";
+    return '<div class="msg bad" id="ergebnis" data-ok="false" data-art="seiten_vertauscht"><b>' + esc(titel) + '</b><p class="mut">' + esc(satz) + '</p></div>' + loesungTeil;
+  }
+  if (art === "seiten_vertauscht_betrag") {
+    const titel = ohneLoesung ? "Soll und Haben sind vertauscht – und mindestens ein Betrag stimmt noch nicht." : "Du hast Soll und Haben vertauscht – und mindestens ein Betrag stimmt noch nicht.";
+    const satz = ohneLoesung
+      ? "Alle Konten passen seitenverkehrt. Dreh den Buchungssatz um und prüfe die Beträge noch einmal."
+      : "Alle Konten passen seitenverkehrt, aber mindestens ein Betrag weicht ab. Schau dir die Lösung kurz an.";
+    return '<div class="msg bad" id="ergebnis" data-ok="false" data-art="seiten_vertauscht_betrag"><b>' + esc(titel) + '</b><p class="mut">' + esc(satz) + '</p></div>' + loesungTeil;
+  }
   const mut = ohneLoesung
     ? "Schau noch einmal auf den Beleg und versuche es erneut. Die Lösung zeigt die Lehrkraft."
     : "Kein Problem. Schau dir die Lösung an und versuche es beim nächsten Beleg gleich so.";
-  return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(c.res && c.res.art || "")}"><b>Noch nicht ganz richtig.</b>${hinweisHtmlFertig}${vorratHtml}${andere ? `<p class="andere" id="lkandere">${esc(andere)}</p>` : `<p class="andere" id="lkandere" hidden></p>`}<p class="mut">${esc(mut)}</p></div>
+  return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(art)}"><b>Noch nicht ganz richtig.</b>${hinweisHtmlFertig}${vorratHtml}${andere ? `<p class="andere" id="lkandere">${esc(andere)}</p>` : `<p class="andere" id="lkandere" hidden></p>`}<p class="mut">${esc(mut)}</p></div>
     ${loesungTeil}`;
 }
 
@@ -6463,7 +7069,15 @@ function feedbackLaufHtml(c) {
   if (qsErstesThema() === k.id && typeof QS0 === "object") links.push('<button type="button" class="linkbtn" id="lauf-hilfe-btn">Neu beim Buchen? So funktioniert Buchen</button>');
   if (v && !videoOben) links.push('<button type="button" class="linkbtn" data-qs-video="' + esc(k.id) + '" id="lauf-video-btn">Erklärvideo: ' + esc(v.titel || k.titel) + (v.dauer ? ' (' + esc(v.dauer) + ')' : '') + '</button>');
   const mehr = links.length ? '<p class="fb-mehr">' + links.join('<span aria-hidden="true"> · </span>') + '</p>' : "";
-  return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(c.res && c.res.art || "")}" data-versuch="${c.versuch}" data-fertig="true"><b>Leider nicht richtig.</b>${hinweise}${vorrat}<p class="mut">${S.lauf && S.lauf.wort === "Aufgabe" ? "Diese Aufgabe" : "Dieser Beleg"} zählt nicht. Schau dir die Lösung genau an.</p></div>
+  const art = c.res && c.res.art || "";
+  const bez = S.lauf && S.lauf.wort === "Aufgabe" ? "Diese Aufgabe" : "Dieser Beleg";
+  if (art === "seiten_vertauscht") {
+    return '<div class="msg bad" id="ergebnis" data-ok="false" data-art="seiten_vertauscht" data-versuch="' + c.versuch + '" data-fertig="true"><b>Du hast Soll und Haben vertauscht.</b><p class="mut">Konten und Beträge haben genau gestimmt. ' + bez + ' zählt nicht – schau dir die Lösung kurz an.</p></div>' + loesung + mehr;
+  }
+  if (art === "seiten_vertauscht_betrag") {
+    return '<div class="msg bad" id="ergebnis" data-ok="false" data-art="seiten_vertauscht_betrag" data-versuch="' + c.versuch + '" data-fertig="true"><b>Du hast Soll und Haben vertauscht – und mindestens ein Betrag stimmt noch nicht.</b><p class="mut">Alle Konten passen seitenverkehrt. ' + bez + ' zählt nicht – schau dir die Lösung kurz an.</p></div>' + loesung + mehr;
+  }
+  return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(art)}" data-versuch="${c.versuch}" data-fertig="true"><b>Leider nicht richtig.</b>${hinweise}${vorrat}<p class="mut">${bez} zählt nicht. Schau dir die Lösung genau an.</p></div>
     ${loesung}${mehr}`;
 }
 /* Erstes Thema der Liste (ohne die Startlektion qs-00): nur dort wird nach einem Fehler „So funktioniert Buchen“ angeboten */
@@ -7550,7 +8164,16 @@ const KL = (() => {
       const texte = (c.res && c.res.hinweisVorrat) || [];
       return `<div class="msg teil" id="ergebnis" data-ok="false" data-art="vorrat" data-teil="vorrat"><b>Guter Ansatz. Abzug: nur ½ Punkt statt 1.</b>${texte.map(tx => `<p class="hinweis-vorrat">${esc(tx)}</p>`).join("")}<div class="mut">Das kostet ½ Punkt. Du kannst es noch einmal versuchen. Die Musterlösung bleibt verborgen.</div></div>`;
     }
-    return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(c.res && c.res.art || "")}">${esc((c.res && c.res.gesamt) || "Leider nicht richtig.")}<div class="mut">${st.versuche === 1 ? "Das kostet 1 Punkt. Die Musterlösung bleibt verborgen." : "Das kostet 1 Punkt. Du kannst es noch einmal versuchen. Die Musterlösung bleibt verborgen."}</div></div>`;
+    const art = c.res && c.res.art || "";
+    if (art === "seiten_vertauscht") {
+      const offen = st.versuche !== 1;
+      return '<div class="msg bad" id="ergebnis" data-ok="false" data-art="seiten_vertauscht"><b>' + (offen ? "Fast – du hast Soll und Haben vertauscht!" : "Du hast Soll und Haben vertauscht.") + '</b><div class="mut">' + (offen ? "Konten und Beträge stimmen schon. Dreh den Buchungssatz einfach um. (Kostet 1 Punkt.)" : "Konten und Beträge haben genau gestimmt. Das kostet 1 Punkt. Die Musterlösung bleibt verborgen.") + '</div></div>';
+    }
+    if (art === "seiten_vertauscht_betrag") {
+      const offen = st.versuche !== 1;
+      return '<div class="msg bad" id="ergebnis" data-ok="false" data-art="seiten_vertauscht_betrag"><b>' + (offen ? "Soll und Haben sind vertauscht – und mindestens ein Betrag stimmt noch nicht." : "Du hast Soll und Haben vertauscht – und mindestens ein Betrag stimmt noch nicht.") + '</b><div class="mut">' + (offen ? "Dreh den Buchungssatz um und prüfe die Beträge noch einmal. (Kostet 1 Punkt.)" : "Das kostet 1 Punkt. Die Musterlösung bleibt verborgen.") + '</div></div>';
+    }
+    return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(art)}">${esc((c.res && c.res.gesamt) || "Leider nicht richtig.")}<div class="mut">${st.versuche === 1 ? "Das kostet 1 Punkt. Die Musterlösung bleibt verborgen." : "Das kostet 1 Punkt. Du kannst es noch einmal versuchen. Die Musterlösung bleibt verborgen."}</div></div>`;
   }
   function endeHtml(c) {
     if (!imFall(c.a.id) || st.phase !== "abschluss") return "";
@@ -7881,11 +8504,25 @@ const MOT = (() => {
     speichern();
     const nachher = rangIndex({ xp: M.xp });
     const rangNeu = nachher > vorher ? RAENGE[nachher] : null;
-    xpBadgeZeigen(d);
+    if (!(info && info.ohneToast)) xpBadgeZeigen(d);
     if (rangNeu) rangUpBannerZeigen(rangNeu);
     rangKarteLiveAktualisieren();
     if (typeof KZ === "object" && KZ.aufXp) KZ.aufXp(d, quelle, info, rangNeu);
     return { xp: M.xp, delta: d, rangNeu };
+  }
+  let vidXpTimer = null;
+  function videoXpToastZeigen(delta) {
+    if (!delta || delta <= 0) return;
+    try {
+      const alt = document.getElementById("vid-xp-pill"); if (alt) alt.remove();
+      if (vidXpTimer) { clearTimeout(vidXpTimer); vidXpTimer = null; }
+      const el = document.createElement("div");
+      el.id = "vid-xp-pill"; el.className = "vid-xp-pill";
+      el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite");
+      el.innerHTML = '<span class="vid-xp-ic" aria-hidden="true">⚡</span><span>+' + delta + ' XP · Erklärvideo abgeschlossen!</span>';
+      document.body.appendChild(el);
+      vidXpTimer = setTimeout(() => { if (el.parentNode) el.remove(); vidXpTimer = null; }, 2650);
+    } catch (e) { }
   }
   function videoXp(vidId) {
     const id = String(vidId || "").trim();
@@ -7894,7 +8531,8 @@ const MOT = (() => {
     if (M.xpVideos[id]) return 0;
     M.xpVideos[id] = true;
     speichern();
-    xpDazu(15, "video", { id });
+    xpDazu(15, "video", { id, ohneToast: true });
+    videoXpToastZeigen(15);
     return 15;
   }
   function hatVideoXp(vidId) { return !!(M.xpVideos && M.xpVideos[String(vidId || "").trim()]); }
