@@ -1503,6 +1503,20 @@ body[data-stufe="schwer"] .hilfzeile,body[data-stufe="schwer"] .hk-hinweis,body.
 .inline-num{display:inline-flex;align-items:baseline;padding:1px 6px;margin:0 1px;border-radius:7px;border:1px solid #b8d5d7;background:var(--accent-soft);color:#1a4b4f;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.35;transition:background .12s,transform .1s}
 .inline-num:hover{background:#d7ebeb}
 .inline-num:active,.inline-num.flash{background:#2f6f73;color:#fff;transform:scale(.97)}
+/* Interaktive Worterklärungen im Aufgabentext (nur ohne Beleg, Leicht & Mittel; Vorschau 20.12.2026) */
+.we-wort{appearance:none;background:none;border:0;text-decoration:none;padding:0 2px;margin:0;font:inherit;font-weight:700;color:#0b57d0;text-align:inherit;line-height:inherit;display:inline;cursor:pointer;border-radius:4px;transition:background .12s,color .12s}
+.we-wort:hover,.we-wort[aria-expanded="true"]{background:rgba(11,87,208,.09);color:#0842a0}
+.we-wort:focus-visible{outline:2px solid #1b5fbf;outline-offset:2px;border-radius:3px}
+.we-pop{position:fixed;z-index:960;width:max-content;max-width:min(320px,calc(100vw - 24px));background:#fff;color:var(--text);border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 10px 28px rgba(15,23,42,.18);padding:11px 13px 12px;font-size:.9rem;line-height:1.42}
+.we-pop[hidden]{display:none}
+.we-pop-kopf{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:5px}
+.we-pop-titel{font-weight:800;font-size:.94rem;color:#1e3a5f;letter-spacing:-.01em}
+.we-pop-zu{appearance:none;border:0;background:#f1f5f9;color:#475569;border-radius:8px;width:30px;height:30px;min-width:30px;min-height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:1.15rem;line-height:1;cursor:pointer;padding:0}
+.we-pop-zu:hover{background:#e2e8f0;color:#0f172a}
+.we-pop-text{margin:0;color:var(--text)}
+.we-pop-pfeil{position:absolute;width:10px;height:10px;background:#fff;border-left:1px solid #cbd5e1;border-top:1px solid #cbd5e1;transform:rotate(45deg);pointer-events:none}
+.we-pop[data-pos="unten"] .we-pop-pfeil{top:-6px}
+.we-pop[data-pos="oben"] .we-pop-pfeil{bottom:-6px;transform:rotate(225deg)}
 .rh-wrap{margin-top:10px}
 .rh-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px;padding:8px 12px;border-radius:11px;border:1.5px solid #bfd7d9;background:#f2f8f8;color:#1d4e52;font-weight:700;font-size:.94rem;text-align:left}
 .rh-toggle:hover{background:#e7f3f3}
@@ -4081,6 +4095,7 @@ function qs0Host() {
     geheZu: i => { if (i >= 0 && i < S.queue.length) { S.idx = i; renderAufgabe(); } } };
 }
 function renderAufgabe() {
+  if (typeof weSchliessen === "function") weSchliessen();
   stufeAnwenden();
   soGehtsOffen = false;   // So geht’s bei jedem neuen Beleg eingeklappt
   const a = AUFG[S.queue[S.idx]];
@@ -4092,7 +4107,7 @@ function renderAufgabe() {
     return;
   }
   S.cur = { a, rows: { Soll: [neueZeile()], Haben: [neueZeile()] }, konten: stufenKonten(a), betraege: betraegeFuer(a), geprueft: false, res: null, tipps: 0, tippZu: {}, lzkFehl: 0, versuch: 1,
-    rz: a.rechenzeile ? { vz: null, wert: "", art: null, fertig: false, versuche: 0, hilfe: false, msg: null } : null, rh: (!(a.beleg || a.zusatzbeleg) && !a.rechenzeile) ? { offen: false, tokens: [], justEvaluated: false, savedResults: [], letzteSeite: "Soll", teile: null, helpers: null } : null };
+    rz: a.rechenzeile ? { vz: null, wert: "", art: null, fertig: false, versuche: 0, hilfe: false, msg: null } : null, rh: (!(a.beleg || a.zusatzbeleg) && !a.rechenzeile) ? { offen: true, tokens: [], justEvaluated: false, savedResults: [], letzteSeite: "Soll", teile: null, helpers: null } : null };
   window.scrollTo(0, 0);
   if (typeof qsStartLeisteWeg === "function") qsStartLeisteWeg();
   drawAufgabe();
@@ -4171,6 +4186,7 @@ function stufenBinden() {
   document.querySelectorAll(".stufen-btn").forEach(b => b.onclick = () => {
     const w = b.dataset.stufe;
     if (w === stufeLesen()) return;
+    if (typeof weSchliessen === "function") weSchliessen();
     stufeSetzen(w);
     if (S.cur && !S.cur.qs0) { S.cur.konten = stufenKonten(S.cur.a); if (stufeLesen() === "schwer") S.cur.tipps = 0; drawKeepScroll(); }
     else if (app().classList.contains("qs-start")) renderStart();
@@ -4439,7 +4455,7 @@ function bindAufgabe() {
     else S.cur.rows[andere].push(kopie);
     drawKeepScroll();
   });
-  if (rechenhilfeAktiv(S.cur)) rhBind();
+  if (rechenhilfeAktiv(S.cur)) { rhBind(); if (worterklaerungAktiv(S.cur)) weBind(); }
   app().querySelectorAll("[data-add]").forEach(b => b.onclick = () => { const s = b.dataset.add; S.cur.rows[s].push(neueZeile()); drawKeepScroll(); openSheet(s, S.cur.rows[s].length - 1, "konto"); });
   const p = $("#pruefen"); if (p) p.onclick = () => { if (bereit()) pruefen(); };
   if (S.cur.rz) bindRechenzeile();
@@ -4699,11 +4715,566 @@ function rhParseAufgabe(c) {
   rh.helpers = helpers;
   return rh;
 }
+/* ---------- Interaktive Worterklärungen im Aufgabentext (ohne Beleg, Leicht & Mittel) ---------- */
+const WE_LEXIKON = [
+  {
+    "id": "a",
+    "titel": "à / zu je",
+    "formen": [
+      "zu je",
+      "à"
+    ],
+    "erklaerung": "Heißt „je Stück“ – gemeint ist der Preis für ein einzelnes Stück."
+  },
+  {
+    "id": "zuzueglich",
+    "titel": "zuzüglich (zzgl.)",
+    "formen": [
+      "zuzüglich",
+      "zzgl."
+    ],
+    "erklaerung": "Kommt noch oben drauf – der nachfolgende Betrag (z. B. Umsatzsteuer oder Versandkosten) ist im genannten Preis noch nicht enthalten."
+  },
+  {
+    "id": "inklusive",
+    "titel": "inklusive (inkl.)",
+    "formen": [
+      "inklusive",
+      "inkl."
+    ],
+    "erklaerung": "Ist schon eingerechnet – der genannte Betrag (z. B. Umsatzsteuer oder NoVA) steckt bereits im Preis drin."
+  },
+  {
+    "id": "abzueglich",
+    "titel": "abzüglich (abzgl.)",
+    "formen": [
+      "abzüglich",
+      "abzgl."
+    ],
+    "erklaerung": "Wird vorher weggerechnet bzw. abgezogen."
+  },
+  {
+    "id": "netto",
+    "titel": "netto",
+    "formen": [
+      "netto"
+    ],
+    "erklaerung": "Preis ohne Umsatzsteuer."
+  },
+  {
+    "id": "brutto",
+    "titel": "brutto",
+    "formen": [
+      "brutto"
+    ],
+    "erklaerung": "Gesamtpreis inklusive Umsatzsteuer (Rechnungsbetrag)."
+  },
+  {
+    "id": "ohne_ust",
+    "titel": "ohne USt",
+    "formen": [
+      "ohne USt",
+      "keine USt"
+    ],
+    "erklaerung": "Für diesen Vorgang fällt keine Umsatzsteuer an."
+  },
+  {
+    "id": "ust",
+    "titel": "USt (Umsatzsteuer)",
+    "formen": [
+      "Umsatzsteuer",
+      "USt"
+    ],
+    "erklaerung": "Steuer auf Lieferungen und Leistungen (in Österreich meist 20 % oder 10 %)."
+  },
+  {
+    "id": "bar",
+    "titel": "bar",
+    "formen": [
+      "bar bezahlt",
+      "Barverkauf",
+      "Barkauf",
+      "bar"
+    ],
+    "erklaerung": "Wird sofort mit Bargeld bezahlt."
+  },
+  {
+    "id": "auf_ziel",
+    "titel": "auf Ziel",
+    "formen": [
+      "Zielverkauf",
+      "Zielkauf",
+      "auf Ziel"
+    ],
+    "erklaerung": "Wird nicht sofort bezahlt, sondern erst später überwiesen (Kauf oder Verkauf auf Rechnung)."
+  },
+  {
+    "id": "eingangsrechnung",
+    "titel": "Eingangsrechnung",
+    "formen": [
+      "Eingangsrechnung"
+    ],
+    "erklaerung": "Eine Rechnung, die wir von einem Lieferanten erhalten."
+  },
+  {
+    "id": "ausgangsrechnung",
+    "titel": "Ausgangsrechnung",
+    "formen": [
+      "Ausgangsrechnung"
+    ],
+    "erklaerung": "Eine Rechnung, die wir an einen Kunden ausstellen."
+  },
+  {
+    "id": "gutschrift",
+    "titel": "Gutschrift",
+    "formen": [
+      "Zinsgutschrift",
+      "Gutschrift"
+    ],
+    "erklaerung": "Ein Betrag wird gutgeschrieben bzw. angerechnet – z. B. weil Ware zurückgeschickt, ein nachträglicher Nachlass gewährt wurde oder Geld am Bankkonto eingeht."
+  },
+  {
+    "id": "skonto",
+    "titel": "Skonto",
+    "formen": [
+      "Skontofrist",
+      "Skonto"
+    ],
+    "erklaerung": "Preisabzug, weil eine offene Rechnung besonders rasch (innerhalb der vereinbarten Frist) bezahlt wird."
+  },
+  {
+    "id": "rabatt",
+    "titel": "Rabatt / Sofortrabatt",
+    "formen": [
+      "Sofortrabatt",
+      "Rabatt"
+    ],
+    "erklaerung": "Preisnachlass vom Listenpreis – als Sofortrabatt wird er direkt beim Kauf oder Verkauf abgezogen."
+  },
+  {
+    "id": "preisnachlass",
+    "titel": "Preisnachlass",
+    "formen": [
+      "Preisnachlass",
+      "Nachlass"
+    ],
+    "erklaerung": "Nachträgliche Vergünstigung (z. B. wegen kleiner Mängel), bei der die Ware beim Käufer bleibt."
+  },
+  {
+    "id": "ruecksendung",
+    "titel": "Rücksendung",
+    "formen": [
+      "Rücksendung"
+    ],
+    "erklaerung": "Gelieferte Ware wird ganz oder teilweise wieder zurückgeschickt (z. B. weil sie beschädigt ist)."
+  },
+  {
+    "id": "privatentnahme",
+    "titel": "Privatentnahme / Eigenverbrauch",
+    "formen": [
+      "Privatentnahme",
+      "Eigenverbrauch"
+    ],
+    "erklaerung": "Der Unternehmer bzw. die Unternehmerin entnimmt Waren oder Geld aus dem Betrieb für private Zwecke."
+  },
+  {
+    "id": "mahnspesen",
+    "titel": "Mahnspesen",
+    "formen": [
+      "Mahnspesen"
+    ],
+    "erklaerung": "Gebühren, die bei verspäteter Zahlung für das Mahnschreiben verrechnet werden."
+  },
+  {
+    "id": "verzugszinsen",
+    "titel": "Verzugszinsen",
+    "formen": [
+      "Verzugszinsen"
+    ],
+    "erklaerung": "Zinsen, die anfallen, wenn eine Rechnung erst nach dem Fälligkeitsdatum bezahlt wird."
+  },
+  {
+    "id": "debitkarte",
+    "titel": "Debitkarte",
+    "formen": [
+      "Firmen-Debitkarte",
+      "Debitkartenzahlungen",
+      "Debitkartenzahlung",
+      "Debitkarte"
+    ],
+    "erklaerung": "Bankomatkarte: Der Betrag wird direkt vom Bankguthaben abgezogen (bei Kunden kommt das Geld mit kurzer Verzögerung an)."
+  },
+  {
+    "id": "kreditkarte",
+    "titel": "Kreditkarte",
+    "formen": [
+      "Firmen-Kreditkarte",
+      "Kreditkartenzahlung",
+      "Kreditkarte"
+    ],
+    "erklaerung": "Zahlung über ein Kartenunternehmen; die Abrechnung erfolgt gesammelt (oft mit Gebühr für den Händler)."
+  },
+  {
+    "id": "ueberweisung",
+    "titel": "Überweisung",
+    "formen": [
+      "Banküberweisung",
+      "Überweisung",
+      "überweisen",
+      "überweist"
+    ],
+    "erklaerung": "Bargeldlose Zahlung direkt von einem Bankkonto auf ein anderes."
+  },
+  {
+    "id": "ohne_abzug",
+    "titel": "ohne Abzug",
+    "formen": [
+      "ohne Gebührenabzug",
+      "ohne Abzug"
+    ],
+    "erklaerung": "Der volle Betrag wird bezahlt bzw. gutgeschrieben – es wird weder Skonto noch Gebühr abgezogen."
+  },
+  {
+    "id": "bezugskosten",
+    "titel": "Bezugskosten / Fracht",
+    "formen": [
+      "Bezugskosten",
+      "Fracht"
+    ],
+    "erklaerung": "Transport- und Nebenkosten beim Einkauf, damit gekaufte Waren zu uns geliefert werden."
+  },
+  {
+    "id": "spedition",
+    "titel": "Spedition",
+    "formen": [
+      "Spedition"
+    ],
+    "erklaerung": "Transportunternehmen, das Waren per Lkw, Bahn oder Schiff befördert."
+  },
+  {
+    "id": "ausgangsfracht",
+    "titel": "Ausgangsfracht / Versand",
+    "formen": [
+      "Ausgangsfrachten",
+      "Ausgangsfracht",
+      "Versand"
+    ],
+    "erklaerung": "Transport- oder Lieferkosten, wenn wir verkaufte Ware an unsere Kunden schicken."
+  },
+  {
+    "id": "vorrat",
+    "titel": "Vorrat / Lager",
+    "formen": [
+      "Vorrat",
+      "Lager"
+    ],
+    "erklaerung": "Material oder Waren werden zunächst eingelagert und erst später nach und nach verbraucht."
+  },
+  {
+    "id": "sofortiger_verbrauch",
+    "titel": "sofortiger Verbrauch",
+    "formen": [
+      "sofortigen Verbrauch",
+      "sofortiger Verbrauch",
+      "eigenen Verbrauch"
+    ],
+    "erklaerung": "Das gekaufte Material wird direkt im Betrieb verwendet (nicht weiterverkauft und nicht langfristig eingelagert)."
+  },
+  {
+    "id": "kest",
+    "titel": "KESt (Kapitalertragsteuer)",
+    "formen": [
+      "KESt"
+    ],
+    "erklaerung": "Steuer auf Zinserträge (25 %), die die Bank automatisch einbehält und ans Finanzamt abführt."
+  },
+  {
+    "id": "habenzinsen",
+    "titel": "Habenzinsen",
+    "formen": [
+      "Habenzinsen"
+    ],
+    "erklaerung": "Zinsen, die uns die Bank für unser Guthaben zahlt."
+  },
+  {
+    "id": "sollzinsen",
+    "titel": "Sollzinsen",
+    "formen": [
+      "Sollzinsen"
+    ],
+    "erklaerung": "Zinsen, die die Bank verlangt, weil wir mehr Geld ausgegeben haben, als am Bankkonto war (überzogen)."
+  },
+  {
+    "id": "bankspesen",
+    "titel": "Bankspesen / Kontoführung",
+    "formen": [
+      "Bankspesen",
+      "Kontoführung",
+      "Buchungsentgelte"
+    ],
+    "erklaerung": "Laufende Gebühren, die die Bank für ihre Leistungen rund um unser Bankkonto verlangt."
+  },
+  {
+    "id": "grundsteuer",
+    "titel": "Grundsteuer",
+    "formen": [
+      "Grundsteuer"
+    ],
+    "erklaerung": "Laufende Gemeindesteuer für den Besitz eines betrieblichen Grundstücks."
+  },
+  {
+    "id": "grunderwerbsteuer",
+    "titel": "Grunderwerbsteuer",
+    "formen": [
+      "Grunderwerbsteuer"
+    ],
+    "erklaerung": "Einmalige Steuer beim Kauf eines Grundstücks (in Österreich meist 3,5 % vom Kaufpreis)."
+  },
+  {
+    "id": "kammerumlage",
+    "titel": "Kammerumlage",
+    "formen": [
+      "Kammerumlage"
+    ],
+    "erklaerung": "Pflichtbeitrag von Unternehmen an die Wirtschaftskammer."
+  },
+  {
+    "id": "einkommensteuer",
+    "titel": "Einkommensteuer",
+    "formen": [
+      "Einkommensteuer-Vorauszahlung",
+      "Einkommensteuer"
+    ],
+    "erklaerung": "Persönliche Steuer des Inhabers bzw. der Inhaberin auf den Gewinn – keine Betriebsausgabe."
+  },
+  {
+    "id": "zahllast",
+    "titel": "USt-Zahllast",
+    "formen": [
+      "USt-Zahllast",
+      "Zahllast"
+    ],
+    "erklaerung": "Der Umsatzsteuer-Betrag, den das Unternehmen nach Abzug der Vorsteuer ans Finanzamt zahlen muss."
+  },
+  {
+    "id": "motorbez_vers",
+    "titel": "motorbezogene Versicherungssteuer",
+    "formen": [
+      "motorbezogener Versicherungssteuer",
+      "motorbezogene Versicherungssteuer"
+    ],
+    "erklaerung": "Steuer auf Kraftfahrzeuge, die gemeinsam mit der Kfz-Versicherung eingehoben wird."
+  },
+  {
+    "id": "kfz_vers",
+    "titel": "Kfz-Versicherung",
+    "formen": [
+      "Kfz-Versicherung",
+      "Lkw-Versicherung"
+    ],
+    "erklaerung": "Versicherung für ein Firmenfahrzeug (Haftpflicht und ggf. Kasko)."
+  },
+  {
+    "id": "nova",
+    "titel": "NoVA",
+    "formen": [
+      "NoVA"
+    ],
+    "erklaerung": "Normverbrauchsabgabe – einmalige Steuer bei der erstmaligen Zulassung eines Pkw in Österreich."
+  },
+  {
+    "id": "bareinzahlung",
+    "titel": "Bareinzahlung / Tageslosung",
+    "formen": [
+      "Bareinzahlung",
+      "Tageslosung"
+    ],
+    "erklaerung": "Bargeld aus der Geschäftskassa (z. B. die Tageseinnahmen) wird auf das Bankkonto eingezahlt."
+  },
+  {
+    "id": "barbehebung",
+    "titel": "Barbehebung / Wechselgeld",
+    "formen": [
+      "Barbehebung",
+      "Wechselgeld"
+    ],
+    "erklaerung": "Bargeld wird vom Bankkonto abgehoben und in die Geschäftskassa gelegt."
+  },
+  {
+    "id": "inventur",
+    "titel": "Inventur",
+    "formen": [
+      "Anfangs- und Endbestand",
+      "Inventurliste",
+      "Inventur"
+    ],
+    "erklaerung": "Bestandsaufnahme (Zählen und Bewerten) aller vorhandenen Vorräte und Vermögensgegenstände am Jahresende."
+  },
+  {
+    "id": "listenpreis",
+    "titel": "Listenpreis",
+    "formen": [
+      "Listenpreis"
+    ],
+    "erklaerung": "Der reguläre Ausgangspreis vor Abzug von Rabatten."
+  },
+  {
+    "id": "universaldienst",
+    "titel": "Universaldienst",
+    "formen": [
+      "Universaldienst"
+    ],
+    "erklaerung": "Gesetzlich geregelte Grundversorgung bei Postpaketen (in Österreich bis 10 kg umsatzsteuerfrei)."
+  },
+  {
+    "id": "ueberzogen",
+    "titel": "überzogen",
+    "formen": [
+      "überzogen"
+    ],
+    "erklaerung": "Es wurde mehr Geld ausgegeben, als am Bankkonto war – das Bankkonto ist im Minus."
+  }
+];
+const WE_BY_ID = Object.fromEntries(WE_LEXIKON.map(e => [e.id, e]));
+const WE_FORMEN = WE_LEXIKON
+  .flatMap(e => e.formen.map(f => ({ form: f, low: f.toLowerCase(), id: e.id })))
+  .sort((a, b) => b.form.length - a.form.length);
+const WE_WORT_RE = /[A-Za-zÀ-ÖØ-öø-ÿ0-9ÄÖÜäöüß]/;
+
+function worterklaerungAktiv(c) {
+  return !!(rechenhilfeAktiv(c) && stufeLesen() !== "schwer");
+}
+function wePlainHtml(s) {
+  return nbsp(esc(s)).replace(/\(([A-Z]{1,2}) (\d+)\)/g, "($1\u00a0$2)");
+}
+function weMarkupText(txt) {
+  const low = txt.toLowerCase();
+  const hits = [];
+  let pos = 0;
+  while (pos < txt.length) {
+    let best = null;
+    for (let i = 0; i < WE_FORMEN.length; i++) {
+      const f = WE_FORMEN[i];
+      if (!low.startsWith(f.low, pos)) continue;
+      const prev = pos > 0 ? txt[pos - 1] : "";
+      const end = pos + f.form.length;
+      const next = end < txt.length ? txt[end] : "";
+      if (prev && WE_WORT_RE.test(prev)) continue;
+      if (next && WE_WORT_RE.test(next)) continue;
+      best = { start: pos, end, id: f.id };
+      break;
+    }
+    if (best) { hits.push(best); pos = best.end; }
+    else pos++;
+  }
+  if (!hits.length) return wePlainHtml(txt);
+  let out = "", last = 0;
+  for (const h of hits) {
+    if (h.start > last) out += wePlainHtml(txt.slice(last, h.start));
+    const wort = txt.slice(h.start, h.end);
+    out += '<button type="button" class="we-wort" data-we-id="' + h.id + '" aria-expanded="false">' + nbsp(esc(wort)) + '</button>';
+    last = h.end;
+  }
+  if (last < txt.length) out += wePlainHtml(txt.slice(last));
+  return out;
+}
+let weAktivBtn = null;
+function wePopEl() {
+  let el = document.getElementById("we-pop");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "we-pop";
+    el.className = "we-pop";
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-label", "Worterklärung");
+    el.hidden = true;
+    document.body.appendChild(el);
+  }
+  return el;
+}
+function weSchliessen() {
+  const el = document.getElementById("we-pop");
+  if (el) { el.hidden = true; el.innerHTML = ""; }
+  if (weAktivBtn) { weAktivBtn.setAttribute("aria-expanded", "false"); weAktivBtn = null; }
+}
+function wePositioniere() {
+  const pop = document.getElementById("we-pop");
+  if (!pop || pop.hidden || !weAktivBtn || !document.body.contains(weAktivBtn)) { weSchliessen(); return; }
+  const r = weAktivBtn.getBoundingClientRect();
+  if (r.width === 0 && r.height === 0) { weSchliessen(); return; }
+  const vw = window.innerWidth, vh = window.innerHeight;
+  const rand = 12, abstand = 10;
+  pop.style.left = "0px";
+  pop.style.top = "0px";
+  const pr = pop.getBoundingClientRect();
+  const platzUnten = vh - r.bottom - abstand - rand;
+  const platzOben = r.top - abstand - rand;
+  let pos = "unten", top;
+  if (platzUnten >= pr.height || platzUnten >= platzOben) {
+    pos = "unten";
+    top = Math.min(vh - pr.height - rand, r.bottom + abstand);
+  } else {
+    pos = "oben";
+    top = Math.max(rand, r.top - pr.height - abstand);
+  }
+  top = Math.max(rand, Math.min(vh - pr.height - rand, top));
+  let left = r.left + r.width / 2 - pr.width / 2;
+  left = Math.max(rand, Math.min(vw - pr.width - rand, left));
+  pop.dataset.pos = pos;
+  pop.style.left = Math.round(left) + "px";
+  pop.style.top = Math.round(top) + "px";
+  const pfeil = pop.querySelector(".we-pop-pfeil");
+  if (pfeil) {
+    const px = Math.max(16, Math.min(pr.width - 26, (r.left + r.width / 2) - left - 5));
+    pfeil.style.left = Math.round(px) + "px";
+  }
+}
+function weOeffnen(btn) {
+  if (weAktivBtn === btn) { weSchliessen(); return; }
+  const eintrag = WE_BY_ID[btn.dataset.weId];
+  if (!eintrag) return;
+  if (weAktivBtn) weAktivBtn.setAttribute("aria-expanded", "false");
+  weAktivBtn = btn;
+  btn.setAttribute("aria-expanded", "true");
+  const pop = wePopEl();
+  pop.innerHTML = '<span class="we-pop-pfeil" aria-hidden="true"></span>'
+    + '<div class="we-pop-kopf">'
+    + '<span class="we-pop-titel">' + esc(eintrag.titel) + '</span>'
+    + '<button type="button" class="we-pop-zu" aria-label="Erklärung schließen">&times;</button>'
+    + '</div>'
+    + '<p class="we-pop-text">' + esc(eintrag.erklaerung) + '</p>';
+  pop.hidden = false;
+  const zu = pop.querySelector(".we-pop-zu");
+  if (zu) zu.onclick = () => { const b = weAktivBtn; weSchliessen(); if (b) try { b.focus({ preventScroll: true }); } catch (e) { } };
+  wePositioniere();
+}
+let weGlobalBound = false;
+function weBind() {
+  if (!weGlobalBound) {
+    weGlobalBound = true;
+    document.addEventListener("click", ev => {
+      if (!weAktivBtn) return;
+      const pop = document.getElementById("we-pop");
+      if (pop && pop.contains(ev.target)) return;
+      if (ev.target && ev.target.closest && ev.target.closest(".we-wort")) return;
+      weSchliessen();
+    });
+    document.addEventListener("keydown", ev => {
+      if (ev.key === "Escape" && weAktivBtn) weSchliessen();
+    });
+    window.addEventListener("resize", () => { if (weAktivBtn) wePositioniere(); });
+    window.addEventListener("scroll", () => { if (weAktivBtn) wePositioniere(); }, true);
+  }
+  app().querySelectorAll(".fall .we-wort").forEach(b => {
+    b.onclick = ev => { ev.stopPropagation(); weOeffnen(b); };
+  });
+}
 function rhFallHtml(c) {
   const rh = rhParseAufgabe(c);
+  const mitWe = worterklaerungAktiv(c);
   return rh.teile.map(p => {
-    if (p.text != null) return nbsp(esc(p.text)).replace(/\(([A-Z]{1,2}) (\d+)\)/g, "($1\u00a0$2)");
-    return `<button type="button" class="inline-num" data-rh-src="${p.idx}" title="In die Rechenhilfe übernehmen">${esc(p.label)}</button>`;
+    if (p.text != null) return mitWe ? weMarkupText(p.text) : wePlainHtml(p.text);
+    return '<button type="button" class="inline-num" data-rh-src="' + p.idx + '" title="In die Rechenhilfe übernehmen">' + esc(p.label) + '</button>';
   }).join("");
 }
 function rhEval(tokens) {
