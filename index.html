@@ -956,7 +956,7 @@ body.boss-kampf [data-tipp-toggle],body[data-stufe="schwer"] [data-tipp-toggle]{
 @media (prefers-reduced-motion:reduce){.sd-mehr>summary::before{transition:none}}
 #app .qs-kachel.kette:not(.sd-tor):not(.hinweis) .qs-zu{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #app .qs-kachel.kette.hinweis .qs-zu{color:#7a4300}
-.sd-vidzeile{margin:0 0 4px}
+.sd-vidzeile{margin:0 0 8px}.sd-aktion{display:flex;flex-direction:column}
 .sd-vidlink{appearance:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 10px;border:0;border-radius:99px;background:transparent;color:var(--sd);font-weight:700;font-size:.92rem}
 .sd-vidlink .sd-svg{width:18px;height:18px}
 .sd-vidlink small{font-weight:500;color:var(--muted)}
@@ -1197,7 +1197,7 @@ html.bf-ruhig #app .sd-stn.sd-neu .sd-dot{animation:none}
 .sd-rang-noch{margin:0;font-size:.85rem;color:#4a5465}
 .sd-rang-sum{font-weight:800;color:#9a5b00;margin-right:4px}
 .sd-spieler .sd-weiter-zeile{margin:4px 0 2px}
-@media (min-width:860px){.sd-spieler{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:center;padding:18px 20px}.sd-rang{margin:0}.sd-spieler .sd-weiter-zeile{margin:0}.sd-spieler .sd-vidzeile{grid-column:2;margin:-10px 0 -6px}}
+@media (min-width:860px){.sd-spieler{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:center;padding:18px 20px}.sd-rang{margin:0}.sd-spieler .sd-aktion{display:flex;flex-direction:column;gap:6px}.sd-spieler .sd-weiter-zeile{margin:0}.sd-spieler .sd-vidzeile{margin:0 0 2px}}
 /* Hausübung schlank B */
 #app.qs-start .card.hue.hs-b,.hue.hs-b{padding:0 6px;margin:8px 0 4px;border:0;background:transparent;box-shadow:none}
 .sd-weiter-btn.hb-hue{background:var(--hue);box-shadow:0 10px 26px rgba(91,47,184,.3)}
@@ -1623,6 +1623,63 @@ body[data-stufe="schwer"] .hilfzeile,body[data-stufe="schwer"] .hk-hinweis,body.
 @keyframes kbtFunke{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.4)}}
 @media (prefers-reduced-motion: reduce){.kb-treffer{animation:kbtRuhig 1.6s linear forwards}.kbt-herz,.kbt-herz i{animation:none}.kbt-herz i{display:none}}
 @keyframes kbtRuhig{0%,85%{opacity:1}100%{opacity:0}}
+
+/* 20.12.2026: Interner Eigenbeleg (Private Warenentnahme) */
+.bl.eigenbeleg{border-top:4px solid #3c5468}
+.bl.eigenbeleg .eb-titel{margin:12px 0 10px;padding:8px 12px;background:#f3f6f9;border-left:4px solid #3c5468;font-size:16px;letter-spacing:.02em;text-transform:uppercase;color:#1e2e3d}
+.bl.eigenbeleg .eb-meta{width:100%;border-collapse:collapse;margin:0 0 12px;font-size:12.5px}
+.bl.eigenbeleg .eb-meta td{padding:5px 8px;border-bottom:1px solid #e6ebf0;vertical-align:top}
+.bl.eigenbeleg .eb-meta td:first-child{width:155px;color:#4f5f70;font-weight:600}
+.bl.eigenbeleg .eb-bewertung{font-size:12px;color:#445464;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:6px 10px;margin:0 0 10px}
+.bl.eigenbeleg .eb-bestaetigung{margin:14px 0 12px;padding:10px 12px;background:#fafbfc;border:1px solid #dce4ec;border-radius:6px;font-size:12.5px;color:#243444}
+.bl.eigenbeleg .eb-unterschrift{display:flex;justify-content:space-between;gap:24px;margin:22px 0 8px;padding-top:6px;font-size:11.5px;color:#4f5f70}
+.bl.eigenbeleg .eb-unterschrift>div{flex:1;border-top:1px solid #6b7b8c;padding-top:4px}
+
+/* 20.12.2026: XP-Rangsystem, +XP-Badge, Rang-Up-Banner & Gemeinsames Klassenziel / Faires Klassen-Highlight */
+.sd-med-blitz{fill:var(--ms)}
+.sd-rang-noch{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:6px 0 0;font-size:.84rem;color:#4a5465}
+.sd-rang-sum{display:inline-flex;align-items:center;gap:4px;font-weight:800;color:#8a4f00;background:#fff5d6;border:1px solid #f2d58b;border-radius:999px;padding:2px 9px;font-size:.82rem}
+.sd-rang-sterne{display:inline-flex;align-items:center;gap:3px;font-weight:800;color:#8a5a00;background:#fffbeb;border:1px solid #f0d78c;border-radius:999px;padding:2px 9px;font-size:.82rem;white-space:nowrap}
+.xp-toast{position:fixed;top:64px;right:16px;z-index:66;pointer-events:none;display:inline-flex;align-items:center;gap:5px;padding:7px 13px;border-radius:999px;background:#1e4d50;color:#fff7d6;font-weight:800;font-size:.9rem;box-shadow:0 6px 20px rgba(20,30,50,.22);border:1.5px solid #f5c344;animation:xpAuf 1.75s ease-out forwards}
+@keyframes xpAuf{0%{opacity:0;transform:translateY(10px) scale(.92)}14%{opacity:1;transform:translateY(0) scale(1)}78%{opacity:1;transform:translateY(-8px) scale(1)}100%{opacity:0;transform:translateY(-18px) scale(.97)}}
+.rang-up-banner{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:68;width:min(92vw,440px);pointer-events:none}
+.rang-up-box{pointer-events:auto;display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;border-radius:18px;background:linear-gradient(135deg,#1d4f52,#29686c);color:#fff;box-shadow:0 12px 32px rgba(20,30,50,.28);border:2px solid #f5c344;animation:rangUpIn .32s ease-out}
+@keyframes rangUpIn{from{opacity:0;transform:translateY(-14px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+.rang-up-ico{flex:0 0 42px;width:42px;height:42px;border-radius:50%;background:#fff3c4;color:#9a5b00;display:flex;align-items:center;justify-content:center;font-size:1.3rem;box-shadow:inset 0 0 0 2px #f0b429}
+.rang-up-tx{flex:1;min-width:0}
+.rang-up-kicker{font-size:.7rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#ffe28a}
+.rang-up-titel{font-size:1.05rem;font-weight:800;line-height:1.25;margin:2px 0}
+.rang-up-sub{font-size:.82rem;color:#e4f3f3;margin:0}
+.rang-up-zu{flex:0 0 36px;width:36px;height:36px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font-size:1.1rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.rang-up-zu:hover,.rang-up-zu:focus-visible{background:rgba(255,255,255,.24);outline:2px solid #fff;outline-offset:2px}
+.kz-karte{background:#fff;border-radius:18px;padding:12px 14px;margin:8px 0 12px;border:1px solid #e4ebf2;box-shadow:0 1px 2px rgba(20,30,50,.04),0 6px 18px rgba(20,30,50,.045);display:grid;gap:10px}
+.kz-kicker{font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#2f6f73;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.kz-ziel-kopf{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:4px 0 6px}
+.kz-ziel-zahl{font-size:1.04rem;font-weight:800;color:#1b2838;white-space:nowrap}
+.kz-bosse{display:inline-flex;align-items:center;gap:5px}
+.kz-boss-dot{position:relative;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 28px}
+.kz-boss-dot svg{width:18px;height:18px;display:block}
+.kz-boss-dot.besiegt{background:linear-gradient(135deg,#fff3c4,#f6c84c);border:1.5px solid #d4940a;color:#5a3700;box-shadow:0 1px 3px rgba(180,120,0,.18)}
+.kz-boss-dot.besiegt::after{content:"✓";position:absolute;right:-3px;bottom:-3px;width:13px;height:13px;border-radius:50%;background:#1e9b64;color:#fff;font-size:8.5px;font-weight:900;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff;line-height:1}
+.kz-boss-dot.offen{background:#f1f5f9;border:1.5px dashed #cbd5e1;color:#94a3b8;opacity:.62}
+.kz-balken{height:8px;border-radius:999px;background:#eaf0f4;overflow:hidden;margin:0}
+.kz-balken i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#2f6f73,#28a07a);transition:width .3s ease}
+.kz-beitrag{margin:5px 0 0;font-size:.78rem;color:#526071}
+.kz-beitrag b{color:#1d4f52}
+.kz-news{background:#fdfaf2;border:1px solid #e6dcc3;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:7px}
+.kz-news-kopf{display:flex;align-items:center;gap:6px;font-size:.69rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#6e5832;border-bottom:1px solid #ece2ca;padding-bottom:5px}
+.kz-news-kopf svg{width:14px;height:14px;flex:0 0 14px;color:#8a6b35}
+.kz-news-zeile{display:flex;align-items:center;gap:10px;min-width:0}
+.kz-news-av{flex:0 0 42px;width:42px;height:42px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#fff;border:1.5px solid #dfd3b5;box-shadow:0 1px 2px rgba(90,70,30,.08)}
+.kz-news-av svg{width:42px;height:42px;display:block}
+.kz-news-tx{flex:1;min-width:0;font-size:.89rem;line-height:1.34;color:#2c2519}
+.kz-news-tx b{color:#1d4649}
+@media (min-width:860px){.kz-karte{grid-template-columns:minmax(0,1.08fr) minmax(0,.95fr);gap:16px;align-items:center;padding:13px 16px}}
+@media (prefers-reduced-motion:reduce){.xp-toast,.rang-up-box{animation:none}.kz-balken i{transition:none}}
+html.bf-ruhig .xp-toast,html.bf-ruhig .rang-up-box{animation:none}
+html.bf-kontrast .rang-up-box{background:#000;color:#fff;border:2px solid #fff}
+html.bf-kontrast .kz-karte,html.bf-kontrast .kz-news{border:2px solid #111;background:#fff}
+
 </style>
 <link rel="stylesheet" href="bf.css?v=2026121521">
 </head>
@@ -1643,7 +1700,7 @@ body[data-stufe="schwer"] .hilfzeile,body[data-stufe="schwer"] .hk-hinweis,body.
 <script src="bf.js?v=2026121703"></script>
 <script src="kopf.js?v=2026121522"></script>
 <script src="tastatur.js?v=2026121521"></script>
-<script src="bema-gen.js?v=2026122002"></script>
+<script src="bema-gen.js?v=2026122003"></script>
 <script src="startlektion.js?v=2026121704"></script>
 <script src="lizenz-test.js?v=2026121521"></script>
 <script>
@@ -2113,11 +2170,21 @@ const LZ = (() => {
     if (!ks) return Promise.resolve({ ok: false, fehler: "nicht_verfuegbar" });
     return post("/api/avatar.php", Object.assign({ aktion: "melden", ks }, daten || {}));
   }
-  const bereit = pruefen().then(() => { if (meldung || zustand) neuZeichnen(); if (typeof AV === "object" && AV.statusPruefen) AV.statusPruefen(true); });
+  function klassenzielStand(rotate) {
+    const ks = zustand && zustand.kl ? ksLesen(zustand.kl) : null;
+    if (!ks) return Promise.resolve({ ok: false, fehler: "nicht_verfuegbar" });
+    return post("/api/klassenziel.php", { aktion: "stand", ks, rotate: rotate !== false }).catch(() => ({ ok: false }));
+  }
+  function klassenzielMelden(daten) {
+    const ks = zustand && zustand.kl ? ksLesen(zustand.kl) : null;
+    if (!ks) return Promise.resolve({ ok: false, fehler: "nicht_verfuegbar" });
+    return post("/api/klassenziel.php", Object.assign({ aktion: "melden", ks }, daten || {})).catch(() => ({ ok: false }));
+  }
+  const bereit = pruefen().then(() => { if (meldung || zustand) neuZeichnen(); if (typeof AV === "object" && AV.statusPruefen) AV.statusPruefen(true); if (typeof KZ === "object" && KZ.serverLaden) KZ.serverLaden(true); });
   window.BT_LZ = { bereit, status: () => (bewerten(), zustand), demoGezaehlt: () => demoListe().length, _verifyJS: verifyJS, _tokenLesen: tokenLesen };
   return { aktiv: true, pflicht: !!C.pflicht, test: !!C.test, html, lernHtml, bind, status: () => zustand, darfBuchen, gebucht, hinweis,
     lehrkraft: () => !!(zustand && zustand.rol === "lehrer" && (bewerten(), !zustand.gesperrt)),
-    klasseBeitreten, klasseAktualisieren, fortschrittMelden, abmelden, datumAT, hausuebungMelden, hatKlasse, klasseId, avatarStatus, avatarZuweisen, avatarMelden };
+    klasseBeitreten, klasseAktualisieren, fortschrittMelden, abmelden, datumAT, hausuebungMelden, hatKlasse, klasseId, avatarStatus, avatarZuweisen, avatarMelden, klassenzielStand, klassenzielMelden };
 })();
 
 /* ---------- Feste Avatar-Pseudonyme mit eindeutiger Zufalls-Zuweisung & Geschenkbox-Enthüllung ---------- */
@@ -2129,7 +2196,7 @@ const AV = (() => {
     try { return new URLSearchParams(location.search).get("avatar_demo") === "1"; } catch (e) { return false; }
   })();
   const istKarte = (() => {
-    try { const p = new URLSearchParams(location.search); return p.get("avatar_karte") === "1" || !!p.get("klasse_demo") || !!p.get("boss_demo"); } catch (e) { return false; }
+    try { const p = new URLSearchParams(location.search); return p.get("avatar_karte") === "1" || !!p.get("klasse_demo") || p.get("demo_klasse") === "1" || !!p.get("boss_demo"); } catch (e) { return false; }
   })();
   const liste = () => (window.BT_AVATARE && Array.isArray(window.BT_AVATARE.LISTE)) ? window.BT_AVATARE.LISTE : [];
   const gueltig = id => !!(window.BT_AVATARE && window.BT_AVATARE.gueltig && window.BT_AVATARE.gueltig(id));
@@ -2530,6 +2597,14 @@ const BELEG_TIPS = {
   titel_bankabrechnung: { titel: "Kontoabrechnung", erklaerung: "Abrechnung der Bank über Zinsen, Kapitalertragsteuer (KESt) und Bankspesen für einen bestimmten Zeitraum." },
   titel_zahlungsaufforderung: { titel: "Zahlungsaufforderung", erklaerung: "Schriftliche Aufforderung einer Behörde oder Stelle, eine Abgabe oder Steuer fristgerecht zu bezahlen." },
   titel_inventur: { titel: "Inventurliste", erklaerung: "Zählliste aller am Stichtag tatsächlich vorhandenen Vorräte samt ihrem Gesamtwert." },
+  aussteller_eb: { titel: "Unternehmen", erklaerung: "Unser eigener Betrieb, aus dem die Ware für private Zwecke entnommen wird." },
+  titel_eigenbeleg: { titel: "Eigenbeleg (Private Warenentnahme)", erklaerung: "Interner Beleg, den der Betrieb selbst ausstellt, weil es bei einer privaten Entnahme keine Rechnung von einem fremden Unternehmen gibt." },
+  eb_grund: { titel: "Grund der Entnahme", erklaerung: "Zeigt, dass die Inhaberin oder der Inhaber die Ware nicht verkauft, sondern für den eigenen privaten Bedarf mitnimmt." },
+  eb_bewertung: { titel: "Bewertung zum Einkaufspreis", erklaerung: "Entnommene Waren werden mit dem Einkaufspreis (netto) angesetzt – nicht mit dem höheren Verkaufspreis." },
+  eb_netto: { titel: "Entnahmewert netto", erklaerung: "Der reine Warenwert ohne Umsatzsteuer, berechnet zum Einkaufspreis." },
+  eb_ust: { titel: "Umsatzsteuer auf die Entnahme", erklaerung: "Auch bei einer privaten Warenentnahme fällt Umsatzsteuer an, weil der Betrieb beim Einkauf Vorsteuer geltend machen konnte." },
+  eb_brutto: { titel: "Gesamtbetrag (brutto)", erklaerung: "Der gesamte Wert der entnommenen Ware inklusive Umsatzsteuer." },
+  eb_bestaetigung: { titel: "Bestätigung & Unterschrift", erklaerung: "Mit Datum und Unterschrift bestätigt die Inhaberin oder der Inhaber, dass die Ware tatsächlich privat entnommen wurde." },
   inv_anfangsbestand: { titel: "Anfangsbestand", erklaerung: "Vorrat aus dem Vorjahr, mit dem der Betrieb in das neue Geschäftsjahr startet." },
   inv_endbestand: { titel: "Endbestand", erklaerung: "Vorrat am Jahresende laut aktueller Zählung (Inventur)." },
   belegnummer: { titel: "Belegnummer", erklaerung: "Eindeutige Nummer dieses Belegs, damit er klar zugeordnet und später wiedergefunden werden kann." },
@@ -2617,18 +2692,45 @@ function belegHtml(b, sym) {
   const typ = b.typ || "Rechnung";
   /* Beleg-Vermerk (OeAD, 18.12.2026): nur Behörden-Belege tragen den neutralen Hinweis BEHOERDE_HINWEIS; alle anderen Belege ohne Vermerk. */
   const vermerk = istBehoerde((b && b.aussteller && b.aussteller.name) || "") ? esc(BEHOERDE_HINWEIS) : "";
-  let html = typ === "Inventurliste" ? inventurHtml(b) : ABR[typ] ? abrechnungHtml(b) : /kassa|karte/i.test(typ) ? bonHtml(b) : /konto/i.test(typ) ? kontoauszugHtml(b) : a4Html(b);
+  const istEb = typ === "Eigenbeleg" || typ === "Privatentnahme";
+  let html = typ === "Inventurliste" ? inventurHtml(b) : istEb ? eigenbelegHtml(b) : ABR[typ] ? abrechnungHtml(b) : /kassa|karte/i.test(typ) ? bonHtml(b) : /konto/i.test(typ) ? kontoauszugHtml(b) : a4Html(b);
   if (vermerk) {
     if (/<h4[\s>]/.test(html)) html = html.replace(/<h4([^>]*)>([\s\S]*?)<\/h4>/, `<h4$1>$2 <span class="uebungsbeleg-vermerk">${vermerk}</span></h4>`);
     else if (/<b>(KASSABELEG|KARTENBELEG)<\/b>/.test(html)) html = html.replace(/(<div class="c"[^>]*><b>(?:KASSABELEG|KARTENBELEG)<\/b>)(<\/div>)/, `$1<div class="uebungsbeleg-vermerk">${vermerk}</div>$2`);
     else html = html.replace(/^(<div class="bl(?:\s[^"]*)?"[^>]*>)/, `$1<div class="uebungsbeleg-vermerk">${vermerk}</div>`);
   }
-  const extra = sym ? `<div class="stempel" aria-label="Belegsymbol"${btTipAttr("stempel")}>${esc(sym)}</div>` : "";
+  const effSym = sym || (istEb ? (b.symbol || ("S\u00a0" + (String(b.nummer || "").match(/(\d+)$/)?.[1]?.replace(/^0+/, "") || "1"))) : "");
+  const extra = effSym ? `<div class="stempel" aria-label="Belegsymbol"${btTipAttr("stempel")}>${esc(effSym)}</div>` : "";
   return extra ? html.replace(/^(<div class="bl(?:\s[^"]*)?"[^>]*>)/, `$1${extra}`) : html;
 }
 /* v10: Inventurliste (E17) – gleiche Vorlage für heuer (beleg, Symbol I, ENDBESTAND) und Vorjahr (zusatzbeleg, Symbol V, ANFANGSBESTAND).
    Banner mit der kennzeichnung über die ganze Breite, Zählliste, genau eine Summenzeile (summe.bezeichnung). Keine Differenz. */
 const kurzDatum = x => String(x || "").replace(/^0?(\d+)\.0?(\d+)\./, "$1.$2.");
+function eigenbelegHtml(b) {
+  const f = FIRMEN[(b.aussteller && b.aussteller.name) || ""] || {};
+  const grund = b.grund || "Entnahme durch Inhaber/in für private Zwecke";
+  const bewertung = b.bewertung || "Einkaufspreis netto";
+  let sum = "";
+  sum += `<tr${btTipAttr("eb_netto")}><td>Entnahmewert netto (Einkaufspreis)</td><td class="num">${eur(b.netto)}</td></tr>`;
+  sum += `<tr${btTipAttr(b.ust_satz ? "eb_ust" : "ust_null")}><td>${b.ust_satz ? `${menge(b.ust_satz)} % Umsatzsteuer` : "0 % Umsatzsteuer"}</td><td class="num">${eur(b.ust)}</td></tr>`;
+  sum += `<tr class="tot"${btTipAttr("eb_brutto")}><td>Gesamtbetrag (brutto)</td><td class="num">${eur(b.brutto)}</td></tr>`;
+  return `<div class="bl a4 eigenbeleg" style="${bStil(f, "#3c5468")}">
+  <div class="kopf">${logoHtml(b.aussteller.name)}
+    <div class="absender"${btTipAttr("aussteller_eb")}><b>${esc(b.aussteller.name)}</b><br>${esc(b.aussteller.adresse).replace(/, /, "<br>")}${b.aussteller.uid ? `<br>UID: ${esc(b.aussteller.uid)}` : ""}</div></div>
+  <h4 class="eb-titel"${btTipAttr("titel_eigenbeleg")}>EIGENBELEG – Private Warenentnahme</h4>
+  <table class="eb-meta">
+    <tr${btTipAttr("datum")}><td>Entnahmedatum</td><td><b>${esc(b.datum)}</b></td></tr>
+    <tr${btTipAttr("belegnummer")}><td>Beleg-Nr.</td><td><b>${esc(b.nummer)}</b></td></tr>
+    <tr${btTipAttr("eb_grund")}><td>Grund</td><td>${esc(grund)}</td></tr>
+  </table>
+  <div class="eb-bewertung"${btTipAttr("eb_bewertung")}>Bewertung: <b>${esc(bewertung)}</b></div>
+  <table class="pos"><thead><tr><th style="width:34px">Pos.</th><th>Artikel / Ware</th><th class="num">Menge</th><th class="num">EK-Preis netto</th><th class="num">Wert netto</th></tr></thead><tbody>${posRows(b)}</tbody></table>
+  <table class="sum">${sum}</table>
+  <div class="eb-bestaetigung"${btTipAttr("eb_bestaetigung")}>Die oben angeführte Ware wurde am <b>${esc(b.datum)}</b> für private Zwecke entnommen.</div>
+  <div class="eb-unterschrift"${btTipAttr("eb_bestaetigung")}><div>Ort, Datum</div><div>Unterschrift Inhaber/in</div></div>
+  <div class="fuss">${f.fn ? `<span>${esc(f.fn)}</span>` : ""}<span>Interner Eigenbeleg</span></div>
+</div>`;
+}
 function inventurHtml(b) {
   const f = FIRMEN[b.aussteller.name] || {};
   const su = b.summe || { bezeichnung: `Endbestand ${kurzDatum((b.endbestand || {}).datum)}`, betrag: (b.endbestand || {}).betrag };
@@ -2885,7 +2987,7 @@ function qsKachel(id) { return QS_KACHELN.find(k => k.id === id); }
 /* Medien (Videos, Vorschaubilder, Untertitel): Pfade relativ (./videos/...). */
 function btMedienPfad(pfad) {
   if (!pfad || /^(https?:|\/|data:|blob:)/.test(pfad)) return pfad;
-  if (/^videos\//.test(pfad)) return "/buchungstrainer/" + pfad;   // Vorschau: Videos aus dem Live-Ordner
+  if (/^videos\//.test(pfad)) return "https://prof-masar.github.io/buchungstrainer/" + pfad;   // Vorschau: Videos aus dem Live-Ordner
   return pfad;
 }
 function qsVideo(k) {
@@ -2947,6 +3049,7 @@ function oeffneKachelVideo(btn) {
   </div>`;
   m.classList.add("open"); document.body.classList.add("vidoffen");
   const el = $("#vid"), ende = $("#vidende");
+  el.addEventListener("play", () => { if (typeof MOT === "object" && MOT.videoXp) MOT.videoXp(k.id || v.src); });
   el.addEventListener("ended", () => {
     try { if (document.fullscreenElement) document.exitFullscreen(); else if (el.webkitDisplayingFullscreen && el.webkitExitFullscreen) el.webkitExitFullscreen(); } catch (e) { }
     ende.hidden = false; m.classList.add("fertig");
@@ -3496,14 +3599,14 @@ const SD = (() => {
   function weiterKnopf(akt, extra) {
     const x = mt(akt), los = !(typeof MOT === "object" && MOT.hatFortschritt());
     const hue = typeof HUE === "object" && HUE.naechste ? HUE.naechste() : null;
-    if (hue) return `<div class="sd-weiter-zeile"><button type="button" class="sd-weiter-btn hb-hue" id="weiter-mit" data-hue-start="${esc(hue.id)}" aria-label="Hausübung: ${esc(HUE.gezeigt(hue))}, ${hue.n} ${hue.n === 1 ? "Beleg" : "Belege"}, noch offen">
+    if (hue) return `<div class="sd-aktion">${akt ? themaLeiste(akt) : ""}<div class="sd-weiter-zeile"><button type="button" class="sd-weiter-btn hb-hue" id="weiter-mit" data-hue-start="${esc(hue.id)}" aria-label="Hausübung: ${esc(HUE.gezeigt(hue))}, ${hue.n} ${hue.n === 1 ? "Beleg" : "Belege"}, noch offen">
         <span class="sd-weiter-ic">${HEFT}</span>
         <span class="sd-weiter-tx"><small>Hausübung</small><b>${esc(HUE.gezeigt(hue))}</b><span class="sd-weiter-st"><span>0 von ${hue.n} Belegen</span></span></span>
-        <span class="sd-weiter-pf">${PFEIL}</span></button></div>${akt ? themaLeiste(akt) : ""}${extra || ""}`;
-    return `<div class="sd-weiter-zeile"><button type="button" class="sd-weiter-btn" id="weiter-mit" data-qs="${esc(akt.id)}" aria-label="${los ? "Starte mit" : "Weiter mit"}: ${esc(akt.titel)}, ${MOT.themaText(akt)}">
+        <span class="sd-weiter-pf">${PFEIL}</span></button></div></div>${extra || ""}`;
+    return `<div class="sd-aktion">${videoLeiste(akt)}<div class="sd-weiter-zeile"><button type="button" class="sd-weiter-btn" id="weiter-mit" data-qs="${esc(akt.id)}" aria-label="${los ? "Starte mit" : "Weiter mit"}: ${esc(akt.titel)}, ${MOT.themaText(akt)}">
         <span class="sd-weiter-ic">${symbol(akt.id)}</span>
         <span class="sd-weiter-tx"><small>${los ? "Starte mit" : "Weiter mit"}</small><b>${esc(akt.titel)}</b><span class="sd-weiter-st">${MOT.sterneKlein(x.sterne, 3)}<span>${x.geuebt ? `${x.sterne} von 3 Sternen` : `<span class="sd-weiter-n">${LAUF_BELEGE} ${belegArtLesen() === "mit" ? "Belege" : "Aufgaben"}</span>`}</span></span></span>
-        <span class="sd-weiter-pf">${PFEIL}</span></button></div>${videoLeiste(akt)}${extra || ""}`;
+        <span class="sd-weiter-pf">${PFEIL}</span></button></div></div>${extra || ""}`;
   }
   const HEFT = SVG('<path d="M6 3h12a1 1 0 0 1 1 1v17H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M5 17h14M9 7h6"/>');
   const themaLeiste = k => videoLeiste(k);
@@ -3526,22 +3629,19 @@ const SD = (() => {
 const SDV = (() => {
   /* Rang-Karte: Rang aus der Summe aller Sterne (MOT.RAENGE), Balken zum nächsten Rang, darunter „Weiter mit“ und Erklärvideo */
   function medaille(i) {
-    const n = Math.ceil((i + 1) / 2);
-    return `<svg class="sd-med" viewBox="0 0 64 72" aria-hidden="true" focusable="false"><path class="sd-med-band" d="M20 46l-6 24 10-5 6 7 2-24zM44 46l6 24-10-5-6 7-2-24z"/><circle class="sd-med-r" cx="32" cy="30" r="26"/><circle class="sd-med-i" cx="32" cy="30" r="20"/>
-      ${[...Array(n).keys()].map(j => `<path class="sd-med-st" transform="translate(${32 + (j - (n - 1) / 2) * 13 - 6} 24) scale(.5)" d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2 6.4 20.2l1.1-6.3L2.9 9.5l6.3-.9z"/>`).join("")}</svg>`;
+    return `<svg class="sd-med" viewBox="0 0 64 72" aria-hidden="true" focusable="false"><path class="sd-med-band" d="M20 46l-6 24 10-5 6 7 2-24zM44 46l6 24-10-5-6 7-2-24z"/><circle class="sd-med-r" cx="32" cy="30" r="26"/><circle class="sd-med-i" cx="32" cy="30" r="20"/><path class="sd-med-blitz" d="M35 16L22 32h9l-2 12 13-16h-9l2-12z"/></svg>`;
   }
   const kopfHtml = (akt) => {
-    const st = MOT.stand(), R = MOT.RAENGE, summe = st.summe, i = MOT.rangIndex(st), naechster = R[i + 1] ? MOT.rangAb(i + 1, st.alle) : null;
-    const von = MOT.rangAb(i, st.alle), bis = naechster === null ? von : naechster;
-    const anteil = naechster === null ? 1 : Math.max(0, Math.min(1, (summe - von) / Math.max(1, bis - von)));
-    const fehlt = naechster === null ? 0 : naechster - summe;
-    const text = naechster === null ? `Höchster Rang erreicht. Alle ${summe} Sterne geholt` : `Noch ${fehlt} ${fehlt === 1 ? "Stern" : "Sterne"} bis <b>${esc(R[i + 1].name)}</b>`;
+    const st = MOT.stand(), R = MOT.RAENGE, xp = st.xp || 0, sterne = st.summe || 0, i = MOT.rangIndex(st), naechster = R[i + 1] ? MOT.rangAb(i + 1) : null;
+    const von = MOT.rangAb(i), bis = naechster === null ? von : naechster;
+    const anteil = naechster === null ? 1 : Math.max(0, Math.min(1, (xp - von) / Math.max(1, bis - von)));
+    const xpText = naechster === null ? `⚡ ${xp} XP · Höchster Rang` : `⚡ ${xp} / ${bis} XP`;
     return `<section class="sd-spieler" aria-label="Dein Rang und Weiterlernen">
       ${(() => { const av = (typeof AV === "object" && AV.karte) ? AV.karte() : null;
-        return av ? `<div class="sd-rang sd-rang-av" id="sd-rang" data-rang="${i}"><div class="sd-av" aria-hidden="true"><span class="sd-av-bild">${AV.karteSvg(av.id, 64)}</span><span class="sd-av-med">${medaille(i)}</span></div><div class="sd-rang-tx"><p class="sd-av-name"><b>${esc(av.name)}</b> <span>· ${esc(av.hinweis)}</span></p><small>Dein Rang</small><b>${esc(R[i].name)}</b>`
-          : `<div class="sd-rang" id="sd-rang" data-rang="${i}">${medaille(i)}<div class="sd-rang-tx"><small>Dein Rang</small><b>${esc(R[i].name)}</b>`; })()}
-        <div class="sd-balken" role="progressbar" aria-label="Fortschritt zum nächsten Rang" aria-valuemin="${von}" aria-valuemax="${bis}" aria-valuenow="${summe}"><i style="width:${(anteil * 100).toFixed(1)}%"></i></div>
-        <p class="sd-rang-noch"><span class="sd-rang-sum">${summe} ★</span> ${text}</p></div></div>
+        return av ? `<div class="sd-rang sd-rang-av" id="sd-rang" data-rang="${i}"><div class="sd-av" aria-hidden="true"><span class="sd-av-bild">${AV.karteSvg(av.id, 64)}</span><span class="sd-av-med">${medaille(i)}</span></div><div class="sd-rang-tx"><p class="sd-av-name"><b>${esc(av.name)}</b> <span>· ${esc(av.hinweis)}</span></p><small>Dein Rang</small><b id="sd-rang-name">${esc(R[i].name)}</b>`
+          : `<div class="sd-rang" id="sd-rang" data-rang="${i}">${medaille(i)}<div class="sd-rang-tx"><small>Dein Rang</small><b id="sd-rang-name">${esc(R[i].name)}</b>`; })()}
+        <div class="sd-balken" id="sd-rang-balken" role="progressbar" aria-label="Fortschritt zum nächsten Rang" aria-valuemin="${von}" aria-valuemax="${bis}" aria-valuenow="${xp}"><i style="width:${(anteil * 100).toFixed(1)}%"></i></div>
+        <p class="sd-rang-noch" id="sd-rang-noch"><span class="sd-rang-sum" id="sd-rang-xp">${xpText}</span><span class="sd-rang-sterne" id="sd-rang-sterne" title="Gesammelte Themen-Sterne" aria-label="${sterne} gesammelte Themen-Sterne">★ ${sterne}</span></p></div></div>
       ${akt ? SD.weiterKnopf(akt) : ""}</section>`;
   };
   function reihenTeilen(liste) {
@@ -3953,6 +4053,10 @@ const BOSS = (() => {
     if (!L || !L.etappe || !window.BT_BOSS) { renderStart({ oben: true }); return; }
     const e = L.etappe;
     if (!L.hueCfg && !e.eigen) speichereSieg(e.id, L.bossStufe);
+    if (!L._xpVergeben && typeof MOT === "object" && MOT.xpDazu) {
+      L._xpVergeben = true;
+      MOT.xpDazu(e.superboss ? 100 : 50, e.superboss ? "superboss" : "boss", { id: e.id, name: e.monster ? e.monster.name : "Boss" });
+    }
     S.cur = null; S.lauf = null;
     document.body.classList.remove("boss-kampf");
     qsStartLeisteWeg();
@@ -4146,7 +4250,7 @@ function renderStart(opt) {
   const klZeile = knStart && klOben.indexOf('id="kl-klasse"') < 0 ? `<div class="kl-klassenzeile"><span class="kl-klasse" id="kl-klasse">Klasse ${esc(knStart)}</span></div>` : "";
   // Ohne Klasse: Feld für den Klassencode ganz oben (Wunsch 15.12.). In einer Klasse bleibt die Klassenkarte unter „Klasse, Schlüssel und Kontenplan“.
   const fgGanzOben = !!fgOben && !(typeof FG === "object" && FG.stand);
-  let h = VT.tabsHtml("ueben") + testHinweis() + laufEndeHtml() + (fgGanzOben ? fgOben : "") + klZeile + (typeof AV === "object" ? AV.html() : "") + klOben + SDV.kopfHtml(sdAkt, sdGr) + HUE.html()
+  let h = VT.tabsHtml("ueben") + testHinweis() + laufEndeHtml() + (fgGanzOben ? fgOben : "") + klZeile + (typeof AV === "object" ? AV.html() : "") + klOben + SDV.kopfHtml(sdAkt, sdGr) + HUE.html() + (typeof KZ === "object" ? KZ.html() : "")
     + (typeof FG === "object" ? FG.wahlHtml() : "") + SDV.themenHtml(sdGr, sdAkt, sdNeu) + SD.mehrHtml(fgGanzOben ? "" : fgOben, lernOben) + VT.einstiegsHtml();
   h += fuss + (typeof LZ === "object" ? LZ.html() : "") + (typeof FG === "object" && FG.htmlUnten ? FG.htmlUnten() : "");
   qsStartLeisteWeg();
@@ -4163,13 +4267,14 @@ function renderStart(opt) {
   const nochmal = document.getElementById("lauf-nochmal");
   if (nochmal && nochmal.dataset.thema) nochmal.onclick = () => starteThema(nochmal.dataset.thema);
   HUE.bind();
+  if (typeof KZ === "object") KZ.bind();
   const snh = document.getElementById("start-neu-hier");
   if (snh) snh.onclick = () => { if (window.BT_TOUR && window.BT_TOUR.start) window.BT_TOUR.start("start"); };
   const lzu = document.getElementById("lauf-zu");
   if (lzu) lzu.onclick = () => { S.laufEnde = null; renderStart(); };
   if (S.laufEnde && S.laufEnde.hue) { HUE.fertigAnimation(S.laufEnde); S.laufEnde = null; }   // Hausübung fertig: kurze Animation, dann nur noch die eingeklappte Zeile   // Hausübung fertig: kurzes Aufpoppen, kein großes Ergebnis
   const rs = document.getElementById("reset");
-  if (rs) rs.onclick = () => { if (confirm("Gespeicherten Fortschritt auf diesem Gerät löschen?")) { store.clear(); MOT.loeschen(); HUE.loeschen(); if (typeof BOSS === "object") BOSS.loeschen(); try { localStorage.removeItem(SKEY + ":erklaert"); } catch (e) { } progress = {}; S.laufEnde = null; renderStart(); } };
+  if (rs) rs.onclick = () => { if (confirm("Gespeicherten Fortschritt auf diesem Gerät löschen?")) { store.clear(); MOT.loeschen(); HUE.loeschen(); if (typeof BOSS === "object") BOSS.loeschen(); if (typeof KZ === "object" && KZ.loeschen) KZ.loeschen(); try { localStorage.removeItem(SKEY + ":erklaert"); } catch (e) { } progress = {}; S.laufEnde = null; renderStart(); } };
   if (typeof FB === "object") FB.bindFooter();
   MOT.bind();
   if (typeof FG === "object") FG.bind();
@@ -6056,6 +6161,13 @@ function pruefen() {
   if (alles && (KB_TREFFER_DEMO || (typeof KL === "object" && KL.bossLive && KL.bossLive(a.id)))) kbTrefferZeigen();   // Lizenz: ein gebuchter Beleg (Demo-Zähler)
   merke(a.id, alles);
   c.zielNeu = MOT.buchung(a.id, alles, tp, S.serie, teilerfolg);   // Sterne, Tagesziel, beste Serie (lokal)
+  if (!alles) {
+    c.hatteFehler = true;
+  } else if (!c.xpVergeben && typeof MOT === "object" && MOT.xpDazu) {
+    c.xpVergeben = true;
+    const fehlerfrei = !c.hatteFehler && (c.versuch || 1) === 1;
+    MOT.xpDazu(fehlerfrei ? 15 : 10, fehlerfrei ? "buchung_fehlerfrei" : "buchung", { id: a.id, serie: S.serie });
+  }
   if (typeof KL === "object" && KL.imLzk && KL.imLzk() && !alles) c.lzkFehl = (c.lzkFehl || 0) + (teilerfolg ? 0.5 : 1);
   if (typeof AV === "object" && AV.nachPruefen) AV.nachPruefen(alles, tp > 0);
   if (typeof KL === "object") {
@@ -6671,10 +6783,11 @@ const FG = (() => {
   let msg = "", msgBad = false, offen = false, busy = false, eingabe = "", holt = false, wechselOffen = false;
   const urlCode = (() => { try { const c = norm(new URLSearchParams(location.search).get("klasse")); return istKlasse(c) ? c : ""; } catch (e) { return ""; } })();
   const bossDemo = (() => { try { const v = new URLSearchParams(location.search).get("boss_demo"); return v === "1" || v === "raenge"; } catch (e) { return false; } })();
-  const klasseDemo = (() => { try { if (bossDemo) return 999; const n = parseInt(new URLSearchParams(location.search).get("klasse_demo"), 10); return n > 0 ? n : 0; } catch (e) { return 0; } })();   // Vorschau: ?klasse_demo=N oder ?boss_demo=1 simuliert Klasse 2fwa (nichts wird gespeichert oder gesendet)
+  const demoKlasseParam = (() => { try { return new URLSearchParams(location.search).get("demo_klasse") === "1"; } catch (e) { return false; } })();
+  const klasseDemo = (() => { try { if (bossDemo) return 999; if (demoKlasseParam) return 6; const n = parseInt(new URLSearchParams(location.search).get("klasse_demo"), 10); return n > 0 ? n : 0; } catch (e) { return 0; } })();   // Vorschau: ?klasse_demo=N oder ?boss_demo=1 simuliert Klasse 2fwa (nichts wird gespeichert oder gesendet)
   if (C && klasseDemo) {
     const r = QS_STUFEN.slice().sort((a, b) => a.reihenfolge - b.reihenfolge).reduce((x, s) => x.concat(QS_KACHELN.filter(k => k.stufe === s.id && k.typ !== "auswahl")), []);
-    st = { cid: -1, name: "2fwa", themen: bossDemo ? null : r.slice(0, klasseDemo).map(k => k.id), stand: 1, demo: true }; status = "ok";
+    st = { cid: -1, name: demoKlasseParam ? "2AK (Demo-Klasse)" : "2fwa", themen: bossDemo ? null : r.slice(0, klasseDemo).map(k => k.id), stand: 1, demo: true }; status = "ok";
   } else if (C) {
     try { st = JSON.parse(localStorage.getItem(KEY)); } catch (e) { st = null; }
     if (!st || typeof st !== "object" || !Number.isInteger(st.cid) || typeof st.name !== "string" || !(st.themen === null || Array.isArray(st.themen))) st = null;
@@ -7382,7 +7495,7 @@ const MOT = (() => {
   const heute = () => tagVon(Date.now());
   const tageZwischen = (a, b) => { const u = s => { const [y, m, d] = s.split("-").map(Number); return Date.UTC(y, m - 1, d); }; return Math.round((u(b) - u(a)) / 864e5); };
   const datumAT = s => { const [y, m, d] = s.split("-"); return `${d}.${m}.${y}`; };
-  const leer = () => ({ v: 1, punkte: {}, einheiten: {}, teil: {}, pruef: { n: 0, r: 0 }, besteSerie: 0, tag: { datum: "", richtig: 0 }, ziel: { letzter: "", folge: 0, beste: 0 } });
+  const leer = () => ({ v: 1, punkte: {}, einheiten: {}, teil: {}, pruef: { n: 0, r: 0 }, besteSerie: 0, tag: { datum: "", richtig: 0 }, ziel: { letzter: "", folge: 0, beste: 0 }, xp: 0, xpMigriert: false, xpVideos: {} });
   function laden() {
     let m = null;
     try { m = CONFIG.fortschrittSpeichern ? JSON.parse(localStorage.getItem(KEY)) : null; } catch (e) { m = null; }
@@ -7399,7 +7512,7 @@ const MOT = (() => {
   }
   // Gespeichert wird nur der Lernstand (Punkte je Aufgabe; Sterne je Thema unter eigenem Schlüssel, siehe unten). Beste Serie, Tagesziel und Ziel-Folge gelten nur bis zum Schließen
   // (§ 165 Abs 3 TKG 2021: im Gerät nur, was für die gewünschte App unbedingt nötig ist).
-  function speichern() { if (!CONFIG.fortschrittSpeichern) return; try { localStorage.setItem(KEY, JSON.stringify({ v: M.v, punkte: M.punkte, einheiten: M.einheiten, teil: M.teil || {}, pruef: M.pruef })); } catch (e) { } }
+  function speichern() { if (!CONFIG.fortschrittSpeichern) return; try { localStorage.setItem(KEY, JSON.stringify({ v: M.v, punkte: M.punkte, einheiten: M.einheiten, teil: M.teil || {}, pruef: M.pruef, xp: M.xp || 0, xpMigriert: !!M.xpMigriert, xpVideos: M.xpVideos || {} })); } catch (e) { } }
   let M = null; M = laden();
 
   /* ½ Punkt nur wegen Vorratskonto 13xx statt Aufwand zählt nicht als richtig (M.teil). */
@@ -7419,6 +7532,22 @@ const MOT = (() => {
   function themenSpeichern() { if (!CONFIG.fortschrittSpeichern) return; try { localStorage.setItem(KEY_T, JSON.stringify(T)); } catch (e) { } }
   let T = themenLaden();
   const UEBUNG = QS_KACHELN.filter(k => k.typ !== "auswahl");
+  function migriereXpWennNoetig() {
+    if (M.xpMigriert) return;
+    const sterneSumme = UEBUNG.reduce((a, k) => a + (T[k.id] ? T[k.id].s : 0), 0);
+    const richtigCount = Object.keys(M.punkte || {}).filter(istRichtig).length;
+    let startXp = sterneSumme > 0 ? sterneSumme * 15 : (richtigCount > 0 ? richtigCount * 10 : 0);
+    try {
+      const bs = JSON.parse(localStorage.getItem("bt_boss_besiegt_v1") || "null");
+      if (bs && typeof bs === "object") {
+        Object.keys(bs).forEach(id => { if (bs[id]) startXp += (id === "superboss" ? 100 : 50); });
+      }
+    } catch (e) { }
+    M.xp = Math.max(Number.isInteger(M.xp) ? M.xp : 0, startXp);
+    M.xpMigriert = true;
+    speichern();
+  }
+  migriereXpWennNoetig();
   function thema(k) { const x = (k && T[k.id]) || null; return { sterne: x ? x.s : 0, geuebt: !!x, ohneTipp: !!(x && x.o) }; }
   function themaFertig(id, sterne, ohneTipp) {
     const b = T[id] || { s: 0, o: false };
@@ -7434,24 +7563,30 @@ const MOT = (() => {
   function stand() {
     const E = UEBUNG.map(k => thema(k));
     return { richtig: Object.keys(M.punkte).filter(istRichtig).length, e1: E.filter(x => x.sterne >= 1).length, e2: E.filter(x => x.sterne >= 2).length, e3: E.filter(x => x.sterne >= 3).length, alle: E.length, summe: E.reduce((t, x) => t + x.sterne, 0),
+             xp: M.xp || 0,
              voll: E.filter(x => x.ohneTipp).length, skonto: SKONTO.length > 0 && SKONTO.every(id => thema(qsKachel(id)).sterne >= 3), serie: M.besteSerie };
   }
   const mehr = (n, eins, viele) => n === 1 ? eins : viele;
   const RAENGE = [
     { id: "frischling", name: "Frischling", ab: 0 },
-    { id: "belegspuernase", name: "Belegspürnase", ab: 10 },
-    { id: "kontenass", name: "Kontenass", ab: 25 },
-    { id: "sollhaben", name: "Soll-und-Haben-Profi", ab: 45 },
-    { id: "bilanzgenie", name: "Bilanzgenie", ab: 70 },
-    { id: "legende", name: "Buchungslegende", ab: null }   // null = alle Sterne (3 je Thema, aus der Themenzahl berechnet)
-  ];   // ein einziges Rangsystem: Summe aller Sterne (je Thema bester Durchlauf, 0 bis 3)
-  const rangAb = (i, alle) => RAENGE[i].ab === null ? 3 * alle : RAENGE[i].ab;
+    { id: "belegspuernase", name: "Belegspürnase", ab: 100 },
+    { id: "kontenass", name: "Kontenass", ab: 250 },
+    { id: "sollhaben", name: "Soll-und-Haben-Profi", ab: 500 },
+    { id: "bilanzgenie", name: "Bilanzgenie", ab: 900 },
+    { id: "legende", name: "Buchungslegende", ab: 1500 }
+  ];   // 20.12.2026: XP-basiertes Rangsystem (Sterne bleiben bei den Themen)
+  const rangAb = (i) => RAENGE[i] ? RAENGE[i].ab : 0;
   const ABZ = [
     { id: "ohnetipp", name: "Ohne Tipp", bed: "ein Thema mit 3 Sternen, ganz ohne Tipp", kurz: "3 Sterne ohne Tipp", ok: s => s.voll >= 1 },
     { id: "skonto", name: "Skonto-König", bed: "Lieferantenskonto und Kundenskonto mit 3 Sternen", kurz: "beide Skonto-Themen mit 3 Sternen", ok: s => s.skonto },
     { id: "serienheld", name: "Serienheld", bed: "10 richtig in Folge ohne Tipp", kurz: "10 in Folge ohne Tipp", ok: s => s.serie >= 10 }
   ];
-  function rangIndex(s) { let i = 0; while (i + 1 < RAENGE.length && s.summe >= rangAb(i + 1, s.alle)) i++; return i; }   // 0 = Frischling (Start); „Neuer Rang“ erst ab dem ersten Aufstieg
+  function rangIndex(s) {
+    const x = (s && typeof s.xp === "number") ? s.xp : (M.xp || 0);
+    let i = 0;
+    while (i + 1 < RAENGE.length && x >= rangAb(i + 1)) i++;
+    return i;
+  }
   function abzeichen(s) { return ABZ.filter(b => b.ok(s)).map(b => b.id); }
   function tagHeute() { return M.tag.datum === heute() ? M.tag.richtig : 0; }
   function folge() { const h = heute(); return M.ziel.letzter && (M.ziel.letzter === h || tageZwischen(M.ziel.letzter, h) === 1) ? M.ziel.folge : 0; }
@@ -7591,9 +7726,309 @@ const MOT = (() => {
     document.addEventListener("keydown", zielEsc);
     zielTimer = setTimeout(zielZu, 5000);
   }
+  let xpToastTimer = null, rangUpTimer = null;
+  function xpBadgeZeigen(delta) {
+    if (!delta || delta <= 0) return;
+    try {
+      const alt = document.getElementById("xp-toast"); if (alt) alt.remove();
+      if (xpToastTimer) { clearTimeout(xpToastTimer); xpToastTimer = null; }
+      const el = document.createElement("div");
+      el.id = "xp-toast"; el.className = "xp-toast";
+      el.setAttribute("role", "status"); el.setAttribute("aria-live", "polite");
+      el.innerHTML = '<span aria-hidden="true">⚡</span><span>+' + delta + ' XP</span>';
+      document.body.appendChild(el);
+      xpToastTimer = setTimeout(() => { if (el.parentNode) el.remove(); xpToastTimer = null; }, 1850);
+    } catch (e) { }
+  }
+  function rangUpZu() {
+    const alt = document.getElementById("rang-up-banner"); if (alt) alt.remove();
+    if (rangUpTimer) { clearTimeout(rangUpTimer); rangUpTimer = null; }
+  }
+  function rangUpBannerZeigen(rang) {
+    if (!rang) return;
+    try {
+      rangUpZu();
+      const wrap = document.createElement("div");
+      wrap.id = "rang-up-banner"; wrap.className = "rang-up-banner";
+      wrap.setAttribute("role", "status"); wrap.setAttribute("aria-live", "polite");
+      wrap.innerHTML = '<div class="rang-up-box">'
+        + '<div class="rang-up-ico" aria-hidden="true">⚡</div>'
+        + '<div class="rang-up-tx"><div class="rang-up-kicker">Neuer Rang erreicht</div>'
+        + '<div class="rang-up-titel">' + esc(rang.name) + '!</div>'
+        + '<p class="rang-up-sub">Stark gemacht – weiter so!</p></div>'
+        + '<button type="button" class="rang-up-zu" id="rang-up-zu" aria-label="Meldung schließen">×</button></div>';
+      document.body.appendChild(wrap);
+      const zu = document.getElementById("rang-up-zu"); if (zu) zu.onclick = rangUpZu;
+      rangUpTimer = setTimeout(rangUpZu, 5500);
+    } catch (e) { }
+  }
+  function rangKarteLiveAktualisieren() {
+    const card = document.getElementById("sd-rang");
+    if (!card) return;
+    const xp = M.xp || 0, sterne = UEBUNG.reduce((a, k) => a + thema(k).sterne, 0);
+    const i = rangIndex({ xp }), naechster = RAENGE[i + 1] ? rangAb(i + 1) : null;
+    const von = rangAb(i), bis = naechster === null ? von : naechster;
+    const anteil = naechster === null ? 1 : Math.max(0, Math.min(1, (xp - von) / Math.max(1, bis - von)));
+    card.dataset.rang = String(i);
+    const nm = document.getElementById("sd-rang-name"); if (nm) nm.textContent = RAENGE[i].name;
+    const bk = document.getElementById("sd-rang-balken");
+    if (bk) {
+      bk.setAttribute("aria-valuemin", String(von));
+      bk.setAttribute("aria-valuemax", String(bis));
+      bk.setAttribute("aria-valuenow", String(xp));
+      const bar = bk.querySelector("i"); if (bar) bar.style.width = (anteil * 100).toFixed(1) + "%";
+    }
+    const noch = document.getElementById("sd-rang-noch");
+    if (noch) {
+      const xpText = naechster === null ? ("⚡ " + xp + " XP · Höchster Rang") : ("⚡ " + xp + " / " + bis + " XP");
+      noch.innerHTML = '<span class="sd-rang-sum" id="sd-rang-xp">' + xpText + '</span><span class="sd-rang-sterne" id="sd-rang-sterne" title="Gesammelte Themen-Sterne" aria-label="' + sterne + ' gesammelte Themen-Sterne">★ ' + sterne + '</span>';
+    }
+  }
+  function xpDazu(betrag, quelle, info) {
+    const d = Math.round(Number(betrag) || 0);
+    if (d <= 0) return { xp: M.xp || 0, delta: 0, rangNeu: null };
+    const vorher = rangIndex({ xp: M.xp || 0 });
+    M.xp = (M.xp || 0) + d;
+    speichern();
+    const nachher = rangIndex({ xp: M.xp });
+    const rangNeu = nachher > vorher ? RAENGE[nachher] : null;
+    xpBadgeZeigen(d);
+    if (rangNeu) rangUpBannerZeigen(rangNeu);
+    rangKarteLiveAktualisieren();
+    if (typeof KZ === "object" && KZ.aufXp) KZ.aufXp(d, quelle, info, rangNeu);
+    return { xp: M.xp, delta: d, rangNeu };
+  }
+  function videoXp(vidId) {
+    const id = String(vidId || "").trim();
+    if (!id) return 0;
+    M.xpVideos = M.xpVideos || {};
+    if (M.xpVideos[id]) return 0;
+    M.xpVideos[id] = true;
+    speichern();
+    xpDazu(15, "video", { id });
+    return 15;
+  }
+  function hatVideoXp(vidId) { return !!(M.xpVideos && M.xpVideos[String(vidId || "").trim()]); }
   function bind() { document.querySelectorAll("#teilen").forEach(b => b.onclick = karte); }
-  function loeschen() { try { localStorage.removeItem(KEY); localStorage.removeItem(KEY_T); } catch (e) { } M = leer(); T = {}; }
-  return { ZIEL, RAENGE, rangAb, ABZ, SKONTO, kennzahlen, heute, stand, rangIndex, abzeichen, tagHeute, folge, buchung, schnappschuss, themaHtml, themaText, thema, themaFertig, hatFortschritt, sterneKlein, sterneGross, istRichtig, istTeil, gesamtPunkte, startHtml, neuHtml, neuZeile, zielFeiern, zielZu, ergebnis, teilbar, karte, bind, loeschen, get M() { return M; }, get T() { return T; } };
+  function loeschen() { try { localStorage.removeItem(KEY); localStorage.removeItem(KEY_T); } catch (e) { } M = leer(); M.xpMigriert = true; T = {}; }
+  return { ZIEL, RAENGE, rangAb, ABZ, SKONTO, kennzahlen, heute, stand, rangIndex, abzeichen, tagHeute, folge, buchung, schnappschuss, themaHtml, themaText, thema, themaFertig, hatFortschritt, sterneKlein, sterneGross, istRichtig, istTeil, gesamtPunkte, startHtml, neuHtml, neuZeile, zielFeiern, zielZu, ergebnis, teilbar, karte, bind, loeschen, xp: () => M.xp || 0, xpDazu, videoXp, hatVideoXp, rangUpZu, get M() { return M; }, get T() { return T; } };
+})();
+
+/* ---------- Gemeinsames Klassenziel & Klassen-News (Klassenmodus; Vorschau-Demo via ?demo_klasse=1) ---------- */
+const KZ = (() => {
+  const DEMO_PARAM = (() => { try { return new URLSearchParams(location.search).get("demo_klasse") === "1"; } catch (e) { return false; } })();
+  const ZIEL_XP = 600, ZIEL_BOSSE = 5;
+  const BASIS_XP = 420, BASIS_BOSSE = 3;
+  let srvStand = null, srvGeladen = false;
+  function istEchteKlasse() { return !DEMO_PARAM && typeof LZ === "object" && LZ.hatKlasse && LZ.hatKlasse(); }
+  function serverLaden(rotieren) {
+    if (!istEchteKlasse() || !LZ.klassenzielStand) return;
+    srvGeladen = true;
+    LZ.klassenzielStand(rotieren !== false).then(r => {
+      if (r && r.ok) {
+        srvStand = {
+          xp: Math.max(0, Number(r.woche_xp) || 0),
+          bosse: Math.max(0, Number(r.woche_bosse) || 0),
+          zielXp: Math.max(100, Number(r.woche_ziel_xp) || ZIEL_XP),
+          zielBosse: Math.max(1, Number(r.woche_ziel_bosse) || ZIEL_BOSSE),
+          news: (r.news && r.news.avatar_id && r.news.text) ? { avatarId: r.news.avatar_id, name: r.news.avatar_name || r.news.avatar_id, text: r.news.text } : null
+        };
+        aktualisieren();
+      }
+    }).catch(() => {});
+  }
+  const DEMO_POOL = [
+    { avatarId: "flinker-fuchs", name: "Flinker Fuchs", text: "hat den Beleg-Kobold besiegt – stark!" },
+    { avatarId: "flotter-dachs", name: "Flotter Dachs", text: "ist jetzt Belegspürnase – super!" },
+    { avatarId: "mutiger-otter", name: "Mutiger Otter", text: "hat 5 Belege fehlerfrei gelöst – richtig toll!" },
+    { avatarId: "schlaue-eule", name: "Schlaue Eule", text: "hat ein Erklärvideo geschaut und 3 Sterne geholt – weiter so!" },
+    { avatarId: "kluger-luchs", name: "Kluger Luchs", text: "hat den Beleg-Golem besiegt – klasse gemacht!" }
+  ];
+  const NEWS_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>';
+  const BOSS_HEAD_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M5 7 3.2 3.4 8 5.2A7.5 7.5 0 0 1 12 4c1.4 0 2.8.4 4 1.2l4.8-1.8L19 7a7 7 0 0 1 1.5 4.4c0 4.5-3.6 8.1-8.5 8.1S3.5 15.9 3.5 11.4A7 7 0 0 1 5 7Z"/><circle cx="9.2" cy="11.4" r="1.4" fill="#fff"/><circle cx="14.8" cy="11.4" r="1.4" fill="#fff"/><path d="M9 15.2c1.8 1.2 4.2 1.2 6 0" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  function aktiv() {
+    if (DEMO_PARAM) return true;
+    return !!(typeof FG === "object" && FG.stand && (FG.stand.cid > 0 || FG.stand.demo));
+  }
+  function key() {
+    const cid = (typeof FG === "object" && FG.stand && FG.stand.cid) ? String(FG.stand.cid) : "demo";
+    return SKEY + ":klassenziel:" + (DEMO_PARAM ? "demo" : cid);
+  }
+  function eigenerAvatar() {
+    if (typeof AV === "object" && AV.karte) {
+      const av = AV.karte();
+      if (av && av.id) return { id: av.id, name: av.name };
+    }
+    return { id: "wacher-falke", name: "Wacher Falke" };
+  }
+  function laden() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(key()) || "null");
+      if (raw && typeof raw === "object") {
+        return {
+          eigeneXp: Math.max(0, Number(raw.eigeneXp) || 0),
+          eigeneBosse: Math.max(0, Number(raw.eigeneBosse) || 0),
+          eigeneLeistung: typeof raw.eigeneLeistung === "string" ? raw.eigeneLeistung : "",
+          bereitsGezeigt: Array.isArray(raw.bereitsGezeigt) ? raw.bereitsGezeigt.filter(x => typeof x === "string") : [],
+          aktuellId: typeof raw.aktuellId === "string" ? raw.aktuellId : ""
+        };
+      }
+    } catch (e) { }
+    return { eigeneXp: 0, eigeneBosse: 0, eigeneLeistung: "", bereitsGezeigt: [], aktuellId: "" };
+  }
+  function speichern(st) {
+    try { localStorage.setItem(key(), JSON.stringify(st)); } catch (e) { }
+  }
+  function poolVon(st) {
+    const liste = DEMO_POOL.map(x => ({ ...x }));
+    if (st.eigeneLeistung) {
+      const av = eigenerAvatar();
+      const idx = liste.findIndex(x => x.avatarId === av.id);
+      const eintrag = { avatarId: av.id, name: av.name, text: st.eigeneLeistung, eigen: true };
+      if (idx >= 0) liste[idx] = eintrag; else liste.push(eintrag);
+    }
+    return liste;
+  }
+  function naechstesIn(st, pool) {
+    if (!pool.length) return null;
+    const gueltigIds = new Set(pool.map(x => x.avatarId));
+    st.bereitsGezeigt = st.bereitsGezeigt.filter(id => gueltigIds.has(id));
+    let offen = pool.filter(x => !st.bereitsGezeigt.includes(x.avatarId));
+    if (!offen.length) {
+      st.bereitsGezeigt = [];
+      offen = pool.length > 1 ? pool.filter(x => x.avatarId !== st.aktuellId) : pool;
+    }
+    const wahl = offen[0];
+    st.aktuellId = wahl.avatarId;
+    st.bereitsGezeigt.push(wahl.avatarId);
+    return wahl;
+  }
+  let seiteGedreht = false;
+  function sicherstellen(st) {
+    const pool = poolVon(st);
+    const gueltigIds = new Set(pool.map(x => x.avatarId));
+    st.bereitsGezeigt = st.bereitsGezeigt.filter(id => gueltigIds.has(id));
+    if (!st.aktuellId || !gueltigIds.has(st.aktuellId)) {
+      const erster = pool[0];
+      st.aktuellId = erster ? erster.avatarId : "";
+      if (st.aktuellId && !st.bereitsGezeigt.includes(st.aktuellId)) st.bereitsGezeigt.push(st.aktuellId);
+      speichern(st);
+      seiteGedreht = true;
+    } else if (!seiteGedreht) {
+      seiteGedreht = true;
+      try {
+        const sk = key() + ":visit";
+        if (sessionStorage.getItem(sk)) {
+          naechstesIn(st, pool);
+          speichern(st);
+        } else {
+          sessionStorage.setItem(sk, "1");
+        }
+      } catch (e) { }
+    }
+    return { pool, aktuell: pool.find(x => x.avatarId === st.aktuellId) || pool[0] };
+  }
+  function naechstes() {
+    const st = laden();
+    const pool = poolVon(st);
+    const wahl = naechstesIn(st, pool);
+    if (!wahl) return null;
+    speichern(st);
+    aktualisieren();
+    return wahl;
+  }
+  function aufXp(delta, quelle, info, rangNeu) {
+    if (!aktiv() || delta <= 0) return;
+    const st = laden();
+    st.eigeneXp += delta;
+    if (quelle === "boss" || quelle === "superboss") {
+      st.eigeneBosse += 1;
+      const bName = (info && info.name) ? info.name : "Boss";
+      st.eigeneLeistung = "hat den " + bName + " besiegt" + (quelle === "superboss" ? " – richtig toll!" : " – stark!");
+    } else if (rangNeu && rangNeu.name) {
+      st.eigeneLeistung = "ist jetzt " + rangNeu.name + " – super!";
+    } else if (!st.eigeneLeistung) {
+      st.eigeneLeistung = quelle === "video" ? "hat ein Erklärvideo geschaut und XP gesammelt – weiter so!" : "hat fehlerfrei gebucht und XP für die Klasse gesammelt – klasse gemacht!";
+    }
+    speichern(st);
+    if (istEchteKlasse() && LZ.klassenzielMelden) {
+      const av = eigenerAvatar();
+      const dbosse = (quelle === "boss" || quelle === "superboss") ? 1 : 0;
+      LZ.klassenzielMelden({ dxp: delta, dbosse, avatar_id: av.id, text: st.eigeneLeistung }).then(r => {
+        if (r && r.ok) {
+          srvStand = {
+            xp: Math.max(0, Number(r.woche_xp) || 0),
+            bosse: Math.max(0, Number(r.woche_bosse) || 0),
+            zielXp: Math.max(100, Number(r.woche_ziel_xp) || ZIEL_XP),
+            zielBosse: Math.max(1, Number(r.woche_ziel_bosse) || ZIEL_BOSSE),
+            news: (r.news && r.news.avatar_id && r.news.text) ? { avatarId: r.news.avatar_id, name: r.news.avatar_name || r.news.avatar_id, text: r.news.text } : (srvStand ? srvStand.news : null)
+          };
+          aktualisieren();
+        }
+      }).catch(() => {});
+    }
+    aktualisieren();
+  }
+  function avSvg(avatarId) {
+    if (window.BT_AVATARE && typeof window.BT_AVATARE.svg === "function") return window.BT_AVATARE.svg(avatarId, 42);
+    return '<span aria-hidden="true" style="font-size:1.2rem">🐾</span>';
+  }
+  function bossePunkteHtml(besiegt) {
+    const n = Math.min(ZIEL_BOSSE, Math.max(0, besiegt));
+    let out = '<span class="kz-bosse" id="kz-ziel-bosse" role="img" aria-label="' + n + ' von ' + ZIEL_BOSSE + ' Bossen besiegt" title="' + n + ' von ' + ZIEL_BOSSE + ' Bossen besiegt">';
+    for (let i = 0; i < ZIEL_BOSSE; i++) {
+      out += '<span class="kz-boss-dot ' + (i < n ? 'besiegt' : 'offen') + '" aria-hidden="true">' + BOSS_HEAD_SVG + '</span>';
+    }
+    return out + '</span>';
+  }
+  function innenHtml() {
+    const st = laden();
+    const echt = istEchteKlasse();
+    if (echt && !srvGeladen) serverLaden(true);
+    const { aktuell: demoAktuell } = sicherstellen(st);
+    const zielXp = (echt && srvStand) ? srvStand.zielXp : ZIEL_XP;
+    const gesamtXp = echt ? (srvStand ? srvStand.xp : st.eigeneXp) : (BASIS_XP + st.eigeneXp);
+    const gesamtBosse = echt ? (srvStand ? srvStand.bosse : st.eigeneBosse) : (BASIS_BOSSE + st.eigeneBosse);
+    const anteil = Math.min(1, gesamtXp / zielXp);
+    const geschafft = gesamtXp >= zielXp;
+    const aktuell = echt ? (srvStand && srvStand.news ? srvStand.news : (st.eigeneLeistung ? { avatarId: eigenerAvatar().id, name: eigenerAvatar().name, text: st.eigeneLeistung } : null)) : demoAktuell;
+    const knRaw = (typeof FG === "object" && FG.klassenName && FG.klassenName()) ? FG.klassenName() : "2AK";
+    const kn = knRaw.replace(/\s*\(Demo-Klasse\)$/i, "");
+    let beitragHtml = "";
+    if (st.eigeneXp > 0) {
+      beitragHtml = '<p class="kz-beitrag" id="kz-beitrag">' + (geschafft ? '<b>Wochenziel gemeinsam geschafft!</b> · ' : '') + 'Dein Beitrag diese Woche: <b>⚡ ' + st.eigeneXp + ' XP</b></p>';
+    } else if (geschafft) {
+      beitragHtml = '<p class="kz-beitrag" id="kz-beitrag"><b>Wochenziel gemeinsam geschafft!</b></p>';
+    }
+    return '<div class="kz-ziel">'
+      + '<div class="kz-kicker"><span>Gemeinsames Klassenziel · ' + esc(kn) + '</span></div>'
+      + '<div class="kz-ziel-kopf"><span class="kz-ziel-zahl" id="kz-ziel-xp">⚡ ' + gesamtXp + ' / ' + zielXp + ' XP</span>'
+      + bossePunkteHtml(gesamtBosse) + '</div>'
+      + '<div class="kz-balken" role="progressbar" aria-label="Gemeinsames Wochenziel der Klasse" aria-valuemin="0" aria-valuemax="' + ZIEL_XP + '" aria-valuenow="' + Math.min(gesamtXp, ZIEL_XP) + '"><i style="width:' + (anteil * 100).toFixed(1) + '%"></i></div>'
+      + beitragHtml
+      + '</div>'
+      + (aktuell ? ('<aside class="kz-news" aria-live="polite" aria-label="Klassen-News">'
+      + '<div class="kz-news-kopf">' + NEWS_ICON + '<span>Klassen-News</span></div>'
+      + '<div class="kz-news-zeile" id="kz-hl-zeile" data-avatar="' + esc(aktuell.avatarId) + '">'
+      + '<span class="kz-news-av" aria-hidden="true">' + avSvg(aktuell.avatarId) + '</span>'
+      + '<div class="kz-news-tx"><b>' + esc(aktuell.name) + '</b> ' + esc(aktuell.text) + '</div>'
+      + '</div>'
+      + '</aside>') : '<aside class="kz-news" aria-live="polite" aria-label="Klassen-News"><div class="kz-news-kopf">' + NEWS_ICON + '<span>Klassen-News</span></div><div class="kz-news-tx">Neue Woche – sammelt gemeinsam eure ersten XP!</div></aside>');
+  }
+  function html() {
+    if (!aktiv()) return "";
+    return '<section class="kz-karte" id="kz-karte" aria-label="Gemeinsames Klassenziel und Klassen-News">' + innenHtml() + '</section>';
+  }
+  function bind() {}
+  function aktualisieren() {
+    const el = document.getElementById("kz-karte");
+    if (!el || !aktiv()) return;
+    el.innerHTML = innenHtml();
+  }
+  function loeschen() {
+    try { localStorage.removeItem(key()); } catch (e) { }
+  }
+  return { aktiv, html, bind, naechstes, aufXp, aktualisieren, loeschen, serverLaden, get DEMO_PARAM() { return DEMO_PARAM; } };
 })();
 
 
@@ -7709,7 +8144,7 @@ const FB = (() => {
   return { aktiv, pruefen, lade, zeige, footerHtml, bindFooter, NACH };
 })();
 
-window.BT = { MOT: typeof MOT === "object" ? MOT : null, DATA, S, zusatzSymbol, oeffneKachelVideo, schliesseVideo, starteThema, laufPlan, kontenFuer, betraegeFuer, belegHtml, eur, starte, MOT, rzZahl, FB: typeof FB === "object" ? FB : null, oeffneKontenplan, schliesseKontenplan };
+window.BT = { MOT: typeof MOT === "object" ? MOT : null, KZ: typeof KZ === "object" ? KZ : null, belegHtml, DATA, S, zusatzSymbol, oeffneKachelVideo, schliesseVideo, starteThema, laufPlan, kontenFuer, betraegeFuer, belegHtml, eur, starte, MOT, rzZahl, FB: typeof FB === "object" ? FB : null, oeffneKontenplan, schliesseKontenplan };
 init();
 try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplashWeg(); }); } catch (e) { if (window.btSplashWeg) window.btSplashWeg(); }
 

@@ -2179,6 +2179,18 @@ body.bm-kompakt .bm-neben-satz .bm-wirzeile{display:flex;-webkit-line-clamp:unse
   .hld-wrap{padding:10px 10px 32px}
   .hld-karte{padding:14px}
 }
+
+/* 20.12.2026: Interner Eigenbeleg (Private Warenentnahme) */
+.bl.eigenbeleg{border-top:4px solid #3c5468}
+.bl.eigenbeleg .eb-titel{margin:12px 0 10px;padding:8px 12px;background:#f3f6f9;border-left:4px solid #3c5468;font-size:16px;letter-spacing:.02em;text-transform:uppercase;color:#1e2e3d}
+.bl.eigenbeleg .eb-meta{width:100%;border-collapse:collapse;margin:0 0 12px;font-size:12.5px}
+.bl.eigenbeleg .eb-meta td{padding:5px 8px;border-bottom:1px solid #e6ebf0;vertical-align:top}
+.bl.eigenbeleg .eb-meta td:first-child{width:155px;color:#4f5f70;font-weight:600}
+.bl.eigenbeleg .eb-bewertung{font-size:12px;color:#445464;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:6px 10px;margin:0 0 10px}
+.bl.eigenbeleg .eb-bestaetigung{margin:14px 0 12px;padding:10px 12px;background:#fafbfc;border:1px solid #dce4ec;border-radius:6px;font-size:12.5px;color:#243444}
+.bl.eigenbeleg .eb-unterschrift{display:flex;justify-content:space-between;gap:24px;margin:22px 0 8px;padding-top:6px;font-size:11.5px;color:#4f5f70}
+.bl.eigenbeleg .eb-unterschrift>div{flex:1;border-top:1px solid #6b7b8c;padding-top:4px}
+
 </style>
 <link rel="stylesheet" href="bf.css?v=2026121521">
 <style>.top-logo{display:block;height:24px;width:auto;margin:0 0 6px}@media (max-width:480px){.top-logo{height:20px}}</style>
@@ -2725,23 +2737,28 @@ function logoHtml(name, h) {
 // Schul-Belegsymbol (E, A, K, B, S + Nummer) aus dem Aufgabentext, z. B. "Buche diesen Beleg (E 3)."
 function belegSymbol(text) { const m = /\((E|A|K|B|S|I) (\d+)\)/.exec(text || ""); return m ? m[1] + "\u00a0" + m[2] : ""; }
 function eigenbelegHtml(b) {
-  const f = FIRMEN[b.aussteller.name] || {};
-  const e = b.empfaenger || {};
+  const f = FIRMEN[(b.aussteller && b.aussteller.name) || ""] || {};
+  const grund = b.grund || "Entnahme durch Inhaber/in für private Zwecke";
+  const bewertung = b.bewertung || "Einkaufspreis netto";
   let sum = "";
-  sum += `<tr><td>Nettobetrag</td><td class="num">${erklaerTreffer("netto", eur(b.netto))}</td></tr>`;
-  sum += `<tr class="bm-ustzeile"><td>${b.ust_satz ? `zuzüglich ${menge(b.ust_satz)} % USt` : "USt 0 %"}</td><td class="num">${b.ust_satz ? erklaerTreffer("ust", eur(b.ust)) : eur(b.ust)}</td></tr>`;
-  sum += `<tr class="tot"><td>Privatentnahme brutto</td><td class="num">${erklaerTreffer("brutto", eur(b.brutto))}</td></tr>`;
-  return `<div class="bl a4 eigenbeleg" style="${bStil(f, "#444")}">
+  sum += `<tr><td>Entnahmewert netto (Einkaufspreis)</td><td class="num">${erklaerTreffer("netto", eur(b.netto))}</td></tr>`;
+  sum += `<tr class="bm-ustzeile"><td>${b.ust_satz ? `${menge(b.ust_satz)} % Umsatzsteuer` : "0 % Umsatzsteuer"}</td><td class="num">${b.ust_satz ? erklaerTreffer("ust", eur(b.ust)) : eur(b.ust)}</td></tr>`;
+  sum += `<tr class="tot"><td>Gesamtbetrag (brutto)</td><td class="num">${erklaerTreffer("brutto", eur(b.brutto))}</td></tr>`;
+  return `<div class="bl a4 eigenbeleg" style="${bStil(f, "#3c5468")}">
   <div class="kopf">${logoHtml(b.aussteller.name)}
-    <div class="absender">${belegHit("aussteller", `<b>${esc(b.aussteller.name)}</b>`)}<br>${esc(b.aussteller.adresse).replace(/, /, "<br>")}<br>${b.aussteller.uid ? belegHit("uid-aussteller", "UID: " + esc(b.aussteller.uid)) : ""}</div></div>
-  <div class="fenster"><div><div class="empf">${belegHit("empfaenger", esc(e.name || "Privat (Inhaber)"))}<br>${esc(e.adresse || "").replace(/, /, "<br>")}</div></div>
-    <table class="meta"><tr><td>Belegnummer</td><td><b>${belegHit("nummer", esc(b.nummer))}</b></td></tr><tr><td>Datum</td><td>${belegHit("datum", esc(b.datum))}</td></tr><tr><td>Seite</td><td>1 von 1</td></tr></table></div>
-  <h4>Eigenbeleg</h4>
-  <div class="lead">Privatentnahme von Handelsware (Eigenverbrauch):</div>
-  <table class="pos"><thead><tr><th style="width:34px">Pos.</th><th>Bezeichnung</th><th class="num">Menge</th><th class="num">Einzelpreis</th><th class="num">Gesamt</th></tr></thead><tbody>${posRows(b)}</tbody></table>
+    <div class="absender">${belegHit("aussteller", `<b>${esc(b.aussteller.name)}</b>`)}<br>${esc(b.aussteller.adresse).replace(/, /, "<br>")}${b.aussteller.uid ? `<br>${belegHit("uid-aussteller", "UID: " + esc(b.aussteller.uid))}` : ""}</div></div>
+  <h4 class="eb-titel">EIGENBELEG – Private Warenentnahme</h4>
+  <table class="eb-meta">
+    <tr><td>Entnahmedatum</td><td><b>${belegHit("datum", esc(b.datum))}</b></td></tr>
+    <tr><td>Beleg-Nr.</td><td><b>${belegHit("nummer", esc(b.nummer))}</b></td></tr>
+    <tr><td>Grund</td><td>${esc(grund)}</td></tr>
+  </table>
+  <div class="eb-bewertung">Bewertung: <b>${esc(bewertung)}</b></div>
+  <table class="pos"><thead><tr><th style="width:34px">Pos.</th><th>Artikel / Ware</th><th class="num">Menge</th><th class="num">EK-Preis netto</th><th class="num">Wert netto</th></tr></thead><tbody>${posRows(b)}</tbody></table>
   <table class="sum">${sum}</table>
-  ${b.zahlungsbedingungen ? `<div class="zb">${belegHit("zb", esc(b.zahlungsbedingungen))}</div>` : ""}
-  <div class="fuss">${f.fn ? `<span>${esc(f.fn)}</span>` : ""}</div>
+  <div class="eb-bestaetigung">Die oben angeführte Ware wurde am <b>${esc(b.datum)}</b> für private Zwecke entnommen.</div>
+  <div class="eb-unterschrift"><div>Ort, Datum</div><div>Unterschrift Inhaber/in</div></div>
+  <div class="fuss">${f.fn ? `<span>${esc(f.fn)}</span>` : ""}<span>Interner Eigenbeleg</span></div>
 </div>`;
 }
 function belegHtml(b, sym) {
@@ -2754,7 +2771,9 @@ function belegHtml(b, sym) {
     else if (/<b>(KASSABELEG|KARTENBELEG)<\/b>/.test(html)) html = html.replace(/(<div class="c"><b>(?:KASSABELEG|KARTENBELEG)<\/b>)(<\/div>)/, `$1<div class="uebungsbeleg-vermerk">${vermerk}</div>$2`);
     else html = html.replace(/^(<div class="bl(?:\s[^"]*)?"[^>]*>)/, `$1<div class="uebungsbeleg-vermerk">${vermerk}</div>`);
   }
-  const extra = sym ? `<div class="stempel" aria-label="Belegsymbol">${esc(sym)}</div>` : "";
+  const istEb = typ === "Eigenbeleg" || typ === "Privatentnahme";
+  const effSym = sym || (istEb ? (b.symbol || ("S\u00a0" + (String(b.nummer || "").match(/(\d+)$/)?.[1]?.replace(/^0+/, "") || "1"))) : "");
+  const extra = effSym ? `<div class="stempel" aria-label="Belegsymbol">${esc(effSym)}</div>` : "";
   return extra ? html.replace(/^(<div class="bl(?:\s[^"]*)?"[^>]*>)/, `$1${extra}`) : html;
 }
 /* v10: Inventurliste (E17) – gleiche Vorlage für heuer (beleg, Symbol I, ENDBESTAND) und Vorjahr (zusatzbeleg, Symbol V, ANFANGSBESTAND).
@@ -5174,7 +5193,7 @@ function qsVideo(k) {
 function qsVideosAnwenden(liste) {
   if (!Array.isArray(liste)) return;
   const byId = {};
-  const vp = s => (typeof s === "string" && s.indexOf("videos/") === 0) ? "/buchungstrainer/" + s : s;   // Vorschau: Videos aus dem Live-Ordner
+  const vp = s => (typeof s === "string" && s.indexOf("videos/") === 0) ? "https://prof-masar.github.io/buchungstrainer/" + s : s;   // Vorschau: Videos aus dem Live-Ordner
   liste.forEach(x => { if (x && x.id) { const v = x.video; if (v && typeof v === "object") { v.src = vp(v.src); v.vorschaubild = vp(v.vorschaubild); } byId[x.id] = v; } });
   QS_KACHELN.forEach(k => {
     if (Object.prototype.hasOwnProperty.call(byId, k.id)) k.video = byId[k.id];
@@ -9458,7 +9477,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       else if (art === "INV") n = "INV-2026-" + String(randInt(rng, 10, 99));
       else if (art === "INV25") n = "INV-2025-" + String(randInt(rng, 10, 99));
       else if (art === "GRST") n = "GRST-2026-" + String(randInt(rng, 100000, 999999));
-      else if (art === "EB") n = "EB-2026-" + String(randInt(rng, 10000, 99999));
+      else if (art === "EB") n = "2026-" + String(randInt(rng, 10, 999)).padStart(3, "0");
       else n = art + "-" + randInt(rng, 10000, 99999);
       if (!used.has(n)) { used.add(n); return n; }
     }
@@ -9856,6 +9875,9 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     if (o.zeitraum) b.zeitraum = o.zeitraum;
     if (o.faellig_am) b.faellig_am = o.faellig_am;
     if (o.bezug) b.bezug = o.bezug;
+    if (o.grund) b.grund = o.grund;
+    if (o.bewertung) b.bewertung = o.bewertung;
+    if (o.symbol) b.symbol = o.symbol;
     return b;
   }
 
@@ -10207,20 +10229,25 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       const wareEv = posPackEv.ware, posiEv = posPackEv.posi;
       setSteuer(posiEv.netto, 20);
       partner = { name: wir.name, adresse: wir.adresse, uid: wir.uid, konto: null };
-      beleggruppe = "AR"; belegtyp = "Eigenbeleg"; zahlungsweg = "ziel";
-      positionen = [{ bezeichnung: "Eigenverbrauch " + wareEv, menge: posiEv.menge, einzelpreis: posiEv.einzelpreis }];
+      beleggruppe = "S"; belegtyp = "Eigenbeleg"; zahlungsweg = "ziel";
+      const ebNr = neueNummer("EB", rng, opts, wir);
+      const ebSymNr = String(parseInt(String(ebNr).split("-").pop(), 10) || 1);
+      positionen = [{ bezeichnung: wareEv, menge: posiEv.menge, einzelpreis: posiEv.einzelpreis }];
       loesung = [z("Soll", "9600", brutto), z("Haben", "4900", netto), z("Haben", "3500", ust)];
-      beleg = a4Beleg("Eigenbeleg", wir, { name: "Privat (Inhaber)", adresse: wir.adresse || "", uid: "" }, {
-        nummer: neueNummer("EB", rng, opts, wir), datum: datum, leistungsdatum: datum,
+      beleg = a4Beleg("Eigenbeleg", wir, { name: "", adresse: "", uid: "" }, {
+        nummer: ebNr, datum: datum, leistungsdatum: datum,
+        symbol: "S " + ebSymNr,
+        grund: "Entnahme durch Inhaber/in für private Zwecke",
+        bewertung: "Einkaufspreis netto",
         positionen: positionen, ust_satz: ustSatz, netto: netto, ust: ust, brutto: brutto,
-        zahlungsbedingungen: "Keine Zahlung – Verrechnung über Privat (9600)."
+        zahlungsbedingungen: ""
       });
       text = "Wir entnehmen Handelsware für private Zwecke (Eigenverbrauch): " + euro(netto) + " netto + 20 % USt " + euro(ust) + " = " + euro(brutto) + ".";
       g = { was: "Der Inhaber entnimmt Ware für private Zwecke.",
         konten: "Soll 9600 Privat, Haben 4900 Eigenverbrauch 20 % und 3500. Nur bei Einzelunternehmen.",
         art: "9600 Privat, Zugang → Soll. 4900 Ertrag, Zugang → Haben. 3500 Passiv, Zugang → Haben.",
         steuer: "20 % von " + euro(netto) + " = " + euro(ust) + " Umsatzsteuer (wie ein Verkauf).",
-        bg: "AR", warum: "Eigenverbrauch wird wie ein Verkauf an sich selbst behandelt." };
+        bg: "S", warum: "Eigenverbrauch wird wie ein Verkauf an sich selbst behandelt." };
     }
 
     else if (typId === "E3_bezugskosten") {
@@ -12160,7 +12187,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     if (typ === "Kassabeleg") return "K";
     if (typ === "Kartenbeleg" || typ === "Gutschrift" || typ === "Zahlungsaufforderung") return "S";
     if (typ === "Inventurliste") return "I";
-    if (typ === "Eigenbeleg" || typ === "Privatentnahme") return "A";
+    if (typ === "Eigenbeleg" || typ === "Privatentnahme") return "S";
     if (typ === "Kontoauszug" || typ === "Bankabrechnung") return "B";
     if (typ === "Mahnung") {
       const nrs = loesungDesFalls(a).map(function (l) { return String((l && l.konto) || ""); });

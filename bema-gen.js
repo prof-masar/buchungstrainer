@@ -444,7 +444,7 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       else if (art === "INV") n = "INV-2026-" + String(randInt(rng, 10, 99));
       else if (art === "INV25") n = "INV-2025-" + String(randInt(rng, 10, 99));
       else if (art === "GRST") n = "GRST-2026-" + String(randInt(rng, 100000, 999999));
-      else if (art === "EB") n = "EB-2026-" + String(randInt(rng, 10000, 99999));
+      else if (art === "EB") n = "2026-" + String(randInt(rng, 10, 999)).padStart(3, "0");
       else n = art + "-" + randInt(rng, 10000, 99999);
       if (!used.has(n)) { used.add(n); return n; }
     }
@@ -847,6 +847,9 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
     if (o.zeitraum) b.zeitraum = o.zeitraum;
     if (o.faellig_am) b.faellig_am = o.faellig_am;
     if (o.bezug) b.bezug = o.bezug;
+    if (o.grund) b.grund = o.grund;
+    if (o.bewertung) b.bewertung = o.bewertung;
+    if (o.symbol) b.symbol = o.symbol;
     return b;
   }
 
@@ -1198,20 +1201,25 @@ var BEMA_VENDOR=(()=>{var jr=Object.create;var hr=Object.defineProperty;var qr=O
       const wareEv = posPackEv.ware, posiEv = posPackEv.posi;
       setSteuer(posiEv.netto, 20);
       partner = { name: wir.name, adresse: wir.adresse, uid: wir.uid, konto: null };
-      beleggruppe = "AR"; belegtyp = "Eigenbeleg"; zahlungsweg = "ziel";
-      positionen = [{ bezeichnung: "Eigenverbrauch " + wareEv, menge: posiEv.menge, einzelpreis: posiEv.einzelpreis }];
+      beleggruppe = "S"; belegtyp = "Eigenbeleg"; zahlungsweg = "ziel";
+      const ebNr = neueNummer("EB", rng, opts, wir);
+      const ebSymNr = String(parseInt(String(ebNr).split("-").pop(), 10) || 1);
+      positionen = [{ bezeichnung: wareEv, menge: posiEv.menge, einzelpreis: posiEv.einzelpreis }];
       loesung = [z("Soll", "9600", brutto), z("Haben", "4900", netto), z("Haben", "3500", ust)];
-      beleg = a4Beleg("Eigenbeleg", wir, { name: "Privat (Inhaber)", adresse: wir.adresse || "", uid: "" }, {
-        nummer: neueNummer("EB", rng, opts, wir), datum: datum, leistungsdatum: datum,
+      beleg = a4Beleg("Eigenbeleg", wir, { name: "", adresse: "", uid: "" }, {
+        nummer: ebNr, datum: datum, leistungsdatum: datum,
+        symbol: "S " + ebSymNr,
+        grund: "Entnahme durch Inhaber/in für private Zwecke",
+        bewertung: "Einkaufspreis netto",
         positionen: positionen, ust_satz: ustSatz, netto: netto, ust: ust, brutto: brutto,
-        zahlungsbedingungen: "Keine Zahlung – Verrechnung über Privat (9600)."
+        zahlungsbedingungen: ""
       });
       text = "Wir entnehmen Handelsware für private Zwecke (Eigenverbrauch): " + euro(netto) + " netto + 20 % USt " + euro(ust) + " = " + euro(brutto) + ".";
       g = { was: "Der Inhaber entnimmt Ware für private Zwecke.",
         konten: "Soll 9600 Privat, Haben 4900 Eigenverbrauch 20 % und 3500. Nur bei Einzelunternehmen.",
         art: "9600 Privat, Zugang → Soll. 4900 Ertrag, Zugang → Haben. 3500 Passiv, Zugang → Haben.",
         steuer: "20 % von " + euro(netto) + " = " + euro(ust) + " Umsatzsteuer (wie ein Verkauf).",
-        bg: "AR", warum: "Eigenverbrauch wird wie ein Verkauf an sich selbst behandelt." };
+        bg: "S", warum: "Eigenverbrauch wird wie ein Verkauf an sich selbst behandelt." };
     }
 
     else if (typId === "E3_bezugskosten") {
