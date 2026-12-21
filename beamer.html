@@ -1304,6 +1304,7 @@ body.lk-leiste-an #bmchrome-mitte .bm-titel{flex:1 1 72px;min-width:0}
 
 /* ===== Lehrer-Start v2: große Kacheln, Symbole, wenige Klicks ===== */
 body.ls-hub.bm-am-start #bmzoombar,body.ls-hub #bema-dock{display:none !important}
+body:has(.dp-bar) #bema-dock,body:has(.dp-res-tbl) #bema-dock{display:none !important}
 body.ls-hub #bmport{overflow:hidden;background:transparent}
 body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !important;transform:none !important;margin:0 !important;background:transparent}
 #lehrerstart{height:100%;min-height:0;display:flex;flex-direction:column;padding:14px 16px 14px;overflow:hidden;box-sizing:border-box;background:linear-gradient(180deg,#f4f7f7 0%,#e8eaee 100%)}
@@ -1349,7 +1350,7 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 #lehrerstart .ls-thema:focus-visible{outline:none}
 #lehrerstart .ls-thema-wahl:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #lehrerstart .ls-video:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-#lehrerstart .ls-thema.an{border-color:#2f6f73;background:#e8f6ee;box-shadow:0 0 0 1px #2f6f73}
+#lehrerstart .ls-thema.an{border-color:#2f6f73;background:#e8f6ee;box-shadow:inset 0 0 0 1px #2f6f73}
 #lehrerstart .ls-thema h3{margin:0;font-size:16px;line-height:1.25;font-weight:800}
 #lehrerstart .ls-thema p{margin:4px 0 0;font-size:13px;color:#5d6778}
 #lehrerstart .ls-thema{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:4px 8px}
@@ -1640,7 +1641,8 @@ body.ls-hub #lehrerstart.leb-schirm{overflow:auto}
 #lehrerstart .sa-n{min-width:2ch;text-align:center;font-size:20px;font-weight:700}
 #lehrerstart .sa-opt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:12px 0 4px}
 #lehrerstart .sa-opt label{font-weight:600}
-#lehrerstart .sa-opt select,#lehrerstart .sa-opt input{font-size:16px;min-height:44px;padding:4px 8px;border-radius:8px;border:1px solid #9aa6b5}
+#lehrerstart .sa-opt select,#lehrerstart .sa-opt input{font-size:16px;min-height:44px;padding:4px 8px;border-radius:8px;border:1px solid #9aa6b5;box-sizing:border-box;max-width:100%}
+#lehrerstart .sa-opt select{width:100%;min-width:0;flex:1 1 220px}
 #lehrerstart .sa-opt input{width:5rem}
 #lehrerstart .sa-je{display:inline-flex;align-items:center;gap:8px}
 #lehrerstart .sa-je[hidden]{display:none}
@@ -2397,6 +2399,8 @@ details.tipp[open]>summary::after{transform:rotate(180deg)}
 .dp-bar-track{height:9px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-top:4px}
 .dp-bar-fill{height:100%;border-radius:999px;transition:width .25s ease}
 .dp-bar-ok{background:#16a34a}.dp-bar-mid{background:#d97706}.dp-bar-low{background:#dc2626}
+.dp-beleg-frame{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;background:#fff;border-radius:10px}
+.dp-beleg-frame>*{max-width:none}
 .dp-notice{background:#f0f6fa;border:1px solid #c5dce8;border-left:4px solid #1f5c7a;border-radius:10px;padding:10px 13px;font-size:13.5px;color:#1e3a4c;line-height:1.45;margin:0 0 14px}
 .dp-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#1e3a5f;color:#fff;padding:10px 16px;border-radius:12px;margin-bottom:12px}
 .dp-bar .dp-title{font-weight:800;font-size:15px}
@@ -2444,6 +2448,7 @@ details.tipp[open]>summary::after{transform:rotate(180deg)}
 /* Videothek in der Lehreransicht (Vorschau 19.12.2026) */
 /* Solange die Lehrer-Videothek offen ist, „Neu hier?“ ausblenden (verdeckte am iPhone Karten). */
 body.bvt-offen #bt-neu-hier,body.bvt-offen #bt-neu-blase,body:has(#bvt) #bt-neu-hier,body:has(#bvt) #bt-neu-blase{display:none!important}
+body:has(#lehrerstart.ls-sa-schirm) #bt-neu-hier,body:has(#lehrerstart.ls-sa-schirm) #bt-neu-blase,body:has(#lehrerstart.ls-kf-schirm) #bt-neu-hier,body:has(#lehrerstart.ls-kf-schirm) #bt-neu-blase,body:has(.dp-bar) #bt-neu-hier,body:has(.dp-bar) #bt-neu-blase,body:has(.dp-res-tbl) #bt-neu-hier,body:has(.dp-res-tbl) #bt-neu-blase,body:has(#lehrerstart.ls-sa-schirm) .hf-knopf,body:has(#lehrerstart.ls-kf-schirm) .hf-knopf,body:has(.dp-bar) .hf-knopf,body:has(.dp-res-tbl) .hf-knopf{display:none!important}
 .vt-leiste{margin:14px 0 6px;padding:14px 14px 12px;background:#fff;border:1px solid var(--sd-line,#cfe7e3);border-radius:18px;box-shadow:0 2px 10px rgba(24,42,58,.05)}
 .vt-leiste-k{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
 .vt-leiste-k h3{margin:0;font-size:16px}
@@ -6509,8 +6514,29 @@ function renderThemenwahl() {
     </div>
     </div>
   </div>`;
+  const lsThemenInPlaceSync = () => {
+    const gew = new Set(S.lehrerThemen || []);
+    app().querySelectorAll(".ls-thema").forEach(card => {
+      const btn = card.querySelector("[data-thema]");
+      if (!btn) return;
+      const an = gew.has(btn.dataset.thema);
+      card.classList.toggle("an", an);
+      btn.setAttribute("aria-pressed", an ? "true" : "false");
+    });
+    const maxN = lsMaxZahl();
+    const zahlN = lsGewuenschteZahl();
+    const zf = document.getElementById("ls-zahl-wert");
+    if (zf) { zf.value = String(zahlN); zf.max = String(maxN); }
+    const zm = document.getElementById("ls-zahl-max");
+    if (zm) {
+      const nG = lsThemenGewaehlt().length;
+      zm.textContent = nG ? ("Höchstens " + maxN + " Aufgaben aus " + nG + (nG === 1 ? " Thema" : " Themen")) : ("Höchstens " + maxN + " Aufgaben");
+    }
+    const lh = document.getElementById("ls-los-hinweis");
+    if (lh) { lh.hidden = !S.lsLosHinweis; lh.textContent = S.lsLosHinweis || ""; }
+  };
   app().querySelectorAll("[data-thema]").forEach(b => {
-    b.onclick = () => { S.lsLosHinweis = ""; lsThemaKlick(b.dataset.thema); renderThemenwahl(); };
+    b.onclick = () => { S.lsLosHinweis = ""; lsThemaKlick(b.dataset.thema); lsThemenInPlaceSync(); };
   });
   if (typeof qsVideoKnoepfeBinden === "function") qsVideoKnoepfeBinden(app());
   const zur = document.getElementById("ls-zur-uebersicht");
@@ -8604,6 +8630,15 @@ function lsDigitalePruefungOeffnen() {
   renderDigitalePruefung();
 }
 
+const LS_MONATE_AT = ["Jänner","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+function lsZeitraumMonateSync(sel, dauer) {
+  if (!sel) return;
+  const d2 = Number(dauer) === 2;
+  Array.from(sel.options).forEach((opt, i) => {
+    opt.textContent = d2 ? (LS_MONATE_AT[i] + "–" + LS_MONATE_AT[(i + 1) % 12]) : LS_MONATE_AT[i];
+  });
+}
+
 function renderDigitalePruefung() {
   const cfg = S.lsDP;
   if (!cfg) { S.lehrerScreen = "hub"; return renderLehrerHub(); }
@@ -8615,7 +8650,7 @@ function renderDigitalePruefung() {
     if (!l.length) return "";
     return '<div class="sa-stufe"><h3>' + esc(st.titel) + '</h3>' + l.map(t => {
       const cnt = cfg.n[t.id] || 0;
-      return '<div class="sa-zeile' + (cnt > 0 ? ' an' : '') + '" data-dp-t="' + esc(t.id) + '" role="button" tabindex="0" aria-pressed="' + (cnt > 0 ? 'true' : 'false') + '">' +
+      return '<div class="sa-zeile' + (cnt > 0 ? ' sa-aktiv' : '') + '" data-dp-t="' + esc(t.id) + '" role="button" tabindex="0" aria-pressed="' + (cnt > 0 ? 'true' : 'false') + '">' +
         '<span class="sa-name">' + esc(t.titel) + '</span>' +
         '<span class="sa-schritt"' + (cnt > 0 ? '' : ' hidden') + '><button type="button" class="sa-b sa-minus" data-dp-d="-1" aria-label="Weniger">−</button><output class="sa-n">' + cnt + '</output><button type="button" class="sa-b sa-plus" data-dp-d="1" aria-label="Mehr">+</button></span></div>';
     }).join("") + '</div>';
@@ -8671,31 +8706,19 @@ function renderDigitalePruefung() {
       '<div class="sa-fuss" style="margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">' +
         '<span id="dp-sum" class="muted"></span>' +
       '</div>' +
-      '<div class="dp-mode-box" id="dp-mode-box">' +
-        '<span class="sa-niveau-lbl">Durchführung</span>' +
-        '<div class="sa-seg" id="dp-mode-seg" style="margin-top:6px">' +
-          '<button type="button" data-dp-mode="solo" aria-pressed="' + (cfg.modus !== "klasse") + '">Solo auf diesem Gerät</button>' +
-          '<button type="button" data-dp-mode="klasse" aria-pressed="' + (cfg.modus === "klasse") + '">Für eine Klasse starten (Klassencode)</button>' +
-        '</div>' +
-        (Array.isArray(LS_HUB.klassen) && LS_HUB.klassen.length
-          ? ('<div class="dp-mode-row" id="dp-klasse-row"' + (cfg.modus === "klasse" ? "" : " hidden") + '>' +
-              '<label class="sa-niveau-lbl" for="dp-klasse-sel">Klasse:</label>' +
-              '<select class="sa-firma-sel" id="dp-klasse-sel">' +
-              LS_HUB.klassen.map(kl => '<option value="' + esc(String(kl.id)) + '" data-code="' + esc(kl.code || "") + '"' + (String(cfg.klasseId || (k && k.id) || LS_HUB.klassen[0].id) === String(kl.id) ? " selected" : "") + '>' + esc(kl.name) + (kl.code ? " (Code: " + esc(kl.code) + ")" : "") + '</option>').join("") +
-              '</select></div>')
-          : ('<div class="dp-mode-row" id="dp-klasse-row"' + (cfg.modus === "klasse" ? "" : " hidden") + '>' +
-              '<label class="sa-niveau-lbl" for="dp-testcode-in">Vorschau-Klassencode:</label>' +
-              '<input type="text" class="sa-vorl-in" id="dp-testcode-in" value="' + esc(cfg.testCode || "KLASSE1") + '" style="max-width:160px;text-transform:uppercase">' +
-            '</div><p class="dp-mode-hint">Mit Lehrkraft-Anmeldung wählst du hier direkt deine Klasse aus. Ohne Anmeldung kannst du den Klassen-Ablauf über den Vorschau-Klassencode lokal testen.</p>')) +
+      '<div class="leb-aktionen dp-start-row" style="margin-top:12px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">' +
+        (k
+          ? ('<button type="button" class="btn primary" id="dp-start">Digitale Prüfung für ' + esc(k.name) + ' starten</button>' +
+             '<button type="button" class="linkbtn" id="dp-selbst">Kurz selbst testen</button>')
+          : '<button type="button" class="btn primary" id="dp-selbst">Kurz selbst testen</button>') +
       '</div>' +
-      '<div class="leb-aktionen" style="margin-top:10px">' +
-        '<button type="button" class="btn primary" id="dp-start">' + (cfg.modus === "klasse" ? "Für Klasse starten" : "Digitale Prüfung starten") + '</button>' +
-      '</div>' +
+      (k ? '' : '<p class="dp-mode-hint" id="dp-ohne-klasse" style="margin-top:8px">Für den Klassen-Durchlauf wähle zuerst am Startbildschirm eine Klasse aus.</p>') +
     '</section></div>';
 
   const $i = id => document.getElementById(id);
   $i("dp-firma-sel").value = cfg.firma || "auto";
   $i("dp-monat-sel").value = String(cfg.monat || 11);
+  lsZeitraumMonateSync($i("dp-monat-sel"), cfg.dauer);
   $i("dp-jahr-sel").value = String(cfg.jahr || 2026);
   $i("dp-ob-sel").value = String(cfg.obCount || 0);
   $i("dp-tf-sel").value = String(cfg.theorie || 0);
@@ -8708,7 +8731,7 @@ function renderDigitalePruefung() {
       : (belegN + " Belege · " + (cfg.obCount || 0) + " ohne Beleg · " + (cfg.theorie || 0) + " Theorie (" + total + " Aufgaben)");
     document.querySelectorAll("#dp-karte .sa-zeile[data-dp-t]").forEach(row => {
       const id = row.dataset.dpT, c = cfg.n[id] || 0;
-      row.classList.toggle("an", c > 0);
+      row.classList.toggle("sa-aktiv", c > 0);
       row.setAttribute("aria-pressed", c > 0 ? "true" : "false");
       const sc = row.querySelector(".sa-schritt");
       if (sc) sc.hidden = c === 0;
@@ -8729,6 +8752,7 @@ function renderDigitalePruefung() {
   document.querySelectorAll("#dp-dauer-seg button").forEach(b => b.onclick = () => {
     cfg.dauer = +b.dataset.dpDur;
     document.querySelectorAll("#dp-dauer-seg button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    lsZeitraumMonateSync($i("dp-monat-sel"), cfg.dauer);
   });
   $i("dp-firma-sel").onchange = () => { cfg.firma = $i("dp-firma-sel").value; };
   $i("dp-monat-sel").onchange = () => { cfg.monat = +$i("dp-monat-sel").value; };
@@ -8746,12 +8770,15 @@ function renderDigitalePruefung() {
         if (neu === 0) delete cfg.n[id]; else cfg.n[id] = neu;
       } else if ((cfg.n[id] || 0) === 0) {
         cfg.n[id] = 1;
+      } else {
+        delete cfg.n[id];
+        if (row.blur) row.blur();
       }
       dpSync();
     };
   });
 
-  $i("dp-start").onclick = () => {
+  const dpStarten = modus => {
     const errEl = $i("dp-err"); errEl.hidden = true; errEl.textContent = "";
     const themen = alle.filter(t => (cfg.n[t.id] || 0) > 0).map(t => ({ id: t.id, titel: t.titel, n: cfg.n[t.id], typIds: t.typIds }));
     const obList = (window.BEMA && BEMA.OHNE_BELEG_THEMEN) ? BEMA.OHNE_BELEG_THEMEN : [];
@@ -8783,18 +8810,23 @@ function renderDigitalePruefung() {
     const items = [];
     (grp.faelle || []).forEach((f, idx) => {
       const fall = f.fall || f;
-      const pkt = Number(typeof f.punkte === "object" ? (f.punkte && (f.punkte.gesamt || f.punkte.punkte)) : f.punkte) || 3;
+      const auf = f.aufgabe || fall;
+      const pkt = Number(f.punkteVergeben) || Number(typeof f.punkte === "object" ? (f.punkte && (f.punkte.summe || f.punkte.gesamt)) : f.punkte) || 3;
       items.push({
         art: "beleg", titel: "Beleg " + (idx + 1), punkte: pkt,
-        fall, beleg: fall.beleg || null, text: fall.text || "",
-        loesung: (fall.loesung || []).map(l => ({ seite: l.seite, konto: String(l.konto), betrag: Number(l.betrag) })),
+        fall, aufgabe: auf, typId: fall.geschaeftstyp_id || auf.id || "",
+        beleg: auf.beleg || fall.beleg || null, zusatzbeleg: auf.zusatzbeleg || null,
+        text: auf.text || fall.angabe || "",
+        konten: dpKontenListe(fall.loesung || auf.loesung || [], auf.ablenker || [], auf.einheit != null ? auf.einheit : fall.einheit, fall),
+        loesung: (auf.loesung || fall.loesung || []).map(l => ({ seite: l.seite, konto: String(l.konto), betrag: Number(l.betrag) })),
         ans: { Soll: [{ konto: "", betrag: "" }], Haben: [{ konto: "", betrag: "" }], ak: { afa: "", bw: "" } }
       });
     });
     (grp.ohneBeleg || []).forEach((ob, idx) => {
       items.push({
-        art: "ob", titel: "Ohne Beleg " + (idx + 1), punkte: Number(typeof ob.punkte === "object" ? (ob.punkte && (ob.punkte.gesamt || ob.punkte.punkte)) : ob.punkte) || 3,
+        art: "ob", titel: "Ohne Beleg " + (idx + 1), punkte: Number(typeof ob.punkte === "object" ? (ob.punkte && (ob.punkte.summe || ob.punkte.gesamt)) : (ob.punkteVergeben || ob.punkte)) || 3,
         text: ob.text || ob.angabe || "",
+        konten: dpKontenListe(ob.loesung || [], ob.ablenker || [], ob.einheit, ob),
         loesung: (ob.loesung || []).map(l => ({ seite: l.seite, konto: String(l.konto), betrag: Number(l.betrag) })),
         ans: { Soll: [{ konto: "", betrag: "" }], Haben: [{ konto: "", betrag: "" }] }
       });
@@ -8805,18 +8837,10 @@ function renderDigitalePruefung() {
         q, ans: { val: "", map: {} }
       });
     });
-    if (cfg.modus === "klasse") {
-      let klId = null, klName = "Vorschau-Klasse", klCode = "";
-      const kSel = $i("dp-klasse-sel");
-      if (kSel && kSel.value) {
-        klId = Number(kSel.value);
-        const found = (LS_HUB.klassen || []).find(x => String(x.id) === String(klId));
-        klName = found ? found.name : "Klasse";
-        klCode = (found && found.code) ? String(found.code).toUpperCase() : ("KL" + klId);
-      } else {
-        klCode = String(($i("dp-testcode-in") && $i("dp-testcode-in").value) || cfg.testCode || "KLASSE1").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "") || "KLASSE1";
-        cfg.testCode = klCode;
-      }
+    if (modus === "klasse" && k) {
+      const klId = k.id;
+      const klName = k.name;
+      const klCode = k.code ? String(k.code).toUpperCase() : ("KL" + klId);
       const titel = "Digitale Prüfung · " + klName;
       dpKlasseStarten({ klasseId: klId, klasseName: klName, code: klCode, titel, items, firmaInfo: grp.firmaInfo || null });
       return;
@@ -8825,13 +8849,8 @@ function renderDigitalePruefung() {
     S.lehrerScreen = "dp-lauf";
     renderDpAufgabe();
   };
-  document.querySelectorAll("#dp-mode-seg button").forEach(b => b.onclick = () => {
-    cfg.modus = b.dataset.dpMode;
-    document.querySelectorAll("#dp-mode-seg button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
-    const row = $i("dp-klasse-row"); if (row) row.hidden = cfg.modus !== "klasse";
-    if ($i("dp-start")) $i("dp-start").textContent = cfg.modus === "klasse" ? "Für Klasse starten" : "Digitale Prüfung starten";
-  });
-  if ($i("dp-klasse-sel")) $i("dp-klasse-sel").onchange = () => { cfg.klasseId = $i("dp-klasse-sel").value; };
+  if ($i("dp-start")) $i("dp-start").onclick = () => dpStarten("klasse");
+  if ($i("dp-selbst")) $i("dp-selbst").onclick = () => dpStarten("solo");
   dpSync();
 }
 
@@ -8845,16 +8864,18 @@ function dpKlassePayloadBauen(info) {
     const base = { idx: i, art: it.art, titel: it.titel, punkte: it.punkte || 1 };
     if (it.art === "beleg") {
       base.text = it.text || "";
-      base.belegHtml = typeof renderBelegHtml === "function" ? renderBelegHtml(it.fall) : "";
-      base.fallTyp = (it.fall && (it.fall.typ || it.fall.id)) || "";
-      base.e18 = !!(it.fall && it.fall.anlagenkarte);
-      base.anlagenkarte = (it.fall && it.fall.anlagenkarte) || null;
-      base.brauchtRh = !!(it.fall && (it.fall.anlagenkarte || /E18|E19/i.test(String(it.fall.id || it.fall.typ || ""))));
+      base.belegHtml = dpBelegeHtml(it);
+      base.fallTyp = it.typId || "";
+      base.e18 = false;
+      base.anlagenkarte = null;
+      base.brauchtRh = /E18|E19/.test(String(it.typId || "")) || !!(it.beleg && it.beleg.typ === "Abschreibungsbeleg");
+      base.konten = it.konten || [];
       base.loesung = it.loesung || [];
-      base.kurz = (it.fall && it.fall.kurz) || (it.beleg && it.beleg.typ) || it.titel;
+      base.kurz = (it.beleg && it.beleg.typ) || it.titel;
     } else if (it.art === "ob") {
       base.text = it.text || "";
       base.brauchtRh = true;
+      base.konten = it.konten || [];
       base.loesung = it.loesung || [];
       base.kurz = (it.text || it.titel).slice(0, 68);
     } else {
@@ -8968,12 +8989,79 @@ function renderDpKlasseLive() {
     }
     renderDpKlasseLive();
   };
-  $i("dp-kl-back").onclick = () => { dpPollStop(); S.lehrerScreen = "dp"; renderDigitalePruefung(); };
+  $i("dp-kl-back").onclick = () => { dpPollStop(); S.lehrerScreen = "dp-konfig"; renderDigitalePruefung(); };
 }
 
-function dpKontoOptionenHtml(sel) {
-  const keys = Object.keys(KONTO || {}).sort((a, b) => Number(a) - Number(b));
-  return '<option value="">Konto wählen …</option>' + keys.map(k => '<option value="' + esc(k) + '"' + (sel === k ? ' selected' : '') + '>' + esc(k) + ' ' + esc(KONTO[k]) + '</option>').join("");
+function dpBelegeHtml(it, mitId) {
+  if (!it || !it.beleg) return "";
+  const prevCur = S.cur;
+  let html = "";
+  try {
+    S.cur = { a: it.aufgabe || { beleg: it.beleg }, ak: (it.ans && it.ans.ak) || {}, akRes: null, geprueft: false };
+    html = '<div class="beleg-frame dp-beleg-frame"' + (mitId ? ' id="dp-belegframe"' : '') + '>' + belegHtml(it.beleg, it.beleg.symbol || "") + '</div>';
+    if (it.zusatzbeleg) html += '<div class="beleg-frame dp-beleg-frame" style="margin-top:10px">' + belegHtml(it.zusatzbeleg, it.zusatzbeleg.symbol || "") + '</div>';
+  } catch (e) { html = ""; }
+  S.cur = prevCur;
+  return html;
+}
+
+function dpBelegFit() {
+  document.querySelectorAll(".dp-beleg-frame").forEach(fr => {
+    const c = fr.firstElementChild; if (!c) return;
+    c.style.zoom = "";
+    c.style.transform = "none";
+    c.style.transformOrigin = "0 0";
+    c.style.margin = "0";
+    fr.style.height = "auto";
+    fr.style.overflow = "hidden";
+    const w = c.scrollWidth, h = c.scrollHeight, avail = fr.clientWidth;
+    if (!w || !h || !avail) return;
+    const s = Math.min(1, avail / w);
+    if (s < 1) {
+      c.style.transform = "scale(" + s + ")";
+      fr.style.height = Math.ceil(h * s) + "px";
+    } else {
+      c.style.margin = "0 auto";
+    }
+  });
+}
+
+const DP_STANDARDKONTEN = ["2000", "2500", "2700", "2800", "3300", "3500", "4000", "5000", "7000", "7600"];
+function dpKontenListe(loesung, ablenker, einheit, fall) {
+  const K = (typeof KONTO !== "undefined" && KONTO) ? KONTO : {};
+  const istVorrat = k => /^13[4-9]\d$/.test(String(k));
+  const namen = {};
+  (loesung || []).forEach(l => {
+    if (!l || l.konto == null) return;
+    const k = String(l.konto);
+    const partnerName = (fall && fall.partner && String(fall.partner.konto || "") === k) ? fall.partner.name : "";
+    namen[k] = l.bezeichnung || partnerName || K[k] || "";
+  });
+  const pflicht = Object.keys(namen).concat((ablenker || []).map(String).filter(k => K[k] && !istVorrat(k)));
+  const set = [...new Set(pflicht)];
+  const ziel = Math.max(set.length, (typeof CONFIG !== "undefined" && CONFIG && CONFIG.kontenAuswahl) || 8);
+  if (einheit != null && typeof DATA !== "undefined" && DATA && Array.isArray(DATA.aufgaben)) {
+    const pool = new Map();
+    DATA.aufgaben.filter(x => x.einheit === einheit).forEach(x => {
+      (x.loesung || []).forEach(l => { const k = String(l.konto); if (!istVorrat(k)) pool.set(k, (pool.get(k) || 0) + 2); });
+      (x.ablenker || []).forEach(k => { const ks = String(k); if (!istVorrat(ks)) pool.set(ks, (pool.get(ks) || 0) + 1); });
+    });
+    [...pool.entries()].sort((a, b) => b[1] - a[1]).forEach(([k]) => {
+      if (set.length < ziel && K[k] && !istVorrat(k) && !set.includes(k)) set.push(k);
+    });
+  }
+  DP_STANDARDKONTEN.forEach(k => { if (set.length < ziel && K[k] && !set.includes(k)) set.push(k); });
+  return set
+    .sort((a, b) => Number(String(a).slice(0, 4)) - Number(String(b).slice(0, 4)) || String(a).localeCompare(String(b)))
+    .map(k => [k, namen[k] || K[k] || ""]);
+}
+
+function dpKontoOptionenHtml(sel, liste) {
+  const K = (typeof KONTO !== "undefined" && KONTO) ? KONTO : {};
+  const l = Array.isArray(liste) && liste.length
+    ? liste
+    : Object.keys(K).filter(k => !/^13[4-9]\d$/.test(k)).sort((a, b) => Number(a) - Number(b)).map(k => [k, K[k]]);
+  return '<option value="">Konto wählen …</option>' + l.map(([k, n]) => '<option value="' + esc(k) + '"' + (sel === k ? ' selected' : '') + '>' + esc(k) + ' ' + esc(n) + '</option>').join("");
 }
 
 function renderDpAufgabe() {
@@ -8983,15 +9071,12 @@ function renderDpAufgabe() {
   const pct = Math.round(((dp.idx + 1) / dp.items.length) * 100);
   const brauchtRh = it.art === "ob" || (it.art === "beleg" && (
     (it.beleg && it.beleg.typ === "Abschreibungsbeleg") ||
-    /E18|E19/.test(String((it.fall && it.fall.geschaeftstyp_id) || ""))
+    /E18|E19/.test(String(it.typId || ""))
   ));
 
   let bodyHtml = "";
   if (it.art === "beleg") {
-    const prevCur = S.cur;
-    S.cur = { a: { beleg: it.beleg }, ak: it.ans.ak, akRes: null, geprueft: false };
-    const bHtml = it.beleg ? '<div class="beleg-frame" id="dp-belegframe"><div class="scaler">' + belegHtml(it.beleg, it.beleg.symbol || "") + '</div></div>' : "";
-    S.cur = prevCur;
+    const bHtml = dpBelegeHtml(it, true);
     bodyHtml += '<div class="dp-card">' +
       (dp.firmaInfo ? '<div class="wir" style="margin-bottom:8px">' + wirSchildHtml(dp.firmaInfo.name) + '</div>' : '') +
       '<div class="fall" style="margin-bottom:10px">' + esc(it.text || "Verbuche den folgenden Beleg.") + '</div>' +
@@ -9019,7 +9104,7 @@ function renderDpAufgabe() {
   if (it.art === "beleg" || it.art === "ob") {
     const seiteBlock = seite => '<div style="margin-bottom:10px"><div style="font-weight:800;font-size:13px;color:' + (seite === "Soll" ? "#1d4e89" : "#9a3412") + ';margin-bottom:5px">' + seite.toUpperCase() + '</div>' +
       it.ans[seite].map((r, i) => '<div class="dp-bs-row">' +
-        '<select class="dp-bs-sel" data-dp-s="' + seite + '" data-dp-i="' + i + '" data-dp-f="konto">' + dpKontoOptionenHtml(r.konto) + '</select>' +
+        '<select class="dp-bs-sel" data-dp-s="' + seite + '" data-dp-i="' + i + '" data-dp-f="konto">' + dpKontoOptionenHtml(r.konto, it.konten) + '</select>' +
         '<input class="dp-bs-in" type="text" inputmode="decimal" placeholder="Betrag €" data-dp-s="' + seite + '" data-dp-i="' + i + '" data-dp-f="betrag" value="' + esc(r.betrag) + '">' +
         (it.ans[seite].length > 1 ? '<button type="button" class="dp-bs-rm" data-dp-rm="' + seite + '" data-dp-i="' + i + '">×</button>' : '<span></span>') +
       '</div>').join("") +
@@ -9033,12 +9118,17 @@ function renderDpAufgabe() {
     if (typ === "rf") {
       qHtml += ["Richtig", "Falsch"].map(opt => '<label class="dp-tf-opt' + (it.ans.val === opt ? ' sel' : '') + '"><input type="radio" name="dp-tf" value="' + opt + '"' + (it.ans.val === opt ? ' checked' : '') + '><span>' + opt + '</span></label>').join("");
     } else if (typ === "sc" && Array.isArray(q.optionen)) {
-      qHtml += q.optionen.map((opt, idx) => '<label class="dp-tf-opt' + (it.ans.val === String(idx) ? ' sel' : '') + '"><input type="radio" name="dp-tf" value="' + idx + '"' + (it.ans.val === String(idx) ? ' checked' : '') + '><span>' + esc(opt) + '</span></label>').join("");
+      qHtml += q.optionen.map((opt, idx) => {
+        const val = (opt && typeof opt === "object") ? String(opt.k != null ? opt.k : idx) : String(idx);
+        const lbl = (opt && typeof opt === "object") ? ((opt.k ? opt.k + ") " : "") + (opt.t || "")) : String(opt);
+        return '<label class="dp-tf-opt' + (it.ans.val === val ? ' sel' : '') + '"><input type="radio" name="dp-tf" value="' + esc(val) + '"' + (it.ans.val === val ? ' checked' : '') + '><span>' + esc(lbl) + '</span></label>';
+      }).join("");
     } else if (typ === "luecke") {
+      if (Array.isArray(q.wortbank) && q.wortbank.length) qHtml += '<div style="margin-bottom:8px;font-size:13px;color:#475569">Wortbank: ' + q.wortbank.map(w => '<span style="display:inline-block;padding:2px 8px;margin:2px 4px 2px 0;background:#f1f5f9;border-radius:6px;font-weight:600">' + esc(w) + '</span>').join("") + '</div>';
       qHtml += '<input class="dp-bs-in" id="dp-tf-txt" type="text" placeholder="Antwort eintragen …" value="' + esc(it.ans.val || "") + '">';
     } else if (typ === "zuordnung" && Array.isArray(q.paare)) {
-      const rechts = q.paare.map(p => p[1]);
-      qHtml += q.paare.map((p, idx) => '<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap"><span style="flex:1 1 180px;font-weight:600">' + esc(p[0]) + '</span>' +
+      const rechts = Array.isArray(q.kategorien) && q.kategorien.length ? q.kategorien : [...new Set(q.paare.map(p => Array.isArray(p) ? p[1] : (p.antwort || "")).filter(Boolean))];
+      qHtml += q.paare.map((p, idx) => '<div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap"><span style="flex:1 1 180px;font-weight:600">' + esc(Array.isArray(p) ? p[0] : (p.begriff || "")) + '</span>' +
         '<select class="dp-bs-sel" style="flex:1 1 180px" data-dp-zu="' + idx + '"><option value="">Zuordnen …</option>' + rechts.map(r => '<option value="' + esc(r) + '"' + (it.ans.map[idx] === r ? ' selected' : '') + '>' + esc(r) + '</option>').join("") + '</select></div>').join("");
     }
     bodyHtml += '<div class="dp-card">' + qHtml + '</div>';
@@ -9052,7 +9142,7 @@ function renderDpAufgabe() {
     '<div class="dp-notice" style="margin-bottom:10px;padding:7px 11px;font-size:12.5px">' + esc(DP_RECHT_HINWEIS) + '</div>' +
     bodyHtml +
     '<div class="dp-nav">' +
-      '<button type="button" class="btn" id="dp-prev"' + (dp.idx === 0 ? ' disabled' : '') + '>← Zurück</button>' +
+      (dp.idx === 0 ? '<span></span>' : '<button type="button" class="btn" id="dp-prev">← Zurück</button>') +
       (istLetzte ? '<button type="button" class="btn primary" id="dp-finish">Prüfung auswerten</button>' : '<button type="button" class="btn primary" id="dp-next">Weiter →</button>') +
     '</div></div>';
 
@@ -9060,6 +9150,8 @@ function renderDpAufgabe() {
   const $i = id => document.getElementById(id);
   $i("dp-abbruch").onclick = () => { S.dp = null; lsDigitalePruefungOeffnen(); };
   if ($i("dp-kp")) $i("dp-kp").onclick = () => { if (typeof oeffneKontenplan === "function") oeffneKontenplan(); };
+  dpBelegFit();
+  if (!window.__dpFitHook) { window.__dpFitHook = true; window.addEventListener("resize", () => { if (document.querySelector(".dp-beleg-frame")) dpBelegFit(); }); }
   if ($i("dp-prev")) $i("dp-prev").onclick = () => { dp.idx--; renderDpAufgabe(); window.scrollTo(0, 0); };
   if ($i("dp-next")) $i("dp-next").onclick = () => { dp.idx++; renderDpAufgabe(); window.scrollTo(0, 0); };
   if ($i("dp-finish")) $i("dp-finish").onclick = () => { dp.fertig = true; renderDpAuswertung(); window.scrollTo(0, 0); };
@@ -9117,7 +9209,8 @@ function renderDpAufgabe() {
     if ($i("dp-rh-bw")) $i("dp-rh-bw").onclick = () => setAk("bw");
     if ($i("dp-rh-clr")) $i("dp-rh-clr").onclick = () => { inA.value = ""; inB.value = ""; calc(); };
   }
-  fitBelege();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (S.dp === dp) dpBelegFit(); });
+  setTimeout(() => { if (S.dp === dp) dpBelegFit(); }, 100);
 }
 
 function dpBewerteItem(it) {
@@ -9141,14 +9234,18 @@ function dpBewerteItem(it) {
   if (it.art === "theorie") {
     const q = it.q || {}, typ = q.typ || "sc";
     let ok = false;
-    if (typ === "rf") ok = (it.ans.val === (q.richtig ? "Richtig" : "Falsch"));
-    else if (typ === "sc") ok = String(q.richtig) === String(it.ans.val);
+    if (typ === "rf") {
+      const rfSoll = (q.richtig === true || String(q.richtig).toLowerCase() === "richtig") ? "Richtig" : "Falsch";
+      ok = it.ans.val === rfSoll;
+    } else if (typ === "sc") ok = String(q.richtig) === String(it.ans.val);
     else if (typ === "luecke") {
-      const u = String(it.ans.val || "").trim().toLowerCase();
-      const l = String(q.antwort || q.loesung || "").trim().toLowerCase();
-      ok = !!u && !!l && u === l;
+      const normL = x => String(x || "").trim().toLowerCase().replace(/\s+/g, " ");
+      const u = normL(it.ans.val);
+      const arr = Array.isArray(q.lueckenLoesung) && q.lueckenLoesung.length ? q.lueckenLoesung : [q.antwort || q.loesung || ""];
+      const ziel1 = normL(arr.join(" / ")), ziel2 = normL(arr.join(", ")), ziel3 = normL(arr.join(" "));
+      ok = !!u && ((ziel1 && u === ziel1) || (ziel2 && u === ziel2) || (ziel3 && u === ziel3));
     } else if (typ === "zuordnung" && Array.isArray(q.paare)) {
-      ok = q.paare.every((p, i) => it.ans.map[i] === p[1]);
+      ok = q.paare.every((p, i) => it.ans.map[i] === (Array.isArray(p) ? p[1] : (p.antwort || "")));
     }
     return { err: ok ? 1 : 0, max: 1, ok };
   }
@@ -9294,7 +9391,7 @@ function renderSchularbeit() {
       <div class="sa-opt-panel">
         <div class="sa-opt">
           <label for="sa-punkte">Punkte</label>
-          <select id="sa-punkte"><option value="jefall">Standard: 3 P. je Beleg · Zusammengesetzte: 1 P. je Konto</option><option value="vorschlag">Nach Aufwand (Vorschlag)</option><option value="frei">Ohne Punkte</option></select>
+          <select id="sa-punkte"><option value="jefall">Standard (3 P./Beleg · E19: 1 P./Konto)</option><option value="vorschlag">Nach Aufwand (Vorschlag)</option><option value="frei">Ohne Punkte</option></select>
           <span class="sa-je" id="sa-je-wrap" hidden><label for="sa-je">Punkte je Normalbeleg</label><input type="number" id="sa-je" min="1" max="10" step="1" value="${se.je}" inputmode="numeric"></span>
         </div>
         <p class="sa-opt-hint">Zusammengesetzte Buchungssätze zählen automatisch 1 Punkt je Konto (z. B. 4 Konten = 4 Punkte). Theoriefragen zählen je 1 Punkt.</p>
@@ -9471,7 +9568,7 @@ function renderSchularbeit() {
     if (!prev) return 0;
     if (anz <= 0 || !window.BEMA || !BEMA.theorieFragenAuswaehlen) { prev.hidden = true; return 0; }
     const gewThemen = gewaehlteBelegThemen();
-    const fragen = BEMA.theorieFragenAuswaehlen({ themen: gewThemen, anzahl: anz, sprache: spr, schwierigkeit: se.schwierigkeit, seed: se.tfSeed, punkteModus: se.punkte , vermeideIds: opts.vermeideTheorieIds || [] });
+    const fragen = BEMA.theorieFragenAuswaehlen({ themen: gewThemen, anzahl: anz, sprache: spr, schwierigkeit: se.schwierigkeit, seed: se.tfSeed, punkteModus: se.punkte , vermeideIds: (se && se.vermeideTheorieIds) || [] });
     if (!fragen.length) { prev.hidden = true; return 0; }
     prev.hidden = false;
     const nBelege = lsSaGesamt(), nOb = lsSaObGesamt();
@@ -9542,6 +9639,7 @@ function renderSchularbeit() {
     document.querySelectorAll("#sa-spr-seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.tfSpr === se.sprache ? "true" : "false"));
     if ($i("sa-niveau-hint")) $i("sa-niveau-hint").textContent = niveauHinweis();
     document.querySelectorAll("#sa-dauer-seg button").forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.saD) === se.dauer ? "true" : "false"));
+    lsZeitraumMonateSync($i("sa-monat-sel"), se.dauer);
     const fBox = $i("sa-firma-box");
     if (fBox && window.BEMA && BEMA.waehlePassendesUnternehmen && BEMA.unternehmenInfo) {
       const gewB = gewaehlteBelegThemen();
@@ -10028,7 +10126,7 @@ function lsFortZeichnen(se) {
     const zahl = (x, d1) => x === null || x === undefined ? "–" : (d1 ? String(x).replace(".", ",") : String(x));
     inhalt = m.zu_wenige
       ? `<p class="lsf-summe" id="lsf-summe">${d.geraete} ${d.geraete === 1 ? "Gerät" : "Geräte"} in der Klasse</p>
-         <p class="ls-mini-hinweis" id="lsf-zuwenige">Noch zu wenige Geräte mit Fortschritt. Klassen-Summen zeige ich ab ${d.min || 5} übenden Geräten, damit niemand einzeln erkennbar bleibt.${se.av && se.av.aktiv ? " Einzelne Avatar-Stände siehst du direkt darunter im Bereich Avatar-Fortschritt." : ""}</p>`
+         <p class="ls-mini-hinweis" id="lsf-zuwenige">Noch zu wenige Geräte für die anonymen Klassen-Summen (ab ${d.min || 5} übenden Geräten, damit niemand einzeln erkennbar bleibt).${se.av && se.av.aktiv ? " Freiwillige Avatar-Stände für Üben &amp; Hausübung siehst du direkt darüber im Bereich Avatar-Fortschritt (nur kurz im Arbeitsspeicher; Digitale Prüfung wird dort nicht erfasst und direkt in der Digitalen Prüfung anonym ausgewertet)." : ""}</p>`
       : `<p class="lsf-summe" id="lsf-summe">${m.uebend} von ${d.geraete} Geräten haben schon geübt (${m.prozent_uebend} %)</p>
          <div class="lsf-kacheln" id="lsf-kacheln">
            <div class="lsf-kachel"><b>${zahl(m.sterne_schnitt, true)}</b><span>Sterne im Schnitt</span></div>
@@ -10047,7 +10145,7 @@ function renderFortschritt() {
   lebHueBeobachten(false);
   lsSetHubClass(true);
   if (typeof bmChromeMitteSetzen === "function") bmChromeMitteSetzen("");
-  app().innerHTML = `<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh">
+  app().innerHTML = `<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh ls-kf-schirm">
     ${lsEinstiegKopfHtml(se.klasse)}
     <div class="ls-kopf"><h1>Fortschritt</h1><p class="ls-lead">Klasse ${esc(se.klasse.name)}</p>
       <div class="leb-aktionen"><button type="button" class="btn" id="ls-kf-zurueck">Zurück zur Klasse</button></div></div>
@@ -19052,7 +19150,8 @@ const BVT = (() => {
   function schliessen() { const o = document.getElementById("bvt"); if (o) o.remove(); document.body.classList.remove("bvt-offen"); document.removeEventListener("keydown", esc_); }
   function einbauen() {
     if (new URLSearchParams(location.search || "").get("klassenboss_demo") === "1") return;
-    const ls = document.querySelector("#lehrerstart:not(.ls-themen-schirm):not(.ls-fg-schirm)"); if (!ls || ls.querySelector("#bvt-leiste")) return;
+    if (typeof S === "object" && S.lehrerScreen && S.lehrerScreen !== "hub") return;
+    const ls = document.querySelector("#lehrerstart:not(.ls-themen-schirm):not(.ls-fg-schirm):not(.ls-sa-schirm):not(.ls-kf-schirm)"); if (!ls || ls.querySelector("#bvt-leiste")) return;
     const html = leisteHtml(); if (!html) return;
     const fuss = ls.querySelector(":scope > footer.foot");
     const t = document.createElement("div"); t.innerHTML = html; const el = t.firstChild;

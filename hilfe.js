@@ -37,7 +37,7 @@
     ov.querySelector(".hf-mail").focus();
   }
   function einbauen() {
-    document.querySelectorAll("header.top .top-zeile, #lehrerstart > .ls-kopf").forEach(function (z) {
+    document.querySelectorAll("header.top .top-zeile, #lehrerstart:not(.ls-sa-schirm):not(.ls-kf-schirm) > .ls-kopf").forEach(function (z) {
       if (z.querySelector(".hf-knopf")) return;
       var b = document.createElement("button"); b.type = "button"; b.className = "hf-knopf"; b.innerHTML = "Hilfe<span class=\"hf-lang\"> &amp; Feedback</span>"; b.setAttribute("aria-label", "Hilfe & Feedback"); b.onclick = oeffnen; z.appendChild(b);
     });

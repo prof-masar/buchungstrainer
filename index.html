@@ -9515,10 +9515,33 @@ try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplas
   window.__BT_DP_AKTIV = true;
   const API = "https://api.profmasar.at/live/pruefung.php";
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c]));
-  const normNum = v => { const n = parseFloat(String(v == null ? "" : v).replace(/./g, "").replace(",", ".").replace(/[^0-9.-]/g, "")); return isFinite(n) ? Math.round(n * 100) / 100 : NaN; };
-  function kontoOpts(sel){
+  const normNum = v => { let s = String(v == null ? "" : v).replace(/[\s\u00a0€]/g, ""); if (!s) return NaN; if (s.includes(",")) s = s.replace(/\./g, "").replace(",", "."); else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ""); s = s.replace(/[^0-9.-]/g, ""); const n = parseFloat(s); return isFinite(n) ? Math.round(n * 100) / 100 : NaN; };
+  function kontoOpts(sel, liste){
     const K = (typeof KONTO !== "undefined" && KONTO) ? KONTO : {};
-    return "<option value=\"\">Konto wählen …</option>" + Object.keys(K).sort((a,b)=>Number(a)-Number(b)).map(k => "<option value=\""+esc(k)+"\""+(sel===k?" selected":"")+">"+esc(k)+" "+esc(K[k])+"</option>").join("");
+    const l = Array.isArray(liste) && liste.length
+      ? liste
+      : Object.keys(K).filter(k => !/^13[4-9]\d$/.test(k)).sort((a,b)=>Number(a)-Number(b)).map(k => [k, K[k]]);
+    return "<option value=\"\">Konto wählen …</option>" + l.map(([k, n]) => "<option value=\""+esc(k)+"\""+(sel===k?" selected":"")+">"+esc(k)+" "+esc(n)+"</option>").join("");
+  }
+  function bdpBelegFit(){
+    document.querySelectorAll(".bdp-beleg .beleg-frame, .bdp-beleg .dp-beleg-frame").forEach(fr => {
+      const c = fr.firstElementChild; if (!c) return;
+      c.style.zoom = "";
+      c.style.transform = "none";
+      c.style.transformOrigin = "0 0";
+      c.style.margin = "0";
+      fr.style.height = "auto";
+      fr.style.overflow = "hidden";
+      const w = c.scrollWidth, h = c.scrollHeight, avail = fr.clientWidth;
+      if (!w || !h || !avail) return;
+      const s = Math.min(1, avail / w);
+      if (s < 1) {
+        c.style.transform = "scale(" + s + ")";
+        fr.style.height = Math.ceil(h * s) + "px";
+      } else {
+        c.style.margin = "0 auto";
+      }
+    });
   }
   async function ladeSet(){
     try {
@@ -9545,13 +9568,22 @@ try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplas
     }
     const q = it.q || {};
     let ok = false;
-    if (q.typ === "rf") ok = String(ans.val) === String(!!q.richtig);
-    else if (q.typ === "sc") ok = Number(ans.val) === Number(q.richtig);
+    if (q.typ === "rf") {
+      const rfSoll = (q.richtig === true || String(q.richtig).toLowerCase() === "richtig") ? "true" : "false";
+      ok = String(ans.val) === rfSoll;
+    } else if (q.typ === "sc") ok = String(ans.val) === String(q.richtig);
+    else if (q.typ === "luecke") {
+      const normL = x => String(x || "").trim().toLowerCase().replace(/\s+/g, " ");
+      const u = normL(ans.val);
+      const arr = Array.isArray(q.lueckenLoesung) && q.lueckenLoesung.length ? q.lueckenLoesung : [q.antwort || q.loesung || q.richtig || ""];
+      ok = !!u && [arr.join(" / "), arr.join(", "), arr.join(" ")].some(z => normL(z) && u === normL(z));
+    }
     else if (q.typ === "mc") {
       const g = (ans.mc || []).map(Number).sort((a,b)=>a-b);
       const r = (q.richtig || []).map(Number).sort((a,b)=>a-b);
       ok = g.length === r.length && g.every((v, i) => v === r[i]);
-    } else if (q.typ === "zahl") ok = isFinite(normNum(ans.val)) && Math.abs(normNum(ans.val) - Number(q.richtig)) <= (Number(q.toleranz) || 0.05);
+    } else if (q.typ === "zuordnung" && Array.isArray(q.paare)) { ok = q.paare.every((p, i) => (ans.map && ans.map[i]) === (Array.isArray(p) ? p[1] : (p.antwort || ""))); }
+    else if (q.typ === "zahl") ok = isFinite(normNum(ans.val)) && Math.abs(normNum(ans.val) - Number(q.richtig)) <= (Number(q.toleranz) || 0.05);
     else ok = String(ans.val || "").trim().toLowerCase() === String(q.richtig || "").trim().toLowerCase();
     return { ok, punkte: ok ? (it.punkte || 1) : 0 };
   }
@@ -9581,7 +9613,7 @@ try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplas
       return;
     }
     const pl = loaded.data, viaApi = loaded.viaApi;
-    const answers = pl.items.map(it => (it.art === "theorie" ? { val: "", mc: [] } : { Soll: [{ konto: "", betrag: "" }], Haben: [{ konto: "", betrag: "" }] }));
+    const answers = pl.items.map(it => (it.art === "theorie" ? { val: "", mc: [], map: {} } : { Soll: [{ konto: "", betrag: "" }], Haben: [{ konto: "", betrag: "" }] }));
     let idx = 0;
     function render(){
       const it = pl.items[idx], ans = answers[idx];
@@ -9597,7 +9629,7 @@ try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplas
         if (it.brauchtRh) {
           body += "<details class=\"bdp-rh\"><summary>Rechenhilfe (neutraler Taschenrechner)</summary><div class=\"bdp-rh-row\"><input type=\"text\" class=\"bdp-rh-in\" id=\"bdp-rh-a\" placeholder=\"Zahl A\"><select id=\"bdp-rh-op\" class=\"bdp-btn sm\"><option value=\"+\">+</option><option value=\"-\">−</option><option value=\"*\">×</option><option value=\"/\">÷</option></select><input type=\"text\" class=\"bdp-rh-in\" id=\"bdp-rh-b\" placeholder=\"Zahl B\"><button type=\"button\" class=\"bdp-btn sm\" id=\"bdp-rh-go\">=</button><strong id=\"bdp-rh-out\"></strong></div></details>";
         }
-        const mkCol = side => "<div class=\"bdp-col\"><h3>" + side + "</h3>" + ans[side].map((z, zi) => "<div class=\"bdp-z\"><select data-side=\""+side+"\" data-zi=\""+zi+"\" data-f=\"konto\">" + kontoOpts(z.konto) + "</select><input type=\"text\" inputmode=\"decimal\" placeholder=\"Betrag\" value=\"" + esc(z.betrag) + "\" data-side=\""+side+"\" data-zi=\""+zi+"\" data-f=\"betrag\"></div>").join("") + "<button type=\"button\" class=\"bdp-btn sm\" data-add=\""+side+"\">+ Zeile</button></div>";
+        const mkCol = side => "<div class=\"bdp-col\"><h3>" + side + "</h3>" + ans[side].map((z, zi) => "<div class=\"bdp-z\"><select data-side=\""+side+"\" data-zi=\""+zi+"\" data-f=\"konto\">" + kontoOpts(z.konto, it.konten) + "</select><input type=\"text\" inputmode=\"decimal\" placeholder=\"Betrag\" value=\"" + esc(z.betrag) + "\" data-side=\""+side+"\" data-zi=\""+zi+"\" data-f=\"betrag\"></div>").join("") + "<button type=\"button\" class=\"bdp-btn sm\" data-add=\""+side+"\">+ Zeile</button></div>";
         body += "<div class=\"bdp-grid\">" + mkCol("Soll") + mkCol("Haben") + "</div>";
       } else {
         const q = it.q || {};
@@ -9605,9 +9637,12 @@ try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplas
         if (q.typ === "rf") {
           body += ["true:Richtig", "false:Falsch"].map(x => { const [v,l]=x.split(":"); return "<label class=\"bdp-opt\"><input type=\"radio\" name=\"bdp-q\" value=\""+v+"\""+(ans.val===v?" checked":"")+"> "+l+"</label>"; }).join("");
         } else if (q.typ === "sc" && Array.isArray(q.optionen)) {
-          body += q.optionen.map((o, oi) => "<label class=\"bdp-opt\"><input type=\"radio\" name=\"bdp-q\" value=\""+oi+"\""+(String(ans.val)===String(oi)?" checked":"")+"> "+esc(o)+"</label>").join("");
+          body += q.optionen.map((o, oi) => { const v = (o && typeof o === "object") ? String(o.k != null ? o.k : oi) : String(oi); const l = (o && typeof o === "object") ? ((o.k ? o.k + ") " : "") + (o.t || "")) : String(o); return "<label class=\"bdp-opt\"><input type=\"radio\" name=\"bdp-q\" value=\""+esc(v)+"\""+(String(ans.val)===v?" checked":"")+"> "+esc(l)+"</label>"; }).join("");
         } else if (q.typ === "mc" && Array.isArray(q.optionen)) {
           body += q.optionen.map((o, oi) => "<label class=\"bdp-opt\"><input type=\"checkbox\" data-mc=\""+oi+"\""+((ans.mc||[]).includes(oi)?" checked":"")+"> "+esc(o)+"</label>").join("");
+        } else if (q.typ === "zuordnung" && Array.isArray(q.paare)) {
+          const rechts = Array.isArray(q.kategorien) && q.kategorien.length ? q.kategorien : Array.from(new Set(q.paare.map(p => Array.isArray(p) ? p[1] : (p.antwort || "")).filter(Boolean)));
+          body += q.paare.map((p, pi) => "<div style=\"display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap\"><span style=\"flex:1 1 180px;font-weight:600\">"+esc(Array.isArray(p) ? p[0] : (p.begriff || ""))+"</span><select data-zu=\""+pi+"\" style=\"flex:1 1 180px;padding:8px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px\"><option value=\"\">Zuordnen …</option>"+rechts.map(r => "<option value=\""+esc(r)+"\""+((ans.map&&ans.map[pi])===r?" selected":"")+">"+esc(r)+"</option>").join("")+"</select></div>").join("");
         } else {
           body += "<input type=\"text\" id=\"bdp-txt\" value=\"" + esc(ans.val) + "\" placeholder=\"Antwort eingeben …\" style=\"width:100%;max-width:340px;padding:9px 11px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px\">";
         }
@@ -9625,11 +9660,15 @@ try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplas
       root.querySelectorAll("input[name=bdp-q]").forEach(r => r.onchange = () => { ans.val = r.value; });
       root.querySelectorAll("[data-mc]").forEach(c => c.onchange = () => { const v = +c.dataset.mc; ans.mc = c.checked ? Array.from(new Set((ans.mc||[]).concat(v))) : (ans.mc||[]).filter(x => x !== v); });
       const ti = root.querySelector("#bdp-txt"); if (ti) ti.oninput = () => { ans.val = ti.value; };
+      root.querySelectorAll("[data-zu]").forEach(sel => { sel.onchange = () => { ans.map = ans.map || {}; ans.map[+sel.dataset.zu] = sel.value; }; });
       const rhGo = root.querySelector("#bdp-rh-go"); if (rhGo) rhGo.onclick = () => {
         const a = normNum(root.querySelector("#bdp-rh-a").value), b = normNum(root.querySelector("#bdp-rh-b").value), op = root.querySelector("#bdp-rh-op").value;
         const r = op === "+" ? a + b : op === "-" ? a - b : op === "*" ? a * b : (b !== 0 ? a / b : NaN);
         root.querySelector("#bdp-rh-out").textContent = isFinite(r) ? r.toFixed(2).replace(".", ",") : "–";
       };
+      bdpBelegFit();
+      setTimeout(bdpBelegFit, 100);
+      if (!window.__bdpFitHook) { window.__bdpFitHook = true; window.addEventListener("resize", bdpBelegFit); }
       const bp = root.querySelector("#bdp-prev"); if (bp) bp.onclick = () => { idx--; render(); };
       const bn = root.querySelector("#bdp-next"); if (bn) bn.onclick = () => { idx++; render(); };
       const bs = root.querySelector("#bdp-submit"); if (bs) bs.onclick = async () => {
