@@ -300,14 +300,12 @@
     var vm = document.getElementById("vidmodal"); if (vm && vm.classList.contains("open")) videoAnpassen(vm);
   }
   function linksHtml() {
-    /* Startseite der App (index.html): dort steht schon der Knopf „Impressum & Kontakt“ – kein zweites „Impressum“ und kein „Support“ daneben. */
-    var nurEinImpressum = !istBeamer && !!document.getElementById("app") && /\/(index\.html)?$/.test(location.pathname);
-    return '<button type="button" class="bf-linkknopf bf-oeffnen">Barrierefreiheit einstellen</button> · ' +
-      (nurEinImpressum ? '' : '<a href="' + LINKS.impressum + '">Impressum</a> · ') +
-      '<a href="' + LINKS.datenschutz + '">Datenschutz</a> · ' +
-      '<a href="' + LINKS.produkt + '">Bedingungen</a> · ' +
-      '<a href="' + LINKS.erklaerung + '">Barrierefreiheit</a> · ' +
-      (nurEinImpressum ? '' : ' · <a href="mailto:' + LINKS.kontakt + '">Support: ' + LINKS.kontakt + '</a>');
+    /* Startseite der App (index.html) und Lehrerversion (beamer.html): „Impressum & Kontakt“ wird direkt in .bf-rlinks vorangestellt; kein doppeltes „Barrierefreiheit einstellen“ und keine losen Trennpunkte. */
+    var hatIkModal = !!document.getElementById("app");
+    return (hatIkModal ? '' : '<a href="' + LINKS.impressum + '">Impressum</a>') +
+      '<a href="' + LINKS.datenschutz + '">Datenschutz</a>' +
+      '<a href="' + LINKS.produkt + '">Bedingungen</a>' +
+      '<a href="' + LINKS.erklaerung + '">Barrierefreiheit</a>';
   }
   /* Links stehen nur im Fuß, nicht im Kopf (Kopf: Titel, Name, Schalter). */
   function menueFuellen() {

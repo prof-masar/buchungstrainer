@@ -198,3 +198,15 @@ html.bf-gross main.wrap h1{font-size:clamp(1.5rem,7vw,2.1rem)}
 
 /* Gewählte Themen nicht nur über Farbe: Haken vor dem Titel (für Bildschirmleser stumm, Zustand kommt aus aria-pressed) */
 .qs-kachel.an .qs-kachel-wahl h3::before,#lehrerstart .ls-thema.an .ls-thema-wahl h3::before{content:"✓" / "";display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;margin-right:.35em;border-radius:50%;background:#1d5f63;color:#fff;font-size:.8em;font-weight:800;vertical-align:.1em}
+
+/* Aufgeräumter Footer (21.12.2026): ruhige Flexbox-Linkzeile ohne lose Trennpunkte */
+footer.foot .bf-rlinks,footer.bf-fuss .bf-rlinks{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;margin-top:8px;line-height:1.4}
+footer.foot .bf-rlinks a,footer.foot .bf-rlinks .ik-fuss,footer.bf-fuss .bf-rlinks a,footer.bf-fuss .bf-rlinks .ik-fuss{margin:0;padding:2px 0;font-size:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;background:none;border:0;cursor:pointer;font-family:inherit}
+footer.foot .foot-brand{font-weight:600;color:var(--ink,#1f2e40)}
+footer.foot .foot-privacy{margin:3px 0 0;opacity:.85}
+/* Einheitlicher Zurück-Knopf für rechtliche Unterseiten */
+.bt-back-bar{margin:10px 0 14px}
+.bt-back-bar.unten{margin:24px 0 4px;padding-top:16px;border-top:1px solid #d5dbe2}
+.bt-back-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid #2f6f73;background:#eef6f6;color:#1d5f63 !important;font-weight:700;font-size:15px;text-decoration:none !important;transition:background .15s}
+.bt-back-btn:hover{background:#dceeee}
+.bt-back-btn:focus-visible{outline:3px solid #1d5f63;outline-offset:2px}
