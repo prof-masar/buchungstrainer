@@ -9475,5 +9475,179 @@ try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplas
   pruefen();
 })();
 </script>
+
+<style id="bt-dp-schueler-css">
+#bt-dp-root{position:fixed;inset:0;z-index:9999;background:#f4f7fb;overflow-y:auto;padding:18px 14px 48px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#0f172a;box-sizing:border-box}
+.bdp-wrap{max-width:860px;margin:0 auto}
+.bdp-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#1e3a5f;color:#fff;border-radius:14px;padding:14px 18px;margin-bottom:14px}
+.bdp-top h1{margin:0;font-size:19px;font-weight:800}
+.bdp-badge{background:rgba(255,255,255,.16);border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:700}
+.bdp-card{background:#fff;border:1px solid #d7e1ee;border-radius:14px;padding:16px 18px;margin-bottom:14px;box-shadow:0 2px 10px rgba(15,23,42,.04)}
+.bdp-prog{height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:0 0 14px}
+.bdp-prog>div{height:100%;background:#1e6b6b;transition:width .25s ease}
+.bdp-beleg{overflow-x:auto;border:1px solid #e2e8f0;border-radius:10px;padding:10px;background:#fcfdff;margin:10px 0}
+.bdp-rh{margin:10px 0;border:1px solid #cbd5e1;border-radius:10px;padding:8px 12px;background:#f8fafc}
+.bdp-rh summary{cursor:pointer;font-weight:700;font-size:13.5px;color:#1e3a5f}
+.bdp-rh-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.bdp-rh-in{width:110px;padding:6px 8px;border:1px solid #cbd5e1;border-radius:7px;font-size:14px}
+.bdp-ak{background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:13.5px}
+.bdp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media(max-width:640px){.bdp-grid{grid-template-columns:1fr}}
+.bdp-col{background:#f8fafc;border:1px solid #dce3ec;border-radius:10px;padding:10px}
+.bdp-col h3{margin:0 0 8px;font-size:13.5px;color:#1e3a5f}
+.bdp-z{display:flex;gap:6px;margin-bottom:6px}
+.bdp-z select{flex:1 1 130px;min-width:0;padding:7px;border:1px solid #cbd5e1;border-radius:7px;font-size:13.5px;background:#fff}
+.bdp-z input{width:92px;padding:7px;border:1px solid #cbd5e1;border-radius:7px;font-size:13.5px;background:#fff}
+.bdp-btn{border:1px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:9px;padding:9px 15px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+.bdp-btn.pri{background:#1e6b6b;border-color:#1e6b6b;color:#fff}
+.bdp-btn.sm{padding:5px 10px;font-size:12.5px}
+.bdp-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.bdp-opt{display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid #cbd5e1;border-radius:9px;margin-bottom:7px;cursor:pointer;background:#fff;font-size:14px}
+.bdp-res-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 11px;border-bottom:1px solid #eef2f7;font-size:14px}
+.bdp-ok{color:#15803d;font-weight:800}.bdp-no{color:#b91c1c;font-weight:800}
+</style>
+<script id="bt-dp-schueler">
+(function(){
+  const qs = new URLSearchParams(location.search);
+  const hashMatch = (location.hash || "").match(/pruefung=([A-Za-z0-9_-]+)/);
+  const code = (qs.get("pruefung") || (hashMatch ? hashMatch[1] : "")).trim().toUpperCase();
+  if (!code) return;
+  window.__BT_DP_AKTIV = true;
+  const API = "https://api.profmasar.at/live/pruefung.php";
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c]));
+  const normNum = v => { const n = parseFloat(String(v == null ? "" : v).replace(/./g, "").replace(",", ".").replace(/[^0-9.-]/g, "")); return isFinite(n) ? Math.round(n * 100) / 100 : NaN; };
+  function kontoOpts(sel){
+    const K = (typeof KONTO !== "undefined" && KONTO) ? KONTO : {};
+    return "<option value=\"\">Konto wählen …</option>" + Object.keys(K).sort((a,b)=>Number(a)-Number(b)).map(k => "<option value=\""+esc(k)+"\""+(sel===k?" selected":"")+">"+esc(k)+" "+esc(K[k])+"</option>").join("");
+  }
+  async function ladeSet(){
+    try {
+      const r = await fetch(API + "?code=" + encodeURIComponent(code));
+      if (r.ok) { const j = await r.json(); if (j && j.ok && j.aufgaben_json) return { data: j.aufgaben_json, viaApi: true }; }
+    } catch (e) {}
+    try {
+      const loc = JSON.parse(localStorage.getItem("bt_dp_live_" + code) || "null");
+      if (loc && Array.isArray(loc.items)) return { data: loc, viaApi: false };
+    } catch (e) {}
+    return null;
+  }
+  function evalItem(it, ans){
+    if (it.art === "beleg" || it.art === "ob") {
+      const sollOk = (it.loesung || []).filter(l => l.seite === "Soll");
+      const habOk = (it.loesung || []).filter(l => l.seite === "Haben");
+      const cmp = (soll, ist) => {
+        const a = soll.map(x => String(x.konto) + ":" + Math.round(Number(x.betrag) * 100)).sort();
+        const b = (ist || []).filter(x => x.konto && isFinite(normNum(x.betrag))).map(x => String(x.konto) + ":" + Math.round(normNum(x.betrag) * 100)).sort();
+        return a.length === b.length && a.every((v, i) => v === b[i]);
+      };
+      const ok = cmp(sollOk, ans.Soll) && cmp(habOk, ans.Haben);
+      return { ok, punkte: ok ? (it.punkte || 3) : 0 };
+    }
+    const q = it.q || {};
+    let ok = false;
+    if (q.typ === "rf") ok = String(ans.val) === String(!!q.richtig);
+    else if (q.typ === "sc") ok = Number(ans.val) === Number(q.richtig);
+    else if (q.typ === "mc") {
+      const g = (ans.mc || []).map(Number).sort((a,b)=>a-b);
+      const r = (q.richtig || []).map(Number).sort((a,b)=>a-b);
+      ok = g.length === r.length && g.every((v, i) => v === r[i]);
+    } else if (q.typ === "zahl") ok = isFinite(normNum(ans.val)) && Math.abs(normNum(ans.val) - Number(q.richtig)) <= (Number(q.toleranz) || 0.05);
+    else ok = String(ans.val || "").trim().toLowerCase() === String(q.richtig || "").trim().toLowerCase();
+    return { ok, punkte: ok ? (it.punkte || 1) : 0 };
+  }
+  async function abgeben(pl, viaApi, ergebnisse){
+    const treffer = ergebnisse.map((e, i) => ({ idx: i, ok: !!e.ok, punkte: e.punkte }));
+    if (viaApi) {
+      try { await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ aktion: "abgeben", code: pl.code, aufgaben: treffer }) }); } catch (e) {}
+    }
+    try {
+      let st = JSON.parse(localStorage.getItem("bt_dp_stats_" + pl.code) || "null");
+      if (!st || !Array.isArray(st.aufgaben)) st = { abgaben: 0, aufgaben: pl.items.map((_, i) => ({ idx: i, richtig: 0, abgaben: 0, punkteSumme: 0 })) };
+      st.abgaben = (st.abgaben || 0) + 1;
+      treffer.forEach(t => {
+        const row = st.aufgaben[t.idx] || (st.aufgaben[t.idx] = { idx: t.idx, richtig: 0, abgaben: 0, punkteSumme: 0 });
+        row.abgaben = (row.abgaben || 0) + 1;
+        if (t.ok) row.richtig = (row.richtig || 0) + 1;
+        row.punkteSumme = +(Number(row.punkteSumme || 0) + Number(t.punkte || 0)).toFixed(2);
+      });
+      localStorage.setItem("bt_dp_stats_" + pl.code, JSON.stringify(st));
+    } catch (e) {}
+  }
+  async function start(){
+    const root = document.createElement("div"); root.id = "bt-dp-root"; document.body.appendChild(root);
+    const loaded = await ladeSet();
+    if (!loaded) {
+      root.innerHTML = "<div class=\"bdp-wrap\"><div class=\"bdp-card\"><h2>Digitale Prüfung (" + esc(code) + ")</h2><p>Für diesen Klassencode ist derzeit keine aktive Digitale Prüfung hinterlegt. Bitte prüfe den Code bei deiner Lehrkraft.</p></div></div>";
+      return;
+    }
+    const pl = loaded.data, viaApi = loaded.viaApi;
+    const answers = pl.items.map(it => (it.art === "theorie" ? { val: "", mc: [] } : { Soll: [{ konto: "", betrag: "" }], Haben: [{ konto: "", betrag: "" }] }));
+    let idx = 0;
+    function render(){
+      const it = pl.items[idx], ans = answers[idx];
+      const pct = Math.round(((idx + 1) / pl.items.length) * 100);
+      let body = "";
+      if (it.art === "beleg" || it.art === "ob") {
+        if (it.belegHtml) body += "<div class=\"bdp-beleg\">" + it.belegHtml + "</div>";
+        if (it.text) body += "<p style=\"font-size:15px;line-height:1.5\">" + esc(it.text) + "</p>";
+        if (it.e18 && it.anlagenkarte) {
+          const ak = it.anlagenkarte;
+          body += "<div class=\"bdp-ak\"><strong>Anlagenkarte (interaktive Orientierung)</strong><div>" + esc(ak.bezeichnung || "Anlage") + (ak.aw ? " · AW: € " + esc(ak.aw) : "") + (ak.nd ? " · ND: " + esc(ak.nd) + " Jahre" : "") + "</div></div>";
+        }
+        if (it.brauchtRh) {
+          body += "<details class=\"bdp-rh\"><summary>Rechenhilfe (neutraler Taschenrechner)</summary><div class=\"bdp-rh-row\"><input type=\"text\" class=\"bdp-rh-in\" id=\"bdp-rh-a\" placeholder=\"Zahl A\"><select id=\"bdp-rh-op\" class=\"bdp-btn sm\"><option value=\"+\">+</option><option value=\"-\">−</option><option value=\"*\">×</option><option value=\"/\">÷</option></select><input type=\"text\" class=\"bdp-rh-in\" id=\"bdp-rh-b\" placeholder=\"Zahl B\"><button type=\"button\" class=\"bdp-btn sm\" id=\"bdp-rh-go\">=</button><strong id=\"bdp-rh-out\"></strong></div></details>";
+        }
+        const mkCol = side => "<div class=\"bdp-col\"><h3>" + side + "</h3>" + ans[side].map((z, zi) => "<div class=\"bdp-z\"><select data-side=\""+side+"\" data-zi=\""+zi+"\" data-f=\"konto\">" + kontoOpts(z.konto) + "</select><input type=\"text\" inputmode=\"decimal\" placeholder=\"Betrag\" value=\"" + esc(z.betrag) + "\" data-side=\""+side+"\" data-zi=\""+zi+"\" data-f=\"betrag\"></div>").join("") + "<button type=\"button\" class=\"bdp-btn sm\" data-add=\""+side+"\">+ Zeile</button></div>";
+        body += "<div class=\"bdp-grid\">" + mkCol("Soll") + mkCol("Haben") + "</div>";
+      } else {
+        const q = it.q || {};
+        body += "<p style=\"font-size:15.5px;font-weight:700;line-height:1.45\">" + esc(q.frage || it.titel) + "</p>";
+        if (q.typ === "rf") {
+          body += ["true:Richtig", "false:Falsch"].map(x => { const [v,l]=x.split(":"); return "<label class=\"bdp-opt\"><input type=\"radio\" name=\"bdp-q\" value=\""+v+"\""+(ans.val===v?" checked":"")+"> "+l+"</label>"; }).join("");
+        } else if (q.typ === "sc" && Array.isArray(q.optionen)) {
+          body += q.optionen.map((o, oi) => "<label class=\"bdp-opt\"><input type=\"radio\" name=\"bdp-q\" value=\""+oi+"\""+(String(ans.val)===String(oi)?" checked":"")+"> "+esc(o)+"</label>").join("");
+        } else if (q.typ === "mc" && Array.isArray(q.optionen)) {
+          body += q.optionen.map((o, oi) => "<label class=\"bdp-opt\"><input type=\"checkbox\" data-mc=\""+oi+"\""+((ans.mc||[]).includes(oi)?" checked":"")+"> "+esc(o)+"</label>").join("");
+        } else {
+          body += "<input type=\"text\" id=\"bdp-txt\" value=\"" + esc(ans.val) + "\" placeholder=\"Antwort eingeben …\" style=\"width:100%;max-width:340px;padding:9px 11px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px\">";
+        }
+      }
+      root.innerHTML = "<div class=\"bdp-wrap\">" +
+        "<div class=\"bdp-top\"><div><h1>" + esc(pl.titel || "Digitale Prüfung") + "</h1><div style=\"font-size:12.5px;opacity:.88\">Prüfungsmodus · ohne Tipps · ohne Musterlösung · ohne Fortschritts-Sync</div></div><span class=\"bdp-badge\">Code: " + esc(pl.code) + " · Aufgabe " + (idx+1) + " / " + pl.items.length + "</span></div>" +
+        "<div class=\"bdp-prog\"><div style=\"width:" + pct + "%\"></div></div>" +
+        "<div class=\"bdp-card\"><div style=\"display:flex;justify-content:space-between;align-items:center;margin-bottom:8px\"><strong>" + esc(it.titel) + "</strong><span style=\"font-size:13px;color:#475569\">" + it.punkte + " Pkt.</span></div>" + body +
+        "<div class=\"bdp-nav\">" +
+          (idx > 0 ? "<button type=\"button\" class=\"bdp-btn\" id=\"bdp-prev\">← Zurück</button>" : "<span></span>") +
+          (idx < pl.items.length - 1 ? "<button type=\"button\" class=\"bdp-btn pri\" id=\"bdp-next\">Weiter →</button>" : "<button type=\"button\" class=\"bdp-btn pri\" id=\"bdp-submit\">Prüfung abgeben</button>") +
+        "</div></div></div>";
+      root.querySelectorAll("[data-side]").forEach(el => { el.onchange = el.oninput = () => { ans[el.dataset.side][+el.dataset.zi][el.dataset.f] = el.value; }; });
+      root.querySelectorAll("[data-add]").forEach(b => b.onclick = () => { ans[b.dataset.add].push({ konto: "", betrag: "" }); render(); });
+      root.querySelectorAll("input[name=bdp-q]").forEach(r => r.onchange = () => { ans.val = r.value; });
+      root.querySelectorAll("[data-mc]").forEach(c => c.onchange = () => { const v = +c.dataset.mc; ans.mc = c.checked ? Array.from(new Set((ans.mc||[]).concat(v))) : (ans.mc||[]).filter(x => x !== v); });
+      const ti = root.querySelector("#bdp-txt"); if (ti) ti.oninput = () => { ans.val = ti.value; };
+      const rhGo = root.querySelector("#bdp-rh-go"); if (rhGo) rhGo.onclick = () => {
+        const a = normNum(root.querySelector("#bdp-rh-a").value), b = normNum(root.querySelector("#bdp-rh-b").value), op = root.querySelector("#bdp-rh-op").value;
+        const r = op === "+" ? a + b : op === "-" ? a - b : op === "*" ? a * b : (b !== 0 ? a / b : NaN);
+        root.querySelector("#bdp-rh-out").textContent = isFinite(r) ? r.toFixed(2).replace(".", ",") : "–";
+      };
+      const bp = root.querySelector("#bdp-prev"); if (bp) bp.onclick = () => { idx--; render(); };
+      const bn = root.querySelector("#bdp-next"); if (bn) bn.onclick = () => { idx++; render(); };
+      const bs = root.querySelector("#bdp-submit"); if (bs) bs.onclick = async () => {
+        const erg = pl.items.map((x, i) => evalItem(x, answers[i]));
+        await abgeben(pl, viaApi, erg);
+        const sum = erg.reduce((a, b) => a + b.punkte, 0), max = pl.maxPunkte || pl.items.reduce((a, b) => a + (b.punkte || 1), 0);
+        const p = max > 0 ? Math.round((sum / max) * 100) : 0;
+        root.innerHTML = "<div class=\"bdp-wrap\"><div class=\"bdp-top\"><div><h1>Ergebnis (nur lokal auf diesem Gerät)</h1><div style=\"font-size:12.5px;opacity:.88\">Keine Musterlösung · anonyme Aufgaben-Auswertung übermittelt</div></div><span class=\"bdp-badge\">Code: " + esc(pl.code) + "</span></div>" +
+          "<div class=\"bdp-card\"><h2 style=\"margin:0 0 6px\">" + sum + " von " + max + " Punkten (" + p + " %)</h2><p style=\"color:#475569;margin:0 0 12px\">Dein Ergebnis wird nicht personenbezogen gespeichert.</p>" +
+          pl.items.map((x, i) => "<div class=\"bdp-res-row\"><span><strong>" + (i+1) + ". " + esc(x.titel) + "</strong></span><span class=\"" + (erg[i].ok ? "bdp-ok" : "bdp-no") + "\">" + (erg[i].ok ? "✓ Richtig" : "✗ Falsch") + " (" + erg[i].punkte + " / " + x.punkte + " Pkt.)</span></div>").join("") +
+          "</div></div>";
+      };
+    }
+    render();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+</script>
+
 </body>
 </html>
