@@ -429,7 +429,7 @@ window.BT_KLASSENBOSS = (function () {
     "qs-17":"Lieferantenskonto","qs-18":"Kundenskonto","qs-19":"Mahnspesen","qs-20":"Verzugszinsen",
     "qs-22":"Bareinzahlung","qs-23":"Barbehebung","qs-24":"Habenzinsen","qs-25":"Bankaufwand",
     "qs-26":"Betriebssteuern","qs-27":"Privatsteuern","qs-28":"USt-Zahllast","qs-29":"Grundstückkauf",
-    "qs-30":"Pkw-Kosten","qs-31":"Lkw-Kosten","qs-32":"Lkw-Kauf","qs-33":"Materialverbrauch","qs-34":"Bestandsveränderung"
+    "qs-30":"Pkw-Kosten","qs-31":"Lkw-Kosten","qs-32":"Lkw-Kauf","qs-33":"Materialverbrauch","qs-34":"Bestandsveränderung","qs-35":"Abschreibung","qs-36":"Zusammengesetzte Buchungssätze"
   };
   function themenTitelMap() {
     const m = Object.assign(Object.create(null), THEMEN_NAMEN);

@@ -120,9 +120,9 @@ window.BT_BOSS = (function () {
     },
     {
       id: "etappe-6", nr: 6,
-      themenKurz: "Grundstückkauf, Pkw- & Lkw-Kosten, Lkw-Kauf, Materialverbrauch, Bestandsveränderung",
+      themenKurz: "Grundstückkauf, Pkw- & Lkw-Kosten, Lkw-Kauf, Materialverbrauch, Bestandsveränderung, Abschreibung",
       titel: "Anlagen & Lager",
-      themen: ["qs-29", "qs-30", "qs-31", "qs-32", "qs-33", "qs-34"],
+      themen: ["qs-29", "qs-30", "qs-31", "qs-32", "qs-33", "qs-34", "qs-35"],
       belege: 5,
       monster: {
         id: "bilanz-boss", artikel: "Der",
@@ -147,7 +147,7 @@ window.BT_BOSS = (function () {
   const EIGENER_BOSS = {
     id: "eigen", nr: 0,
     titel: "Eigener Boss",
-    themenKurz: "Freie Auswahl aus allen 33 Geschäftsfalltypen",
+    themenKurz: "Freie Auswahl aus allen 34 Geschäftsfalltypen",
     themen: ["qs-01", "qs-03", "qs-17", "qs-18"],
     belege: 4,
     eigen: true,
@@ -400,7 +400,7 @@ window.BT_BOSS = (function () {
     "qs-17":"Lieferantenskonto","qs-18":"Kundenskonto","qs-19":"Mahnspesen","qs-20":"Verzugszinsen",
     "qs-22":"Bareinzahlung","qs-23":"Barbehebung","qs-24":"Habenzinsen","qs-25":"Bankaufwand",
     "qs-26":"Betriebssteuern","qs-27":"Privatsteuern","qs-28":"USt-Zahllast","qs-29":"Grundstückkauf",
-    "qs-30":"Pkw-Kosten","qs-31":"Lkw-Kosten","qs-32":"Lkw-Kauf","qs-33":"Materialverbrauch","qs-34":"Bestandsveränderung"
+    "qs-30":"Pkw-Kosten","qs-31":"Lkw-Kosten","qs-32":"Lkw-Kauf","qs-33":"Materialverbrauch","qs-34":"Bestandsveränderung","qs-35":"Abschreibung","qs-36":"Zusammengesetzte Buchungssätze"
   });
     if (Array.isArray(window.BT_THEMEN)) window.BT_THEMEN.forEach(t => { map[t.id] = t.titel; });
     return (e.themen || []).map(id => map[id] || id).join(", ");
@@ -417,7 +417,7 @@ window.BT_BOSS = (function () {
     "qs-17":"Lieferantenskonto","qs-18":"Kundenskonto","qs-19":"Mahnspesen","qs-20":"Verzugszinsen",
     "qs-22":"Bareinzahlung","qs-23":"Barbehebung","qs-24":"Habenzinsen","qs-25":"Bankaufwand",
     "qs-26":"Betriebssteuern","qs-27":"Privatsteuern","qs-28":"USt-Zahllast","qs-29":"Grundstückkauf",
-    "qs-30":"Pkw-Kosten","qs-31":"Lkw-Kosten","qs-32":"Lkw-Kauf","qs-33":"Materialverbrauch","qs-34":"Bestandsveränderung"
+    "qs-30":"Pkw-Kosten","qs-31":"Lkw-Kosten","qs-32":"Lkw-Kauf","qs-33":"Materialverbrauch","qs-34":"Bestandsveränderung","qs-35":"Abschreibung","qs-36":"Zusammengesetzte Buchungssätze"
   });
     if (Array.isArray(window.BT_THEMEN)) window.BT_THEMEN.forEach(t => { map[t.id] = t.titel; });
     const namen = sauber.map(id => map[id] || id);
