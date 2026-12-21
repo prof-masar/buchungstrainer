@@ -5726,7 +5726,7 @@ function btEscZurueck() {
   const amStart = app() && app().classList.contains("qs-start") && !$("#aufgabe") && !$("#auswertung");
   if (!amStart) btBeenden();
 }
-window.btBeenden = btBeenden; window.btEscZurueck = btEscZurueck;
+window.btBeenden = btBeenden; window.btEscZurueck = btEscZurueck; window.btAmStart = btAmStart;
 function bindAufgabe() {
   $("#ende").onclick = () => {
     if (typeof KL === "object" && KL.imFall(S.cur.a.id)) return renderStart();
@@ -7783,7 +7783,7 @@ const FG = (() => {
   }
   // Hausübungen der Klasse an HUE weitergeben (Liste: offen und abgeschlossen). Zurückgezogene fehlen in der Liste und verschwinden. Ohne Klasse: Klassen-Hausübungen verschwinden.
   const hueMelden = () => { if (typeof HUE === "object") HUE.ausKlasse(st ? (st.hausuebungen && st.hausuebungen.length ? st.hausuebungen : (st.hausuebung || null)) : null); };
-  const speichern = () => { if (klasseDemo) { hueMelden(); return; } try { st ? localStorage.setItem(KEY, JSON.stringify(st)) : localStorage.removeItem(KEY); } catch (e) { } hueMelden(); };
+  const speichern = () => { if (klasseDemo) { hueMelden(); return; } try { st ? localStorage.setItem(KEY, JSON.stringify(st)) : (localStorage.removeItem(KEY), localStorage.removeItem("bt_dp_klassencode")); } catch (e) { } hueMelden(); };
   const hatFreigabe = () => !!(C && st && Array.isArray(st.themen) && st.themen.length > 0);
   /* Einheitlicher Lernweg (Entwurf 19.12.2026): keine Wahl mehr. Freigegebene Themen sind sofort offen, alle anderen gehen wie gewohnt über Sterne auf (siehe kette). */
   const begrenzt = () => false;
@@ -7861,6 +7861,7 @@ const FG = (() => {
         } else if (r.ok && LZ.status()) {
           const altCid = st && st.cid;
           st = Object.assign({ cid: LZ.status().cid }, klasseAus(r.klasse)); speichern();
+          try { localStorage.setItem("bt_dp_klassencode", norm(code)); } catch (e) { }
           if (altCid && altCid !== st.cid) nameLoeschen();
           status = "ok"; msg = ""; offen = false; eingabe = ""; wechselOffen = false; liveMelden(r.klasse); hinweisVerlassen = true;
         } else { if (!st) status = ""; msg = fehlerText(r); msgBad = true; offen = true; }
@@ -9477,7 +9478,8 @@ try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplas
 </script>
 
 <style id="bt-dp-schueler-css">
-#bt-dp-root{position:fixed;inset:0;z-index:9999;background:#f4f7fb;overflow-y:auto;padding:18px 14px 48px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#0f172a;box-sizing:border-box}
+.bdp-ende{background:#fef3c7;border:1px solid #f59e0b;color:#78350f;border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:14px}
+#bt-dp-root{position:fixed;inset:0;z-index:9999;background:#f4f7fb;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-x pan-y;padding:18px 14px 48px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#0f172a;box-sizing:border-box}
 .bdp-wrap{max-width:860px;margin:0 auto}
 .bdp-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#1e3a5f;color:#fff;border-radius:14px;padding:14px 18px;margin-bottom:14px}
 .bdp-top h1{margin:0;font-size:19px;font-weight:800}
@@ -9495,9 +9497,9 @@ try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplas
 @media(max-width:640px){.bdp-grid{grid-template-columns:1fr}}
 .bdp-col{background:#f8fafc;border:1px solid #dce3ec;border-radius:10px;padding:10px}
 .bdp-col h3{margin:0 0 8px;font-size:13.5px;color:#1e3a5f}
-.bdp-z{display:flex;gap:6px;margin-bottom:6px}
-.bdp-z select{flex:1 1 130px;min-width:0;padding:7px;border:1px solid #cbd5e1;border-radius:7px;font-size:13.5px;background:#fff}
-.bdp-z input{width:92px;padding:7px;border:1px solid #cbd5e1;border-radius:7px;font-size:13.5px;background:#fff}
+.bdp-z{display:flex;gap:6px;margin-bottom:6px;min-width:0;max-width:100%;box-sizing:border-box}
+.bdp-z select{flex:1 1 0;width:0;max-width:100%;box-sizing:border-box;text-overflow:ellipsis;min-width:0;padding:7px;border:1px solid #cbd5e1;border-radius:7px;font-size:13.5px;background:#fff}
+.bdp-z input{flex:0 0 92px;width:92px;max-width:40%;box-sizing:border-box;padding:7px;border:1px solid #cbd5e1;border-radius:7px;font-size:13.5px;background:#fff}
 .bdp-btn{border:1px solid #cbd5e1;background:#fff;color:#0f172a;border-radius:9px;padding:9px 15px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
 .bdp-btn.pri{background:#1e6b6b;border-color:#1e6b6b;color:#fff}
 .bdp-btn.sm{padding:5px 10px;font-size:12.5px}
@@ -9511,9 +9513,29 @@ try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplas
   const qs = new URLSearchParams(location.search);
   const hashMatch = (location.hash || "").match(/pruefung=([A-Za-z0-9_-]+)/);
   const code = (qs.get("pruefung") || (hashMatch ? hashMatch[1] : "")).trim().toUpperCase();
-  if (!code) return;
-  window.__BT_DP_AKTIV = true;
   const API = "https://api.profmasar.at/live/pruefung.php";
+  const dpKey = pl => "bt_dp_fertig_" + String(pl.code || "") + "_" + String(pl.erstelltAm || "");
+  if (!code) {
+    /* Schülergerät ist in der Klasse: läuft eine Digitale Prüfung dieser Klasse, ohne Neuladen automatisch hinein (löst eine laufende Live-Stunde ab). */
+    let laeuft = false, letzt = 0;
+    const kc = () => { try { return (localStorage.getItem("bt_dp_klassencode") || "").toUpperCase(); } catch (e) { return ""; } };
+    async function nachsehen(){
+      const c = kc(); if (!c || laeuft || document.hidden) return;
+      laeuft = true; letzt = Date.now();
+      try {
+        const r = await fetch(API + "?code=" + encodeURIComponent(c), { cache: "no-store" });
+        if (r.ok) { const j = await r.json(); const pl = j && j.ok && j.aufgaben_json;
+          if (pl && Array.isArray(pl.items) && !j.beendet && j.status !== "beendet" && !localStorage.getItem(dpKey(pl))) { location.replace(location.pathname + "?pruefung=" + encodeURIComponent(c)); return; } }
+      } catch (e) {}
+      laeuft = false;
+    }
+    setInterval(() => { if (Date.now() - letzt > 4500) nachsehen(); }, 5000);
+    document.addEventListener("visibilitychange", nachsehen);
+    window.addEventListener("focus", nachsehen); window.addEventListener("pageshow", nachsehen);
+    setTimeout(nachsehen, 800);
+    return;
+  }
+  window.__BT_DP_AKTIV = true;
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c]));
   const normNum = v => { let s = String(v == null ? "" : v).replace(/[\s\u00a0€]/g, ""); if (!s) return NaN; if (s.includes(",")) s = s.replace(/\./g, "").replace(",", "."); else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ""); s = s.replace(/[^0-9.-]/g, ""); const n = parseFloat(s); return isFinite(n) ? Math.round(n * 100) / 100 : NaN; };
   function kontoOpts(sel, liste){
@@ -9588,6 +9610,7 @@ try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplas
     return { ok, punkte: ok ? (it.punkte || 1) : 0 };
   }
   async function abgeben(pl, viaApi, ergebnisse){
+    try { localStorage.setItem(dpKey(pl), "1"); } catch (e) {}
     const treffer = ergebnisse.map((e, i) => ({ idx: i, ok: !!e.ok, punkte: e.punkte }));
     if (viaApi) {
       try { await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ aktion: "abgeben", code: pl.code, aufgaben: treffer }) }); } catch (e) {}
@@ -9679,10 +9702,21 @@ try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplas
         root.innerHTML = "<div class=\"bdp-wrap\"><div class=\"bdp-top\"><div><h1>Ergebnis (nur lokal auf diesem Gerät)</h1><div style=\"font-size:12.5px;opacity:.88\">Keine Musterlösung · anonyme Aufgaben-Auswertung übermittelt</div></div><span class=\"bdp-badge\">Code: " + esc(pl.code) + "</span></div>" +
           "<div class=\"bdp-card\"><h2 style=\"margin:0 0 6px\">" + sum + " von " + max + " Punkten (" + p + " %)</h2><p style=\"color:#475569;margin:0 0 12px\">Dein Ergebnis wird nicht personenbezogen gespeichert.</p>" +
           pl.items.map((x, i) => "<div class=\"bdp-res-row\"><span><strong>" + (i+1) + ". " + esc(x.titel) + "</strong></span><span class=\"" + (erg[i].ok ? "bdp-ok" : "bdp-no") + "\">" + (erg[i].ok ? "✓ Richtig" : "✗ Falsch") + " (" + erg[i].punkte + " / " + x.punkte + " Pkt.)</span></div>").join("") +
-          "</div></div>";
+          "<p style=\"margin:14px 0 0\"><a class=\"bdp-zurueck\" href=\"" + esc(location.pathname) + "\">Zurück zum Buchungstrainer</a></p></div></div>";
+        abgegeben = true;
       };
     }
+    let abgegeben = false, endeGezeigt = false;
     render();
+    if (viaApi) setInterval(async () => {
+      if (abgegeben || endeGezeigt || document.hidden) return;
+      try {
+        const r = await fetch(API + "?code=" + encodeURIComponent(code), { cache: "no-store" });
+        let j = null; try { j = await r.json(); } catch (e) {}
+        const weg = r.status === 404 || (j && (j.beendet || j.status === "beendet")) || (j && j.ok && j.aufgaben_json && j.aufgaben_json.erstelltAm !== pl.erstelltAm);
+        if (weg) { endeGezeigt = true; const w = document.createElement("div"); w.style.cssText = "position:fixed;left:10px;right:10px;top:10px;z-index:10000"; document.body.appendChild(w); w.insertAdjacentHTML("afterbegin", "<div class=\"bdp-ende\" role=\"alert\"><b>Die Lehrkraft hat die Prüfung beendet.</b> <a href=\"" + esc(location.pathname) + "\">Zurück zum Buchungstrainer</a></div>"); }
+      } catch (e) {}
+    }, 5000);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
