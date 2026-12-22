@@ -447,5 +447,23 @@ window.BT_BOSS = (function () {
       treffer: ["Volltreffer! Ein Beleg weniger.", "Stark gebucht! " + wer + " staunt.", "Genau richtig! Ein Herz weniger.", "Letztes Herz weg! " + wer + " ist besiegt!"]
     });
   }
-  return { ETAPPEN, EIGENER_BOSS, ALLE_BOSSE, STUFEN_OPTIONEN, nachId, themenKurzText, erstelleEigenenBoss, svg, neutral, NEUTRAL };
+  /* 22.12.2026 (Stefan): Original-Boss behalten, wenn er zum Abschnitt passt.
+     abschnitte = Liste der freigegebenen Themen-IDs vor jedem Boss. Ein Original-Boss wird gewählt, wenn mehr als die Hälfte
+     der Themen zu seiner Etappe gehört, kein anderer gleich viele hat und er noch nicht vergeben ist. Sonst themenneutral, ohne Doppelte. */
+  function bossFuerAbschnitte(abschnitte) {
+    const vergeben = new Set(); let nz = 0;
+    return (abschnitte || []).map((t, k) => {
+      t = Array.isArray(t) ? t : [];
+      let best = null, bc = 0, gleich = false;
+      ETAPPEN.forEach(e => { const c = t.filter(id => e.themen.indexOf(id) >= 0).length; if (c > bc) { bc = c; best = e; gleich = false; } else if (c > 0 && c === bc) gleich = true; });
+      if (best && !gleich && bc * 2 > t.length && !vergeben.has(best.id)) { vergeben.add(best.id); return Object.assign({}, best, { nr: k + 1, thematisch: true }); }
+      return null;
+    }).map((x, k, arr) => {
+      if (x) return x;
+      const frei = ETAPPEN.filter(e => !vergeben.has(e.id)), pool = frei.length ? frei : ETAPPEN;   // Figur möglichst nicht doppelt zu einem Original-Boss
+      const e = pool[nz % pool.length];
+      return Object.assign({}, e, { nr: k + 1, thematisch: false, monster: neutral(e.monster, nz++) });
+    });
+  }
+  return { ETAPPEN, EIGENER_BOSS, ALLE_BOSSE, STUFEN_OPTIONEN, nachId, themenKurzText, erstelleEigenenBoss, svg, neutral, NEUTRAL, bossFuerAbschnitte };
 })();

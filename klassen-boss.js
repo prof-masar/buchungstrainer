@@ -305,8 +305,8 @@ window.BT_KLASSENBOSS = (function () {
     "bilanz-boss": { dat: "dem Bilanz-Boss", akk: "den Bilanz-Boss" },
     "eigen-chamaeleon": { dat: "dem Beleg-Chamäleon", akk: "das Beleg-Chamäleon" }
   };
-  function monsterDativ(m) { return (MONSTER_GRAM[m.id] && MONSTER_GRAM[m.id].dat) || ("dem " + m.name); }
-  function monsterAkk(m) { return (MONSTER_GRAM[m.id] && MONSTER_GRAM[m.id].akk) || ("den " + m.name); }
+  function monsterDativ(m) { if (m.neutralName) return (m.artikel === "Die" ? "der " : "dem ") + m.name; return (MONSTER_GRAM[m.id] && MONSTER_GRAM[m.id].dat) || ("dem " + m.name); }
+  function monsterAkk(m) { if (m.neutralName) return (m.artikel === "Die" ? "die " : "den ") + m.name; return (MONSTER_GRAM[m.id] && MONSTER_GRAM[m.id].akk) || ("den " + m.name); }
 
   function monsterNachId(id) {
     const l = monsterListe();
@@ -846,7 +846,9 @@ window.BT_KLASSENBOSS = (function () {
 
   function ansichtHtml(runde, opts) {
     opts = opts || {};
-    const m = monsterNachId(runde.monsterId);
+    const m0 = monsterNachId(runde.monsterId);
+    /* 22.12.2026: themenneutraler Lernweg-Boss zeigt seinen eigenen Namen (Figur bleibt) */
+    const m = runde.anzeige && runde.anzeige.id === runde.monsterId ? Object.assign({}, m0, { name: runde.anzeige.name, artikel: runde.anzeige.artikel, neutralName: true }) : m0;
     const prozent = runde.zielHerzen > 0 ? Math.max(0, Math.min(100, Math.round((runde.restHerzen / runde.zielHerzen) * 100))) : 0;
     const dauerMs = (runde.besiegt && runde.siegMs ? runde.siegMs : Date.now()) - runde.startMs;
     const aktivZahl = Math.max(runde.dabei || 0, runde.beteiligte.size);
@@ -1060,6 +1062,7 @@ window.BT_KLASSENBOSS = (function () {
       dabei: dabei || 0
     });
     liveRunde.liveKlasseId = klasseId || 0;
+    liveRunde.anzeige = st.anzeige && st.anzeige.name ? { id: st.figurId || liveRunde.monsterId, name: st.anzeige.name, artikel: st.anzeige.artikel || "Der" } : null;
     liveAnsicht = "boss";
     uhrStarten();
   }
@@ -1174,7 +1177,7 @@ window.BT_KLASSENBOSS = (function () {
         const modusJetzt = (liveRunde && liveRunde.modus) || "tempo";
         const stW = setupFuer(modusJetzt);
         stW.bossId = bossIdVonMonster(mId) || stW.bossId;
-        stW.monsterId = mId; stW.figurId = mId; stW.herzenModus = hMod; stW.aktiv = true;
+        stW.monsterId = mId; stW.figurId = mId; stW.anzeige = null; stW.herzenModus = hMod; stW.aktiv = true;
         setup.monsterId = mId;
         setup.herzenModus = hMod;
         liveStarten(opts && opts.dabei, opts && opts.klasseId, modusJetzt);

@@ -3184,9 +3184,9 @@ body:has(#lehrerstart.ls-sa-schirm) #bt-neu-hier,body:has(#lehrerstart.ls-sa-sch
 <div class="vidmodal" id="vidmodal"></div>
 <script src="konfig.js?v=2026121801"></script>
 <script src="avatar-liste.js?v=2026121804"></script>
-<script src="boss-monster.js?v=2026122202"></script>
+<script src="boss-monster.js?v=2026122203"></script>
 <script src="theoriefragen.js?v=2026122101"></script>
-<script src="klassen-boss.js?v=2026122203"></script>
+<script src="klassen-boss.js?v=2026122204"></script>
 <script src="bf.js?v=2026122103"></script>
 <script src="kopf.js?v=2026121522"></script>
 <script src="tastatur.js?v=2026121521"></script>
@@ -6859,7 +6859,7 @@ function lsLwPfadHtml(freiIds, opt) {
       if (x.boss) {
         if (cur.length) {
           const t = cur.filter(id => !freiSet || freiSet.has(id));
-          if (t.length) { const mi = +x.id.slice(3) - 91, e = orig ? E[mi % E.length] : E[k % E.length]; gruppen.push({ nr: 0, titel: "", themen: cur, boss: Object.assign({}, e, { nr: k + 1, lwIdx: k, lwThemen: t, monster: orig ? e.monster : (BT_BOSS.neutral ? BT_BOSS.neutral(e.monster, k) : e.monster) }) }); k++; }
+          if (t.length) { const mi = +x.id.slice(3) - 91, e = orig ? E[mi % E.length] : E[k % E.length]; gruppen.push({ nr: 0, titel: "", themen: cur, boss: Object.assign({}, e, { dynName: !orig, nr: k + 1, lwIdx: k, lwThemen: t, monster: orig ? e.monster : (BT_BOSS.neutral ? BT_BOSS.neutral(e.monster, k) : e.monster) }) }); k++; }
           else gruppen.push({ nr: 0, titel: "", themen: cur, boss: null });
         }
         cur = [];
@@ -6870,7 +6870,7 @@ function lsLwPfadHtml(freiIds, opt) {
     gruppen = []; let cur = [];
     const fs = new Set(frei);
     LS_THEMEN_ORD.mitBossen(kach.filter(x => x.typ !== "auswahl")).forEach(x => {
-      if (x.boss) { if (cur.length) { const n = gruppen.filter(g => g.boss).length; gruppen.push({ nr: 0, titel: "", themen: cur, boss: Object.assign({}, E[n % E.length], { nr: n + 1, monster: BT_BOSS.neutral ? BT_BOSS.neutral(E[n % E.length].monster, n) : E[n % E.length].monster }) }); } cur = []; }
+      if (x.boss) { if (cur.length) { const n = gruppen.filter(g => g.boss).length; gruppen.push({ nr: 0, titel: "", themen: cur, boss: Object.assign({}, E[n % E.length], { dynName: true, lwThemen: cur.slice(), nr: n + 1, monster: BT_BOSS.neutral ? BT_BOSS.neutral(E[n % E.length].monster, n) : E[n % E.length].monster }) }); } cur = []; }
       else if (fs.has(x.id)) cur.push(x.id);
     });
     if (cur.length) gruppen.push({ nr: 0, titel: "", themen: cur, boss: null });
@@ -6882,7 +6882,14 @@ function lsLwPfadHtml(freiIds, opt) {
     gruppen = [];
     for (let i = 0; i < sortiert.length; i += 4) {
       const t = sortiert.slice(i, i + 4), n = gruppen.length;
-      gruppen.push({ nr: 0, titel: "", themen: t, boss: (t.length >= 4 && E.length) ? Object.assign({}, E[n % E.length], { nr: n + 1, monster: (window.BT_BOSS && BT_BOSS.neutral) ? BT_BOSS.neutral(E[n % E.length].monster, n) : E[n % E.length].monster }) : null });
+      gruppen.push({ nr: 0, titel: "", themen: t, boss: (t.length >= 4 && E.length) ? Object.assign({}, E[n % E.length], { dynName: true, lwThemen: t, nr: n + 1, monster: (window.BT_BOSS && BT_BOSS.neutral) ? BT_BOSS.neutral(E[n % E.length].monster, n) : E[n % E.length].monster }) : null });
+    }
+  }
+  {   /* 22.12.2026: passender Original-Boss je Abschnitt, sonst themenneutral (BT_BOSS.bossFuerAbschnitte, gleich wie index.html) */
+    const bg = gruppen.filter(g => g.boss && g.boss.dynName);
+    if (bg.length && window.BT_BOSS && BT_BOSS.bossFuerAbschnitte) {
+      const res = BT_BOSS.bossFuerAbschnitte(bg.map(g => g.boss.lwThemen || g.themen));
+      bg.forEach((g, j) => { g.boss = Object.assign({}, res[j], { nr: g.boss.nr, lwIdx: g.boss.lwIdx, lwThemen: g.boss.lwThemen }); });
     }
   }
   let i = 0, h = "", nBoss = 0;
@@ -6903,7 +6910,7 @@ function lsLwPfadHtml(freiIds, opt) {
       const sel = !!(bw && kst && kst.aktiv && kst.lwIdx === g.boss.lwIdx);
       const innen = '<span class="ls-lw-boss-ico">' + svg + '</span><span class="ls-lw-boss-tx"><small>' + (bw ? (sel ? 'Klassen-Boss · gewählt' : 'Klassen-Boss am Beamer · antippen') : 'Boss-Challenge · Etappe ' + g.boss.nr) + '</small><b>' + esc(m.name || "Boss") + '</b></span>' + (sel ? '<span class="ls-lw-haken" aria-hidden="true">✓</span>' : '');
       h += '<li class="ls-lw-boss' + (sel ? ' an' : '') + (bw ? ' ls-lw-boss-wahl' : '') + '" style="--b-bg:' + esc(m.bg || "#eef6f6") + ';--b-ring:' + esc(m.ring || "#2f6f73") + '">'
-        + (bw ? '<button type="button" class="ls-lw-bosswahl" data-lw-boss="' + g.boss.lwIdx + '" data-lw-bossid="' + esc(g.boss.id) + '" data-lw-figur="' + esc(m.id || "") + '" data-lw-themen="' + esc((g.boss.lwThemen || []).join(",")) + '" aria-pressed="' + (sel ? 'true' : 'false') + '">' + innen + '</button>' : innen) + '</li>';
+        + (bw ? '<button type="button" class="ls-lw-bosswahl" data-lw-boss="' + g.boss.lwIdx + '" data-lw-bossid="' + esc(g.boss.id) + '" data-lw-figur="' + esc(m.id || "") + '"' + (g.boss.thematisch === false ? ' data-lw-name="' + esc(m.name || "") + '" data-lw-artikel="' + esc(m.artikel || "Der") + '"' : '') + ' data-lw-themen="' + esc((g.boss.lwThemen || []).join(",")) + '" aria-pressed="' + (sel ? 'true' : 'false') + '">' + innen + '</button>' : innen) + '</li>';
     }
   });
   if (sortiert.length >= 5 || (!ordAn && frei.length >= reihe.length)) {
@@ -7481,7 +7488,7 @@ function renderThemenwahl() {
     const lh = document.getElementById("ls-los-hinweis");
     if (lh) { lh.hidden = !S.lsLosHinweis; lh.textContent = S.lsLosHinweis || ""; }
   };
-  const kbAus = () => { if (kbSt && kbSt.aktiv) { kbSt.aktiv = false; kbSt.lwIdx = null; kbSt.lwThemen = null; kbSt.figurId = ""; return true; } return false; };
+  const kbAus = () => { if (kbSt && kbSt.aktiv) { kbSt.aktiv = false; kbSt.lwIdx = null; kbSt.lwThemen = null; kbSt.figurId = ""; kbSt.anzeige = null; return true; } return false; };
   app().querySelectorAll("[data-thema]:not([data-kb-thema])").forEach(b => {
     if (kbSt && b.type !== "checkbox") { b.onclick = () => { S.lsLosHinweis = ""; const war = kbAus(); lsThemaKlick(b.dataset.thema); if (war) renderThemenwahl(); else lsThemenInPlaceSync(); }; return; }
     if (b.type === "checkbox") b.onchange = () => { S.lsLosHinweis = ""; lsThemaKlick(b.dataset.thema); lsThemenInPlaceSync(); };
@@ -7527,6 +7534,7 @@ function renderThemenwahl() {
       kbSt.aktiv = true; kbSt.lwIdx = idx; kbSt.bossId = bt.dataset.lwBossid || kbSt.bossId;
       kbSt.figurId = bt.dataset.lwFigur || ""; if (kbSt.figurId) kbSt.monsterId = kbSt.figurId;
       kbSt.lwThemen = (bt.dataset.lwThemen || "").split(",").filter(Boolean);
+      kbSt.anzeige = bt.dataset.lwName ? { name: bt.dataset.lwName, artikel: bt.dataset.lwArtikel || "Der" } : null;
       S.lehrerThemen = [];
       renderThemenwahl();
       const anp = document.getElementById("ls-kb-anp"); if (anp && anp.scrollIntoView) anp.scrollIntoView({ block: "nearest" });
@@ -8713,6 +8721,12 @@ function lsFreigabeOeffnen(k) {
   renderFreigabe();
 }
 function lsFreigabeDialog(k) { lsFreigabeOeffnen(k); }
+function lsBossNamenListe(liste, freiSet) {
+  const ab = [], ids = []; let cur = [];
+  liste.forEach(x => { if (x.boss) { if (cur.length) { ab.push(cur); ids.push(x.id); } cur = []; } else if (freiSet.has(x.id)) cur.push(x.id); });
+  const res = window.BT_BOSS && BT_BOSS.bossFuerAbschnitte ? BT_BOSS.bossFuerAbschnitte(ab) : [];
+  const m = {}; ids.forEach((id, j) => { m[id] = res[j] && res[j].monster ? res[j].monster.name : ""; }); return m;
+}
 function renderFreigabe() {
   const k = S.lsFG && S.lsFG.klasse && lsHubKlasse() && lsHubKlasse().id === S.lsFG.klasse.id ? lsHubKlasse() : (S.lsFG && S.lsFG.klasse);
   if (!k) { S.lsFG = null; S.lehrerScreen = "hub"; return renderLehrerHub(); }
@@ -8723,8 +8737,9 @@ function renderFreigabe() {
   const istAn = id => gewSet ? gewSet.has(id) : (k.themen === null || k.themen.indexOf(id) >= 0);
   const fgFreiIds = lekt.filter(x => istAn(x.id)).map(x => x.id);
   const liste = LS_THEMEN_ORD.mitBossen(QS_KACHELN.filter(x => x.typ !== "auswahl"));
+  const bossNamen = lsBossNamenListe(liste, new Set(fgFreiIds));
   const opts = liste.map((x, idx) => {
-    if (x.boss) return '<div class="ls-th-zeile ls-th-bosszeile" data-boss-zeile="' + esc(x.id) + '"><span class="ls-th-lab ls-th-boss-lab">⚔️ <b>Boss-Challenge</b> <small>prüft die Themen darüber</small></span>' + lsThemenOrdPfeileHtml(x.id, "Boss " + (idx + 1), idx, liste.length) + '</div>';
+    if (x.boss) return '<div class="ls-th-zeile ls-th-bosszeile" data-boss-zeile="' + esc(x.id) + '"><span class="ls-th-lab ls-th-boss-lab">⚔️ <b>Boss-Challenge</b> <b class="ls-th-boss-name" data-boss-name="' + esc(x.id) + '">' + esc(bossNamen[x.id] || "entfällt") + '</b> <small>prüft die Themen darüber</small></span>' + lsThemenOrdPfeileHtml(x.id, "Boss " + (idx + 1), idx, liste.length) + '</div>';
     const an = istAn(x.id);
     return `<div class="ls-th-zeile${an ? " an" : ""}">
       <label class="ls-th-lab"><input type="checkbox" name="lsfg" value="${esc(x.id)}"${an ? " checked" : ""}><span>${esc(x.titel)}</span></label>
@@ -8758,6 +8773,8 @@ function renderFreigabe() {
     if (S.lsFG) S.lsFG.gew = gew;
     const pv = document.getElementById("ls-lw-preview");
     if (pv) { pv.outerHTML = lsLwPfadHtml(gew); lsLwWegZeichnen(); }
+    const bn = lsBossNamenListe(liste, new Set(gew));
+    app().querySelectorAll("[data-boss-name]").forEach(el => { el.textContent = bn[el.dataset.bossName] || "entfällt"; });
   };
   boxen().forEach(c => { c.onchange = fgSync; });
   document.getElementById("lsfg-alle").onclick = () => { boxen().forEach(c => { c.checked = true; }); fgSync(); };

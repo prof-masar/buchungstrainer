@@ -1965,7 +1965,7 @@ html.bf-ruhig .tf-xp-pille.pop,html.bf-ruhig .tf-m-tag{animation:none}
 <div class="vidmodal" id="vidmodal"></div>
 <script src="konfig.js?v=2026121801"></script>
 <script src="avatar-liste.js?v=2026121804"></script>
-<script src="boss-monster.js?v=2026122202"></script>
+<script src="boss-monster.js?v=2026122203"></script>
 <script src="theoriefragen.js?v=2026122101"></script>
 <script src="bf.js?v=2026122103"></script>
 <script src="kopf.js?v=2026121522"></script>
@@ -3882,14 +3882,15 @@ function btDynEtappen() {
     sicht.forEach(x => { if (!ges.has(x)) cur.push(x); });
     if (cur.length) ab.push({ t: cur, boss: false });
     let n = 0;
-    ab.forEach(a => { const k = a.boss ? n++ : n, m = E[k % E.length];
-      bl.push(Object.assign({}, m, { id: "dyn:" + a.t.join("."), nr: bl.length + 1, titel: "", themenKurz: "", themen: a.t, belege: 4, dyn: true, abschnitt: true, ohneBoss: !a.boss, monster: window.BT_BOSS.neutral ? window.BT_BOSS.neutral(m.monster, k) : m.monster })); });
+    const wahlB = window.BT_BOSS.bossFuerAbschnitte ? window.BT_BOSS.bossFuerAbschnitte(ab.filter(a => a.boss).map(a => a.t)) : [];
+    ab.forEach(a => { const k = a.boss ? n++ : n, m = (a.boss && wahlB[k]) || E[k % E.length];
+      bl.push(Object.assign({}, m, { id: "dyn:" + a.t.join("."), nr: bl.length + 1, titel: "", themenKurz: "", themen: a.t, belege: 4, dyn: true, abschnitt: true, ohneBoss: !a.boss, monster: (a.boss && wahlB[k]) ? m.monster : (window.BT_BOSS.neutral ? window.BT_BOSS.neutral(m.monster, k) : m.monster) })); });
     return bl;
   }
-  for (let i = 0; i < sicht.length; i += 4) {
-    const t = sicht.slice(i, i + 4), n = bl.length, m = E[n % E.length];
-    bl.push(Object.assign({}, m, { id: "dyn:" + t.join("."), nr: n + 1, titel: "", themenKurz: "", themen: t, belege: 4, dyn: true, monster: window.BT_BOSS.neutral ? window.BT_BOSS.neutral(m.monster, n) : m.monster }));
-  }
+  const bloecke = []; for (let i = 0; i < sicht.length; i += 4) bloecke.push(sicht.slice(i, i + 4));
+  const wahl4 = window.BT_BOSS.bossFuerAbschnitte ? window.BT_BOSS.bossFuerAbschnitte(bloecke) : [];
+  bloecke.forEach((t, n) => { const m = wahl4[n] || E[n % E.length];
+    bl.push(Object.assign({}, m, { id: "dyn:" + t.join("."), nr: n + 1, titel: "", themenKurz: "", themen: t, belege: 4, dyn: true, monster: wahl4[n] ? m.monster : (window.BT_BOSS.neutral ? window.BT_BOSS.neutral(m.monster, n) : m.monster) })); });
   return bl;
 }
 if (window.BT_BOSS && typeof window.BT_BOSS.nachId === "function" && !window.BT_BOSS.dynOk) {
