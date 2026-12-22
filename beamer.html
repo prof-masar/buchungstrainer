@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="de-AT">
 <head>
+<meta name="theme-color" content="#f4f7f6">
+<style>html,body{background:#f4f7f6;}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
 <!-- cache-buster ?v=2026121521 -->
 <title>Buchungstrainer · Präsentationsansicht</title>
@@ -2463,6 +2464,390 @@ details.tipp[open]>summary::after{transform:rotate(180deg)}
 body:not(.bm-am-start) #bt-neu-hier,body:not(.bm-am-start) #bt-neu-blase{display:none!important}
 
 .lsf-mehr{margin-top:8px}.lsf-mehr>summary{cursor:pointer;font-weight:700;color:#1F4E79;min-height:32px;display:list-item}
+
+/* ===== Ruhige Lehrer-Startseite im Stil von index.html (21.12.2026) ===== */
+body.ls-hub.bm-am-start {
+  background: #f4f7f6 !important;
+  color: #1d2830;
+}
+#lehrerstart.ls-start-hub {
+  max-width: 980px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 24px 40px;
+  box-sizing: border-box;
+  gap: 0;
+}
+/* Ruhiger, einheitlicher Kopfbereich: Marke links, Aktionen rechts */
+#lehrerstart.ls-start-hub > .ls-kopf {
+  display: flex !important;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  padding: 0 0 14px;
+  margin: 0 0 20px !important;
+  border-bottom: 1px solid #dfe7e6;
+}
+#lehrerstart.ls-start-hub > .ls-kopf .ls-marke {
+  order: 0;
+  margin: 0 auto 0 0 !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px !important;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: #1a2730;
+  float: none !important;
+}
+#lehrerstart.ls-start-hub > .ls-kopf .ls-logo {
+  height: 24px;
+  width: auto;
+}
+#lehrerstart.ls-start-hub > .ls-kopf #bt-neu-hier.im-kopf { order: 1; }
+#lehrerstart.ls-start-hub > .ls-kopf .hf-knopf { order: 2; }
+#lehrerstart.ls-start-hub > .ls-kopf .bf-ls { order: 3; }
+#lehrerstart.ls-start-hub > .ls-kopf .kb-gruppe { order: 4; display: inline-flex; align-items: center; gap: 6px; }
+#lehrerstart.ls-start-hub > .ls-kopf #bt-neu-hier.im-kopf,
+#lehrerstart.ls-start-hub > .ls-kopf .hf-knopf,
+#lehrerstart.ls-start-hub > .ls-kopf .bf-ls,
+#lehrerstart.ls-start-hub > .ls-kopf .kb-gruppe {
+  float: none !important;
+  margin: 0 !important;
+  position: static !important;
+}
+#lehrerstart.ls-start-hub > .ls-kopf #bt-neu-hier.im-kopf:not([hidden]),
+#lehrerstart.ls-start-hub > .ls-kopf .hf-knopf:not([hidden]),
+#lehrerstart.ls-start-hub > .ls-kopf .bf-ls:not([hidden]),
+#lehrerstart.ls-start-hub > .ls-kopf .kb-knopf:not([hidden]) {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 35px !important;
+  min-height: 35px !important;
+  padding: 0 12px !important;
+  border-radius: 999px !important;
+  border: 1px solid #d4e0df !important;
+  background: #ffffff !important;
+  color: #2b595d !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  box-shadow: 0 1px 2px rgba(24, 42, 46, .04) !important;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+#lehrerstart.ls-start-hub > .ls-kopf #bt-neu-hier.im-kopf:hover,
+#lehrerstart.ls-start-hub > .ls-kopf .hf-knopf:hover,
+#lehrerstart.ls-start-hub > .ls-kopf .bf-ls:hover,
+#lehrerstart.ls-start-hub > .ls-kopf .kb-knopf:hover {
+  background: #f0f7f6 !important;
+  border-color: #2f6f73 !important;
+  color: #1f4f53 !important;
+}
+/* Klassenleiste & Hinweisbox */
+#lehrerstart.ls-start-hub .ls-klassen {
+  margin: 0 0 16px;
+}
+#lehrerstart.ls-start-hub .ls-kl-leiste {
+  gap: 8px;
+}
+#lehrerstart.ls-start-hub .ls-kl-titel {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #5b6d75;
+}
+#lehrerstart.ls-start-hub .ls-kl-chip {
+  min-height: 38px;
+  min-width: 38px;
+  padding: 5px 14px;
+  border-width: 1.5px;
+  border-color: #cfdcd9;
+  font-size: 14.5px;
+  font-weight: 700;
+  transition: background-color .15s ease, border-color .15s ease;
+}
+#lehrerstart.ls-start-hub .ls-kl-chip[aria-pressed="true"] {
+  background: #2f6f73;
+  border-color: #2f6f73;
+  color: #fff;
+}
+#lehrerstart.ls-start-hub .ls-kl-plus {
+  width: 38px;
+  font-size: 20px;
+}
+#lehrerstart.ls-start-hub #ls-kl-abgemeldet {
+  background: #ffffff;
+  border: 1px solid #e0e8e7;
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #4b5c66;
+  box-shadow: 0 1px 3px rgba(24, 42, 46, .03);
+}
+#lehrerstart.ls-start-hub .ls-lizenz-link {
+  font-size: 13.5px;
+  color: #5a6b73;
+}
+/* Klassencode-Karte: ruhig, luftig, kein schwerer Rahmen */
+#lehrerstart.ls-start-hub .ls-ka-code {
+  background: #ffffff;
+  border: 1px solid #d5e2e0;
+  border-radius: 16px;
+  padding: 16px 20px;
+  margin: 0 0 22px;
+  box-shadow: 0 2px 10px rgba(24, 42, 46, .04);
+  gap: 12px 20px;
+}
+#lehrerstart.ls-start-hub .ls-ka-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #5b6d75;
+}
+#lehrerstart.ls-start-hub .ls-ka-text .ls-ka-wert {
+  font-size: clamp(26px, 4vw, 34px);
+  color: #1f5c60;
+  letter-spacing: .07em;
+  margin: 2px 0 4px;
+}
+#lehrerstart.ls-start-hub .ls-ka-hilfe {
+  font-size: 13.5px;
+  color: #63737c;
+}
+#lehrerstart.ls-start-hub .ls-ka-text .ls-ka-meta {
+  font-size: 13.5px;
+  color: #5b6d75;
+  margin-top: 4px;
+}
+#lehrerstart.ls-start-hub .ls-ka-aendern {
+  color: #2f6f73;
+  font-size: 13.5px;
+}
+#lehrerstart.ls-start-hub .ls-ka-qr {
+  width: 84px;
+  height: 84px;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid #e3eceb;
+  border-radius: 10px;
+}
+/* Leitzeile */
+#lehrerstart.ls-start-hub #ls-hub-lead {
+  font-size: 15px !important;
+  font-weight: 600;
+  color: #4b5d67;
+  margin: 0 0 14px !important;
+}
+/* Symmetrisches, ruhiges Aktionskarten-Raster (mit Klasse) */
+#lehrerstart.ls-start-hub .ls-ka-modi.ls-ka-gruppen {
+  display: flex !important;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0 0 24px !important;
+}
+#lehrerstart.ls-start-hub .ls-ka-gr {
+  gap: 8px;
+}
+#lehrerstart.ls-start-hub .ls-ka-gr-titel {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 2px;
+  font-size: 12px !important;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #5b6d75;
+}
+#lehrerstart.ls-start-hub .ls-ka-gr-titel::before {
+  width: 7px;
+  height: 7px;
+}
+#lehrerstart.ls-start-hub .ls-ka-gr-kacheln {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px;
+  align-items: stretch;
+}
+#lehrerstart.ls-start-hub .ls-ka-gr.ls-gr-verwalten .ls-ka-gr-kacheln {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+/* Einheitliche weiße Karten im Stil von index.html */
+#lehrerstart.ls-start-hub .ls-ka-gr .ls-karte.ls-ka-k,
+#lehrerstart.ls-start-hub .ls-modi-solo-start .ls-karte.ls-ka-k {
+  position: relative;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 14px;
+  text-align: left !important;
+  height: auto !important;
+  min-height: 74px !important;
+  padding: 15px 38px 15px 16px !important;
+  background: #ffffff !important;
+  border: 1px solid #e0e8e7 !important;
+  border-left: 1px solid #e0e8e7 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 1px 4px rgba(24, 42, 46, .04) !important;
+  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+#lehrerstart.ls-start-hub .ls-ka-gr .ls-karte.ls-ka-k::after,
+#lehrerstart.ls-start-hub .ls-modi-solo-start .ls-karte.ls-ka-k::after {
+  content: "›";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-52%);
+  font-size: 22px;
+  font-weight: 500;
+  color: #93a4ad;
+  line-height: 1;
+  transition: color .16s ease, transform .16s ease;
+}
+#lehrerstart.ls-start-hub .ls-ka-gr .ls-karte.ls-ka-k:hover,
+#lehrerstart.ls-start-hub .ls-ka-gr .ls-karte.ls-ka-k:focus-visible,
+#lehrerstart.ls-start-hub .ls-modi-solo-start .ls-karte.ls-ka-k:hover,
+#lehrerstart.ls-start-hub .ls-modi-solo-start .ls-karte.ls-ka-k:focus-visible {
+  border-color: #2f6f73 !important;
+  box-shadow: 0 6px 18px rgba(31, 68, 72, .09) !important;
+  transform: translateY(-1px);
+}
+#lehrerstart.ls-start-hub .ls-ka-gr .ls-karte.ls-ka-k:hover::after,
+#lehrerstart.ls-start-hub .ls-modi-solo-start .ls-karte.ls-ka-k:hover::after {
+  color: #2f6f73;
+  transform: translate(2px, -52%);
+}
+/* Ruhige Icon-Badges pro Gruppe */
+#lehrerstart.ls-start-hub .ls-ka-ico {
+  flex: 0 0 44px;
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 12px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #eaf4f3 !important;
+  color: #256367 !important;
+}
+#lehrerstart.ls-start-hub .ls-ka-ico .ls-ka-sym {
+  width: 22px !important;
+  height: 22px !important;
+  margin: 0 !important;
+}
+#lehrerstart.ls-start-hub .ls-gr-zuhause .ls-ka-ico {
+  background: #fbf3e2 !important;
+  color: #9a6b14 !important;
+}
+#lehrerstart.ls-start-hub .ls-gr-pruefen .ls-ka-ico,
+#lehrerstart.ls-start-hub .ls-modi-solo-start .ls-lzk .ls-ka-ico,
+#lehrerstart.ls-start-hub .ls-modi-solo-start .ls-ka-sa .ls-ka-ico {
+  background: #eaf5ee !important;
+  color: #246b45 !important;
+}
+#lehrerstart.ls-start-hub .ls-gr-verwalten .ls-ka-ico {
+  background: #eef3f6 !important;
+  color: #3d5668 !important;
+}
+#lehrerstart.ls-start-hub .ls-ka-txt {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+#bmstage #lehrerstart.ls-start-hub .ls-karte.ls-ka-k h2,
+#lehrerstart.ls-start-hub .ls-karte.ls-ka-k h2 {
+  font-size: 16.5px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  color: #1b2830 !important;
+  margin: 0 !important;
+}
+#bmstage #lehrerstart.ls-start-hub .ls-karte.ls-ka-k .ls-erkl,
+#lehrerstart.ls-start-hub .ls-karte.ls-ka-k .ls-erkl {
+  font-size: 13.5px !important;
+  line-height: 1.38 !important;
+  color: #5a6b74 !important;
+  margin: 3px 0 0 !important;
+}
+/* Ohne Anmeldung: 3 gleichwertige Karten */
+#lehrerstart.ls-start-hub .ls-modi-solo-start {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin: 0 0 24px !important;
+}
+/* Erklärvideos harmonisch eingebettet */
+#lehrerstart.ls-start-hub #bvt-leiste.vt-leiste {
+  background: #ffffff;
+  border: 1px solid #e0e8e7;
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin: 4px 0 20px;
+  box-shadow: 0 1px 4px rgba(24, 42, 46, .04);
+}
+#lehrerstart.ls-start-hub #bvt-leiste .vt-leiste-k h3 {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #1b2830;
+}
+#lehrerstart.ls-start-hub #bvt-leiste .vt-leiste-k span {
+  font-size: 13px;
+  color: #63737c;
+}
+#lehrerstart.ls-start-hub #bvt-leiste .bvt-hinweis {
+  font-size: 13px;
+  color: #63737c;
+  margin: 10px 0 0;
+  line-height: 1.4;
+}
+#lehrerstart.ls-start-hub > footer.foot {
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid #e3ebe9;
+  font-size: 13px;
+  color: #63737c;
+}
+/* Mobil / iPhone (<= 700px) */
+@media (max-width: 700px) {
+  #lehrerstart.ls-start-hub {
+    padding: 14px 16px 28px;
+  }
+  #lehrerstart.ls-start-hub > .ls-kopf {
+    gap: 8px 6px;
+    padding-bottom: 12px;
+    margin-bottom: 16px !important;
+  }
+  #lehrerstart.ls-start-hub > .ls-kopf .ls-marke {
+    flex: 1 0 100%;
+    font-size: 20px !important;
+    margin-bottom: 2px !important;
+  }
+  #lehrerstart.ls-start-hub > .ls-kopf #bt-neu-hier.im-kopf,
+  #lehrerstart.ls-start-hub > .ls-kopf .hf-knopf,
+  #lehrerstart.ls-start-hub > .ls-kopf .bf-ls,
+  #lehrerstart.ls-start-hub > .ls-kopf .kb-knopf {
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 10px !important;
+    font-size: 12.5px !important;
+  }
+  #lehrerstart.ls-start-hub > .ls-kopf .hf-lang {
+    display: none;
+  }
+  #lehrerstart.ls-start-hub .ls-ka-gr-kacheln,
+  #lehrerstart.ls-start-hub .ls-modi-solo-start {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px !important;
+  }
+  #lehrerstart.ls-start-hub .ls-ka-code {
+    padding: 14px 14px;
+    gap: 10px 12px;
+  }
+  #lehrerstart.ls-start-hub .ls-ka-qr {
+    width: 72px;
+    height: 72px;
+  }
+}
 </style>
 <link rel="stylesheet" href="bf.css?v=2026122103">
 <style>.top-logo{display:block;height:24px;width:auto;margin:0 0 6px}@media (max-width:480px){.top-logo{height:20px}}</style>
@@ -7524,20 +7909,20 @@ function lsKaModiHtml(k) {
         <span class="ls-ka-einh-liste">${einh}<button type="button" class="btn${l.length ? "" : " primary"}" id="ls-einh-neu">+ Einheit bauen</button></span></span>
       </div>`,
     gemein: kachel("ls-gemein", "gemein", "Gemeinsam üben", "Ein Beleg für alle, am Beamer und auf den Schülergeräten.").replace("ls-ka-gemein", "ls-gemein"),
-    solo: kachel("ls-quick", "solo", "Lehrergerät solo", "Nur am Beamer, ohne Schülergeräte."),
-    tempo: kachel("ls-tempo", "tempo", "Im eigenen Tempo üben", "Du gibst Themen vor, jede(r) arbeitet im eigenen Tempo."),
-    hue: kachel("ls-ka-hue", "hue", "Hausübung", "Der Klasse geben und die Rückmeldung ansehen."),
-    lzk: kachel("ls-lzk", "lzk", "Digitale Prüfung", "Belege, Aufgaben ohne Beleg & Theorie selbst zusammenstellen – direkt im Buchungstrainer, ohne Musterlösung."),
-    sa: kachel("ls-sa", "sa", "Schularbeiten- & Test-Generator", "Schularbeiten, Wiederholungen & Lernzielkontrollen als fertige Word-Angabe und Lösung."),
+    solo: kachel("ls-quick", "solo", "Lehrergerät solo", "Direkt am Beamer, ohne Schülergeräte."),
+    tempo: kachel("ls-tempo", "tempo", "Im eigenen Tempo üben", "Themen wählen, Klasse übt selbstständig."),
+    hue: kachel("ls-ka-hue", "hue", "Hausübung", "Aufgaben vergeben und Rückmeldungen sehen."),
+    lzk: kachel("ls-lzk", "lzk", "Digitale Prüfung", "Prüfung zusammenstellen – ohne Musterlösung."),
+    sa: kachel("ls-sa", "sa", "Schularbeiten- & Test-Generator", "Fertige Word-Angabe und Lösung erstellen."),
     frei: kachel("ls-kl-freigeben", "frei", "Themen freigeben", esc(lsFreigabeText(k)), ` id="ls-kl-frei-text"`),
-    fort: kachel("ls-ka-fort", "fort", "Fortschritt", "Wie die Klasse übt, aus Datenschutzgründen reduziert.")
+    fort: kachel("ls-ka-fort", "fort", "Fortschritt", "Anonymer Überblick über den Übungsstand.")
   };
-  // Gruppen und Reihenfolge: Im Unterricht (Lehrergerät solo, Im eigenen Tempo), Zu Hause (Hausübung), Prüfen (Lernzielkontrolle), Verwalten (Themen freigeben, Fortschritt – klein, zuletzt)
+  // Ruhige, symmetrische Gruppen: Unterrichten, Üben & Hausübung, Prüfen & Generator, Fortschritt
   const gruppen = [
-    { cls: "unterricht", titel: "Im Unterricht", n: [LS_MODI_SICHTBAR.einheit && "einheit", "solo", LS_MODI_SICHTBAR.gemeinsam && "gemein", "tempo"].filter(Boolean) },
-    { cls: "zuhause", titel: "Zu Hause", n: ["hue"] },
-    { cls: "pruefen", titel: "Prüfen", n: ["lzk", "sa"], breite: 1 },
-    { cls: "verwalten", titel: "Verwalten", n: ["frei", "fort"] }
+    { cls: "unterricht", titel: "Unterrichten", n: [LS_MODI_SICHTBAR.einheit && "einheit", "solo", LS_MODI_SICHTBAR.gemeinsam && "gemein", "tempo"].filter(Boolean) },
+    { cls: "zuhause", titel: "Üben & Hausübung", n: ["hue", "frei"] },
+    { cls: "pruefen", titel: "Prüfen & Generator", n: ["lzk", "sa"] },
+    { cls: "verwalten", titel: "Fortschritt", n: ["fort"] }
   ];
   return `<div class="ls-modi-start ls-ka-modi ls-ka-gruppen" id="ls-modi" role="group" aria-label="Modi für die Klasse ${esc(k.name)}">
       ${gruppen.map(g => `<section class="ls-ka-gr ls-gr-${g.cls} ls-gr-n${g.breite || Math.min(g.n.length, 3)}" aria-label="${g.titel}"><p class="ls-ka-gr-titel">${g.titel}</p><div class="ls-ka-gr-kacheln">${g.n.map(n => karte[n]).join("")}</div></section>`).join("\n      ")}
@@ -7556,17 +7941,17 @@ function lsKlassenansichtHtml() {
   }
   if (h.status === "laden" || h.status === "") return "";
   // Ohne Anmeldung oder ohne Verbindung gibt es keine Klassen: nur das Lehrergerät allein (keine Schülergeräte)
-  return `<p class="ls-lead" id="ls-hub-lead">Ohne Klasse gehen das Lehrergerät allein, die Digitale Prüfung und der Schularbeiten- &amp; Test-Generator.</p>
-    <div class="ls-modi-start" id="ls-modi"><button type="button" class="ls-karte ls-modus" id="ls-quick">
-      <span id="ls-modus-solo" hidden></span>${lsSvgPlay()}
-      <h2>Lehrergerät solo</h2>
-      <p class="ls-erkl">Nur am Beamer, ohne Schülergeräte.</p></button>
-    <button type="button" class="ls-karte ls-modus ls-lzk" id="ls-lzk">${lsKaSym("lzk")}
-      <h2>Digitale Prüfung</h2>
-      <p class="ls-erkl">Belege, Aufgaben ohne Beleg &amp; Theorie selbst zusammenstellen – direkt im Buchungstrainer, ohne Musterlösung.</p></button>
-    <button type="button" class="ls-karte ls-modus" id="ls-sa">${lsKaSym("sa")}
-      <h2>Schularbeiten- &amp; Test-Generator</h2>
-      <p class="ls-erkl">Schularbeiten, Wiederholungen &amp; Lernzielkontrollen als fertige Word-Angabe und Lösung.</p></button></div>`;
+  return `<p class="ls-lead" id="ls-hub-lead">Ohne Anmeldung direkt startklar:</p>
+    <div class="ls-modi-start ls-modi-solo-start" id="ls-modi"><button type="button" class="ls-karte ls-modus ls-ka-k ls-ka-solo" id="ls-quick">
+      <span id="ls-modus-solo" hidden></span><span class="ls-ka-ico">${lsKaSym("solo")}</span>
+      <span class="ls-ka-txt"><h2>Lehrergerät solo</h2>
+      <p class="ls-erkl">Direkt am Beamer, ohne Schülergeräte.</p></span></button>
+    <button type="button" class="ls-karte ls-modus ls-ka-k ls-lzk" id="ls-lzk"><span class="ls-ka-ico">${lsKaSym("lzk")}</span>
+      <span class="ls-ka-txt"><h2>Digitale Prüfung</h2>
+      <p class="ls-erkl">Prüfung zusammenstellen – ohne Musterlösung.</p></span></button>
+    <button type="button" class="ls-karte ls-modus ls-ka-k ls-ka-sa" id="ls-sa"><span class="ls-ka-ico">${lsKaSym("sa")}</span>
+      <span class="ls-ka-txt"><h2>Schularbeiten- &amp; Test-Generator</h2>
+      <p class="ls-erkl">Fertige Word-Angabe und Lösung erstellen.</p></span></button></div>`;
 }
 /* ===== Band „Läuft gerade“ auf der Startansicht (Entwurf 15.12.2026) =====
    Zeigt, dass eine Stunde (Im eigenen Tempo, Lernzielkontrolle) offen ist: Modus, Klasse, Startzeit. „Zurückkehren“ öffnet die Live-Übersicht,
@@ -7628,7 +8013,8 @@ function lsLaeuftBinden() {
     if (fokus && $(fokus)) $(fokus).focus();
   };
   if ($("ls-laeuft-zurueck")) $("ls-laeuft-zurueck").onclick = () => { if (window.LIVE && LIVE.sitzung) LIVE.oeffnen(); };
-  if ($("ls-laeuft-ende")) $("ls-laeuft-ende").onclick = () => { LS_LAEUFT.frage = true; neu("ls-laeuft-nein"); };
+  /* Stunde beenden mit einem Klick, ohne Rückfrage (Stefan 21.12.2026) */
+  if ($("ls-laeuft-ende")) $("ls-laeuft-ende").onclick = () => { LS_LAEUFT.frage = false; const fertig = (window.LIVE && LIVE.sitzung && typeof LIVE.beenden === "function") ? LIVE.beenden() : Promise.resolve(false); lsHubNeu(); Promise.resolve(fertig).then(() => { try { lsHubNeu(); } catch (x) { } }); };
   if ($("ls-laeuft-nein")) $("ls-laeuft-nein").onclick = () => { LS_LAEUFT.frage = false; neu("ls-laeuft-ende"); };
   if ($("ls-laeuft-ja")) $("ls-laeuft-ja").onclick = () => {
     LS_LAEUFT.frage = false;
@@ -7813,7 +8199,7 @@ function renderLehrerHub() {
          <p class="ls-lead">Die Stunde ist zu Ende${nGrat ? " · " + lsFaelleWort(nGrat) : ""}.</p>
        </div>`
     : "";
-  app().innerHTML = `<div id="lehrerstart">
+  app().innerHTML = `<div id="lehrerstart" class="ls-start-hub">
     <div class="ls-kopf">
       <h1 class="ls-marke"><img class="ls-logo" src="profmasar_logo.svg" alt="profmasar.at" width="104" height="26"><span>Buchungstrainer</span></h1>
     </div>
@@ -19116,7 +19502,7 @@ const BVT = (() => {
   const ZURUECK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>';
   const LUPE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';
   const KURZ = { kern: "Einkauf, Verkauf und Zahlung", aufbau: "Karten, Skonto, Mahnung und Bar", vertiefung: "Bank, Steuern, Anlagen und Lager" };
-  const HINWEIS = "Für Schülerinnen und Schüler sind die Erklärvideos zum Üben zuhause verfügbar – während einer laufenden Live-Stunde werden sie bei ihnen automatisch ausgeblendet, damit es im Unterricht ruhig bleibt.";
+  const HINWEIS = "Für die Klasse zum Üben zuhause sichtbar – während einer Live-Stunde automatisch ausgeblendet.";
   let filter = "alle", suche = "";
   const norm = t => String(t || "").toLowerCase().replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss");
   function gruppen() {
