@@ -440,6 +440,7 @@ window.BT_KLASSENBOSS = (function () {
 
   function aktuelleThemen(modus) {
     const st = setupFuer(modus);
+    if (Array.isArray(st.lwThemen)) return st.lwThemen.slice();   /* 22.12.2026: Boss aus dem Lernweg, Themen von der Lehrkraft angepasst */
     if (st.bossId === "eigen" || st.monsterId === "eigen-chamaeleon") {
       return (st.eigeneThemen && st.eigeneThemen.length) ? st.eigeneThemen.slice() : ["qs-01", "qs-03"];
     }
@@ -864,11 +865,11 @@ window.BT_KLASSENBOSS = (function () {
 
     if (runde.demo && runde.setupOffen) {
       return '<div class="kb-wrap">'
-        + '<header class="kb-kopf"><div class="kb-kopf-links"><span class="kb-kicker">Im eigenen Tempo · Setup</span><h1 class="kb-kopf-titel">Klassen-Boss einrichten</h1></div>'
+        + '<header class="kb-kopf"><div class="kb-kopf-links"><span class="kb-kicker">Übungsstunde · Setup</span><h1 class="kb-kopf-titel">Klassen-Boss einrichten</h1></div>'
         + '<div class="kb-kopf-rechts"><button type="button" class="kb-btn prim" data-kb-setup-zu>Zurück zum Beamer</button></div></header>'
         + '<div class="kb-demo-setup-wrap">'
         + '<h2>So startet die Lehrkraft den Klassen-Boss</h2>'
-        + '<p>Direkt im bestehenden Setup von „Im eigenen Tempo“ wählt die Lehrkraft ein Monster und die Ziel-Herzen – ohne Extra-Konto, ohne neue Namen.</p>'
+        + '<p>Direkt im bestehenden Setup der Übungsstunde wählt die Lehrkraft ein Monster und die Ziel-Herzen – ohne Extra-Konto, ohne neue Namen.</p>'
         + setupHtml({ demo: true, immerOffen: true })
         + '<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">'
         + '<button type="button" class="kb-btn prim" data-kb-setup-start>Mit dieser Auswahl am Beamer starten</button>'
@@ -949,7 +950,7 @@ window.BT_KLASSENBOSS = (function () {
     return '<div class="kb-wrap">'
       + '<header class="kb-kopf">'
       + '<div class="kb-kopf-links">'
-      + '<span class="kb-kicker">' + (runde.modus === "lzk" ? "Lernzielkontrolle" : "Im eigenen Tempo") + ' · Gemeinsamer Klassen-Boss<span class="kb-stufe-pill">Stufe: ' + esc(stufeLabel(runde.stufe)) + '</span></span>'
+      + '<span class="kb-kicker">' + (runde.modus === "lzk" ? "Lernzielkontrolle" : "Übungsstunde") + ' · Gemeinsamer Klassen-Boss<span class="kb-stufe-pill">Stufe: ' + esc(stufeLabel(runde.stufe)) + '</span></span>'
       + '<h1 class="kb-kopf-titel">' + esc(m.name) + '</h1>'
       + '<span class="kb-kopf-sub">' + esc(statusText) + '</span>'
       + '</div>'
@@ -1052,9 +1053,9 @@ window.BT_KLASSENBOSS = (function () {
       demo: false,
       modus: m,
       bossId: st.bossId,
-      monsterId: monsterIdVonBoss(st.bossId || st.monsterId),
+      monsterId: st.figurId || monsterIdVonBoss(st.bossId || st.monsterId),
       stufe: st.stufe || "selbst",
-      eigeneThemen: st.eigeneThemen,
+      eigeneThemen: Array.isArray(st.lwThemen) ? st.lwThemen : st.eigeneThemen,
       herzenModus: st.herzenModus,
       dabei: dabei || 0
     });
@@ -1145,7 +1146,24 @@ window.BT_KLASSENBOSS = (function () {
     }
   }
 
+  /* 22.12.2026: Neuaufbau nie während einer Wisch-Geste (iOS bricht sonst das Scrollen ab, wirkt wie hängen) und Scrollposition behalten */
+  let fingerAm = false, aufgeschoben = null;
+  document.addEventListener("touchstart", () => { fingerAm = true; }, { passive: true, capture: true });
+  const fingerWeg = () => { setTimeout(() => { fingerAm = false; if (aufgeschoben) { const f = aufgeschoben; aufgeschoben = null; f(); } }, 350); };
+  document.addEventListener("touchend", fingerWeg, { passive: true, capture: true });
+  document.addEventListener("touchcancel", fingerWeg, { passive: true, capture: true });
+  function scrollHalter(el) {
+    const l = []; let n = el;
+    while (n && n.nodeType === 1) { if (n.scrollHeight > n.clientHeight) l.push([n, n.scrollTop]); n = n.parentElement; }
+    return () => l.forEach(([x, t]) => { if (x.scrollTop !== t) x.scrollTop = t; });
+  }
   function liveRender(containerEl, opts) {
+    if (fingerAm && containerEl.querySelector(".kb-wrap")) { aufgeschoben = () => liveRender(containerEl, opts); return; }
+    const zurueck = scrollHalter(containerEl);
+    liveRenderInnen(containerEl, opts);
+    zurueck();
+  }
+  function liveRenderInnen(containerEl, opts) {
     cssEinbauen();
     if (!liveRunde) liveStarten(opts && opts.dabei, opts && opts.klasseId);
     containerEl.innerHTML = ansichtHtml(liveRunde, { klasseName: opts && opts.klasseName });
@@ -1156,7 +1174,7 @@ window.BT_KLASSENBOSS = (function () {
         const modusJetzt = (liveRunde && liveRunde.modus) || "tempo";
         const stW = setupFuer(modusJetzt);
         stW.bossId = bossIdVonMonster(mId) || stW.bossId;
-        stW.monsterId = mId; stW.herzenModus = hMod; stW.aktiv = true;
+        stW.monsterId = mId; stW.figurId = mId; stW.herzenModus = hMod; stW.aktiv = true;
         setup.monsterId = mId;
         setup.herzenModus = hMod;
         liveStarten(opts && opts.dabei, opts && opts.klasseId, modusJetzt);
@@ -1206,6 +1224,12 @@ window.BT_KLASSENBOSS = (function () {
     if (!ov || !demoRunde) return;
     const inhalt = ov.querySelector("#kb-demo-inhalt");
     if (!inhalt) return;
+    if (fingerAm && inhalt.firstChild) { aufgeschoben = demoRender; return; }
+    const zurueck = scrollHalter(inhalt);
+    demoRenderInnen(inhalt);
+    zurueck();
+  }
+  function demoRenderInnen(inhalt) {
     inhalt.innerHTML = ansichtHtml(demoRunde, {});
     ansichtBinden(inhalt, demoRunde, {
       rerender: demoRender,

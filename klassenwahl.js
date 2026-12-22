@@ -45,7 +45,7 @@ window.LS_KW = (function () {
     return j;
   }
   /* themen: null = alle Lektionen freigegeben, [] = keine, sonst Themen-IDs (qs-NN) der freigegebenen Lektionen */
-  const klasseAus = k => ({ id: k.id, name: k.name, hinweis: k.hinweis || "", code: k.code || "", belegt: k.belegt || 0, themen: Array.isArray(k.themen) ? k.themen.filter(x => typeof x === "string") : null, stand: +k.stand || 0 });
+  const klasseAus = k => ({ id: k.id, name: k.name, hinweis: k.hinweis || "", code: k.code || "", belegt: k.belegt || 0, themen: Array.isArray(k.themen) ? k.themen.filter(x => typeof x === "string") : null, themen_reihenfolge: Array.isArray(k.themen_reihenfolge) && k.themen_reihenfolge.length ? k.themen_reihenfolge.filter(x => typeof x === "string") : null, stand: +k.stand || 0 });
   /* Klassen der angemeldeten Lehrkraft. status: ok | abgemeldet | offline */
   async function klassenInner() {
     if (!angemeldet()) return { status: "abgemeldet" };
@@ -114,6 +114,12 @@ window.LS_KW = (function () {
     if (j.ok) return { ok: true, klassen: (j.klassen || []).map(klasseAus), lizenz: j.lizenz || {} };
     return { ok: false, fehler: j.fehler || "nicht_verfuegbar" };
   }
+  /* Eigene Themenreihenfolge pro Klasse am Server speichern (lehrer.php, aktion „themen_reihenfolge“; abwärtskompatibel bei älterem Server) */
+  async function themenReihenfolge(id, reihenfolge) {
+    const j = await lehrer("themen_reihenfolge", { id, themen_reihenfolge: Array.isArray(reihenfolge) && reihenfolge.length ? reihenfolge : null });
+    if (j.ok) return { ok: true, klassen: (j.klassen || []).map(klasseAus), lizenz: j.lizenz || {} };
+    return { ok: false, fehler: j.fehler === "aktion" ? "nicht_unterstuetzt" : (j.fehler || "nicht_verfuegbar") };
+  }
   /* Lehrer-Modus: Hausübung über den Klassencode. h = { n, themen, titel } legt eine neue an (bestehende bleiben), null zieht sie zurück (hue, sonst die einzige offene).
      Abschließen: keine neuen Ergebnisse, Übersicht bleibt. Rückmeldung nur als Klassensumme (ab 5 Abgaben), nichts je Gerät, ohne Namen. fehler „nicht_unterstuetzt“: älterer Lizenzserver, dann bleibt der Link. */
   const hueAntwort = j => j.ok ? Object.assign({ ok: true }, j) : { ok: false, fehler: j.fehler === "aktion" ? "nicht_unterstuetzt" : (j.fehler || "nicht_verfuegbar") };
@@ -127,5 +133,5 @@ window.LS_KW = (function () {
   const avatarAbrufen = async id => hueAntwort(await avatarPost("abrufen", { klasse_id: +id }));
   const avatarToggle = async (id, aktiv) => hueAntwort(await avatarPost("toggle", { klasse_id: +id, aktiv: !!aktiv }));
   const avatarLeeren = async id => hueAntwort(await avatarPost("leeren", { klasse_id: +id }));
-  return { angemeldet, klassen, anlegen, klassencode, codeNeu, binden, freigeben, hausuebungSetzen, hausuebungAbschliessen, hausuebungErgebnisse, fortschritt, avatarAbrufen, avatarToggle, avatarLeeren };
+  return { angemeldet, klassen, anlegen, klassencode, codeNeu, binden, freigeben, themenReihenfolge, hausuebungSetzen, hausuebungAbschliessen, hausuebungErgebnisse, fortschritt, avatarAbrufen, avatarToggle, avatarLeeren };
 })();

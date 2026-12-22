@@ -430,5 +430,22 @@ window.BT_BOSS = (function () {
     });
   }
 
-  return { ETAPPEN, EIGENER_BOSS, ALLE_BOSSE, STUFEN_OPTIONEN, nachId, themenKurzText, erstelleEigenenBoss, svg };
+
+  /* 22.12.2026: Themenneutrale Boss-Namen für dynamische 4er-Etappen (eigene Reihenfolge oder Teilfreigabe).
+     Das Monster-Bild bleibt (gleiche id/Farben), nur Name und Sprüche sind ohne Themenbezug. */
+  const NEUTRAL = [
+    ["Der", "Soll-&-Haben-Wächter"], ["Der", "Buchungs-Champion"], ["Der", "Konten-Titan"], ["Der", "Journal-Drache"],
+    ["Der", "Beleg-Golem"], ["Die", "Buchungs-Sphinx"], ["Der", "Konten-Phönix"], ["Der", "Abschluss-Meister"], ["Der", "Final-Wächter"]
+  ];
+  function neutral(monster, n) {
+    const z = NEUTRAL[n] || ["Der", "Etappen-Boss " + (n + 1)];
+    const wer = z[0] + " " + z[1];
+    return Object.assign({}, monster || {}, {
+      artikel: z[0], name: z[1],
+      spruchStart: "Vier Belege aus deinem Lernweg – zeig mir, dass du sie richtig buchst!",
+      spruchSieg: wer + " ist besiegt – diese Etappe sitzt!",
+      treffer: ["Volltreffer! Ein Beleg weniger.", "Stark gebucht! " + wer + " staunt.", "Genau richtig! Ein Herz weniger.", "Letztes Herz weg! " + wer + " ist besiegt!"]
+    });
+  }
+  return { ETAPPEN, EIGENER_BOSS, ALLE_BOSSE, STUFEN_OPTIONEN, nachId, themenKurzText, erstelleEigenenBoss, svg, neutral, NEUTRAL };
 })();

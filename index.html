@@ -1965,7 +1965,7 @@ html.bf-ruhig .tf-xp-pille.pop,html.bf-ruhig .tf-m-tag{animation:none}
 <div class="vidmodal" id="vidmodal"></div>
 <script src="konfig.js?v=2026121801"></script>
 <script src="avatar-liste.js?v=2026121804"></script>
-<script src="boss-monster.js?v=2026121904"></script>
+<script src="boss-monster.js?v=2026122202"></script>
 <script src="theoriefragen.js?v=2026122101"></script>
 <script src="bf.js?v=2026122103"></script>
 <script src="kopf.js?v=2026121522"></script>
@@ -3855,17 +3855,40 @@ function qsStufenHtml() {
    Nur Darstellung: Freigabe-Regeln (FG.gesperrt, FG.kette), Demo und Übungslogik bleiben unverändert. Symbole sind eigene Inline-SVGs, nichts wird nachgeladen. */
 /* 20.12.2026: Teilfreigabe per Klassencode – freigegebene Themen in Lernweg-Reihenfolge als 4er-Etappen, Boss nur bei vollem Block.
    Boss-Fortschritt hängt an der Block-Signatur "dyn:" + 4 Themen-IDs. Ohne Klasse oder bei voller Freigabe: null (6 Etappen wie bisher). */
+/* 22.12.2026: Themenreihenfolge der Klasse auf den Schüler-Lernweg anwenden (abwärtskompatibel: ohne Vorgabe bleibt Standard) */
+function qsSortiereKlassenReihe(liste) {
+  const ord = (typeof FG === "object" && FG.reihenfolge) ? FG.reihenfolge() : null;
+  if (!ord || !ord.length) return liste.slice();
+  const pos = new Map(ord.map((id, i) => [id, i]));
+  return liste.map((item, idx) => {
+    const id = typeof item === "string" ? item : (item && item.id);
+    return { item, idx, p: pos.has(id) ? pos.get(id) : 10000 + idx };
+  }).sort((a, b) => a.p - b.p).map(x => x.item);
+}
 function btDynEtappen() {
-  const frei = (typeof FG === "object" && FG.freiListe) ? FG.freiListe() : null;
+  let frei = (typeof FG === "object" && FG.freiListe) ? FG.freiListe() : null;
   const E = window.BT_BOSS && Array.isArray(window.BT_BOSS.ETAPPEN) ? window.BT_BOSS.ETAPPEN : null;
+  const ordK = (typeof FG === "object" && FG.reihenfolge) ? FG.reihenfolge() : null, hatOrd = !!(ordK && ordK.length);   /* 22.12.2026: eigene Klassen-Reihenfolge -> 4er-Etappen mit Bossen auch bei voller Freigabe */
+  if (!frei && hatOrd && E) frei = E.reduce((r, e) => r.concat(e.themen), []);
   if (!frei || !E) return null;
   const reihe = E.reduce((r, e) => r.concat(e.themen), []);
-  const sicht = reihe.filter(id => frei.indexOf(id) >= 0 && qsKachel(id));
-  if (!sicht.length || sicht.length >= reihe.length) return null;
+  const sicht = qsSortiereKlassenReihe(reihe.filter(id => frei.indexOf(id) >= 0 && qsKachel(id)));
+  if (!sicht.length || (sicht.length >= reihe.length && !hatOrd)) return null;
   const bl = [];
+  const MK = /^qs-9\d$/;
+  if (hatOrd && ordK.some(x => MK.test(x))) {   /* 22.12.2026: Boss-Marker der Lehrkraft: Boss prüft die freigegebenen Themen seines Abschnitts davor, leere Abschnitte ohne Boss */
+    const inS = new Set(sicht), ges = new Set(), ab = []; let cur = [];
+    ordK.forEach(x => { if (MK.test(x)) { if (cur.length) ab.push({ t: cur, boss: true }); cur = []; } else if (inS.has(x) && !ges.has(x)) { ges.add(x); cur.push(x); } });
+    sicht.forEach(x => { if (!ges.has(x)) cur.push(x); });
+    if (cur.length) ab.push({ t: cur, boss: false });
+    let n = 0;
+    ab.forEach(a => { const k = a.boss ? n++ : n, m = E[k % E.length];
+      bl.push(Object.assign({}, m, { id: "dyn:" + a.t.join("."), nr: bl.length + 1, titel: "", themenKurz: "", themen: a.t, belege: 4, dyn: true, abschnitt: true, ohneBoss: !a.boss, monster: window.BT_BOSS.neutral ? window.BT_BOSS.neutral(m.monster, k) : m.monster })); });
+    return bl;
+  }
   for (let i = 0; i < sicht.length; i += 4) {
     const t = sicht.slice(i, i + 4), n = bl.length, m = E[n % E.length];
-    bl.push(Object.assign({}, m, { id: "dyn:" + t.join("."), nr: n + 1, titel: "", themen: t, belege: 4, dyn: true }));
+    bl.push(Object.assign({}, m, { id: "dyn:" + t.join("."), nr: n + 1, titel: "", themenKurz: "", themen: t, belege: 4, dyn: true, monster: window.BT_BOSS.neutral ? window.BT_BOSS.neutral(m.monster, n) : m.monster }));
   }
   return bl;
 }
@@ -3978,8 +4001,8 @@ const SD = (() => {
   /** 20.12.2026: Klassen-Lernweg – bei aktiver Freigabe nur freigegebene Themen; leere Etappen fallen weg */
   function gruppenKlasse() {
     const f = fg(), frei = f && f.freiListe ? f.freiListe() : null;
-    if (!frei || !(window.BT_BOSS && Array.isArray(window.BT_BOSS.ETAPPEN))) return null;
     const dyn = btDynEtappen();
+    if (!dyn && (!frei || !(window.BT_BOSS && Array.isArray(window.BT_BOSS.ETAPPEN)))) return null;
     if (dyn) return dyn.map(e => ({ id: e.id, nr: e.nr, titel: "", kurz: "", klasse: true, etappe: e, themen: e.themen.map(id => qsKachel(id)).filter(Boolean) }));
     return window.BT_BOSS.ETAPPEN.map(e => { const t = e.themen.filter(id => frei.indexOf(id) >= 0); return { id: e.id, nr: e.nr, titel: e.titel, kurz: "", klasse: true, etappe: Object.assign({}, e, { themen: t }), themen: t.map(id => qsKachel(id)).filter(Boolean) }; })
       .filter(g => g.themen.length);
@@ -3988,6 +4011,11 @@ const SD = (() => {
   function gruppen() {
     const f = fg();
     const gk = gruppenKlasse(); if (gk && gk.length) return gk;
+    const klOrd = f && f.reihenfolge ? f.reihenfolge() : null;
+    if (klOrd && klOrd.length) {
+      const alle = qsSortiereKlassenReihe(QS_KACHELN.filter(k => k.typ !== "auswahl"));
+      if (alle.length) return [{ id: "klasse-reihe", titel: "", kurz: "", klasse: true, themen: alle }];
+    }
     if (f && f.begrenzt()) return [{ id: "lehrkraft", titel: "Von deiner Lehrkraft freigegeben", kurz: "", themen: f.kacheln().filter(k => k.typ !== "auswahl") }];
     if (window.BT_BOSS && Array.isArray(window.BT_BOSS.ETAPPEN)) {
       return window.BT_BOSS.ETAPPEN.map(e => ({
@@ -4106,7 +4134,7 @@ const SDV = (() => {
         dirR = !dirR;
       });
       /* 20.12.2026: im Klassen-Lernweg Boss nur, wenn mindestens so viele Themen freigegeben sind, wie der Boss Belege hat */
-      const hatBoss = g.etappe && typeof BOSS === "object" && (!g.klasse || g.themen.length >= (g.etappe.belege || 4));
+      const hatBoss = g.etappe && !g.etappe.ohneBoss && typeof BOSS === "object" && (!g.klasse || g.etappe.abschnitt || g.themen.length >= (g.etappe.belege || 4));
       if (hatBoss) { h += BOSS.karteHtml(g.etappe); dirR = !dirR; }
     });
     { const sb = (typeof BOSS === "object" && gr.some(g => g.etappe)) ? btSuperboss() : null; if (sb) h += BOSS.karteHtml(sb); }
@@ -7834,7 +7862,7 @@ const FG = (() => {
     renderStart();
   }
   const hueEin = h => h && typeof h === "object" ? { id: String(h.id || ""), n: h.n, themen: Array.isArray(h.themen) ? h.themen : [], titel: String(h.titel || ""), status: h.status === "abgeschlossen" ? "abgeschlossen" : "offen" } : null;
-  const klasseAus = k => ({ name: String((k && k.name) || "").slice(0, 40), themen: k && Array.isArray(k.themen) ? k.themen.filter(x => typeof x === "string") : null, stand: +(k && k.stand) || 0,
+  const klasseAus = k => ({ name: String((k && k.name) || "").slice(0, 40), themen: k && Array.isArray(k.themen) ? k.themen.filter(x => typeof x === "string") : null, themen_reihenfolge: k && Array.isArray(k.themen_reihenfolge) && k.themen_reihenfolge.length ? k.themen_reihenfolge.filter(x => typeof x === "string") : null, stand: +(k && k.stand) || 0,
     platz: (k && Number.isInteger(+k.platz) && +k.platz > 0) ? (+k.platz) : ((st && st.platz) || 0),
     hausuebung: hueEin(k && k.hausuebung),
     hausuebungen: (Array.isArray(k && k.hausuebungen) ? k.hausuebungen : (k && k.hausuebung ? [k.hausuebung] : [])).map(hueEin).filter(h => h && h.id) });
@@ -8002,7 +8030,7 @@ const FG = (() => {
       };
     }
   }
-  return { freiListe: () => (hatFreigabe() ? st.themen.slice() : null), klassenName: () => (st && st.name ? String(st.name) : ""), aktiv: () => !!C, begrenzt, hatFreigabe, wahlHtml, nurBox, blockiert, erlaubt, kacheln, htmlOben, htmlUnten, wechselHtml, istWechselOffen, bind, start, nachfragen, nachfragenMs: NACHFRAGEN_MS, demo, gesperrt, zuKlick, DEMO, kette, neuOffen, KETTE_STERNE, get status() { return status; }, get stand() { return st; } };
+  return { freiListe: () => (hatFreigabe() ? st.themen.slice() : null), reihenfolge: () => (st && Array.isArray(st.themen_reihenfolge) && st.themen_reihenfolge.length ? st.themen_reihenfolge.slice() : null), klassenName: () => (st && st.name ? String(st.name) : ""), aktiv: () => !!C, begrenzt, hatFreigabe, wahlHtml, nurBox, blockiert, erlaubt, kacheln, htmlOben, htmlUnten, wechselHtml, istWechselOffen, bind, start, nachfragen, nachfragenMs: NACHFRAGEN_MS, demo, gesperrt, zuKlick, DEMO, kette, neuOffen, KETTE_STERNE, get status() { return status; }, get stand() { return st; } };
 })();
 
 /* ---------- KLASSE-LIVE: Live-Klasse über den Klassencode, ohne Namen und ohne Spitznamen ----------

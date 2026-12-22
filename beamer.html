@@ -2,7 +2,109 @@
 <html lang="de-AT">
 <head>
 <meta name="theme-color" content="#f4f7f6">
-<style>html,body{background:#f4f7f6;}</style>
+<style>html,body{background:#f4f7f6;}
+/* 22.12.2026: „Themen freigeben“ als kompakte Basis-Leiste ganz oben */
+#lehrerstart .ls-ka-gr.ls-gr-basis{grid-column:1/-1}
+#lehrerstart .ls-gr-basis{--gr-bg:#eef6f6;--gr-rand:#2f6f73;--gr-sym:#1b5357;--gr-ico:#d7ebeb}
+#lehrerstart.ls-start-hub .ls-gr-basis .ls-ka-gr-kacheln{grid-template-columns:minmax(0,1fr) !important}
+#bmstage #lehrerstart.ls-start-hub .ls-gr-basis .ls-karte.ls-ka-k,#lehrerstart .ls-gr-basis .ls-karte.ls-ka-k{padding:10px 14px !important;min-height:0 !important;background:#eef6f6 !important;border-left:6px solid #2f6f73 !important}
+#lehrerstart .ls-gr-basis .ls-ka-ico{width:40px !important;height:40px !important}
+#lehrerstart .ls-gr-basis .ls-ka-sym{width:24px !important;height:24px !important}
+#bmstage #lehrerstart .ls-gr-basis h2{font-size:19px !important;margin:0 !important}
+#bmstage #lehrerstart .ls-gr-basis .ls-erkl{font-size:14px !important;line-height:1.3;margin:2px 0 0 !important}
+html.bf-kontrast #bmstage #lehrerstart.ls-start-hub .ls-gr-basis .ls-karte.ls-ka-k,#lehrerstart .ls-gr-basis .ls-karte.ls-ka-k{background:#fff !important;border:2px solid #000 !important;border-left:6px solid #000 !important}
+
+/* 22.12.2026: Themen freigeben ohne Umschaltmodus, Griff + Drag & Drop, Lernweg-Vorschau mit Bossen */
+#lehrerstart .ls-th-zeile{position:relative}
+#lehrerstart .ls-th-griff{display:inline-flex;align-items:center;justify-content:center;width:34px;height:40px;flex:0 0 auto;color:#6b7b86;cursor:grab;touch-action:none;border-radius:8px;user-select:none;-webkit-user-select:none}
+#lehrerstart .ls-th-griff:hover{background:#e8f1f1;color:#1b5357}
+#lehrerstart .ls-th-zeile.zieht{z-index:5;box-shadow:0 10px 24px rgba(24,42,46,.22);background:#fff;opacity:.96}
+#lehrerstart .ls-th-zeile.zieht .ls-th-griff{cursor:grabbing}
+#lehrerstart .ls-th-zeile.drop-vor::before,#lehrerstart .ls-th-zeile.drop-nach::after{content:"";position:absolute;left:4px;right:4px;height:4px;border-radius:2px;background:#2f6f73}
+#lehrerstart .ls-th-zeile.drop-vor::before{top:-5px}
+#lehrerstart .ls-th-zeile.drop-nach::after{bottom:-5px}
+#lehrerstart .lsfg-raster{display:block}
+#lehrerstart .lsfg-pv-spalte{margin-top:16px}
+@media (min-width:760px){
+  #lehrerstart .lsfg-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,330px);gap:20px;align-items:start}
+  #lehrerstart .lsfg-pv-spalte{margin-top:0;position:static;max-height:none;overflow:visible}
+}
+#lehrerstart .ls-lw-preview{margin:0;padding:12px 14px;border:1px solid #d5e2e0;border-radius:14px;background:#f5faf9}
+#lehrerstart .ls-lw-h{margin:0;font-size:15px;font-weight:800;color:#1b5357}
+#lehrerstart .ls-lw-preview .ls-lw-meta{margin:2px 0 8px;font-size:12.5px;font-weight:600;color:#4a5e63}
+#lehrerstart .ls-lw-weg{position:relative}
+#lehrerstart .ls-lw-svg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+#lehrerstart .ls-lw-preview .ls-lw-bahn{position:relative;margin:0;padding:0;list-style:none;display:block;max-height:none;overflow:visible}
+#lehrerstart .ls-lw-stn{display:flex;align-items:center;gap:8px;margin:0 0 6px calc(var(--x,0) * (100% - 190px));max-width:190px;min-width:0}
+#lehrerstart .ls-lw-dot{flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#fff;border:3px solid #2f8f86;color:#1b5357;font-weight:800;font-size:13px;box-shadow:0 0 0 4px #f5faf9}
+#lehrerstart .ls-lw-name{font-size:12.5px;font-weight:700;color:#1f2a37;line-height:1.2;min-width:0;overflow-wrap:anywhere}
+#lehrerstart .ls-lw-etappe{width:max-content;max-width:100%;margin:8px 0 6px;padding:2px 10px;border-radius:999px;background:#fff;border:1px solid #cfe3df;font-size:11.5px;font-weight:700;color:#1f2a37}
+#lehrerstart .ls-lw-etappe span{color:#2f8f86;text-transform:uppercase;letter-spacing:.06em;font-size:10.5px}
+#lehrerstart .ls-lw-boss{display:flex;align-items:center;gap:10px;margin:6px 0 10px;padding:6px 10px;border-radius:12px;background:var(--b-bg,#eef6f6);border:2px solid var(--b-ring,#2f6f73);position:relative}
+#lehrerstart .ls-lw-boss-ico{flex:0 0 auto;width:40px;height:40px;display:grid;place-items:center}
+#lehrerstart .ls-lw-boss-ico svg{width:40px;height:40px}
+#lehrerstart .ls-lw-boss-tx{display:flex;flex-direction:column;min-width:0}
+#lehrerstart .ls-lw-boss-tx small{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#4a5e63}
+#lehrerstart .ls-lw-boss-tx b{font-size:13.5px;color:#1f2a37}
+#lehrerstart .ls-lw-super{background:#f6efff;border-color:#f5b82e}
+#lehrerstart .ls-lw-gesp{margin-top:10px;padding-top:8px;border-top:1px dashed #c6d0da}
+#lehrerstart .ls-lw-gesp-t{margin:0 0 6px;font-size:12px;font-weight:700;color:#5b6d75}
+#lehrerstart .ls-lw-gesp ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:5px}
+#lehrerstart .ls-lw-zu{font-size:12px;padding:2px 8px;border-radius:999px;border:1.5px dashed #b8c1cc;background:#f1f3f6;color:#6c7785}
+html.bf-kontrast #lehrerstart .ls-lw-preview{background:#fff!important;border:2px solid #000!important}
+html.bf-kontrast #lehrerstart .ls-lw-dot{border-color:#000!important;color:#000!important}
+html.bf-kontrast #lehrerstart .ls-lw-boss{background:#fff!important;border:2px solid #000!important}
+html.bf-kontrast #lehrerstart .ls-lw-zu{border-color:#000!important;color:#000!important;background:#fff!important}
+html.bf-kontrast #lehrerstart .ls-lw-linie{stroke:#000}
+html.bf-kontrast #lehrerstart .ls-th-griff{color:#000!important}
+html.bf-kontrast #lehrerstart .ls-th-zeile.drop-vor::before,html.bf-kontrast #lehrerstart .ls-th-zeile.drop-nach::after{background:#000}
+html.bf-gross #lehrerstart .ls-lw-name{font-size:14.5px}
+html.bf-ruhig #lehrerstart .ls-th-zeile.zieht{box-shadow:none}
+#lehrerstart .ls-th-griff:focus-visible{outline:3px solid #1F4E79;outline-offset:1px}
+/* 22.12.2026: Zweigeteilte Klassenkarte – links Code + QR, rechts „Themen freigeben“ */
+html body #lehrerstart .ls-ka-code{display:flex;flex-direction:row;align-items:stretch;gap:0}
+html body #lehrerstart .ls-ka-links{flex:1 1 50%;display:flex;align-items:center;gap:18px;min-width:0;padding-right:20px}
+html body #lehrerstart .ls-ka-links .ls-ka-text{flex:0 1 auto;min-width:0}
+html body #lehrerstart .ls-ka-frei-btn{flex:1 1 50%;display:flex;align-items:center;gap:14px;min-width:0;margin:0;padding:6px 6px 6px 22px;text-align:left;font:inherit;color:#1f2a37;background:transparent;border:0;border-left:1px solid #dfe7ea;border-radius:0 12px 12px 0;cursor:pointer}
+html body #lehrerstart .ls-ka-frei-btn:hover{background:#f3f8f8}
+html body #lehrerstart .ls-ka-frei-btn:focus-visible{outline:3px solid #1F4E79;outline-offset:2px}
+html body #lehrerstart .ls-ka-frei-ico{flex:0 0 auto;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#e3f0ef;color:#1b5357}
+html body #lehrerstart .ls-ka-frei-ico svg{width:24px;height:24px}
+html body #lehrerstart .ls-ka-frei-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+html body #lehrerstart .ls-ka-frei-tx b{font-size:17px;font-weight:800;color:#1f2a37}
+html body #lehrerstart .ls-ka-frei-tx span{font-size:13.5px;color:#5b6d75}
+html body #lehrerstart .ls-ka-frei-pf{flex:0 0 auto;color:#7b8a93;font-size:20px}
+@media (max-width:768px){
+  html body #lehrerstart .ls-ka-code{flex-direction:column}
+  html body #lehrerstart .ls-ka-links{flex:0 0 auto;width:100%;padding-right:0;gap:12px;justify-content:space-between;flex-wrap:nowrap}
+  html body #lehrerstart .ls-ka-links .ls-ka-text{flex:1 1 auto}
+  html body #lehrerstart .ls-ka-frei-btn{flex:0 0 auto;width:100%;border-left:0;border-top:1px solid #dfe7ea;border-radius:0 0 12px 12px;padding:10px 4px 2px;margin-top:10px}
+  html body #lehrerstart .ls-ka-frei-ico{width:38px;height:38px}
+  html body #lehrerstart .ls-ka-frei-tx b{font-size:16px}
+}
+html.bf-kontrast body #lehrerstart .ls-ka-frei-btn{border-color:#000!important;color:#000!important}
+html.bf-kontrast body #lehrerstart .ls-ka-frei-ico{background:#fff!important;border:2px solid #000;color:#000!important}
+html.bf-kontrast body #lehrerstart .ls-ka-frei-tx span{color:#000!important}
+
+#lehrerstart .ls-lw-wahlweg{background:#fff}
+#lehrerstart .ls-lw-wahlweg .ls-lw-stn{max-width:270px;margin-left:calc(var(--x,0) * (100% - 270px));margin-bottom:8px}
+#lehrerstart .ls-lw-wahl{display:flex;align-items:center;gap:10px;width:100%;min-width:0;min-height:48px;padding:4px 10px 4px 4px;border:2px solid transparent;border-radius:999px;background:transparent;font:inherit;text-align:left;cursor:pointer;color:inherit}
+#lehrerstart .ls-lw-wahl:hover{background:#eef6f5}
+#lehrerstart .ls-lw-wahl:focus-visible{outline:3px solid #1F4E79;outline-offset:2px}
+#lehrerstart .ls-lw-wahlweg .ls-lw-dot{width:42px;height:42px;position:relative}
+#lehrerstart .ls-lw-haken{display:none}
+#lehrerstart .ls-thema.an .ls-lw-wahl{background:#e3f3f0;border-color:#2f8f86}
+#lehrerstart .ls-thema.an .ls-lw-dot{background:#2f8f86;color:#fff}
+#lehrerstart .ls-thema.an .ls-lw-nr{display:none}
+#lehrerstart .ls-thema.an .ls-lw-haken{display:inline;font-size:18px;font-weight:900}
+#lehrerstart .ls-lw-wahlweg .ls-lw-name{font-size:14px}
+#lehrerstart .ls-lw-stn.gesperrt .ls-lw-dot{border-style:dashed;border-color:#b8c1cc;color:#7a8592;background:#f4f6f8}
+#lehrerstart .ls-lw-stn.gesperrt.an .ls-lw-dot{border-style:solid;border-color:#2f8f86;background:#2f8f86;color:#fff}
+#lehrerstart .ls-lw-zu-tx{display:block;font-size:11px;font-weight:600;color:#7a8592}
+html.bf-kontrast #lehrerstart .ls-thema.an .ls-lw-wahl{background:#fff!important;border:3px solid #000!important}
+html.bf-kontrast #lehrerstart .ls-thema.an .ls-lw-dot{background:#000!important;color:#fff!important}
+html.bf-gross #lehrerstart .ls-lw-wahlweg .ls-lw-name{font-size:16px}
+html.bf-kontrast </style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -529,7 +631,7 @@ body.beamer .brow{gap:8px;margin:5px 0;}
 .bm-ausw{max-width:820px;margin:6vh auto 0;padding:28px 32px;text-align:center;}
 
 button.bm-hit{display:inline-flex;align-items:center;gap:5px;margin:0;border:0;background:#e6f1f1;color:inherit;font:inherit;font-weight:700;padding:1px 5px 1px 4px;border-radius:4px;cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--accent);line-height:1.2;text-align:inherit;white-space:nowrap;}
-button.bm-hit:hover, button.bm-hit:focus{background:var(--accent);color:#fff;outline:none;}
+button.bm-hit:hover, button.bm-hit:focus-visible{background:var(--accent);color:#fff;outline:3px solid #1d5f63;outline-offset:2px;}
 button.bm-hit .bm-i{display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;border-radius:50%;background:var(--accent);color:#fff;font-size:.75em;font-weight:800;line-height:1;}
 button.bm-hit:hover .bm-i, button.bm-hit:focus .bm-i{background:#fff;color:var(--accent);}
 
@@ -686,13 +788,13 @@ body.beamer main.wrap{height:100%;overflow:hidden;}
 .bm-arm.vermoegen .bm-kliste{left:0;bottom:100%;padding-bottom:6px;}
 .bm-arm.kapital .bm-kliste{right:0;bottom:100%;padding-bottom:6px;}
 .bm-kliste button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;background:transparent;padding:10px 12px;border-radius:10px;cursor:pointer;font-size:1.02rem;line-height:1.3;}
-.bm-kliste button:hover, .bm-kliste button:focus{background:var(--accent-soft);outline:none;}
+.bm-kliste button:hover, .bm-kliste button:focus-visible{background:var(--accent-soft);outline:3px solid #1d5f63;outline-offset:1px;}
 .bm-kliste .nr{font-weight:800;min-width:58px;font-variant-numeric:tabular-nums;color:var(--accent);}
 .bm-arm.leer{display:none;}
 
 /* Beleg-Popover und klickbare Belegteile */
 .bm-bhit{display:inline;margin:0;padding:0 1px;border:0;background:transparent;color:inherit;font:inherit;font-weight:inherit;cursor:pointer;box-shadow:none;border-radius:2px;text-align:inherit;text-decoration:none;}
-.bm-bhit:hover, .bm-bhit:focus{background:#fff6c2;box-shadow:none;outline:none;}
+.bm-bhit:hover, .bm-bhit:focus-visible{background:#fff6c2;box-shadow:none;outline:2px solid #1d5f63;outline-offset:1px;}
 .bm-bhit:hover::after, .bm-bhit:focus::after{content:"💡";font-size:.85em;margin-left:.15em;line-height:1;}
 #bmpop{position:fixed;z-index:95;max-width:min(440px,92vw);background:#fff;border-radius:16px;box-shadow:0 16px 40px rgba(16,24,40,.28);padding:14px 16px 16px;border:2px solid var(--accent);}
 #bmpop[hidden]{display:none;}
@@ -818,7 +920,7 @@ body.beamer .rm { font-size: max(18px, 1.25rem) !important; }.bm-fall-gross { fo
 .bl button.bm-hit .bm-i{display:none;}
 .bl button.bm-hit:hover, .bl button.bm-hit:focus,
 .bl button.bm-bhit:hover, .bl button.bm-bhit:focus{
-  background:#fff6c2;box-shadow:none;outline:none;color:inherit;text-decoration:none;
+  background:#fff6c2;box-shadow:none;outline:2px solid #1d5f63;outline-offset:1px;color:inherit;text-decoration:none;
 }
 .bl button.bm-hit:hover .bm-i,
 .bl button.bm-hit:focus .bm-i{
@@ -924,7 +1026,7 @@ body.beamer .rm { font-size: max(18px, 1.25rem) !important; }.bm-fall-gross { fo
 #bmklapp-filter{width:100%;font-size:18px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;margin-bottom:8px;}
 .bm-klapp-list h4{margin:8px 0 4px;font-size:18px;color:var(--accent);}
 .bm-kitem{display:flex;gap:10px;width:100%;text-align:left;border:0;background:transparent;padding:8px 10px;border-radius:8px;font-size:18px;cursor:pointer;line-height:1.3;}
-.bm-kitem:hover, .bm-kitem:focus{background:var(--accent-soft);outline:none;}
+.bm-kitem:hover, .bm-kitem:focus-visible{background:var(--accent-soft);outline:3px solid #1d5f63;outline-offset:1px;}
 .bm-kitem .nr{font-weight:800;font-variant-numeric:tabular-nums;min-width:64px;color:var(--accent);}
 .bm-kleer{margin:8px;color:var(--muted);font-size:18px;}
 
@@ -961,7 +1063,7 @@ body.beamer .rm { font-size: max(18px, 1.25rem) !important; }.bm-fall-gross { fo
 }
 .bm-neben-beleg,
 .bm-neben-satz{
-  background:transparent;border:0;box-shadow:none;outline:none;
+  background:transparent;border:0;box-shadow:none;
 }
 .bm-neben-beleg{
   flex:0 0 auto;min-width:0;min-height:0;height:100%;
@@ -1340,15 +1442,14 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 #lehrerstart #ls-los{appearance:none;width:100%;min-height:88px;border:0;border-radius:18px;background:#1f9d8f;color:#fff;font:inherit;font-size:32px;font-weight:800;letter-spacing:.02em;cursor:pointer;box-shadow:0 8px 22px rgba(31,157,143,.35);padding:16px 18px;line-height:1.1}
 #lehrerstart #ls-los:hover,#lehrerstart #ls-los:focus-visible{background:#178277;outline:3px solid #0e5c55;outline-offset:2px}
 #lehrerstart #ls-los:disabled{opacity:.45;cursor:default;box-shadow:none}
-#lehrerstart #ls-los:disabled:hover,#lehrerstart #ls-los:disabled:focus-visible{background:#1f9d8f;outline:none}
+#lehrerstart #ls-los:disabled:hover,#lehrerstart #ls-los:disabled:focus-visible{background:#1f9d8f;outline:3px solid #1d5f63;outline-offset:2px}
 #lehrerstart .ls-los-hinweis{margin:0;font-size:16px;font-weight:700;color:#a33a2b;line-height:1.3}#lehrerstart .ls-themen-seite{overflow:visible}#lehrerstart #ls-los-hinweis:not([hidden]){display:block}
 #lehrerstart .ls-thema{appearance:none;border:2px solid #dfe4ea;background:#fff;border-radius:12px;padding:10px 12px;text-align:left;cursor:pointer;font:inherit;color:inherit}
 @media (hover: hover){
   #lehrerstart .ls-thema:hover{border-color:var(--accent)}
   #lehrerstart .ls-video:hover{background:#e8f6ee}
 }
-#lehrerstart .ls-thema-wahl:focus,#lehrerstart .ls-video:focus{outline:none}
-#lehrerstart .ls-thema:focus-visible{outline:none}
+#lehrerstart .ls-thema:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #lehrerstart .ls-thema-wahl:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #lehrerstart .ls-video:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #lehrerstart .ls-thema.an{border-color:#2f6f73;background:#e8f6ee;box-shadow:inset 0 0 0 1px #2f6f73}
@@ -1365,6 +1466,19 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 #lehrerstart .ls-code-karte .lk-code,#lehrerstart #ls-live-code .lk-code{font-size:36px;letter-spacing:.12em;font-weight:800;color:#1F4E79}
 #lehrerstart #ls-live-code .lk-code#ls-klasse-code{font-size:28px;letter-spacing:.08em;font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
 #lehrerstart .ls-klasse-qr{display:block;width:96px;height:96px;margin:4px auto;image-rendering:pixelated}
+#lehrerstart .ls-code-leiste{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;background:#fff;border:1px solid #d8dee6;border-radius:12px;padding:6px 12px;margin:0 0 10px;font-size:15px;line-height:1.25}
+#lehrerstart .ls-code-leiste .lk-klein{font-size:12px;color:#5d6778;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+#lehrerstart .ls-code-leiste .ls-klasse-name{font-size:16px;color:#1d2430;margin:0}
+#lehrerstart .ls-code-leiste .ls-cl-code{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:3px 6px 3px 10px;border:1.5px solid #c9d6e2;border-radius:10px;background:#f6f9fc;font:inherit;cursor:pointer;color:#1d2430}
+#lehrerstart .ls-code-leiste .ls-cl-code:hover{border-color:#1F4E79}
+#lehrerstart .ls-code-leiste .ls-cl-code:focus-visible{outline:3px solid #2f6f73;outline-offset:2px}
+#lehrerstart #ls-live-code.ls-code-leiste .lk-code#ls-klasse-code{font-size:20px;letter-spacing:.08em;font-weight:800;color:#1F4E79}
+#lehrerstart .ls-code-leiste .ls-klasse-qr{width:32px;height:32px;margin:0;border-radius:3px}
+#lehrerstart .ls-code-leiste .ls-cl-gross{font-size:13px;font-weight:700;color:#1F4E79}
+#lehrerstart .ls-code-leiste .ls-einstieg-dabei{margin:0;font-size:14px;color:#3b4554;font-weight:600}
+#lehrerstart .ls-code-leiste .ls-cl-status{margin:0;font-size:14px}
+#lehrerstart .ls-code-leiste .ls-cl-status[hidden]{display:none}
+@media (max-width:420px){#lehrerstart .ls-code-leiste{gap:4px 10px;padding:6px 10px}#lehrerstart .ls-code-leiste .ls-cl-gross{display:none}}
 #lehrerstart #ls-live-code .ls-mini-hinweis{margin:4px 0}
 #lehrerstart .ls-grat{display:flex;align-items:center;justify-content:center}
 #lehrerstart .ls-grat-box{background:#fff;border-radius:18px;padding:36px 40px;text-align:center;box-shadow:0 8px 28px rgba(31,46,64,.12);max-width:560px}
@@ -1449,7 +1563,7 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 #lehrerstart .ls-kl-info a{color:var(--accent);font-weight:700}
 #lehrerstart .ls-kl-form{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 #lehrerstart .ls-kl-form input{min-height:44px;padding:6px 12px;border:2px solid #c9d1db;border-radius:10px;font:inherit;font-size:16px;font-weight:600;width:14ch;box-sizing:border-box}
-#lehrerstart .ls-kl-form input:focus{border-color:var(--accent);outline:none}
+#lehrerstart .ls-kl-form input:focus-visible{border-color:var(--accent);outline:3px solid var(--accent);outline-offset:1px}
 #lehrerstart .ls-kl-form .btn{min-height:44px;padding:8px 14px}
 #lehrerstart .ls-kl-frei{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:#fff;border:1px solid #d8dee6;border-radius:12px;padding:6px 12px}
 #lehrerstart .ls-kl-frei p{margin:0;font-size:16px;font-weight:600;color:#1d2430;flex:1 1 18rem;min-width:0}
@@ -1466,6 +1580,7 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 #lsfg .lsfg-schnell{display:flex;gap:8px;margin-top:8px}
 #lsfg .lsfg-schnell .btn{min-height:40px;padding:6px 12px;font-size:15px}
 #lsfg .lsfg-liste{overflow:auto;padding:4px 20px;display:flex;flex-direction:column;gap:4px;margin:0;border:0;min-height:0}
+#lehrerstart .ls-th-bosszeile{background:#fdf6e3;border:1px dashed #d8b45a;border-radius:10px}#lehrerstart .ls-th-boss-lab small{color:#7a6a3a;font-weight:400}
 #lsfg .lsfg-liste legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
 #lsfg .lsfg-opt{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border:2px solid #e3e6eb;border-radius:10px;cursor:pointer}
 #lsfg .lsfg-opt:has(input:checked){border-color:var(--accent);background:#f3fafa}
@@ -1629,7 +1744,7 @@ body.ls-hub #lehrerstart.leb-schirm{overflow:auto}
 #lehrerstart .sa-zeile{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:6px 10px 6px 14px;border:1px solid rgba(31,46,64,.12);border-left:6px solid #d5dbe2;border-radius:12px;background:#fff;cursor:pointer;user-select:none;transition:background .15s,border-color .15s,box-shadow .15s}
 @media (hover:hover) and (pointer:fine){#lehrerstart .sa-zeile:not(.sa-aktiv):hover{background:#f7faf8;border-color:rgba(33,107,67,.28);border-left-color:#d5dbe2}}
 #lehrerstart .sa-zeile,#lehrerstart .sa-zeile .sa-b,#lehrerstart .sa-seg button,#lehrerstart .sa-fill50-btn,#lehrerstart .sa-tf-btn-mini{-webkit-tap-highlight-color:transparent}
-#lehrerstart .sa-zeile:focus:not(:focus-visible){outline:none}
+#lehrerstart .sa-zeile:focus-visible{outline:3px solid #1d5f63;outline-offset:2px}
 #lehrerstart .sa-zeile:focus-visible{outline:2px solid #216b43;outline-offset:2px}
 #lehrerstart .sa-zeile.sa-aktiv{background:#eaf7ef;border-color:rgba(33,107,67,.35);border-left-color:#216b43;box-shadow:0 1px 4px rgba(33,107,67,.08)}
 #lehrerstart .sa-zeile:not(.sa-aktiv) .sa-schritt{display:none}
@@ -1768,6 +1883,124 @@ body.ls-hub #lehrerstart.leb-schirm{overflow:auto}
 #lehrerstart .lsfg-seite .lsfg-opt span span{font-size:13px;font-weight:500;color:#5d6778}
 #lehrerstart .lsfg-seite .lsfg-msg{margin:8px 0;font-size:15px;font-weight:600;color:#a4262c}
 #lehrerstart .lsfg-seite .lsfg-msg:empty{display:none}
+
+/* ===== Einheitliche Themenauswahl im Stil von „Themen freigeben“ + eigene Reihenfolge + Lernweg-Vorschau (22.12.2026) ===== */
+#lehrerstart .ls-th-karte{background:#fff;border:1px solid #d8dee6;border-radius:16px;padding:14px 16px;box-sizing:border-box}
+#lehrerstart .ls-th-werkzeug{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+#lehrerstart .ls-th-werkzeug .btn{min-height:38px;padding:6px 12px;font-size:14px}
+#lehrerstart .ls-th-ord-btn.an{background:#2f6f73;border-color:#2f6f73;color:#fff;font-style:normal}
+#lehrerstart .ls-th-ord-hinweis{margin:0 0 10px;font-size:14px;color:#4a5465}
+#lehrerstart .ls-lw-preview{margin:0 0 12px;padding:10px 12px;border:1.5px solid #cfe0e2;border-radius:12px;background:#f4f9f9}
+#lehrerstart .ls-lw-preview>summary{cursor:pointer;font-size:14px;font-weight:700;color:#1b5357;list-style:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px}
+#lehrerstart .ls-lw-preview>summary::-webkit-details-marker{display:none}
+#lehrerstart .ls-lw-preview>summary::before{content:"▸";display:inline-block;margin-right:6px;transition:transform .12s}
+#lehrerstart .ls-lw-preview[open]>summary::before{transform:rotate(90deg)}
+#lehrerstart .ls-lw-meta{font-size:12px;font-weight:600;color:#4a5e63;margin-left:auto}
+
+#lehrerstart .ls-th-copy{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;padding:8px 10px;border:1px solid #d5e2e4;border-radius:10px;background:#f8fbfb}
+#lehrerstart .ls-th-copy-sel{min-height:38px;padding:4px 10px;border:1.5px solid #b8c7d4;border-radius:8px;background:#fff;color:#1d2430;font:inherit;font-size:14px;font-weight:600;max-width:100%}
+#lehrerstart .ls-th-copy-btn{min-height:38px;padding:6px 12px;font-size:14px}
+#lehrerstart .ls-th-copy-msg{font-size:14px;font-weight:600;color:#1b5357}
+#lehrerstart .ls-th-copy-msg:empty{display:none}
+html.bf-kontrast #lehrerstart .ls-th-copy{background:#fff!important;border:2px solid #000!important}
+html.bf-kontrast #lehrerstart .ls-th-copy-msg{color:#000!important}
+
+
+/* ===== Barrierefreiheit für ruhige Lehrer-Startseite, Themenauswahl & Unteransichten (22.12.2026) ===== */
+html.bf-kontrast body.ls-hub.bm-am-start{background:#fff!important;color:#000!important}
+html.bf-kontrast #lehrerstart.ls-start-hub>.ls-kopf{border-bottom:2px solid #000!important}
+html.bf-kontrast #lehrerstart.ls-start-hub>.ls-kopf #bt-neu-hier.im-kopf:not([hidden]),
+html.bf-kontrast #lehrerstart.ls-start-hub>.ls-kopf .hf-knopf:not([hidden]),
+html.bf-kontrast #lehrerstart.ls-start-hub>.ls-kopf .bf-ls:not([hidden]),
+html.bf-kontrast #lehrerstart.ls-start-hub>.ls-kopf .kb-knopf:not([hidden]){background:#fff!important;color:#000!important;border:2px solid #000!important;box-shadow:none!important}
+html.bf-kontrast #lehrerstart.ls-start-hub>.ls-kopf .bf-ls.an:not([hidden]){background:#0b4f53!important;color:#fff!important;border:2px solid #000!important}
+html.bf-kontrast #lehrerstart.ls-start-hub .ls-karte.ls-ka-k,
+html.bf-kontrast #lehrerstart.ls-start-hub .ls-ka-code,
+html.bf-kontrast #lehrerstart .ls-karte,
+html.bf-kontrast #lehrerstart .ls-ka-k,
+html.bf-kontrast #lehrerstart .ls-th-karte,
+html.bf-kontrast #lehrerstart .ls-code-leiste,
+html.bf-kontrast #lehrerstart .ls-zahl,
+html.bf-kontrast #lehrerstart .leb-karte,
+html.bf-kontrast #lehrerstart .dp-card,
+html.bf-kontrast #lkqrov .lkqr-box{background:#fff!important;color:#000!important;border:2px solid #000!important;box-shadow:none!important}
+html.bf-kontrast #lehrerstart .ls-th-zeile,
+html.bf-kontrast #lehrerstart .ls-cl-code,
+html.bf-kontrast #lehrerstart .ls-lw-preview,
+html.bf-kontrast #lehrerstart .ls-kb-wahl,
+html.bf-kontrast #lehrerstart .sa-zeile{border:2px solid #222!important;background:#fff!important;color:#000!important}
+html.bf-kontrast #lehrerstart .ls-th-zeile.an,
+html.bf-kontrast #lehrerstart .ls-th-zeile:has(input:checked){background:#dcefef!important;border-color:#0b4f53!important}
+html.bf-kontrast #lehrerstart .ls-kb-opt.an,
+html.bf-kontrast #lehrerstart .ls-th-ord-btn.an,
+html.bf-kontrast #lehrerstart .ls-kl-chip[aria-pressed="true"]{background:#0b4f53!important;color:#fff!important;border:2px solid #000!important}
+html.bf-kontrast #lehrerstart .ls-lead,
+html.bf-kontrast #lehrerstart .ls-erkl,
+html.bf-kontrast #lehrerstart .ls-ka-gr-titel,
+html.bf-kontrast #lehrerstart .ls-mini-hinweis,
+html.bf-kontrast #lehrerstart .ls-zahl-max,
+html.bf-kontrast #lehrerstart .ls-th-ord-hinweis,
+html.bf-kontrast #lehrerstart .ls-lw-meta{color:#1a1a1a!important}
+html.bf-kontrast #lehrerstart .ls-lw-station{border:2px solid #000!important;background:#fff!important;color:#000!important}
+html.bf-kontrast #lehrerstart .ls-lw-station.gesperrt{border-style:dashed!important;color:#333!important;opacity:1!important}
+html.bf-gross #lehrerstart.ls-start-hub>.ls-kopf .ls-marke{font-size:25px!important}
+html.bf-gross #lehrerstart .ls-karte h2,
+html.bf-gross #lehrerstart .ls-th-lab,
+html.bf-gross #lehrerstart .ls-lead,
+html.bf-gross #lehrerstart .ls-erkl{overflow-wrap:anywhere}
+html.bf-gross #lehrerstart .ls-th-lab{font-size:18px}
+html.bf-gross #lehrerstart .ls-code-leiste{font-size:17px}
+html.bf-gross #lehrerstart .ls-lw-station{font-size:15px;max-width:100%}
+html.bf-ruhig #lehrerstart *,html.bf-ruhig #lehrerstart *::before,html.bf-ruhig #lehrerstart *::after{animation:none!important;transition:none!important}
+.top-h1{font-size:1.45rem;line-height:1.25;margin:0;letter-spacing:-.01em;font-weight:700;font-synthesis:none}
+@media (min-width:900px){.top-h1{font-size:1.7rem}}
+#lehrerstart .ls-h1{margin:0;font-size:34px;line-height:1.15;font-weight:700;font-synthesis:none;letter-spacing:0;-webkit-text-stroke:0}
+#bmstage #lehrerstart .ls-h1{font-size:34px!important;line-height:1.15;font-weight:700;font-synthesis:none;letter-spacing:0;-webkit-text-stroke:0}
+#ls-tab-weg .ls-h1{margin:0 0 12px;font-size:36px;line-height:1.2}
+#lehrerstart.kh .kh-kopf .ls-h1{text-align:left!important;margin-left:0!important;margin-right:0!important;margin-bottom:2px}
+.hld-kopf .ls-h1{margin:0 0 6px;font-size:1.35rem;line-height:1.25;color:#163136}
+@media (max-width:1100px){#bmstage #lehrerstart .ls-h1{font-size:30px!important}}
+@media (max-width:760px){#lehrerstart .ls-h1,#bmstage #lehrerstart .ls-h1{font-size:22px!important;line-height:1.2}}
+
+#lehrerstart .ls-lw-bahn{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;max-height:150px;overflow-y:auto;padding-right:2px}
+#lehrerstart .ls-lw-station{display:inline-flex;align-items:center;gap:6px;padding:4px 9px 4px 5px;border-radius:999px;background:#fff;border:1.5px solid #2f6f73;color:#1d2430;font-size:13px;font-weight:600;line-height:1.2;max-width:100%;box-sizing:border-box}
+#lehrerstart .ls-lw-nr{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 4px;border-radius:999px;background:#2f6f73;color:#fff;font-size:11px;font-weight:800;flex:none}
+#lehrerstart .ls-lw-titel{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lehrerstart .ls-lw-station.gesperrt{border-style:dashed;border-color:#c6d0da;background:#f8fafb;color:#6c7785;opacity:.82}
+#lehrerstart .ls-lw-station.gesperrt .ls-lw-nr{background:#9aa6b4}
+#lehrerstart .ls-th-liste{border:0;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(15.5rem,1fr));gap:6px 12px}
+#lehrerstart .ls-th-liste legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+#lehrerstart .ls-th-zeile{display:flex;align-items:center;gap:8px;min-height:42px;padding:6px 10px;background:#fff;border:1.5px solid #e3e6eb;border-radius:10px;box-sizing:border-box;transition:border-color .12s,background-color .12s}
+#lehrerstart .ls-th-zeile:hover{border-color:#b8c7d4}
+#lehrerstart .ls-th-zeile.an,#lehrerstart .ls-th-zeile:has(input:checked){border-color:var(--accent,#2f6f73);background:#f3fafa;font-style:normal}
+#lehrerstart .ls-th-zeile:focus-within{outline:3px solid var(--accent,#2f6f73);outline-offset:1px}
+#lehrerstart .ls-th-lab{display:flex;align-items:center;gap:9px;flex:1 1 auto;min-width:0;cursor:pointer;font-size:15px;font-weight:600;line-height:1.25;color:#1d2430}
+#lehrerstart .ls-th-lab input{width:20px;height:20px;margin:0;accent-color:var(--accent,#2f6f73);flex:none;cursor:pointer}
+#lehrerstart .ls-th-lab span{min-width:0;overflow-wrap:anywhere}
+#lehrerstart .ls-th-ord{display:inline-flex;align-items:center;gap:4px;flex:none}
+#lehrerstart .ls-th-mv{appearance:none;width:32px;height:32px;border:1px solid #c9d6e2;border-radius:8px;background:#f6f9fc;color:#1F4E79;font:inherit;font-size:16px;font-weight:800;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+#lehrerstart .ls-th-mv:hover:not(:disabled){background:#e6f0f8;border-color:#1F4E79}
+#lehrerstart .ls-th-mv:focus-visible{outline:2px solid var(--accent,#2f6f73);outline-offset:1px}
+#lehrerstart .ls-th-mv:disabled{opacity:.32;cursor:default}
+#lehrerstart .ls-th-frei{appearance:none;width:100%;text-align:left;font:inherit;font-size:15px;font-weight:600;color:#1d2430;cursor:pointer;border-style:dashed}
+#lehrerstart .ls-th-frei .ls-th-plus{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#e6f4f4;color:#1b5357;font-weight:800;flex:none}
+#lehrerstart.ls-themen-schirm #ls-themen.ls-themen-stufen{display:block;overflow:auto;min-height:0;padding:2px}
+@media (max-width:520px){
+  #lehrerstart .ls-th-liste{grid-template-columns:1fr}
+}
+/* Kompakte untere Fallanzahl-/Start-Leiste am Handy (22.12.2026) */
+@media (max-width:800px){
+  #lehrerstart.ls-themen-schirm:not(.kb-boss-an) .ls-themen-seite{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #d8dee6;border-radius:14px 14px 0 0;box-shadow:0 -4px 14px rgba(20,30,45,.08)}
+  #lehrerstart.ls-themen-schirm:not(.kb-boss-an) .ls-themen-seite .ls-zahl{flex:0 0 auto;border:0;background:transparent;padding:0;text-align:left}
+  #lehrerstart.ls-themen-schirm:not(.kb-boss-an) .ls-themen-seite .ls-zahl-label,
+  #lehrerstart.ls-themen-schirm:not(.kb-boss-an) .ls-themen-seite .ls-zahl-max{display:none}
+  #lehrerstart.ls-themen-schirm:not(.kb-boss-an) .ls-themen-seite .ls-zahl-steuer{gap:6px}
+  #lehrerstart.ls-themen-schirm:not(.kb-boss-an) .ls-themen-seite .ls-zahl-step{width:40px;height:44px;border-radius:10px;font-size:22px}
+  #lehrerstart.ls-themen-schirm:not(.kb-boss-an) .ls-themen-seite .ls-zahl-wert{width:56px;height:44px;border-radius:10px;font-size:20px}
+  #lehrerstart.ls-themen-schirm:not(.kb-boss-an) .ls-themen-seite .ls-los-hinweis{flex:1 1 100%;font-size:14px}
+  #lehrerstart.ls-themen-schirm:not(.kb-boss-an) .ls-themen-seite #ls-los{flex:1 1 120px;width:auto;min-height:46px;font-size:20px;border-radius:12px;box-shadow:0 4px 12px rgba(31,157,143,.22)}
+}
+
 @media (max-width:1100px){
   #lehrerstart .ls-ka-modi{grid-template-columns:1fr 1fr}
 }
@@ -1803,7 +2036,7 @@ body.ls-hub #lehrerstart.leb-schirm{overflow:auto}
 #lehrerstart .ls-konto p{margin:0;font-size:16px;color:#5d6778;flex:1 1 220px}
 #lehrerstart .ls-konto form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;flex:1 1 280px}
 #lehrerstart .ls-konto #ls-konto-email{flex:1 1 200px;min-width:16ch;font-size:18px;font-weight:600;padding:8px 12px;border:2px solid var(--line);border-radius:12px;min-height:48px;box-sizing:border-box}
-#lehrerstart .ls-konto #ls-konto-email:focus{border-color:var(--accent);outline:none}
+#lehrerstart .ls-konto #ls-konto-email:focus-visible{border-color:var(--accent);outline:3px solid var(--accent);outline-offset:1px}
 #lehrerstart .ls-konto #ls-konto-link{min-height:48px;padding:8px 16px;border-radius:12px;border:0;background:var(--accent);color:#fff;font-size:18px;font-weight:800;cursor:pointer}
 #lehrerstart .ls-konto #ls-konto-aus{min-height:44px}
 #lehrerstart .ls-konto #ls-konto-msg{width:100%;margin:0;font-size:16px;font-weight:600;color:#1d2430}
@@ -1811,7 +2044,7 @@ body.ls-hub #lehrerstart.leb-schirm{overflow:auto}
 #lehrerstart .ls-konto b{color:#1d2430}
 #lehrerstart .ls-karten{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;align-content:stretch;overflow:auto;padding:2px 2px 6px}
 #lehrerstart .ls-karte{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;min-height:0;height:100%;padding:18px 18px 16px;border-radius:22px;border:3px solid transparent;background:#fff;box-shadow:0 4px 16px rgba(31,46,64,.08);cursor:pointer;color:inherit;font:inherit;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease,background .15s ease}
-#lehrerstart .ls-karte:hover,#lehrerstart .ls-karte:focus-visible,#lehrerstart .ls-karte:focus-within{border-color:var(--accent);box-shadow:0 10px 28px rgba(31,46,64,.15);outline:none}
+#lehrerstart .ls-karte:hover,#lehrerstart .ls-karte:focus-visible,#lehrerstart .ls-karte:focus-within{border-color:var(--accent);box-shadow:0 10px 28px rgba(31,46,64,.15);outline:3px solid var(--accent);outline-offset:2px}
 #lehrerstart button.ls-karte:hover,#lehrerstart button.ls-karte:focus-visible,#lehrerstart .ls-karte.ls-klasse:hover,#lehrerstart .ls-karte.ls-klasse:focus-visible{transform:translateY(-4px);background:#f3fafa}
 #lehrerstart .ls-karte.ls-betont{border-color:var(--accent);background:#f3fafa}
 #lehrerstart .ls-karte.ls-quick{background:#fffaf0}
@@ -1826,14 +2059,14 @@ body.ls-hub #lehrerstart.leb-schirm{overflow:auto}
 #lehrerstart .ls-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;width:100%;margin-top:8px}
 #lehrerstart .ls-name{width:min(16ch,100%);max-width:100%;font-size:24px;font-weight:700;padding:10px 14px;border:2px solid var(--line);border-radius:14px;min-height:56px;box-sizing:border-box;text-align:center;background:#fff}
 #lehrerstart .ls-name::placeholder{color:#8a93a0;font-weight:600}
-#lehrerstart .ls-name:focus{border-color:var(--accent);outline:none}
+#lehrerstart .ls-name:focus-visible{border-color:var(--accent);outline:3px solid var(--accent);outline-offset:1px}
 #lehrerstart .ls-fehler{min-height:1.2em;font-size:16px;font-weight:600;color:#a33a2b;margin:4px 0 0;width:100%;text-align:center}
 #lehrerstart .ls-leer{font-size:20px;color:var(--muted);margin:8px 0}
 #lehrerstart .ls-kmeta{font-size:18px;color:var(--muted)}
 #lehrerstart .ls-kmeta b{color:#1d2430;font-weight:800}
 #lehrerstart .ls-kacts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
 #lehrerstart .ls-neben{min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:16px;font-weight:700;cursor:pointer}
-#lehrerstart .ls-neben:hover,#lehrerstart .ls-neben:focus-visible{border-color:var(--accent);outline:none}
+#lehrerstart .ls-neben:hover,#lehrerstart .ls-neben:focus-visible{border-color:var(--accent);outline:3px solid var(--accent);outline-offset:2px}
 #lehrerstart .ls-neben.ls-gefahr{color:#a33a2b;border-color:#ead0cc}
 #lehrerstart .ls-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 #lehrerstart .ls-anlegen-ok{min-height:56px;padding:10px 18px;border-radius:14px;border:0;background:var(--accent);color:#fff;font-size:20px;font-weight:800;cursor:pointer}
@@ -1972,7 +2205,8 @@ body.ls-hub #lehrerstart.leb-schirm{overflow:auto}
   #lehrerstart.ls-themen-schirm .ls-themen-layout{grid-template-columns:minmax(0,1fr) 260px}
 }
 @media (max-width: 800px){
-  #lehrerstart.ls-themen-schirm .ls-themen-layout{grid-template-columns:1fr;overflow:auto}
+  #lehrerstart.ls-themen-schirm .ls-themen-layout{grid-template-columns:1fr;overflow:visible;overflow-x:clip}/* 22.12.2026: kein Scroll-Container mehr, sonst bleibt „Starten“ nicht unten kleben */
+  body:has(#lehrerstart.ls-themen-schirm),#bmstage:has(#lehrerstart.ls-themen-schirm),#lehrerstart.ls-themen-schirm,#lehrerstart.ls-themen-schirm #startkarte{overflow:visible!important;overflow-x:clip!important}
   #lehrerstart.ls-themen-schirm .ls-themen-seite{position:sticky;bottom:0;top:auto;background:linear-gradient(180deg,rgba(244,247,247,0),#eef1f4 12px);padding:12px 0 8px;z-index:5}
 }
 
@@ -1997,7 +2231,7 @@ body.ls-hub #lehrerstart.leb-schirm{overflow:auto}
 }
 /* Klassenwahl (Gemeinsam üben, Eigenes Tempo, Lernzielkontrolle): eigene Klasse wählen oder anlegen */
 #lehrerstart.ls-kw-schirm{max-width:860px;margin:0 auto;padding:12px 18px 28px}
-#lehrerstart .ls-kw-h1:focus{outline:none}
+#lehrerstart .ls-kw-h1:focus-visible{outline:3px solid #1d5f63;outline-offset:2px}
 #lehrerstart .ls-kw-liste{border:0;margin:14px 0 0;padding:0;display:grid;gap:10px}
 #lehrerstart .ls-kw-liste legend{font-size:20px;font-weight:700;margin-bottom:8px;padding:0}
 #lehrerstart .ls-kw-option{display:flex;align-items:center;gap:14px;padding:14px 18px;border:3px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;font-size:20px}
@@ -2336,7 +2570,7 @@ body.bm-kompakt .bm-neben-satz .bm-wirzeile{display:flex;-webkit-line-clamp:unse
 .bm-rh-body{padding:12px 14px;display:flex;flex-direction:column;gap:10px}
 .bm-rh-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .bm-rh-in{flex:1 1 88px;min-width:74px;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;font-family:inherit;color:#0f172a;background:#fff;box-sizing:border-box}
-.bm-rh-in:focus{outline:none;border-color:#2f6f73;box-shadow:0 0 0 3px rgba(47,111,115,.16)}
+.bm-rh-in:focus-visible{outline:2px solid #1d5f63;outline-offset:1px;border-color:#2f6f73;box-shadow:0 0 0 3px rgba(47,111,115,.16)}
 .bm-rh-ops{display:flex;gap:4px;flex-wrap:wrap}
 .bm-rh-op{border:1px solid #cbd5e1;background:#f8fafc;color:#1e293b;border-radius:8px;padding:6px 10px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;min-width:34px}
 .bm-rh-op.on{background:#2f6f73;border-color:#2f6f73;color:#fff}
@@ -2440,7 +2674,7 @@ details.tipp[open]>summary::after{transform:rotate(180deg)}
 .bl .quittung{margin:10px 0 8px;padding:8px 10px;border:1.5px dashed #8a9bb0;border-radius:6px;font-size:13px;line-height:1.4;box-sizing:border-box;max-width:100%}
 .bl .q-sign{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;flex-wrap:wrap;margin-top:16px;font-size:11.5px;color:#555}
 .bl .q-linie{border-top:1px solid #777;padding-top:2px;min-width:140px;text-align:center}
-.bl .pos-ust,.bl td .pos-ust{border:0!important;outline:0!important;box-shadow:none!important;background:none!important;text-decoration:none!important;padding:0;color:#666;font-size:.9em;cursor:default}
+.bl .pos-ust,.bl td .pos-ust{border:0!important;box-shadow:none!important;background:none!important;text-decoration:none!important;padding:0;color:#666;font-size:.9em;cursor:default}
 
 /* Digitale Prüfung (Selbsttest + Auswertung) am Handy/Tablet: Seite scrollt frei wie die Lehrer-Startseite (iOS Safari) */
 @media (max-height: 500px), (max-width: 1100px), (pointer: coarse) {
@@ -2941,7 +3175,7 @@ body:has(#lehrerstart.ls-sa-schirm) #bt-neu-hier,body:has(#lehrerstart.ls-sa-sch
   <button type="button" id="bmzfit">Einpassen</button>
 </div>
 <div id="bmport"><div id="bmspacer" aria-hidden="true"></div><div id="bmstage">
-<header class="top"><div class="wrap"><div class="top-zeile"><div class="top-titel"><img class="top-logo" src="profmasar_logo.svg" alt="profmasar.at" width="104" height="26"><h1 id="titel">Buchungstrainer Rechnungswesen</h1><div class="sub" id="untertitel"></div></div></div></div></header>
+<header class="top"><div class="wrap"><div class="top-zeile"><div class="top-titel"><img class="top-logo" src="profmasar_logo.svg" alt="profmasar.at" width="104" height="26"><p class="top-h1" id="titel">Buchungstrainer Rechnungswesen</p><div class="sub" id="untertitel"></div></div></div></div></header>
 <main class="wrap" id="app"><noscript>Bitte JavaScript aktivieren.</noscript></main>
 </div></div>
 <div class="sheet-bg" id="sheetbg"></div>
@@ -2950,15 +3184,15 @@ body:has(#lehrerstart.ls-sa-schirm) #bt-neu-hier,body:has(#lehrerstart.ls-sa-sch
 <div class="vidmodal" id="vidmodal"></div>
 <script src="konfig.js?v=2026121801"></script>
 <script src="avatar-liste.js?v=2026121804"></script>
-<script src="boss-monster.js?v=2026121904"></script>
+<script src="boss-monster.js?v=2026122202"></script>
 <script src="theoriefragen.js?v=2026122101"></script>
-<script src="klassen-boss.js?v=2026121904"></script>
+<script src="klassen-boss.js?v=2026122203"></script>
 <script src="bf.js?v=2026122103"></script>
 <script src="kopf.js?v=2026121522"></script>
 <script src="tastatur.js?v=2026121521"></script>
 <script src="startlektion.js?v=2026121704"></script>
 <script src="lizenz-test.js?v=2026121521"></script>
-<script src="klassenwahl.js?v=2026121801"></script>
+<script src="klassenwahl.js?v=2026122201"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -5144,7 +5378,7 @@ drawAufgabe = function () {
     <div class="bm-bar">
       <span class="bm-entwurf">Beamer</span>
       <span class="bm-titel">${esc(bmThemaTitel(a))}</span>
-      <span class="pill">Aufgabe ${S.idx + 1} von ${S.queue.length} · ${esc(a.id)}</span>
+      <span class="pill">Aufgabe ${S.idx + 1} von ${S.queue.length}</span>
       <span class="pill" id="punkte">${punkteTxt(punkte)} P.</span>
       <span class="serie ${S.serie ? "" : "leer"}" id="serie" data-serie="${S.serie}">${S.serie ? `${FLAMME}<span>${S.serie} richtig in Folge</span>` : ""}</span>
       ${videoBtns}
@@ -5200,7 +5434,7 @@ function bmRechenhilfeHtml(c) {
   if (!c || !bmBrauchtRechenhilfe(c.a)) return "";
   const rh = c.bmRh || (c.bmRh = { open: false, a: "", b: "", op: "/", hist: [] });
   const istAfa = !!(c.a && c.a.beleg && c.a.beleg.typ === "Abschreibungsbeleg");
-  const ops = [["+", "+"], ["-", "−"], ["*", "×"], ["/", "÷"], ["%", "% von"], ["d12", "÷ 1,2"], ["m12", "× 1,2"], ["d11", "÷ 1,1"], ["m11", "× 1,1"]];
+  const ops = [["+", "+", "Plus"], ["-", "−", "Minus"], ["*", "×", "Mal"], ["/", "÷", "Geteilt durch"], ["%", "% von", "Prozent von"], ["d12", "÷ 1,2", "Durch 1,2 teilen"], ["m12", "× 1,2", "Mal 1,2 rechnen"], ["d11", "÷ 1,1", "Durch 1,1 teilen"], ["m11", "× 1,1", "Mal 1,1 rechnen"]];
   return `<details class="bm-rh-box" id="bm-rh"${rh.open ? " open" : ""}>
     <summary><span>Rechenhilfe</span><span class="bm-rh-chev">▼</span></summary>
     <div class="bm-rh-body">
@@ -5208,13 +5442,13 @@ function bmRechenhilfeHtml(c) {
         <input class="bm-rh-in" id="bm-rh-a" type="text" inputmode="decimal" autocomplete="off" placeholder="Zahl 1" value="${esc(rh.a)}">
         <input class="bm-rh-in" id="bm-rh-b" type="text" inputmode="decimal" autocomplete="off" placeholder="Zahl 2" value="${esc(rh.b)}"${/^[dm]1[12]$/.test(rh.op) ? " hidden" : ""}>
       </div>
-      <div class="bm-rh-ops" id="bm-rh-ops">${ops.map(([k, lbl]) => `<button type="button" class="bm-rh-op${rh.op === k ? " on" : ""}" data-op="${k}">${lbl}</button>`).join("")}</div>
+      <div class="bm-rh-ops" id="bm-rh-ops">${ops.map(([k, lbl, al]) => `<button type="button" class="bm-rh-op${rh.op === k ? " on" : ""}" data-op="${k}" aria-label="${al}">${lbl}</button>`).join("")}</div>
       <div class="bm-rh-res">
         <span class="bm-rh-val" id="bm-rh-val">–</span>
         <div class="bm-rh-acts">
           <button type="button" class="bm-rh-btn" id="bm-rh-weiter" title="Ergebnis als Zahl 1 weiterrechnen">Weiterrechnen</button>
           ${istAfa ? `<button type="button" class="bm-rh-btn prim" id="bm-rh-to-afa">→ AfA</button><button type="button" class="bm-rh-btn prim" id="bm-rh-to-bw">→ Buchwert</button>` : ""}
-          <button type="button" class="bm-rh-btn" id="bm-rh-clr">C</button>
+          <button type="button" class="bm-rh-btn" id="bm-rh-clr" aria-label="Rechner zurücksetzen">C</button>
         </div>
       </div>
       <div class="bm-rh-hist" id="bm-rh-hist">${(rh.hist || []).map(x => `<div>${esc(x)}</div>`).join("")}</div>
@@ -6493,6 +6727,317 @@ function lsThemaKlick(id) {
   if (i >= 0) a.splice(i, 1); else a.push(id);
   S.lehrerThemen = a;
 }
+/* ===== Eigene Themenreihenfolge pro Klasse (Server lehrer.php + lokaler Fallback) + Schüler-Lernweg-Vorschau + Übertragen ===== */
+const LS_THEMEN_ORD = (() => {
+  const KEY_LOCAL = "buchungstrainer:lehrer:themen-reihenfolge";
+  const keyFuer = klId => klId ? (KEY_LOCAL + ":k:" + klId) : KEY_LOCAL;
+  const lesenLokal = key => {
+    try {
+      const a = JSON.parse(localStorage.getItem(key) || "null");
+      return Array.isArray(a) ? a.filter(x => typeof x === "string") : [];
+    } catch (e) { return []; }
+  };
+  const schreibenLokal = (key, ids) => {
+    try {
+      if (Array.isArray(ids) && ids.length) localStorage.setItem(key, JSON.stringify(ids));
+      else localStorage.removeItem(key);
+    } catch (e) { }
+  };
+  const aktiveKlasse = () => {
+    let k = null;
+    if (typeof S === "object" && S) {
+      if (S.lehrerScreen === "freigabe" && S.lsFG && S.lsFG.klasse) k = S.lsFG.klasse;
+      else if (S.lehrerScreen === "klasse_hue" && S.lsKH && S.lsKH.klasse) k = S.lsKH.klasse;
+      else if (S.lehrerScreen === "themen" && S.lehrerModus !== "solo" && S.lsKlasse) k = S.lsKlasse;
+      else if (typeof lsHubKlasse === "function") k = lsHubKlasse();
+    }
+    if (!k || !k.id) return null;
+    const voll = (typeof LS_HUB === "object" && Array.isArray(LS_HUB.klassen)) ? LS_HUB.klassen.find(x => x.id === k.id) : null;
+    return voll || k;
+  };
+  const holenFuer = kl => {
+    if (kl && kl.id) {
+      if (Array.isArray(kl.themen_reihenfolge) && kl.themen_reihenfolge.length) return kl.themen_reihenfolge.slice();
+      return lesenLokal(keyFuer(kl.id));
+    }
+    return lesenLokal(KEY_LOCAL);
+  };
+  const holen = () => holenFuer(aktiveKlasse());
+  const aufKlasseSetzen = (klId, ids) => {
+    const wert = Array.isArray(ids) && ids.length ? ids.slice() : null;
+    if (klId && typeof LS_HUB === "object" && Array.isArray(LS_HUB.klassen)) {
+      const k = LS_HUB.klassen.find(x => x.id === klId);
+      if (k) k.themen_reihenfolge = wert;
+    }
+    schreibenLokal(keyFuer(klId), wert);
+    if (klId && window.LS_KW && typeof LS_KW.themenReihenfolge === "function" && LS_KW.angemeldet() && Number.isInteger(+klId)) {
+      return LS_KW.themenReihenfolge(+klId, wert).then(r => {
+        if (r && r.ok && Array.isArray(r.klassen) && r.klassen.length && typeof LS_HUB === "object") {
+          LS_HUB.klassen = r.klassen;
+        }
+        return r;
+      }).catch(() => ({ ok: false, fehler: "nicht_verfuegbar" }));
+    }
+    return Promise.resolve({ ok: true, lokal: true });
+  };
+  const speichern = ids => {
+    const kl = aktiveKlasse();
+    return aufKlasseSetzen(kl ? kl.id : null, ids);
+  };
+  const zuruecksetzen = () => {
+    const kl = aktiveKlasse();
+    return aufKlasseSetzen(kl ? kl.id : null, null);
+  };
+  const istGeaendert = () => holen().length > 0;
+  const sortieren = liste => {
+    const ord = holen();
+    if (!ord.length) return liste.slice();
+    const pos = new Map(ord.map((id, i) => [id, i]));
+    return liste.map((item, idx) => ({ item, idx, p: pos.has(item.id) ? pos.get(item.id) : 10000 + idx }))
+      .sort((a, b) => a.p - b.p)
+      .map(x => x.item);
+  };
+  const MK = /^qs-9\d$/;
+  const istBoss = id => MK.test(String(id || ""));
+  /* 22.12.2026: Themen + verschiebbare Boss-Marker (qs-91 ...). Ohne Marker in der Reihenfolge: Boss nach dem letzten Thema jeder Standard-Etappe. */
+  const mitBossen = liste => {
+    const ord = holen(), E = window.BT_BOSS && Array.isArray(window.BT_BOSS.ETAPPEN) ? window.BT_BOSS.ETAPPEN : [];
+    const sort = sortieren(liste);
+    const bz = n => ({ id: "qs-" + (91 + n), boss: true, titel: "Boss " + (n + 1) });
+    if (ord.some(istBoss)) {
+      const byId = new Map(sort.map(x => [x.id, x])), aus = [], ges = new Set();
+      ord.forEach(id => { if (istBoss(id)) { if (!ges.has(id)) { ges.add(id); aus.push(bz(+id.slice(3) - 91)); } } else if (byId.has(id) && !ges.has(id)) { ges.add(id); aus.push(byId.get(id)); } });
+      sort.forEach(x => { if (!ges.has(x.id)) aus.push(x); });
+      let n = 0; return aus.map(x => x.boss ? bz(n++) : x);
+    }
+    const aus = sort.slice();
+    E.map((e, n) => ({ n, p: Math.max(-1, ...e.themen.map(id => aus.findIndex(x => x.id === id))) })).filter(o => o.p >= 0)
+      .sort((a, c) => c.p - a.p).forEach(o => aus.splice(o.p + 1, 0, bz(o.n)));
+    let n = 0; aus.forEach((x, i) => { if (x.boss) aus[i] = bz(n++); });
+    return aus;
+  };
+  const vollSpeichern = (vis) => {
+    const basis = (typeof QS_KACHELN !== "undefined" ? QS_KACHELN.filter(x => x.typ !== "auswahl") : []).map(x => x.id);
+    const s = new Set(vis); speichern(vis.concat(basis.filter(x => !s.has(x))));
+  };
+  const verschieben = (sichtbareListe, id, dir) => {
+    const vis = sichtbareListe.map(x => x.id), vi = vis.indexOf(id), vj = vi + dir;
+    if (vi < 0 || vj < 0 || vj >= vis.length) return false;
+    const t = vis[vi]; vis[vi] = vis[vj]; vis[vj] = t; vollSpeichern(vis); return true;
+  };
+  const verschiebenNach = (sichtbareListe, id, ziel) => {
+    const vis = sichtbareListe.map(x => x.id), vi = vis.indexOf(id); if (vi < 0) return false;
+    vis.splice(vi, 1); vis.splice(Math.max(0, Math.min(ziel, vis.length)), 0, id); vollSpeichern(vis); return true;
+  };
+  return { aktiveKlasse, holen, holenFuer, speichern, aufKlasseSetzen, zuruecksetzen, istGeaendert, sortieren, verschieben, verschiebenNach, mitBossen, istBoss };
+})();
+
+/* 22.12.2026: Lernweg-Vorschau im Stil des Schüler-Lernwegs (index.html) inkl. Bosse.
+   Regeln wie index.html: Ohne eigene Reihenfolge und bei voller Freigabe die 6 Etappen mit Boss je Etappe;
+   sonst freigegebene Themen in Klassen-Reihenfolge als 4er-Etappen, Boss nach jedem vollen 4er-Block (Monster der Etappe 1, 2, …);
+   am Ende der Superboss „Bilanz-Koloss“ (ab 5 Themen). Nicht freigegebene Themen erscheinen bei den Schülern nicht im Lernweg. */
+const lsSortAn = () => S.lehrerScreen === "freigabe";
+const LS_LW_KRONE = '<svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="22" fill="#2a1840" stroke="#f5b82e" stroke-width="3"/><path d="M12 31l3-13 6 6 3-9 3 9 6-6 3 13z" fill="#f5b82e"/><rect x="12" y="32" width="24" height="4" rx="1.5" fill="#f5b82e"/></svg>';
+function lsLwPfadHtml(freiIds, opt) {
+  const wahl = !!(opt && opt.wahl), wahlListe = wahl && Array.isArray(opt.liste) ? opt.liste : [];
+  const E = window.BT_BOSS && Array.isArray(window.BT_BOSS.ETAPPEN) ? window.BT_BOSS.ETAPPEN : [];
+  const kach = typeof QS_KACHELN !== "undefined" ? QS_KACHELN : [];
+  const byId = new Map(kach.concat(wahlListe).map(x => [x.id, x]));
+  const reihe = E.length ? E.reduce((r, e) => r.concat(e.themen), []).filter(id => byId.has(id)) : kach.filter(x => x.typ !== "auswahl").map(x => x.id);
+  const freiSet = Array.isArray(freiIds) ? new Set(freiIds) : null;
+  if (wahl) { reihe.length = 0; wahlListe.forEach(x => reihe.push(x.id)); }
+  const frei = (freiSet && !wahl) ? reihe.filter(id => freiSet.has(id)) : reihe.slice();
+  const ordAn = LS_THEMEN_ORD.holen().length > 0;
+  const sortiert = LS_THEMEN_ORD.sortieren(frei.map(id => byId.get(id))).map(x => x.id);
+  let gruppen;
+  const ordM = LS_THEMEN_ORD.holen().some(LS_THEMEN_ORD.istBoss);
+  const bw = !!(wahl && opt && opt.bossWahl), kst = bw && window.BT_KLASSENBOSS && BT_KLASSENBOSS.setupFuer ? BT_KLASSENBOSS.setupFuer(S.lehrerModus) : null;
+  if (wahl && E.length) {   /* 22.12.2026: Bosse an den echten (ggf. verschobenen) Positionen wie in „Themen freigeben“ und index.html */
+    gruppen = []; let cur = [], k = 0;
+    const orig = !ordAn && (!freiSet || reihe.every(id => freiSet.has(id)));
+    LS_THEMEN_ORD.mitBossen(wahlListe).forEach(x => {
+      if (x.boss) {
+        if (cur.length) {
+          const t = cur.filter(id => !freiSet || freiSet.has(id));
+          if (t.length) { const mi = +x.id.slice(3) - 91, e = orig ? E[mi % E.length] : E[k % E.length]; gruppen.push({ nr: 0, titel: "", themen: cur, boss: Object.assign({}, e, { nr: k + 1, lwIdx: k, lwThemen: t, monster: orig ? e.monster : (BT_BOSS.neutral ? BT_BOSS.neutral(e.monster, k) : e.monster) }) }); k++; }
+          else gruppen.push({ nr: 0, titel: "", themen: cur, boss: null });
+        }
+        cur = [];
+      } else cur.push(x.id);
+    });
+    if (cur.length) gruppen.push({ nr: 0, titel: "", themen: cur, boss: null });
+  } else if (ordM && !wahl && E.length) {
+    gruppen = []; let cur = [];
+    const fs = new Set(frei);
+    LS_THEMEN_ORD.mitBossen(kach.filter(x => x.typ !== "auswahl")).forEach(x => {
+      if (x.boss) { if (cur.length) { const n = gruppen.filter(g => g.boss).length; gruppen.push({ nr: 0, titel: "", themen: cur, boss: Object.assign({}, E[n % E.length], { nr: n + 1, monster: BT_BOSS.neutral ? BT_BOSS.neutral(E[n % E.length].monster, n) : E[n % E.length].monster }) }); } cur = []; }
+      else if (fs.has(x.id)) cur.push(x.id);
+    });
+    if (cur.length) gruppen.push({ nr: 0, titel: "", themen: cur, boss: null });
+  } else if (!ordAn && frei.length >= reihe.length && E.length) {
+    const inR = new Set(reihe);
+    gruppen = E.map(e => ({ nr: e.nr, titel: e.titel, themen: e.themen.filter(id => byId.has(id) && inR.has(id)), boss: e })).filter(g => g.themen.length);
+    if (wahl) { const inE = new Set(E.reduce((r, e) => r.concat(e.themen), [])); const rest = reihe.filter(id => !inE.has(id)); if (rest.length) gruppen.push({ nr: 0, titel: "", themen: rest, boss: null }); }
+  } else {
+    gruppen = [];
+    for (let i = 0; i < sortiert.length; i += 4) {
+      const t = sortiert.slice(i, i + 4), n = gruppen.length;
+      gruppen.push({ nr: 0, titel: "", themen: t, boss: (t.length >= 4 && E.length) ? Object.assign({}, E[n % E.length], { nr: n + 1, monster: (window.BT_BOSS && BT_BOSS.neutral) ? BT_BOSS.neutral(E[n % E.length].monster, n) : E[n % E.length].monster }) : null });
+    }
+  }
+  let i = 0, h = "", nBoss = 0;
+  gruppen.forEach(g => {
+    if (g.titel) h += '<li class="ls-lw-etappe"><span>Etappe ' + g.nr + '</span> ' + esc(g.titel) + '</li>';
+    g.themen.forEach(id => {
+      const t = byId.get(id); const x = ((1 - Math.cos(i * Math.PI / 2.6)) / 2).toFixed(3); i++;
+      if (wahl) {
+        const an = typeof lsThemaAn === "function" && lsThemaAn(id), zu = freiSet ? !freiSet.has(id) : false;
+        h += '<li class="ls-lw-stn ls-thema' + (an ? ' an' : '') + (zu ? ' gesperrt' : '') + '" style="--x:' + x + '" data-lw-id="' + esc(id) + '"><button type="button" class="ls-lw-wahl" data-thema="' + esc(id) + '" aria-pressed="' + (an ? 'true' : 'false') + '"' + (zu ? ' title="Für die Klasse nicht freigegeben"' : '') + '><span class="ls-lw-dot"><span class="ls-lw-nr">' + i + '</span><span class="ls-lw-haken" aria-hidden="true">✓</span></span><span class="ls-lw-name">' + esc(t ? t.titel : id) + (zu ? ' <small class="ls-lw-zu-tx">nicht freigegeben</small>' : '') + '</span></button></li>';
+      } else
+      h += '<li class="ls-lw-stn" style="--x:' + x + '" data-lw-id="' + esc(id) + '"><span class="ls-lw-dot">' + i + '</span><span class="ls-lw-name">' + esc(t ? t.titel : id) + '</span></li>';
+    });
+    if (g.boss) {
+      nBoss++;
+      const m = g.boss.monster || {};
+      const svg = window.BT_BOSS && BT_BOSS.svg ? BT_BOSS.svg(g.boss, 40) : "";
+      const sel = !!(bw && kst && kst.aktiv && kst.lwIdx === g.boss.lwIdx);
+      const innen = '<span class="ls-lw-boss-ico">' + svg + '</span><span class="ls-lw-boss-tx"><small>' + (bw ? (sel ? 'Klassen-Boss · gewählt' : 'Klassen-Boss am Beamer · antippen') : 'Boss-Challenge · Etappe ' + g.boss.nr) + '</small><b>' + esc(m.name || "Boss") + '</b></span>' + (sel ? '<span class="ls-lw-haken" aria-hidden="true">✓</span>' : '');
+      h += '<li class="ls-lw-boss' + (sel ? ' an' : '') + (bw ? ' ls-lw-boss-wahl' : '') + '" style="--b-bg:' + esc(m.bg || "#eef6f6") + ';--b-ring:' + esc(m.ring || "#2f6f73") + '">'
+        + (bw ? '<button type="button" class="ls-lw-bosswahl" data-lw-boss="' + g.boss.lwIdx + '" data-lw-bossid="' + esc(g.boss.id) + '" data-lw-figur="' + esc(m.id || "") + '" data-lw-themen="' + esc((g.boss.lwThemen || []).join(",")) + '" aria-pressed="' + (sel ? 'true' : 'false') + '">' + innen + '</button>' : innen) + '</li>';
+    }
+  });
+  if (sortiert.length >= 5 || (!ordAn && frei.length >= reihe.length)) {
+    nBoss++;
+    h += '<li class="ls-lw-boss ls-lw-super"><span class="ls-lw-boss-ico">' + LS_LW_KRONE + '</span><span class="ls-lw-boss-tx"><small>Superboss · Alle Themen</small><b>Bilanz-Koloss</b></span></li>';
+  }
+  const gesp = (freiSet && !wahl) ? kach.filter(x => x.typ !== "auswahl" && !freiSet.has(x.id)) : [];
+  const gespHtml = gesp.length ? '<div class="ls-lw-gesp"><p class="ls-lw-gesp-t">Nicht freigegeben – Schüler sehen sie nicht im Lernweg:</p><ul>' + gesp.map(x => '<li class="ls-lw-zu" data-lw-zu="' + esc(x.id) + '">🔒 ' + esc(x.titel) + '</li>').join("") + '</ul></div>' : "";
+  const meta = wahl ? "Tippe die Themen an, die du nehmen willst. Mehrere sind möglich." : (frei.length + " freigegeben · " + gesp.length + " gesperrt · " + nBoss + (nBoss === 1 ? " Boss" : " Bosse"));
+  return '<section class="ls-lw-preview' + (wahl ? ' ls-lw-wahlweg' : '') + '" id="ls-lw-preview" aria-labelledby="ls-lw-h"><h3 class="ls-lw-h" id="ls-lw-h">' + (wahl ? 'Themen auf dem Lernweg wählen' : 'So sieht der Lernweg bei den Schülern aus') + '</h3><p class="ls-lw-meta">' + esc(meta) + '</p>'
+    + '<div class="ls-lw-weg"><svg class="ls-lw-svg" aria-hidden="true" focusable="false"></svg><ol class="ls-lw-bahn" aria-label="Vorschau Schüler-Lernweg">' + h + '</ol></div>' + gespHtml + '</section>';
+}
+function lsLwWegZeichnen() {
+  const box = document.querySelector("#ls-lw-preview .ls-lw-weg"); if (!box) return;
+  const svg = box.querySelector(".ls-lw-svg"), b = box.getBoundingClientRect();
+  if (!b.width) return;
+  svg.setAttribute("width", b.width); svg.setAttribute("height", b.height); svg.setAttribute("viewBox", "0 0 " + b.width + " " + b.height);
+  const p = [...box.querySelectorAll(".ls-lw-dot, .ls-lw-boss-ico")].map(el => { const r = el.getBoundingClientRect(); return [r.left - b.left + r.width / 2, r.top - b.top + r.height / 2]; });
+  if (p.length < 2) { svg.innerHTML = ""; return; }
+  let d = "M" + p[0][0].toFixed(1) + " " + p[0][1].toFixed(1);
+  for (let j = 1; j < p.length; j++) { const a = p[j - 1], c = p[j], my = (a[1] + c[1]) / 2; d += " C" + a[0].toFixed(1) + " " + my.toFixed(1) + " " + c[0].toFixed(1) + " " + my.toFixed(1) + " " + c[0].toFixed(1) + " " + c[1].toFixed(1); }
+  svg.innerHTML = '<path d="' + d + '" fill="none" stroke="#cfe3df" stroke-width="10" stroke-linecap="round"/><path class="ls-lw-linie" d="' + d + '" fill="none" stroke="#2f8f86" stroke-width="4" stroke-linecap="round"/>';
+}
+window.addEventListener("resize", () => { if (document.getElementById("ls-lw-preview")) lsLwWegZeichnen(); });
+const LS_GRIFF = '<svg viewBox="0 0 12 18" width="12" height="18" aria-hidden="true" focusable="false"><g fill="currentColor"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></g></svg>';
+function lsSortNeuZeichnen(fn) { const sc = document.getElementById("ls-themen"); const st = sc ? sc.scrollTop : 0; const y = window.scrollY || document.documentElement.scrollTop || 0; fn(); const sc2 = document.getElementById("ls-themen"); if (sc2 && st) sc2.scrollTop = st; if (y) window.scrollTo(0, y); }
+function lsThemenSortKnopfeHtml() {
+  if (S.lehrerScreen !== "freigabe") return "";
+  return '<button type="button" class="btn ls-th-std-btn" data-th-sort-reset="1">Zurücksetzen</button><button type="submit" class="btn primary ls-th-save-oben" id="lsfg-ok-oben">Speichern</button>';
+  const an = !!S.lsSortModus;
+  const geaendert = LS_THEMEN_ORD.istGeaendert();
+  return `<button type="button" class="btn ls-th-ord-btn${an ? " an" : ""}" data-th-sort-toggle="1" aria-pressed="${an ? "true" : "false"}">${an ? "Reihenfolge fertig" : "Reihenfolge"}</button>`
+    + (an || geaendert ? `<button type="button" class="btn ls-th-std-btn" data-th-sort-reset="1">Standard</button>` : "");
+}
+function lsThemenUebertragenHtml() {
+  if (!lsSortAn()) return "";
+  const kl = LS_THEMEN_ORD.aktiveKlasse();
+  const alle = (typeof LS_HUB === "object" && Array.isArray(LS_HUB.klassen)) ? LS_HUB.klassen : [];
+  if (!kl || alle.length < 2) return "";
+  const andere = alle.filter(x => x.id !== kl.id);
+  if (!andere.length) return "";
+  const opts = andere.map(x => `<option value="${esc(String(x.id))}">${esc(x.name)}</option>`).join("");
+  return `<div class="ls-th-copy" id="ls-th-copy">
+    <select class="ls-th-copy-sel" data-th-copy-sel="1" aria-label="Zielklasse für Themenreihenfolge">${opts}</select>
+    <button type="button" class="btn ls-th-copy-btn" data-th-copy-go="1">Auf andere Klasse übertragen</button>
+    <span class="ls-th-copy-msg" data-th-copy-msg="1" role="status" aria-live="polite">${esc(S.lsSortCopyMsg || "")}</span>
+  </div>`;
+}
+function lsThemenLernwegVorschauHtml(freiIds) {
+  return "";
+}
+function lsThemenOrdPfeileHtml(id, titel, idx, gesamt) {
+  if (!lsSortAn()) return "";
+  return `<span class="ls-th-ord"><span class="ls-th-griff" data-th-grip="${esc(id)}" title="Ziehen zum Verschieben" aria-hidden="true">${LS_GRIFF}</span><button type="button" class="ls-th-mv" data-th-move="-1" data-th-id="${esc(id)}" aria-label="${esc(titel)} nach oben"${idx === 0 ? " disabled" : ""}>↑</button><button type="button" class="ls-th-mv" data-th-move="1" data-th-id="${esc(id)}" aria-label="${esc(titel)} nach unten"${idx === gesamt - 1 ? " disabled" : ""}>↓</button></span>`;
+}
+function lsThemenSortBinden(root, sichtbareListe, rerenderFn, vorRerenderFn) {
+  if (!root) return;
+  lsLwWegZeichnen();
+  root.querySelectorAll("[data-th-grip]").forEach(g => {
+    g.onpointerdown = ev => {
+      if (ev.button !== undefined && ev.button > 0) return;
+      ev.preventDefault();
+      const row = g.closest(".ls-th-zeile"); if (!row || !row.parentElement) return;
+      const rows = [...row.parentElement.querySelectorAll(".ls-th-zeile")];
+      const start = rows.indexOf(row); let ziel = start;
+      const y0 = ev.clientY;
+      try { g.setPointerCapture(ev.pointerId); } catch (e) { }
+      row.classList.add("zieht");
+      const mv = e => {
+        row.style.transform = "translateY(" + (e.clientY - y0) + "px)";
+        let z = rows.length;
+        for (let i = 0; i < rows.length; i++) { if (rows[i] === row) continue; const b = rows[i].getBoundingClientRect(); if (e.clientY < b.top + b.height / 2) { z = i; break; } }
+        ziel = z > start ? z - 1 : z;
+        rows.forEach(r => r.classList.remove("drop-vor", "drop-nach"));
+        if (ziel !== start) { if (z < rows.length) rows[z].classList.add("drop-vor"); else rows[rows.length - 1].classList.add("drop-nach"); }
+      };
+      const up = () => {
+        g.removeEventListener("pointermove", mv); g.removeEventListener("pointerup", up); g.removeEventListener("pointercancel", up);
+        row.classList.remove("zieht"); row.style.transform = "";
+        rows.forEach(r => r.classList.remove("drop-vor", "drop-nach"));
+        if (ziel === start) return;
+        if (vorRerenderFn) vorRerenderFn();
+        if (LS_THEMEN_ORD.verschiebenNach(sichtbareListe, g.dataset.thGrip, ziel)) lsSortNeuZeichnen(rerenderFn);
+      };
+      g.addEventListener("pointermove", mv); g.addEventListener("pointerup", up); g.addEventListener("pointercancel", up);
+    };
+  });
+
+  const cpGo = root.querySelector("[data-th-copy-go]");
+  if (cpGo) cpGo.onclick = () => {
+    const sel = root.querySelector("[data-th-copy-sel]");
+    const zielId = sel ? parseInt(sel.value, 10) : 0;
+    const zielName = sel && sel.selectedOptions && sel.selectedOptions[0] ? sel.selectedOptions[0].textContent.trim() : "";
+    if (!zielId) return;
+    const ord = LS_THEMEN_ORD.holen();
+    LS_THEMEN_ORD.aufKlasseSetzen(zielId, ord.length ? ord : null);
+    S.lsSortCopyMsg = "Übertragen auf " + zielName + ".";
+    const m = root.querySelector("[data-th-copy-msg]");
+    if (m) m.textContent = S.lsSortCopyMsg;
+  };
+  const pv = root.querySelector("#ls-lw-preview");
+  if (pv) pv.ontoggle = () => { S.lsLwPreviewOffen = pv.open; };
+  const tog = root.querySelector("[data-th-sort-toggle]");
+  if (tog) tog.onclick = () => {
+    if (vorRerenderFn) vorRerenderFn();
+    S.lsSortCopyMsg = "";
+    S.lsSortModus = !S.lsSortModus;
+    rerenderFn();
+  };
+  const res = root.querySelector("[data-th-sort-reset]");
+  if (res) res.onclick = () => {
+    if (vorRerenderFn) vorRerenderFn();
+    LS_THEMEN_ORD.zuruecksetzen();
+    rerenderFn();
+  };
+  root.querySelectorAll("[data-th-move]").forEach(b => {
+    b.onclick = ev => {
+      ev.preventDefault(); ev.stopPropagation();
+      if (vorRerenderFn) vorRerenderFn();
+      const id = b.dataset.thId;
+      const dir = parseInt(b.dataset.thMove, 10) || 0;
+      if (LS_THEMEN_ORD.verschieben(sichtbareListe, id, dir)) {
+        const scEl = document.getElementById("ls-themen");
+        const scTop = scEl ? scEl.scrollTop : 0;
+        const winY = window.scrollY || document.documentElement.scrollTop || 0;
+        rerenderFn();
+        const scEl2 = document.getElementById("ls-themen");
+        if (scEl2 && scTop) scEl2.scrollTop = scTop;
+        if (winY) window.scrollTo(0, winY);
+      }
+    };
+  });
+}
+
 function lsThemenKats() {
   return (typeof bmKategorien === "function" ? bmKategorien() : []).filter(k => k.gruppe === "thema" && k.typ !== "auswahl" && k.id !== "qs-00");   // Startlektion nicht als Kachel (wie Schülerseite)
 }
@@ -6716,7 +7261,7 @@ function lsThemenTitel() {
 }
 function lsModusTitel(modus) {
   const m = modus || S.lehrerModus;
-  return ({ solo: "Lehrergerät solo", live: "Gemeinsam üben", tempo: "Im eigenen Tempo üben", lzk: "Lernzielkontrolle" })[m] || "Übung";
+  return ({ solo: "Am Beamer erklären", live: "Gemeinsam üben", tempo: "Übungsstunde", lzk: "Lernzielkontrolle" })[m] || "Übung";
 }
 function lsFaelleWort(n) {
   n = +n || 0;
@@ -6798,7 +7343,7 @@ function lsTabWaechter() {
     if (abgegeben) return;
     abgegeben = true;
     try { if (window.LIVE && typeof LIVE.stoppen === "function") LIVE.stoppen(); } catch (e) {}
-    document.body.innerHTML = `<div id="ls-tab-weg" role="status"><h1>Der Buchungstrainer läuft in einem neuen Tab weiter.</h1><p>Dieses Fenster kannst du schließen.</p></div>`;
+    document.body.innerHTML = `<div id="ls-tab-weg" role="status"><h2 class="ls-h1">Der Buchungstrainer läuft in einem neuen Tab weiter.</h2><p>Dieses Fenster kannst du schließen.</p></div>`;
   }
   function nimmStand(msg) {
     if (!msg || abgegeben) return;
@@ -6855,7 +7400,7 @@ function renderThemenwahl() {
   S.bmModus = "mit";
   lsLiveStundeAbgleichen(S.lsKlasse, S.lehrerModus);   // andere Klasse oder anderer Modus: alte Live-Stunde beenden, unten startet eine neue
   if (!Array.isArray(S.lehrerThemen)) S.lehrerThemen = [];
-  const kats = lsThemenKats();
+  const kats = LS_THEMEN_ORD.sortieren(lsThemenKats());
   const zahl = lsGewuenschteZahl();
   const max = lsMaxZahl();
   const plan = lsMischPlan(lsThemenGewaehlt(), zahl);
@@ -6863,39 +7408,31 @@ function renderThemenwahl() {
   const sitz = (window.LIVE && LIVE.sitzung) ? LIVE.sitzung : null;
   const kl = solo ? null : lsKlasseDerStunde(sitz);
   const codeHtml = solo || !kl ? "" : lsKlassenKarteHtml(kl);
-  const stufenHtml = (typeof QS_STUFEN !== "undefined" ? QS_STUFEN.slice().sort((a, b) => a.reihenfolge - b.reihenfolge) : [{ id: "alle", titel: "Themen", leitidee: "" }]).map(s => {
-    const liste = s.id === "alle" ? kats : kats.filter(k => k.stufe === s.id);
-    if (!liste.length) return "";
-    const kacheln = liste.map(k => {
-      const an = lsThemaAn(k.id);
-      const nMax = (k.nMax != null) ? k.nMax : lsThemaPool(k).length;
-      const kachel = (typeof QS_KACHELN !== "undefined" ? QS_KACHELN.find(x => x.id === k.id) : k);
-      return `<div class="ls-thema${an ? " an" : ""}">
-        <button type="button" class="ls-thema-wahl" data-thema="${esc(k.id)}" aria-pressed="${an ? "true" : "false"}">
-          <h3>${esc(k.titel)}</h3>
-        </button>
-      </div>`;
-    }).join("");
-    return `<section class="ls-stufe" data-stufe="${esc(s.id)}">
-      <h2 class="ls-stufe-titel">${esc(s.titel)}</h2>
-      ${s.leitidee ? `<p class="ls-stufe-leit">${esc(s.leitidee)}</p>` : ""}
-      <div class="ls-themen-grid">${kacheln}</div>
-    </section>`;
+  const klVoll = kl ? ((LS_HUB.klassen || []).find(x => x.id === kl.id) || kl) : null;
+  const klFreiIds = klVoll && Array.isArray(klVoll.themen) ? klVoll.themen : null;
+  const kachelnHtml = kats.map((k, idx) => {
+    const an = lsThemaAn(k.id);
+    return `<div class="ls-th-zeile ls-thema${an ? " an" : ""}">
+      <label class="ls-th-lab"><input type="checkbox" data-thema="${esc(k.id)}"${an ? " checked" : ""}><span>${esc(k.titel)}</span></label>
+      ${lsThemenOrdPfeileHtml(k.id, k.titel, idx, kats.length)}
+    </div>`;
   }).join("");
+  const kbWahl = (S.lehrerModus === "tempo" || S.lehrerModus === "lzk") && window.BT_KLASSENBOSS && BT_KLASSENBOSS.setupFuer;
+  const kbSt = kbWahl ? BT_KLASSENBOSS.setupFuer(S.lehrerModus) : null;
+  if (kbSt && kbSt.aktiv && !Array.isArray(kbSt.lwThemen)) kbSt.aktiv = false;   // alter Schalter-Zustand ohne Lernweg-Boss: klassisch
+  const kbAn = !!(kbSt && kbSt.aktiv);
+  const stufenHtml = `<div class="ls-th-karte ls-lw-wahlkarte">${lsLwPfadHtml(klFreiIds, { wahl: true, liste: kats, bossWahl: !!kbWahl })}</div>${kbAn ? lsKbAnpassungHtml(kbSt, kats) : ""}`;
   if (typeof bmChromeMitteSetzen === "function") bmChromeMitteSetzen(`
       <div class="bm-wahl-aktionen">
         <span class="bm-titel">${esc(lsModusTitel())} · Themen wählen</span>
         <button type="button" class="linkbtn" id="ls-zur-uebersicht">Zur Startseite</button>
       </div>`);
-  const kbWahl = (S.lehrerModus === "tempo" || S.lehrerModus === "lzk") && window.BT_KLASSENBOSS && BT_KLASSENBOSS.setupFuer;
-  const kbAn = !!(kbWahl && BT_KLASSENBOSS.setupFuer(S.lehrerModus).aktiv);
-  const hinweis = kbAn ? "Wähle einen Boss. Die Themen stecken schon im Boss – beim „Eigenen Boss“ wählst du sie selbst." : "Wähle das oder die Themen und wie viele Geschäftsfälle du üben möchtest.";
-  const kbWahlHtml = kbWahl ? `<div class="ls-kb-wahl" role="radiogroup" aria-label="Art der Stunde"><button type="button" role="radio" class="ls-kb-opt${kbAn ? "" : " an"}" aria-checked="${!kbAn}" data-kb-wahl="klassisch">Klassisch</button><button type="button" role="radio" class="ls-kb-opt${kbAn ? " an" : ""}" aria-checked="${kbAn}" data-kb-wahl="boss">Klassen-Boss am Beamer</button></div>` : "";
+  const hinweis = kbWahl ? "Tippe Themen für die Übungsstunde an – oder einen Boss für den Klassen-Boss am Beamer." : "Wähle das oder die Themen und wie viele Geschäftsfälle du üben möchtest.";
+  const kbWahlHtml = "";
   const maxTxt = max > 0
     ? `<p class="ls-zahl-max" id="ls-zahl-max">Du kannst 1 bis ${LS_ZAHL_MAX} Fälle wählen. Wenn du mehr wählst, als in den Themen stehen, werden ähnliche Fälle dazu gemischt.</p>`
     : `<p class="ls-zahl-max" id="ls-zahl-max">Zuerst ein Thema wählen. Wenn du mehr Fälle willst, als im Thema stehen, werden ähnliche Fälle dazu gemischt.</p>`;
   const seite = `<aside class="ls-themen-seite" id="ls-themen-seite">
-      ${codeHtml}
       <div class="ls-zahl" role="group" aria-labelledby="ls-zahl-label">
         <p class="ls-zahl-label" id="ls-zahl-label">Wie viele Geschäftsfälle?</p>
         <div class="ls-zahl-steuer" id="ls-zahl-steuer">
@@ -6905,16 +7442,16 @@ function renderThemenwahl() {
         </div>
         ${maxTxt}
       </div>
-      ${(S.lehrerModus === "tempo" || S.lehrerModus === "lzk") && window.BT_KLASSENBOSS ? BT_KLASSENBOSS.setupHtml({ modus: S.lehrerModus }) : ""}
       <p class="ls-los-hinweis" id="ls-los-hinweis"${S.lsLosHinweis ? "" : " hidden"}>${S.lsLosHinweis ? esc(S.lsLosHinweis) : ""}</p>
-      <button type="button" id="ls-los"${(solo || (sitz && sitz.code)) ? "" : " disabled"}>Starten</button>
+      <button type="button" id="ls-los"${(solo || (sitz && sitz.code)) ? "" : " disabled"}>${kbAn ? "Klassen-Boss starten" : "Starten"}</button>
     </aside>`;
-  app().innerHTML = `<div id="lehrerstart" class="ls-themen-schirm${solo ? " ls-solo-wahl" : ""}${kbAn ? " kb-boss-an" : (kbWahl ? " kb-klassisch" : "")}">
+  app().innerHTML = `<div id="lehrerstart" class="ls-themen-schirm${solo ? " ls-solo-wahl" : ""}${kbWahl ? " kb-klassisch" : ""}${kbAn ? " kb-lw-boss" : ""}">
     <div id="startkarte">
+    ${codeHtml}
     <div class="ls-kopf">
-      <h1>${esc(lsModusTitel())}</h1>
+      <h1 class="ls-h1">${esc(lsModusTitel())}</h1>
       <p class="ls-lead">${hinweis}</p>
-      ${kbWahlHtml}${kbWahl ? '<p class="ls-kb-erkl">' + (S.lehrerModus === "lzk" ? (kbAn ? "Die ganze Klasse zieht dem Monster vorne gemeinsam die Herzen ab." : "Fixe Anzahl Belege – jede und jeder sieht den eigenen Stand (z. B. 3/9).") : (kbAn ? "Alle üben im eigenen Tempo – und treffen dabei gemeinsam das Monster am Beamer." : "Alle arbeiten in ihrem eigenen Tempo.")) + '</p>' : ""}
+      ${kbWahlHtml}
     </div>
     <div class="ls-themen-layout">
       <div class="ls-themen-stufen" id="ls-themen">${stufenHtml}</div>
@@ -6925,11 +7462,12 @@ function renderThemenwahl() {
   const lsThemenInPlaceSync = () => {
     const gew = new Set(S.lehrerThemen || []);
     app().querySelectorAll(".ls-thema").forEach(card => {
-      const btn = card.querySelector("[data-thema]");
-      if (!btn) return;
-      const an = gew.has(btn.dataset.thema);
+      const el = card.querySelector("[data-thema]");
+      if (!el) return;
+      const an = gew.has(el.dataset.thema);
       card.classList.toggle("an", an);
-      btn.setAttribute("aria-pressed", an ? "true" : "false");
+      if (el.type === "checkbox") el.checked = an;
+      else el.setAttribute("aria-pressed", an ? "true" : "false");
     });
     const maxN = lsMaxZahl();
     const zahlN = lsGewuenschteZahl();
@@ -6943,9 +7481,16 @@ function renderThemenwahl() {
     const lh = document.getElementById("ls-los-hinweis");
     if (lh) { lh.hidden = !S.lsLosHinweis; lh.textContent = S.lsLosHinweis || ""; }
   };
-  app().querySelectorAll("[data-thema]").forEach(b => {
-    b.onclick = () => { S.lsLosHinweis = ""; lsThemaKlick(b.dataset.thema); lsThemenInPlaceSync(); };
+  const kbAus = () => { if (kbSt && kbSt.aktiv) { kbSt.aktiv = false; kbSt.lwIdx = null; kbSt.lwThemen = null; kbSt.figurId = ""; return true; } return false; };
+  app().querySelectorAll("[data-thema]:not([data-kb-thema])").forEach(b => {
+    if (kbSt && b.type !== "checkbox") { b.onclick = () => { S.lsLosHinweis = ""; const war = kbAus(); lsThemaKlick(b.dataset.thema); if (war) renderThemenwahl(); else lsThemenInPlaceSync(); }; return; }
+    if (b.type === "checkbox") b.onchange = () => { S.lsLosHinweis = ""; lsThemaKlick(b.dataset.thema); lsThemenInPlaceSync(); };
+    else b.onclick = () => { S.lsLosHinweis = ""; lsThemaKlick(b.dataset.thema); lsThemenInPlaceSync(); };
   });
+  const alleB = document.getElementById("ls-th-alle"), keineB = document.getElementById("ls-th-keine");
+  if (alleB) alleB.onclick = () => { S.lsLosHinweis = ""; S.lehrerThemen = kats.map(k => k.id); lsThemenInPlaceSync(); };
+  if (keineB) keineB.onclick = () => { S.lsLosHinweis = ""; S.lehrerThemen = []; lsThemenInPlaceSync(); };
+  lsThemenSortBinden(document.getElementById("ls-themen"), kats, renderThemenwahl);
   if (typeof qsVideoKnoepfeBinden === "function") qsVideoKnoepfeBinden(app());
   const zur = document.getElementById("ls-zur-uebersicht");
   if (zur) zur.onclick = () => { if (window.LIVE && typeof LIVE.lobbyFehlerLoeschen === "function") LIVE.lobbyFehlerLoeschen(); S.lehrerScreen = "hub"; renderStart(); };
@@ -6973,8 +7518,35 @@ function renderThemenwahl() {
       st.aktiv = neu; S.lsLosHinweis = ""; renderThemenwahl();
     };
   });
+  app().querySelectorAll("[data-lw-boss]").forEach(bt => {
+    bt.onclick = () => {
+      if (!kbSt) return;
+      S.lsLosHinweis = "";
+      const idx = +bt.dataset.lwBoss;
+      if (kbSt.aktiv && kbSt.lwIdx === idx) { kbAus(); renderThemenwahl(); return; }
+      kbSt.aktiv = true; kbSt.lwIdx = idx; kbSt.bossId = bt.dataset.lwBossid || kbSt.bossId;
+      kbSt.figurId = bt.dataset.lwFigur || ""; if (kbSt.figurId) kbSt.monsterId = kbSt.figurId;
+      kbSt.lwThemen = (bt.dataset.lwThemen || "").split(",").filter(Boolean);
+      S.lehrerThemen = [];
+      renderThemenwahl();
+      const anp = document.getElementById("ls-kb-anp"); if (anp && anp.scrollIntoView) anp.scrollIntoView({ block: "nearest" });
+    };
+  });
+  app().querySelectorAll("[data-kb-figur]").forEach(bt => {
+    bt.onclick = () => { kbSt.figurId = bt.dataset.kbFigur; kbSt.monsterId = kbSt.figurId; app().querySelectorAll("[data-kb-figur]").forEach(x => { const an = x === bt; x.classList.toggle("an", an); x.setAttribute("aria-pressed", an ? "true" : "false"); }); };
+  });
+  app().querySelectorAll("[data-kb-thema]").forEach(cb => {
+    cb.onchange = () => {
+      const id = cb.dataset.kbThema, a = Array.isArray(kbSt.lwThemen) ? kbSt.lwThemen.slice() : [], i = a.indexOf(id);
+      if (cb.checked && i < 0) a.push(id); else if (!cb.checked && i >= 0) a.splice(i, 1);
+      kbSt.lwThemen = a; cb.closest(".ls-kb-chip").classList.toggle("an", cb.checked);
+      const z = document.getElementById("ls-kb-anz"); if (z) z.textContent = a.length + (a.length === 1 ? " Thema" : " Themen") + " gewählt";
+    };
+  });
   const losB = document.getElementById("ls-los");
   if (losB) losB.onclick = () => lsStarteMitThemen();
+  const qrG = document.getElementById("ls-klasse-gross");
+  if (qrG) qrG.onclick = lsKlasseQrGross;
   const nbB = document.getElementById("ls-klasse-nochmal");
   if (nbB) nbB.onclick = () => {
     if (window.LIVE && typeof LIVE.lobbyFehlerLoeschen === "function") LIVE.lobbyFehlerLoeschen();
@@ -6990,6 +7562,16 @@ function renderThemenwahl() {
   qsKeinKachelAutofokus();
 }
 
+/* 22.12.2026: Klassen-Boss vor dem Start anpassen (Aussehen + Themen) */
+function lsKbAnpassungHtml(st, kats) {
+  const E = window.BT_BOSS && Array.isArray(BT_BOSS.ETAPPEN) ? BT_BOSS.ETAPPEN : [];
+  const gew = new Set(Array.isArray(st.lwThemen) ? st.lwThemen : []);
+  const fig = E.map(e => { const an = st.figurId === e.monster.id; return '<button type="button" class="ls-kb-fig' + (an ? ' an' : '') + '" data-kb-figur="' + esc(e.monster.id) + '" aria-pressed="' + (an ? 'true' : 'false') + '" aria-label="Aussehen ' + esc(e.monster.name) + '">' + (BT_BOSS.svg ? BT_BOSS.svg(e.monster.id, 44) : '') + '</button>'; }).join("");
+  const th = kats.map(x => { const an = gew.has(x.id); return '<label class="ls-kb-chip' + (an ? ' an' : '') + '"><input type="checkbox" data-thema="' + esc(x.id) + '" data-kb-thema="' + esc(x.id) + '"' + (an ? ' checked' : '') + '><span>' + esc(x.titel) + '</span></label>'; }).join("");
+  return '<section class="ls-kb-anp" id="ls-kb-anp" aria-labelledby="ls-kb-anp-h"><h3 id="ls-kb-anp-h">Klassen-Boss vor dem Start anpassen</h3>'
+    + '<p class="ls-kb-anp-l">Aussehen</p><div class="ls-kb-figs">' + fig + '</div>'
+    + '<p class="ls-kb-anp-l">Themen <small id="ls-kb-anz">' + gew.size + (gew.size === 1 ? ' Thema' : ' Themen') + ' gewählt</small></p><div class="ls-kb-chips">' + th + '</div></section>';
+}
 function lsStarteMitThemen(zahl) {
   lebHueBeobachten(false);
   const kbAktiv = (S.lehrerModus === "tempo" || S.lehrerModus === "lzk") && window.BT_KLASSENBOSS && BT_KLASSENBOSS.setupFuer && BT_KLASSENBOSS.setupFuer(S.lehrerModus).aktiv;
@@ -7858,23 +8440,24 @@ function lsLizenzBereichHtml() {
 function lsKaCodeHtml(k) {
   const code = lsKlassenCode(k);
   const n = +k.belegt || 0;
-  const meta = `<p class="ls-ka-meta" id="ls-ka-meta"><span id="ls-ka-dabei">${esc(lsGeraeteText(k))}</span> · <span id="ls-ka-frei">${esc(lsFreigabeKurz(k))}</span> <button type="button" class="ls-ka-aendern" id="ls-ka-aendern" data-themen-aendern aria-label="Freigegebene Themen ändern">Ändern</button></p>`;
+  const meta = `<p class="ls-ka-meta" id="ls-ka-meta"><span id="ls-ka-dabei">${esc(lsGeraeteText(k))}</span> · <span id="ls-ka-frei">${esc(lsFreigabeKurz(k))}</span></p>`;
+  const freiBtn = `<button type="button" class="ls-ka-frei-btn" id="ls-kl-freigeben"><span class="ls-ka-frei-ico" aria-hidden="true">${lsKaSym("frei")}</span><span class="ls-ka-frei-tx"><b>Themen freigeben</b><span>und Reihenfolge festlegen.</span></span><span class="ls-ka-frei-pf" aria-hidden="true">›</span></button>`;
   if (!code) {
     const txt = k.hinweis
       ? `<p class="ls-ka-hilfe" id="ls-ka-wert">Klassencode noch nicht auf diesem Gerät. Einen neuen gibt es unter „Lizenz und Abmelden“; Geräte in der Klasse bleiben drin.</p>`
       : `<p class="ls-ka-hilfe" id="ls-ka-wert">Diese Klasse hat noch keinen Klassencode.</p>`;
-    return `<section class="ls-ka-code" id="ls-ka-code" aria-label="Klassencode der Klasse ${esc(k.name)}"><div class="ls-ka-text">
+    return `<section class="ls-ka-code" id="ls-ka-code" aria-label="Klassencode der Klasse ${esc(k.name)}"><div class="ls-ka-links"><div class="ls-ka-text">
       <p class="ls-ka-label">Klasse <b id="ls-ka-name">${esc(k.name)}</b> · Klassencode</p>${txt}
-      ${k.hinweis ? "" : `<p><button type="button" class="btn primary" id="ls-ka-code-neu">Klassencode erzeugen</button></p>`}${meta}</div></section>`;
+      ${k.hinweis ? "" : `<p><button type="button" class="btn primary" id="ls-ka-code-neu">Klassencode erzeugen</button></p>`}${meta}</div></div>${freiBtn}</section>`;
   }
   const qr = lsEinstiegQr(code);
-  return `<section class="ls-ka-code" id="ls-ka-code" aria-label="Klassencode der Klasse ${esc(k.name)}"><div class="ls-ka-text">
+  return `<section class="ls-ka-code" id="ls-ka-code" aria-label="Klassencode der Klasse ${esc(k.name)}"><div class="ls-ka-links"><div class="ls-ka-text">
       <p class="ls-ka-label">Klasse <b id="ls-ka-name">${esc(k.name)}</b> · Klassencode</p>
       <p class="ls-ka-wert" id="ls-ka-wert" data-code-gross tabindex="0" role="button" aria-label="Klassencode ${esc(code)} groß zeigen">${esc(code)}</p>
       <p class="ls-ka-hilfe"><span class="ls-gross-hinweis">Zum Vergrößern antippen.</span></p>
       ${meta}
       </div>
-      ${qr ? `<img class="ls-ka-qr" id="ls-ka-qr" data-code-gross tabindex="0" role="button" alt="QR-Code zum Einsteigen in die Klasse ${esc(k.name)}. Groß zeigen" src="${qr}">` : ""}</section>`;
+      ${qr ? `<img class="ls-ka-qr" id="ls-ka-qr" data-code-gross tabindex="0" role="button" alt="QR-Code zum Einsteigen in die Klasse ${esc(k.name)}. Groß zeigen" src="${qr}">` : ""}</div>${freiBtn}</section>`;
 }
 /* Schalter für die Startseite der Klasse: Einheit (mit „+ Einheit bauen“) und „Gemeinsam üben“ sind in dieser Version ausgeblendet, der Code dahinter ist unverändert da.
    Zum Wiedereinschalten einfach auf true setzen. */
@@ -7883,7 +8466,7 @@ const LS_MODI_SICHTBAR = { einheit: false, gemeinsam: false };
 function lsKaSym(name) {
   const pfade = {
     solo: '<rect x="7" y="9" width="34" height="22" rx="3"/><path d="M24 31v7M16 38h16"/><path d="M21 15.5l8 4.5-8 4.5z"/>',
-    tempo: '<circle cx="24" cy="27" r="14"/><path d="M24 27l6-7M20 7h8M24 7v6"/>',
+    tempo: '<path d="M30 41H11V7h20l7 7v8"/><path d="M31 7v7h7"/><path d="M16 17h9M16 24h12M16 31h6"/><path d="M39 25l4 4-12 12h-4v-4z"/>',
     hue: '<path d="M7 23L24 8l17 15"/><path d="M12 20v20h24V20"/><path d="M20 40V29h8v11"/>',
     lzk: '<rect x="10" y="8" width="28" height="33" rx="3"/><path d="M18 8V6h12v2"/><path d="M16 21l3 3 5-6M16 33l3 3 5-6M28 22h6M28 34h6"/>',
     frei: '<rect x="10" y="22" width="28" height="19" rx="3"/><path d="M16 22v-6a8 8 0 0 1 15.5-2.8"/><path d="M24 29v6"/>',
@@ -7909,24 +8492,23 @@ function lsKaModiHtml(k) {
         <span class="ls-ka-einh-liste">${einh}<button type="button" class="btn${l.length ? "" : " primary"}" id="ls-einh-neu">+ Einheit bauen</button></span></span>
       </div>`,
     gemein: kachel("ls-gemein", "gemein", "Gemeinsam üben", "Ein Beleg für alle, am Beamer und auf den Schülergeräten.").replace("ls-ka-gemein", "ls-gemein"),
-    solo: kachel("ls-quick", "solo", "Lehrergerät solo", "Direkt am Beamer, ohne Schülergeräte."),
-    tempo: kachel("ls-tempo", "tempo", "Im eigenen Tempo üben", "Themen wählen, Klasse übt selbstständig."),
+    solo: kachel("ls-quick", "solo", "Am Beamer erklären", "Belege vorzeigen, ohne Schülergeräte."),
+    tempo: kachel("ls-tempo", "tempo", "Übungsstunde starten", "Themen wählen, Klasse übt am eigenen Gerät."),
     hue: kachel("ls-ka-hue", "hue", "Hausübung", "Aufgaben vergeben und Rückmeldungen sehen."),
-    lzk: kachel("ls-lzk", "lzk", "Digitale Prüfung", "Prüfung zusammenstellen – ohne Musterlösung."),
-    sa: kachel("ls-sa", "sa", "Schularbeiten- & Test-Generator", "Fertige Word-Angabe und Lösung erstellen."),
-    frei: kachel("ls-kl-freigeben", "frei", "Themen freigeben", esc(lsFreigabeText(k)), ` id="ls-kl-frei-text"`),
+    lzk: kachel("ls-lzk", "lzk", "Digitale Prüfung", "selbst zusammenstellen"),
+    sa: kachel("ls-sa", "sa", "Schularbeitsgenerator", "Word-Angabe und Lösung auf Knopfdruck."),
+    frei: kachel("ls-kl-freigeben", "frei", "Themen freigeben", "und Reihenfolge festlegen."),
     fort: kachel("ls-ka-fort", "fort", "Fortschritt", "Anonymer Überblick über den Übungsstand.")
   };
   // Ruhige, symmetrische Gruppen: Unterrichten, Üben & Hausübung, Prüfen & Generator, Fortschritt
   const gruppen = [
     { cls: "unterricht", titel: "Unterrichten", n: [LS_MODI_SICHTBAR.einheit && "einheit", "solo", LS_MODI_SICHTBAR.gemeinsam && "gemein", "tempo"].filter(Boolean) },
-    { cls: "zuhause", titel: "Üben & Hausübung", n: ["hue", "frei"] },
     { cls: "pruefen", titel: "Prüfen & Generator", n: ["lzk", "sa"] },
-    { cls: "verwalten", titel: "Fortschritt", n: ["fort"] }
+    { cls: "zuhause", titel: "Hausübung & Fortschritt", n: ["hue", "fort"] }
   ];
-  return `<div class="ls-modi-start ls-ka-modi ls-ka-gruppen" id="ls-modi" role="group" aria-label="Modi für die Klasse ${esc(k.name)}">
-      ${gruppen.map(g => `<section class="ls-ka-gr ls-gr-${g.cls} ls-gr-n${g.breite || Math.min(g.n.length, 3)}" aria-label="${g.titel}"><p class="ls-ka-gr-titel">${g.titel}</p><div class="ls-ka-gr-kacheln">${g.n.map(n => karte[n]).join("")}</div></section>`).join("\n      ")}
-    </div>`;
+  return `<nav class="ls-modi-start ls-ka-modi ls-ka-gruppen" id="ls-modi" aria-label="Modi für die Klasse ${esc(k.name)}">
+      ${gruppen.map(g => `<section class="ls-ka-gr ls-gr-${g.cls} ls-gr-n${g.breite || Math.min(g.n.length, 3)}" aria-label="${g.titel || "Basis für die Klasse"}">${g.titel ? `<p class="ls-ka-gr-titel">${g.titel}</p>` : ""}<div class="ls-ka-gr-kacheln">${g.n.map(n => karte[n]).join("")}</div></section>`).join("\n      ")}
+    </nav>`;
 }
 function lsKlassenansichtHtml() {
   const h = LS_HUB;
@@ -7942,16 +8524,16 @@ function lsKlassenansichtHtml() {
   if (h.status === "laden" || h.status === "") return "";
   // Ohne Anmeldung oder ohne Verbindung gibt es keine Klassen: nur das Lehrergerät allein (keine Schülergeräte)
   return `<p class="ls-lead" id="ls-hub-lead">Ohne Anmeldung direkt startklar:</p>
-    <div class="ls-modi-start ls-modi-solo-start" id="ls-modi"><button type="button" class="ls-karte ls-modus ls-ka-k ls-ka-solo" id="ls-quick">
+    <nav class="ls-modi-start ls-modi-solo-start" id="ls-modi" aria-label="Lehrerbereich ohne Anmeldung"><button type="button" class="ls-karte ls-modus ls-ka-k ls-ka-solo" id="ls-quick">
       <span id="ls-modus-solo" hidden></span><span class="ls-ka-ico">${lsKaSym("solo")}</span>
-      <span class="ls-ka-txt"><h2>Lehrergerät solo</h2>
-      <p class="ls-erkl">Direkt am Beamer, ohne Schülergeräte.</p></span></button>
+      <span class="ls-ka-txt"><h2>Am Beamer erklären</h2>
+      <p class="ls-erkl">Belege vorzeigen, ohne Schülergeräte.</p></span></button>
     <button type="button" class="ls-karte ls-modus ls-ka-k ls-lzk" id="ls-lzk"><span class="ls-ka-ico">${lsKaSym("lzk")}</span>
       <span class="ls-ka-txt"><h2>Digitale Prüfung</h2>
-      <p class="ls-erkl">Prüfung zusammenstellen – ohne Musterlösung.</p></span></button>
+      <p class="ls-erkl">selbst zusammenstellen</p></span></button>
     <button type="button" class="ls-karte ls-modus ls-ka-k ls-ka-sa" id="ls-sa"><span class="ls-ka-ico">${lsKaSym("sa")}</span>
-      <span class="ls-ka-txt"><h2>Schularbeiten- &amp; Test-Generator</h2>
-      <p class="ls-erkl">Fertige Word-Angabe und Lösung erstellen.</p></span></button></div>`;
+      <span class="ls-ka-txt"><h2>Schularbeitsgenerator</h2>
+      <p class="ls-erkl">Word-Angabe und Lösung auf Knopfdruck.</p></span></button></nav>`;
 }
 /* ===== Band „Läuft gerade“ auf der Startansicht (Entwurf 15.12.2026) =====
    Zeigt, dass eine Stunde (Im eigenen Tempo, Lernzielkontrolle) offen ist: Modus, Klasse, Startzeit. „Zurückkehren“ öffnet die Live-Übersicht,
@@ -7987,7 +8569,7 @@ function lsLaeuftBandHtml() {
     kopf = i.begonnen ? "Lernzielkontrolle läuft:" : "Lernzielkontrolle geöffnet:";
     rest = teile([kl, seit, i.begonnen ? "" : "noch ohne Belege"]);
   } else {
-    const name = i.modus === "tempo" ? "Im eigenen Tempo" : "Gemeinsam üben";
+    const name = i.modus === "tempo" ? "Übungsstunde" : "Gemeinsam üben";
     kopf = i.begonnen ? "Läuft gerade:" : "Offen:";
     rest = teile([name, kl, seit, i.begonnen ? "" : "noch ohne Themen"]);
   }
@@ -8032,7 +8614,7 @@ function lsLaeuftWaechter() {
   } catch (x) { }
 }
 setInterval(lsLaeuftWaechter, 2000);
-function lsHubInhaltHtml() { return lsHubHtml() + lsLaeuftBandHtml() + lsKlassenansichtHtml(); }
+function lsHubInhaltHtml() { return lsHubHtml() + lsKlassenansichtHtml(); }   // 22.12.2026: Band „Läuft gerade · Zurückkehren“ entfernt (Stefan)
 /* Modi der Klassenansicht starten (gleicher Weg wie bisher, Klasse ist die oben gewählte) */
 function lsModiBinden() {
   const geheThemen = modus => {
@@ -8136,16 +8718,28 @@ function renderFreigabe() {
   if (!k) { S.lsFG = null; S.lehrerScreen = "hub"; return renderLehrerHub(); }
   lsSetHubClass(true);
   if (typeof bmChromeMitteSetzen === "function") bmChromeMitteSetzen("");
-  const lekt = QS_KACHELN.filter(x => x.typ !== "auswahl");
-  const opts = lekt.map(x => `<label class="lsfg-opt"><input type="checkbox" name="lsfg" value="${esc(x.id)}"${k.themen === null || k.themen.indexOf(x.id) >= 0 ? " checked" : ""}>
-      <span><b>${esc(x.titel)}</b><span>${esc(LS_STUFE[x.stufe] || "")}</span></span></label>`).join("");
+  const lekt = LS_THEMEN_ORD.sortieren(QS_KACHELN.filter(x => x.typ !== "auswahl"));
+  const gewSet = S.lsFG && Array.isArray(S.lsFG.gew) ? new Set(S.lsFG.gew) : null;
+  const istAn = id => gewSet ? gewSet.has(id) : (k.themen === null || k.themen.indexOf(id) >= 0);
+  const fgFreiIds = lekt.filter(x => istAn(x.id)).map(x => x.id);
+  const liste = LS_THEMEN_ORD.mitBossen(QS_KACHELN.filter(x => x.typ !== "auswahl"));
+  const opts = liste.map((x, idx) => {
+    if (x.boss) return '<div class="ls-th-zeile ls-th-bosszeile" data-boss-zeile="' + esc(x.id) + '"><span class="ls-th-lab ls-th-boss-lab">⚔️ <b>Boss-Challenge</b> <small>prüft die Themen darüber</small></span>' + lsThemenOrdPfeileHtml(x.id, "Boss " + (idx + 1), idx, liste.length) + '</div>';
+    const an = istAn(x.id);
+    return `<div class="ls-th-zeile${an ? " an" : ""}">
+      <label class="ls-th-lab"><input type="checkbox" name="lsfg" value="${esc(x.id)}"${an ? " checked" : ""}><span>${esc(x.titel)}</span></label>
+      ${lsThemenOrdPfeileHtml(x.id, x.titel, idx, liste.length)}
+    </div>`;
+  }).join("");
   app().innerHTML = `<div id="lehrerstart" class="ls-fg-schirm">
     ${lsEinstiegKopfHtml(k)}
-    <div class="ls-kopf"><h1 id="lsfg-titel">Themen für ${esc(k.name)} freigeben</h1>
+    <div class="ls-kopf"><h1 class="ls-h1" id="lsfg-titel">Themen für ${esc(k.name)} freigeben</h1>
       <p class="ls-lead">Die Klasse sieht diese Themen unter „Von deiner Lehrkraft freigegeben“. Frei lernen bleibt möglich.</p></div>
     <form class="lsfg-seite" id="lsfg-form" novalidate>
-      <div class="lsfg-schnell"><button type="button" class="btn" id="lsfg-alle">Alle wählen</button><button type="button" class="btn" id="lsfg-keine">Keine wählen</button></div>
-      <fieldset class="lsfg-liste" id="lsfg-liste"><legend>Freigegebene Themen</legend>${opts}</fieldset>
+      <div class="ls-th-werkzeug lsfg-schnell"><button type="button" class="btn" id="lsfg-alle">Alle wählen</button><button type="button" class="btn" id="lsfg-keine">Keine wählen</button>${lsThemenSortKnopfeHtml()}</div>
+      ${lsThemenUebertragenHtml()}
+      <p class="ls-th-ord-hinweis">Hake Themen an und ziehe sie am Griff oder mit ↑/↓ in deine Reihenfolge.</p>
+      <div class="lsfg-raster"><fieldset class="ls-th-liste lsfg-liste" id="lsfg-liste"><legend>Freigegebene Themen</legend>${opts}</fieldset><aside class="lsfg-pv-spalte" aria-label="Vorschau Schüler-Lernweg">${lsLwPfadHtml(fgFreiIds)}</aside></div>
       <p class="lsfg-msg" id="lsfg-msg" role="alert"></p>
       <div class="leb-aktionen">
         <button type="submit" class="btn primary" id="lsfg-ok">Freigabe speichern</button>
@@ -8154,8 +8748,21 @@ function renderFreigabe() {
     </form>
   </div>`;
   const boxen = () => [...app().querySelectorAll('input[name="lsfg"]')];
-  document.getElementById("lsfg-alle").onclick = () => boxen().forEach(c => { c.checked = true; });
-  document.getElementById("lsfg-keine").onclick = () => boxen().forEach(c => { c.checked = false; });
+  const fgSync = () => {
+    const gew = [];
+    boxen().forEach(c => {
+      const z = c.closest(".ls-th-zeile");
+      if (z) z.classList.toggle("an", c.checked);
+      if (c.checked) gew.push(c.value);
+    });
+    if (S.lsFG) S.lsFG.gew = gew;
+    const pv = document.getElementById("ls-lw-preview");
+    if (pv) { pv.outerHTML = lsLwPfadHtml(gew); lsLwWegZeichnen(); }
+  };
+  boxen().forEach(c => { c.onchange = fgSync; });
+  document.getElementById("lsfg-alle").onclick = () => { boxen().forEach(c => { c.checked = true; }); fgSync(); };
+  document.getElementById("lsfg-keine").onclick = () => { boxen().forEach(c => { c.checked = false; }); fgSync(); };
+  lsThemenSortBinden(document.getElementById("lsfg-form"), liste, renderFreigabe, fgSync);
   document.getElementById("lsfg-ab").onclick = lsFreigabeSchliessen;
   if (typeof lsModiBinden === "function") lsModiBinden();
   lsEinstiegBeobachten(true);
@@ -8446,7 +9053,7 @@ function renderEinheitBauen() {
   }).join("");
   app().innerHTML = `<div id="lehrerstart" class="leb-schirm">
     ${lsEinstiegKopfHtml(eb.klasse)}
-    <div class="ls-kopf"><h1>Einheit bauen</h1><p class="ls-lead">Klasse ${esc(eb.klasse.name)} · Reihe von Themen. Je Thema: 1 Lehrvideo, 2 gemeinsamer Beleg, 3 eigenes Tempo.</p></div>
+    <div class="ls-kopf"><h2 class="ls-h1">Einheit bauen</h2><p class="ls-lead">Klasse ${esc(eb.klasse.name)} · Reihe von Themen. Je Thema: 1 Lehrvideo, 2 gemeinsamer Beleg, 3 eigenes Tempo.</p></div>
     <div class="leb-layout">
       <section class="leb-karte" aria-labelledby="leb-name-l">
         <label id="leb-name-l" for="leb-name">Name der Einheit</label>
@@ -8576,7 +9183,7 @@ function renderEinheit() {
     </section>`;
   app().innerHTML = `<div id="lehrerstart" class="leb-schirm leb-lauf">
     ${lsEinstiegKopfHtml(se.klasse)}
-    <div class="ls-kopf"><h1>${esc(e.name)}</h1><p class="ls-lead">Klasse ${esc(se.klasse.name)} · ${e.themen.length} ${e.themen.length === 1 ? "Thema" : "Themen"} · je Thema: Lehrvideo, gemeinsamer Beleg, eigenes Tempo</p>
+    <div class="ls-kopf"><h2 class="ls-h1">${esc(e.name)}</h2><p class="ls-lead">Klasse ${esc(se.klasse.name)} · ${e.themen.length} ${e.themen.length === 1 ? "Thema" : "Themen"} · je Thema: Lehrvideo, gemeinsamer Beleg, eigenes Tempo</p>
       <div class="leb-aktionen"><button type="button" class="btn" id="leb-bearbeiten">Einheit bearbeiten</button><button type="button" class="linkbtn" id="leb-zur-start">Zur Startseite</button></div></div>
     ${lzk}
     <section class="leb-karte" id="leb-ablauf" aria-label="Ablauf der Einheit">${zeilen}
@@ -8793,7 +9400,7 @@ function renderKlasseHue() {
   const klHue = !!(window.LS_KW && LS_KW.angemeldet() && Number.isInteger(+se.klasse.id) && se.hueKlasse !== "nicht_unterstuetzt");
   const k = khKlasse(se);
   const kannFrei = !!(window.LS_KW && LS_KW.angemeldet() && Number.isInteger(+se.klasse.id));
-  const alle = LEB_THEMEN();
+  const alle = LS_THEMEN_ORD.sortieren(LEB_THEMEN());
   const freiIds = khFreigegeben(k);
   const frei = alle.filter(t => freiIds.indexOf(t.id) >= 0);
   const weitere = alle.filter(t => freiIds.indexOf(t.id) < 0);
@@ -8803,11 +9410,24 @@ function renderKlasseHue() {
   const h = se.hue;
   const kasten = (name, wert, text, an) => `<label class="kh-opt"><input type="radio" name="${name}" value="${wert}"${an ? " checked" : ""}><span>${text}</span></label>`;
   const themenHtml = frei.length
-    ? `<div class="kh-chips" id="kh-themen">${frei.map(t => `<label class="kh-chip"><input type="checkbox" name="leb-hue-thema" value="${esc(t.id)}"${gew.indexOf(t.id) >= 0 ? " checked" : ""}><span>${esc(t.titel)}</span></label>`).join("")}</div>`
+    ? `<div class="ls-th-werkzeug">
+        <button type="button" class="btn" id="kh-th-alle">Alle wählen</button>
+        <button type="button" class="btn" id="kh-th-keine">Keine wählen</button>
+        ${lsThemenSortKnopfeHtml()}
+      </div>
+      ${S.lsSortModus ? '<p class="ls-th-ord-hinweis">Verschiebe Themen mit ↑ und ↓. Die Reihenfolge gilt in allen Themenlisten.</p>' : ""}
+      ${lsThemenLernwegVorschauHtml(freiIds)}
+      <div class="ls-th-liste" id="kh-themen">${frei.map((t, idx) => {
+        const an = gew.indexOf(t.id) >= 0;
+        return `<div class="ls-th-zeile${an ? " an" : ""}">
+          <label class="ls-th-lab"><input type="checkbox" name="leb-hue-thema" value="${esc(t.id)}"${an ? " checked" : ""}><span>${esc(t.titel)}</span></label>
+          ${lsThemenOrdPfeileHtml(t.id, t.titel, idx, frei.length)}
+        </div>`;
+      }).join("")}</div>`
     : `<p class="kh-leer" id="kh-keine-frei">Für diese Klasse ist noch kein Thema freigegeben.${weitere.length && kannFrei ? " Schalte unten ein Thema frei." : ""}</p>`;
   const weitereHtml = weitere.length ? `<details class="kh-weitere" id="kh-weitere"${se.weitereAuf || !frei.length ? " open" : ""}>
       <summary id="kh-weitere-knopf">Weitere Themen freischalten <span class="kh-zahl">${weitere.length}</span></summary>
-      ${kannFrei ? `<div class="kh-chips kh-weitere-liste">${weitere.map(t => `<button type="button" class="kh-chip kh-frei" data-kh-frei="${esc(t.id)}" aria-label="${esc(t.titel)} für die Klasse freischalten"><span aria-hidden="true">+</span> ${esc(t.titel)}</button>`).join("")}</div>`
+      ${kannFrei ? `<div class="ls-th-liste kh-weitere-liste">${weitere.map(t => `<button type="button" class="ls-th-zeile ls-th-frei" data-kh-frei="${esc(t.id)}" aria-label="${esc(t.titel)} für die Klasse freischalten"><span class="ls-th-plus" aria-hidden="true">+</span><span>${esc(t.titel)}</span></button>`).join("")}</div>`
         : `<p class="kh-hinweis">Dafür melde dich bitte als Lehrkraft an.</p>`}
     </details>` : "";
   const istBossHue = se.hueTyp === "boss";
@@ -8824,7 +9444,7 @@ function renderKlasseHue() {
     const bLink = bCfg.link || "";
     app().innerHTML = `<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh kh">
       ${lsEinstiegKopfHtml(se.klasse)}
-      <div class="ls-kopf kh-kopf"><div><h1>Hausübung</h1><p class="ls-lead">Klasse ${esc(se.klasse.name)}</p></div>
+      <div class="ls-kopf kh-kopf"><div><h1 class="ls-h1">Hausübung</h1><p class="ls-lead">Klasse ${esc(se.klasse.name)}</p></div>
         <button type="button" class="btn" id="ls-kh-zurueck">Zurück zur Klasse</button></div>
       <section class="leb-karte leb-hue kh-neu" id="leb-hue">
         <h2>Neue Hausübung</h2>
@@ -8875,7 +9495,7 @@ function renderKlasseHue() {
   const schnell = [2, 3, 5, 8, 10, 15, 20].map(z => `<button type="button" class="kh-schnell${se.n === z ? " an" : ""}" data-kh-n="${z}" aria-pressed="${se.n === z}">${z}</button>`).join("");
   app().innerHTML = `<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh kh">
     ${lsEinstiegKopfHtml(se.klasse)}
-    <div class="ls-kopf kh-kopf"><div><h1>Hausübung</h1><p class="ls-lead">Klasse ${esc(se.klasse.name)}</p></div>
+    <div class="ls-kopf kh-kopf"><div><h1 class="ls-h1">Hausübung</h1><p class="ls-lead">Klasse ${esc(se.klasse.name)}</p></div>
       <button type="button" class="btn" id="ls-kh-zurueck">Zurück zur Klasse</button></div>
     <section class="leb-karte leb-hue kh-neu" id="leb-hue">
       <h2>Neue Hausübung</h2>
@@ -8943,6 +9563,9 @@ function renderKlasseHue() {
     se.themen = [...app().querySelectorAll('input[name="leb-hue-thema"]:checked')].map(x => x.value);
   };
   app().querySelectorAll('input[name="leb-hue-thema"]').forEach(c => { c.onchange = () => { merken(); se.freiMsg = ""; renderKlasseHue(); }; });
+  if ($i("kh-th-alle")) $i("kh-th-alle").onclick = () => { merken(); se.themen = frei.map(t => t.id); se.freiMsg = ""; renderKlasseHue(); };
+  if ($i("kh-th-keine")) $i("kh-th-keine").onclick = () => { merken(); se.themen = []; se.freiMsg = ""; renderKlasseHue(); };
+  lsThemenSortBinden($i("kh-themen-block"), frei, renderKlasseHue, merken);
   app().querySelectorAll('input[name="kh-art"]').forEach(r => { r.onchange = () => { merken(); se.art = r.value; renderKlasseHue(); }; });
   app().querySelectorAll('input[name="kh-bart"]').forEach(r => { r.onchange = () => { merken(); se.bart = r.value; renderKlasseHue(); }; });
   app().querySelectorAll('input[name="kh-stufe"]').forEach(r => { r.onchange = () => { merken(); se.stufe = r.value; renderKlasseHue(); }; });
@@ -9066,11 +9689,11 @@ function renderDigitalePruefung() {
   }).join("");
   const k = lsHubKlasse();
   app().innerHTML = '<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh ls-sa-schirm">' +
-    '<div class="ls-kopf"><h1>Digitale Prüfung</h1>' +
-      '<p class="ls-lead">Belege, Aufgaben ohne Beleg &amp; Theorie selbst zusammenstellen – direkt im Buchungstrainer, ohne Musterlösung.</p>' +
+    '<div class="ls-kopf"><h1 class="ls-h1">Digitale Prüfung</h1>' +
+      '<p class="ls-lead">selbst zusammenstellen</p>' +
       '<div class="leb-aktionen"><button type="button" class="btn" id="dp-zurueck">' + (k ? "Zurück zur Klasse" : "Zurück") + '</button></div></div>' +
     '<section class="leb-karte sa-karte" id="dp-karte">' +
-      '<div class="dp-notice" id="dp-notice" role="note">' + esc(DP_RECHT_HINWEIS) + '</div>' +
+
       '<div class="sa-niveau-panel">' +
         '<div class="sa-niveau-grid">' +
           '<div class="sa-niveau-grp"><span class="sa-niveau-lbl">Schwierigkeit</span><div class="sa-seg" id="dp-stufe-seg">' +
@@ -9368,7 +9991,7 @@ function renderDpKlasseLive() {
     "</tr>";
   }).join("");
   app().innerHTML = '<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh ls-sa-schirm">' +
-    '<div class="ls-kopf"><h1>' + esc(pl.titel) + '</h1>' +
+    '<div class="ls-kopf"><h2 class="ls-h1">' + esc(pl.titel) + '</h2>' +
       '<p class="ls-lead">Anonyme Klassen-Auswertung – live nach jeder Schüler-Abgabe.</p>' +
       '<div class="leb-aktionen">' +
         '<button type="button" class="btn" id="dp-kl-refresh">Aktualisieren</button>' +
@@ -9502,10 +10125,10 @@ function renderDpAufgabe() {
       '<summary><span>Rechenhilfe</span><span class="bm-rh-chev">▼</span></summary>' +
       '<div class="bm-rh-body">' +
         '<div class="bm-rh-row"><input class="bm-rh-in" id="dp-rh-a" type="text" inputmode="decimal" placeholder="Zahl 1"><input class="bm-rh-in" id="dp-rh-b" type="text" inputmode="decimal" placeholder="Zahl 2"></div>' +
-        '<div class="bm-rh-ops">' + [['+','+'],['-','−'],['*','×'],['/','÷'],['%','% von'],['d12','÷ 1,2'],['m12','× 1,2']].map(([k, l], ix) => '<button type="button" class="bm-rh-op' + (ix === 3 ? ' on' : '') + '" data-op="' + k + '">' + l + '</button>').join("") + '</div>' +
+        '<div class="bm-rh-ops">' + [['+','+','Plus'],['-','−','Minus'],['*','×','Mal'],['/','÷','Geteilt durch'],['%','% von','Prozent von'],['d12','÷ 1,2','Durch 1,2 teilen'],['m12','× 1,2','Mal 1,2 rechnen']].map(([k, l, al], ix) => '<button type="button" class="bm-rh-op' + (ix === 3 ? ' on' : '') + '" data-op="' + k + '" aria-label="' + al + '">' + l + '</button>').join("") + '</div>' +
         '<div class="bm-rh-res"><span class="bm-rh-val" id="dp-rh-val">–</span><div class="bm-rh-acts">' +
           (istAfa ? '<button type="button" class="bm-rh-btn prim" id="dp-rh-afa">→ AfA</button><button type="button" class="bm-rh-btn prim" id="dp-rh-bw">→ Buchwert</button>' : '') +
-          '<button type="button" class="bm-rh-btn" id="dp-rh-clr">C</button>' +
+          '<button type="button" class="bm-rh-btn" id="dp-rh-clr" aria-label="Rechner zurücksetzen">C</button>' +
         '</div></div>' +
       '</div></details>';
   }
@@ -9515,7 +10138,7 @@ function renderDpAufgabe() {
       it.ans[seite].map((r, i) => '<div class="dp-bs-row">' +
         '<select class="dp-bs-sel" data-dp-s="' + seite + '" data-dp-i="' + i + '" data-dp-f="konto">' + dpKontoOptionenHtml(r.konto, it.konten) + '</select>' +
         '<input class="dp-bs-in" type="text" inputmode="decimal" placeholder="Betrag €" data-dp-s="' + seite + '" data-dp-i="' + i + '" data-dp-f="betrag" value="' + esc(r.betrag) + '">' +
-        (it.ans[seite].length > 1 ? '<button type="button" class="dp-bs-rm" data-dp-rm="' + seite + '" data-dp-i="' + i + '">×</button>' : '<span></span>') +
+        (it.ans[seite].length > 1 ? '<button type="button" class="dp-bs-rm" data-dp-rm="' + seite + '" data-dp-i="' + i + '" aria-label="Zeile im ' + seite + ' löschen">×</button>' : '<span></span>') +
       '</div>').join("") +
       '<button type="button" class="add" data-dp-add="' + seite + '">+ Zeile im ' + seite + '</button></div>';
     bodyHtml += '<div class="dp-card"><div class="buchung-kopf" style="margin-bottom:10px"><div style="font-weight:700">Buchungssatz (' + it.punkte + ' P.)</div><button type="button" class="linkbtn kpnaben" id="dp-kp">Kontenplan</button></div>' +
@@ -9709,7 +10332,7 @@ function renderSchularbeit() {
   }).join("");
   const k = lsHubKlasse();
   app().innerHTML = `<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh ls-sa-schirm">
-    <div class="ls-kopf"><h1>Schularbeiten- &amp; Test-Generator</h1>
+    <div class="ls-kopf"><h2 class="ls-h1">Schularbeitsgenerator</h2>
       <p class="ls-lead">Wähle die Themen und wie viele Belege je Thema. Du bekommst die <b>Angabe</b> und die <b>Lösung</b> als zwei Word-Dokumente mit gleichem Aufbau; die Aufträge stehen in der Sie-Form. Bei jedem Klick entstehen neue Belege.</p>
       <div class="leb-aktionen"><button type="button" class="btn" id="sa-zurueck">${k ? "Zurück zur Klasse" : "Zurück"}</button></div></div>
     <section class="leb-karte sa-karte" id="sa-karte">
@@ -9815,15 +10438,15 @@ function renderSchularbeit() {
             <span class="sa-tf-lbl" id="sa-tf-anz-lbl">Anzahl</span>
             <div class="sa-seg" id="sa-tf-seg" role="group" aria-labelledby="sa-tf-anz-lbl">
               <button type="button" data-tf-n="0" aria-pressed="true">Keine</button>
-              <button type="button" data-tf-n="1" aria-pressed="false">1</button>
-              <button type="button" data-tf-n="2" aria-pressed="false">2</button>
-              <button type="button" data-tf-n="3" aria-pressed="false">3</button>
-              <button type="button" data-tf-n="4" aria-pressed="false">4</button>
-              <button type="button" data-tf-n="5" aria-pressed="false">5</button>
-              <button type="button" data-tf-n="6" aria-pressed="false">6</button>
-              <button type="button" data-tf-n="10" aria-pressed="false">10</button>
-              <button type="button" data-tf-n="15" aria-pressed="false">15</button>
-              <button type="button" data-tf-n="20" aria-pressed="false">20</button>
+              <button type="button" data-tf-n="1" aria-pressed="false" aria-label="1 Theoriefrage">1</button>
+              <button type="button" data-tf-n="2" aria-pressed="false" aria-label="2 Theoriefragen">2</button>
+              <button type="button" data-tf-n="3" aria-pressed="false" aria-label="3 Theoriefragen">3</button>
+              <button type="button" data-tf-n="4" aria-pressed="false" aria-label="4 Theoriefragen">4</button>
+              <button type="button" data-tf-n="5" aria-pressed="false" aria-label="5 Theoriefragen">5</button>
+              <button type="button" data-tf-n="6" aria-pressed="false" aria-label="6 Theoriefragen">6</button>
+              <button type="button" data-tf-n="10" aria-pressed="false" aria-label="10 Theoriefragen">10</button>
+              <button type="button" data-tf-n="15" aria-pressed="false" aria-label="15 Theoriefragen">15</button>
+              <button type="button" data-tf-n="20" aria-pressed="false" aria-label="20 Theoriefragen">20</button>
             </div>
             <select id="sa-theorie" hidden aria-hidden="true"><option value="0">Keine</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="10">10</option><option value="15">15</option><option value="20">20</option></select>
           </div>
@@ -10464,7 +11087,7 @@ function lsAvZeichnen(se) {
   } else if (av.aktiv) {
     const tab = av.tab === "hausuebung" ? "hausuebung" : "tempo";
     const liste = lsAvSort(tab === "hausuebung" ? av.hausuebung : av.tempo);
-    body += '<div class="lsf-av-leiste"><div class="lsf-av-tabs" id="lsf-av-tabs" role="tablist" aria-label="Übungsbereich"><button type="button" class="lsf-av-tab' + (tab === "tempo" ? ' an' : '') + '" role="tab" aria-selected="' + (tab === "tempo") + '" data-av-tab="tempo">Im eigenen Tempo üben <span class="lsf-av-cnt">' + av.tempo.length + '</span></button><button type="button" class="lsf-av-tab' + (tab === "hausuebung" ? ' an' : '') + '" role="tab" aria-selected="' + (tab === "hausuebung") + '" data-av-tab="hausuebung">Hausübung <span class="lsf-av-cnt">' + av.hausuebung.length + '</span></button></div><div class="lsf-av-aktionen"><button type="button" class="btn" id="lsf-av-neu"' + (av.laeuft ? ' disabled' : '') + '>Aktualisieren</button><button type="button" class="btn" id="lsf-av-leeren"' + (av.laeuft ? ' disabled' : '') + '>Daten jetzt leeren</button></div></div>';
+    body += '<div class="lsf-av-leiste"><div class="lsf-av-tabs" id="lsf-av-tabs" role="tablist" aria-label="Übungsbereich"><button type="button" class="lsf-av-tab' + (tab === "tempo" ? ' an' : '') + '" role="tab" aria-selected="' + (tab === "tempo") + '" data-av-tab="tempo">Übungsstunde <span class="lsf-av-cnt">' + av.tempo.length + '</span></button><button type="button" class="lsf-av-tab' + (tab === "hausuebung" ? ' an' : '') + '" role="tab" aria-selected="' + (tab === "hausuebung") + '" data-av-tab="hausuebung">Hausübung <span class="lsf-av-cnt">' + av.hausuebung.length + '</span></button></div><div class="lsf-av-aktionen"><button type="button" class="btn" id="lsf-av-neu"' + (av.laeuft ? ' disabled' : '') + '>Aktualisieren</button><button type="button" class="btn" id="lsf-av-leeren"' + (av.laeuft ? ' disabled' : '') + '>Daten jetzt leeren</button></div></div>';
     if (!liste.length) {
       body += '<p class="ls-mini-hinweis" id="lsf-av-leer">Noch keine Meldungen in diesem Bereich. Sobald Schülerinnen und Schüler einen Avatar wählen und üben, erscheint ihr Stand hier.</p>';
     } else {
@@ -10556,7 +11179,7 @@ function renderFortschritt() {
   if (typeof bmChromeMitteSetzen === "function") bmChromeMitteSetzen("");
   app().innerHTML = `<div id="lehrerstart" class="leb-schirm leb-lauf ls-kh ls-kf-schirm">
     ${lsEinstiegKopfHtml(se.klasse)}
-    <div class="ls-kopf"><h1>Fortschritt</h1><p class="ls-lead">Klasse ${esc(se.klasse.name)}</p>
+    <div class="ls-kopf"><h2 class="ls-h1">Fortschritt</h2><p class="ls-lead">Klasse ${esc(se.klasse.name)}</p>
       <div class="leb-aktionen"><button type="button" class="btn" id="ls-kf-zurueck">Zurück zur Klasse</button></div></div>
     <section class="lsf-karte lsf-av-karte" id="lsf-avatar-karte" aria-live="polite"></section>
     <section class="lsf-karte" id="lsf-karte" aria-live="polite"></section>
@@ -10590,12 +11213,30 @@ function lsKlassenKarteHtml(kl) {
   const kaputt = bindFehler || lobbyKaputt;
   const voll = (LS_HUB.klassen || []).find(x => x.id === kl.id) || k;
   const statusTxt = lobbyKaputt ? lobbyMsg : (kl.status === "gebunden" ? "Die Klasse ist offen." : bindFehler ? "Die Live-Stunde konnte nicht für die Klasse geöffnet werden." : "Die Klasse wird geöffnet …");
-  return `<aside class="ls-code-karte" id="ls-live-code"><div class="lk-klein">Klasse</div><p class="ls-klasse-name" id="ls-klasse-name">${esc(kl.name)}</p>
-    ${code ? `<div class="lk-klein">Klassencode</div><div class="lk-code" id="ls-klasse-code">${esc(code)}</div>${qr ? `<img class="ls-klasse-qr" id="ls-klasse-qr" alt="QR-Code zum Einsteigen in die Klasse ${esc(kl.name)}" src="${qr}">` : ""}` : ""}
-    <p class="ls-mini-hinweis" id="ls-klasse-hinweis">${lsEinstiegSatz()}</p>
-    <p class="ls-einstieg-dabei" id="ls-klasse-dabei">${esc(lsGeraeteText(voll))}</p>
-    <p class="ls-mini-hinweis" role="${kaputt ? "alert" : "status"}" id="ls-klasse-status">${esc(statusTxt)}</p>
-    ${kaputt ? `<button type="button" class="ls-person-knopf" id="ls-klasse-nochmal">Nochmal versuchen</button>` : ""}</aside>`;
+  /* 22.12.2026: kompakte Leiste ganz oben statt großer QR-Karte; QR-Code geht beim Antippen groß auf */
+  return `<div class="ls-code-leiste" id="ls-live-code" role="group" aria-label="Klasse einsteigen lassen">
+    <span class="ls-cl-klasse"><span class="lk-klein">Klasse</span> <b class="ls-klasse-name" id="ls-klasse-name">${esc(kl.name)}</b></span>
+    ${code ? `<button type="button" class="ls-cl-code" id="ls-klasse-gross" aria-label="Klassencode ${esc(code)} und QR-Code groß zeigen"><span class="lk-klein">Code</span> <b class="lk-code" id="ls-klasse-code">${esc(code)}</b>${qr ? `<img class="ls-klasse-qr" id="ls-klasse-qr" alt="" src="${qr}">` : ""}<span class="ls-cl-gross">Groß zeigen</span></button>` : ""}
+    <span class="ls-einstieg-dabei" id="ls-klasse-dabei">${esc(lsGeraeteText(voll))}</span>
+    <span class="ls-mini-hinweis ls-cl-status" role="${kaputt ? "alert" : "status"}" id="ls-klasse-status"${!kaputt && kl.status === "gebunden" ? " hidden" : ""}>${esc(statusTxt)}</span>
+    ${kaputt ? `<button type="button" class="ls-person-knopf" id="ls-klasse-nochmal">Nochmal versuchen</button>` : ""}</div>`;
+}
+/* Großer Klassencode + QR-Code im bestehenden QR-Fenster (#lkqrov) mit Schließen */
+function lsKlasseQrGross() {
+  const kl = S.lsKlasse; const code = kl ? lsKlassenCode(kl) : "";
+  if (!code) return;
+  const qr = lsEinstiegQr(code);
+  let o = document.getElementById("lkqrov");
+  if (!o) { o = document.createElement("div"); o.id = "lkqrov"; o.setAttribute("role", "dialog"); document.body.appendChild(o); }
+  o.setAttribute("aria-label", "Klassencode und QR-Code zum Einsteigen");
+  o.hidden = false;
+  o.innerHTML = `<div class="lkqr-box"><p class="lk-code-label">Klasse ${esc(kl.name)} · Klassencode</p><div class="lk-code-wert">${esc(code)}</div>${qr ? `<img alt="QR-Code zum Einsteigen in die Klasse ${esc(kl.name)}" src="${qr}">` : ""}<p class="lk-klein">${lsEinstiegSatz()}</p><button type="button" class="lk-b" id="lkqrzu">Schließen</button></div>`;
+  const taste = ev => { if (ev.key === "Escape") zu(); };
+  const zu = () => { o.hidden = true; o.innerHTML = ""; document.removeEventListener("keydown", taste); };
+  document.addEventListener("keydown", taste);
+  o.querySelector("#lkqrzu").onclick = zu;
+  o.onclick = ev => { if (ev.target === o) zu(); };
+  o.querySelector("#lkqrzu").focus();
 }
 function lsKlassenwahlStart(modus, wechseln, danach) {
   S.lehrerModus = modus;
@@ -10645,9 +11286,9 @@ function renderKlassenwahl(fokusKopf) {
   const msg = `<p class="ls-kw-msg${kw.bad ? " bad" : ""}" id="ls-kw-msg" role="${kw.bad ? "alert" : "status"}">${esc(kw.msg || "")}</p>`;
   let inhalt;
   if (kw.status === "laden") {
-    inhalt = `<h1 class="ls-kw-h1" tabindex="-1">${esc(titel)}: Klasse wählen</h1><p class="ls-lead" role="status" id="ls-kw-laden">Deine Klassen werden geladen …</p>`;
+    inhalt = `<h2 class="ls-h1 ls-kw-h1" tabindex="-1">${esc(titel)}: Klasse wählen</h2><p class="ls-lead" role="status" id="ls-kw-laden">Deine Klassen werden geladen …</p>`;
   } else if (kw.form) {
-    inhalt = `<h1 class="ls-kw-h1" tabindex="-1">Klasse anlegen</h1>
+    inhalt = `<h2 class="ls-h1 ls-kw-h1" tabindex="-1">Klasse anlegen</h2>
       <p class="ls-lead">Danach geht es weiter mit „${esc(titel)}“ und dieser Klasse.</p>
       <form class="ls-kw-form" id="ls-kw-form" novalidate autocomplete="off">
         <label for="ls-kw-name">Name der Klasse</label>
@@ -10660,18 +11301,18 @@ function renderKlassenwahl(fokusKopf) {
   } else if (kw.status === "ok" && kw.klassen.length) {
     const opts = kw.klassen.map(k => `<label class="ls-kw-option"><input type="radio" name="ls-kw-klasse" value="${k.id}"${kw.wahl === k.id ? " checked" : ""}>
         <span class="ls-kw-name">${esc(k.name)}</span><span class="ls-kw-meta">${k.belegt === 1 ? "1 Gerät" : `${k.belegt} Geräte`}</span></label>`).join("");
-    inhalt = `<h1 class="ls-kw-h1" tabindex="-1">${esc(titel)}: Klasse wählen</h1>
+    inhalt = `<h2 class="ls-h1 ls-kw-h1" tabindex="-1">${esc(titel)}: Klasse wählen</h2>
       <p class="ls-lead">Es machen nur die Schülergeräte der gewählten Klasse mit.</p>
       <fieldset class="ls-kw-liste" id="ls-kw-liste"><legend>Welche Klasse macht mit?</legend>${opts}</fieldset>
       ${msg}
       <div class="ls-kw-zeile"><button type="button" class="btn primary" id="ls-kw-weiter">Weiter</button>
         <button type="button" class="btn" id="ls-kw-neu">Neue Klasse anlegen</button></div>`;
   } else if (kw.status === "offline") {
-    inhalt = `<h1 class="ls-kw-h1" tabindex="-1">${esc(titel)}: Klasse wählen</h1>
+    inhalt = `<h2 class="ls-h1 ls-kw-h1" tabindex="-1">${esc(titel)}: Klasse wählen</h2>
       <p class="ls-lead" id="ls-kw-offline" role="alert">Die Klassen konnten nicht geladen werden. Vielleicht ist das Internet weg oder der Lizenzserver antwortet gerade nicht.</p>
       <div class="ls-kw-zwei" id="ls-kw-zwei">
         <button type="button" class="ls-karte" id="ls-kw-nochmal"><h2>Neu laden</h2><p class="ls-erkl">Die Klassen noch einmal laden.</p></button>
-        <button type="button" class="ls-karte ls-quick" id="ls-kw-solo"><h2>Solo starten</h2><p class="ls-erkl">Lehrergerät solo: nur dieses Gerät, ohne Schülergeräte.</p></button>
+        <button type="button" class="ls-karte ls-quick" id="ls-kw-solo"><h2>Am Beamer erklären</h2><p class="ls-erkl">Belege vorzeigen, ohne Schülergeräte.</p></button>
       </div>`;
   } else {
     // keine Klasse (oder auf diesem Gerät nicht mit dem Lehrkraft-Zugang angemeldet): zwei gleichwertige Wege
@@ -10679,11 +11320,11 @@ function renderKlassenwahl(fokusKopf) {
     const anlegen = ab
       ? `<a class="ls-karte" id="ls-kw-anlegen" href="lehrkraft.html?zurueck=${zurueck}"><h2>Klasse anlegen</h2><p class="ls-erkl">Auf der Lizenzseite mit deinem Lehrkraft-Code anmelden und eine Klasse anlegen. Danach geht es hier weiter.</p></a>`
       : `<button type="button" class="ls-karte" id="ls-kw-anlegen"><h2>Klasse anlegen</h2><p class="ls-erkl">Klasse anlegen und danach mit „${esc(titel)}“ weitermachen.</p></button>`;
-    inhalt = `<h1 class="ls-kw-h1" tabindex="-1">Du hast noch keine Klasse</h1>
+    inhalt = `<h2 class="ls-h1 ls-kw-h1" tabindex="-1">Du hast noch keine Klasse</h2>
       <p class="ls-lead" id="ls-kw-leer">${ab ? "Auf diesem Gerät bist du noch nicht mit deinem Lehrkraft-Zugang angemeldet. " : ""}Bei „${esc(titel)}“ machen nur die Schülergeräte einer Klasse mit.</p>
       <div class="ls-kw-zwei" id="ls-kw-zwei">
         ${anlegen}
-        <button type="button" class="ls-karte" id="ls-kw-solo"><h2>Solo starten</h2><p class="ls-erkl">Lehrergerät solo: nur dieses Gerät, Tafel oder Beamer, ohne Schülergeräte.</p></button>
+        <button type="button" class="ls-karte" id="ls-kw-solo"><h2>Am Beamer erklären</h2><p class="ls-erkl">Belege vorzeigen, ohne Schülergeräte.</p></button>
       </div>`;
   }
   app().innerHTML = `<div id="lehrerstart" class="ls-kw-schirm"><div id="startkarte" class="ls-kw" data-kw-status="${esc(kw.status)}">${inhalt}</div></div>`;
@@ -10755,7 +11396,7 @@ function renderKlassenScreen() {
       </button>` : ""}
       <button type="button" class="ls-karte ls-modus ls-tempo" id="ls-tempo">
         ${lsSvgTempo()}
-        <h2>Im eigenen Tempo</h2>
+        <h2>Übungsstunde starten</h2>
         <p class="ls-erkl">${erklT}</p>
       </button>
       <button type="button" class="ls-karte ls-modus ls-lzk" id="ls-lzk">
@@ -10784,7 +11425,7 @@ function renderKlassenScreen() {
     <div class="ls-kopf">
       <div class="ls-kopf-zeile">
         <div><span class="ls-kicker">Klasse</span>
-          <h1>${esc(klasse.name)}</h1>
+          <h2 class="ls-h1">${esc(klasse.name)}</h2>
           <p class="ls-hinweis">Schüler werden nicht der Klasse zugeordnet. Sie sind über Klassencode oder QR-Code ohne Namen dabei. Du siehst nur Summen.</p></div>
         <button type="button" class="linkbtn" id="ls-zur-uebersicht">Zur Übersicht</button>
       </div>
@@ -11199,7 +11840,7 @@ drawAufgabe = function () {
   const neben = !!(mit && (kompakt ? !bmSchmal() : satzLage() === "rechts"));
   if (typeof bmChromeMitteSetzen === "function") bmChromeMitteSetzen(`
       <span class="bm-titel" title="${esc(bmThemaTitel(a))}">${esc(bmThemaTitel(a))}</span>
-      <span class="pill"><span class="lang">Aufgabe ${S.idx + 1} von ${S.queue.length} · ${esc(a.id)}</span><span class="kurz">${S.idx + 1}/${S.queue.length} · ${esc(a.id)}</span></span>
+      <span class="pill"><span class="lang">Aufgabe ${S.idx + 1} von ${S.queue.length}</span><span class="kurz">${S.idx + 1}/${S.queue.length}</span></span>
       ${(window.LIVE && LIVE.sitzung && LIVE.sitzung.code && S.lehrerModus && S.lehrerModus !== "solo") ? "" : `<span class="pill" id="punkte">${punkteTxt(punkte)} P.</span>`}
       <span class="serie ${S.serie ? "" : "leer"}" id="serie" data-serie="${S.serie}">${S.serie ? `${FLAMME}<span>${S.serie} richtig in Folge</span>` : ""}</span>
       ${videoBtns}
@@ -17564,7 +18205,7 @@ if (_hubClassChrome) lsSetHubClass = function (an) {
 function qs0Host() {
   return { S, app, esc, punkteTxt, BULB, FLAMME, HAKEN, LOB, beamer: true,
     weiter: () => { S.idx++; if (S.idx < S.queue.length) renderAufgabe(); else { S.cur = null; renderAuswertung(); } },
-    beenden: () => { if (S.ergebnisse.length === 0 || confirm("Übung beenden und Auswertung anzeigen?")) { S.cur = null; renderAuswertung(); } },
+    beenden: () => { S.cur = null; renderAuswertung(); },   // 22.12.2026: ein Klick beendet, ohne Rückfrage
     geheZu: i => { if (i >= 0 && i < S.queue.length) { S.idx = i; renderAufgabe(); } } };
 }
 const _renderAufgabeQs0 = renderAufgabe;
@@ -17600,7 +18241,7 @@ lsMischPlan = function (themenIds, n) {
 const _lsStarteMitThemenQs0 = lsStarteMitThemen;
 lsStarteMitThemen = function (zahl) {
   if (lsThemenGewaehlt().indexOf("qs-00") >= 0 && S.lehrerModus && S.lehrerModus !== "solo") {
-    S.lsLosHinweis = "Die Startlektion läuft vorerst nur im Modus „Lehrergerät solo“. Wähle sie dort oder nimm das Thema ab.";
+    S.lsLosHinweis = "Die Startlektion läuft vorerst nur im Modus „Am Beamer erklären“. Wähle sie dort oder nimm das Thema ab.";
     const h = document.getElementById("ls-los-hinweis");
     if (h) { h.hidden = false; h.textContent = S.lsLosHinweis; }
     return;
@@ -17908,7 +18549,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     const codeHtml = !codeImKopf || !(sitz && sitz.klasse) ? "" : `<div class="lk-kopf-code"><span class="lk-code-label">Klasse</span><strong class="lk-kopf-codewert">${e(sitz.klasse.name)}</strong></div>`;
     const hinweis = opt.hinweis ? `<span class="lk-hint">${e(opt.hinweis)}</span>` : "";
     const zusatzRoh = String(opt.titelZusatz || "").trim(), titelRoh = String(titel || "").trim();
-    const modusNamen = ["gemeinsam üben", "lernzielkontrolle", "im eigenen tempo", "im eigenen tempo üben", "lehrergerät solo", "übung"];
+    const modusNamen = ["gemeinsam üben", "lernzielkontrolle", "im eigenen tempo", "im eigenen tempo üben", "lehrergerät solo", "übungsstunde", "am beamer erklären", "übung"];
     const zusatzGleich = !zusatzRoh || modusNamen.includes(zusatzRoh.toLowerCase()) || zusatzRoh.toLowerCase() === titelRoh.toLowerCase() || zusatzRoh.toLowerCase().startsWith(titelRoh.toLowerCase()) || titelRoh.toLowerCase().startsWith(zusatzRoh.toLowerCase());
     const zusatz = zusatzGleich ? "" : `<p class="lk-kopf-zusatz">${e(zusatzRoh)}</p>`;
     return `<div class="lk-kopf lk-stapel"><div class="lk-kopf-oben"><div class="lk-kopf-ident"><h2 class="lk-kopf-titel${codeImKopf ? " lk-kopf-label" : ""}">${e(titel)}</h2>${zusatz}${codeHtml}</div><button type="button" class="lk-b" id="lkzu">Schließen</button></div>
@@ -17938,11 +18579,15 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     return `<button type="button" class="lk-b prim ${gross ? "gross" : ""}" id="lkverteilen" data-verteilen="${e(n)}">${erster ? "Fall vorgeben" : "Nächster Fall"}: ${e(n)}</button>`;
   }
   function render() {
-    const o = ov();
+    /* 22.12.2026: Neuaufbau behält die Scrollposition (Klassen-Boss baut bei jedem Treffer und jeder Abfrage neu auf) */
+    const o = ov(); const altTop = o.scrollTop;
+    try { return renderInnen(o); } finally { if (altTop && o.scrollTop !== altTop) o.scrollTop = altTop; }
+  }
+  function renderInnen(o) {
     if (!sitz) {
       o.innerHTML = `<div class="lk-kopf"><h2>Live-Stunde</h2><span class="sp"></span><button type="button" class="lk-b" id="lkzu">Schließen</button></div>
         <div class="lk-setup lk-karte" id="lksetup"><h3 style="margin-top:0">Live-Stunden starten in der Klasse</h3>
-          <p class="lk-klein">Tippe auf der Startseite oben auf deine Klasse und wähle dort „Im eigenen Tempo üben“ oder „Lernzielkontrolle“.</p>
+          <p class="lk-klein">Tippe auf der Startseite oben auf deine Klasse und wähle dort „Übungsstunde starten“ oder „Lernzielkontrolle“.</p>
           <button type="button" class="lk-b prim" id="lkzurstart">Zur Startseite</button>
           <div class="lk-msg" id="lkmsg">${msgHtml()}</div></div>`;
       o.querySelector("#lkzu").onclick = schliessen;
@@ -18177,9 +18822,10 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
   }
   async function aktion(was) {
     try {
-      const { r, j } = await post({ aktion: was, code: sitz.code }, true);
+      if (was === "ende" && !sitz) { if (window.BT_KLASSENBOSS) BT_KLASSENBOSS.liveBeenden(); S.stundeOffen = false; ov().hidden = true; setzeLeisteSichtbar(false); if (typeof renderGratulation === "function") renderGratulation(); return; }
+      /* 22.12.2026 (Stefan): „Beenden“ beendet immer – Server-Ende geht raus, lokal wird auch bei Netzfehler aufgeräumt (Server schließt sonst spätestens nach 6 Stunden) */
+      const { r, j } = was === "ende" ? await post({ aktion: was, code: sitz.code }, true).catch(() => ({ r: { ok: false, status: 0 }, j: {} })) : await post({ aktion: was, code: sitz.code }, true);
       if (was === "ende") {
-        if (!(r.ok && j.ok) && !nichtMehrDa(r.status)) throw http(r, j);   // Ende nur, wenn der Server es angenommen hat (403/404/410: gibt es schon nicht mehr)
         const gespielt = gespielteFaelle();
         if (typeof lsStundeBeenden === "function") {
           try { if (gespielt.length) lsStundeBeenden(gespielt); else if (typeof S === "object") S.lehrerStundeProtokolliert = true; } catch (x) { }
@@ -18316,7 +18962,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
         return;
       }
     }
-    o.innerHTML = kopf("Im eigenen Tempo", daten ? `${n} dabei` : "verbinde …", { titelZusatz: sitz.titel, keinKopfCode: true, ohneNav: true, endeText: "Einheit beenden", standText: "Einheit beendet" }) + `
+    o.innerHTML = kopf("Übungsstunde", daten ? `${n} dabei` : "verbinde …", { titelZusatz: sitz.titel, keinKopfCode: true, ohneNav: true, endeText: "Einheit beenden", standText: "Einheit beendet" }) + `
       <div class="lk-tempo lk-tempo-neu" id="lktempo">
         <div class="lk-spalte">${klassenKarte()}
           <p class="lk-klein lk-tempo-info">Alle beginnen mit demselben ersten Beleg, danach zufällige Reihenfolge auf dem Gerät. Du siehst nur Summen der Klasse, keine Namen und keinen Stand je Gerät. Am Server wird nichts je Person gespeichert.</p>
@@ -18833,13 +19479,27 @@ html.bf-ruhig .bt-neu-hier.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(76,
 @media (max-width:767px){#bt-neu-blase{display:none!important}}
 
 /* LZK / Im eigenen Tempo aufgeräumt (Vorschau 19.12.2026): Klassisch oder Klassen-Boss, nie zwei Themenlisten */
+#lehrerstart .ls-lw-bosswahl{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;cursor:pointer;border-radius:14px;padding:2px 8px 2px 2px;max-width:100%}
+#lehrerstart .ls-lw-bosswahl:focus-visible{outline:3px solid #1f6feb;outline-offset:2px}
+#lehrerstart .ls-lw-boss.an .ls-lw-bosswahl{box-shadow:0 0 0 3px #1f9d8f;background:#e8f7f4}
+#lehrerstart .ls-lw-haken{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#1f9d8f;color:#fff;font-weight:700;flex:0 0 auto}
+#lehrerstart .ls-kb-anp{background:#fff;border:2px solid #1f9d8f;border-radius:16px;padding:12px 14px;margin:12px 0;box-sizing:border-box;max-width:100%}
+#lehrerstart .ls-kb-anp h3{margin:0 0 6px;font-size:18px}
+#lehrerstart .ls-kb-anp-l{margin:8px 0 4px;font-weight:700}#lehrerstart .ls-kb-anp-l small{font-weight:400;color:#4f5d6b;margin-left:6px}
+#lehrerstart .ls-kb-figs{display:flex;flex-wrap:wrap;gap:6px}
+#lehrerstart .ls-kb-fig{border:2px solid #d6e1e8;background:#fff;border-radius:12px;padding:3px;cursor:pointer;line-height:0;min-width:44px;min-height:44px}
+#lehrerstart .ls-kb-fig.an{border-color:#1f9d8f;box-shadow:0 0 0 2px #1f9d8f}
+#lehrerstart .ls-kb-chips{display:flex;flex-wrap:wrap;gap:6px;max-height:260px;overflow:auto}
+#lehrerstart .ls-kb-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #cfd8e3;border-radius:999px;padding:5px 10px;font-size:14px;cursor:pointer;max-width:100%;box-sizing:border-box}
+#lehrerstart .ls-kb-chip span{overflow-wrap:anywhere}
+#lehrerstart .ls-kb-chip.an{background:#e8f7f4;border-color:#1f9d8f}
 .ls-kb-wahl{display:inline-flex;gap:4px;margin:4px 0 6px;padding:4px;border-radius:14px;background:#eef3f6;border:1px solid #d6e1e8;max-width:100%;box-sizing:border-box}
 .ls-kb-opt{border:0;background:transparent;padding:9px 16px;border-radius:10px;font:inherit;font-weight:700;font-size:15px;color:#33505a;cursor:pointer;white-space:nowrap}
 .ls-kb-opt.an{background:#2f6f73;color:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
 #lehrerstart.kb-boss-an .ls-themen-stufen,#lehrerstart.kb-boss-an .ls-zahl{display:none!important}
 #lehrerstart.kb-klassisch .kb-setup-box{display:none!important}
 #lehrerstart .kb-setup-box .kb-toggle{display:none!important}
-#lehrerstart.kb-boss-an .ls-themen-layout{display:block!important}
+#lehrerstart.kb-boss-an .ls-themen-layout{display:block!important}@media (min-width:801px){#lehrerstart.kb-boss-an .ls-themen-layout{overflow-y:auto;overflow-x:hidden;padding-bottom:12px}}/* 22.12.2026: Klassen-Boss am Beamer – vorher overflow:hidden, „Starten“ war am Desktop nicht erreichbar */
 #lehrerstart.kb-boss-an .ls-themen-seite{max-width:760px;width:100%;margin:0 auto;position:static}
 @media (max-width:420px){.ls-kb-wahl{display:flex;width:100%}.ls-kb-opt{flex:1 1 0;padding:9px 6px;font-size:14px;white-space:normal;line-height:1.2}}
 /* „Neu hier?“ im Setup nicht schwebend über „Starten“ */
@@ -19133,14 +19793,14 @@ body:has(#lehrerstart.ls-themen-schirm) #bt-neu-hier.fest,body:has(#lehrerstart.
       case "themen-solo": return [themen, anzahl,
         { ziele: ["#ls-los"], titel: "Starten", text: "Mit „Starten“ geht es los. Die Belege erscheinen groß an der Wand, und du führst die Klasse Schritt für Schritt durch." }];
       case "themen-tempo": return [
-        { ziele: [".ls-kb-wahl"], titel: "Im eigenen Tempo üben", text: "Alle arbeiten in ihrem eigenen Tempo. Wenn du magst, zieht die Klasse dabei gemeinsam einem Monster am Beamer die Herzen ab." },
-        { ziele: ["#ls-live-code"], titel: "Klasse einsteigen lassen", text: "Hier stehen Klassencode und QR-Code zum Einsteigen. Daneben siehst du, wie viele Geräte schon dabei sind." },
-        { ziele: ["#ls-themen"], titel: "Themen wählen", text: "Wähle die Themen, die im eigenen Tempo geübt werden sollen." },
+        { ziele: ["#ls-themen"], titel: "Übungsstunde", text: "Alle arbeiten in ihrem eigenen Tempo. Wenn du magst, zieht die Klasse dabei gemeinsam einem Monster am Beamer die Herzen ab." },
+        { ziele: ["#ls-live-code"], titel: "Klasse einsteigen lassen", text: "Oben stehen Klasse und Klassencode. Tippe auf den Code, dann geht der QR-Code groß auf. Daneben siehst du, wie viele Geräte schon dabei sind." },
+        { ziele: ["#ls-themen"], titel: "Themen wählen", text: "Wähle die Themen, die in der Übungsstunde geübt werden sollen." },
         { ziele: ["#ls-los"], titel: "Starten", text: "Mit „Starten“ beginnt die Übung. Danach arbeitet jede Schülerin und jeder Schüler auf dem eigenen Gerät." },
         { ziele: [".ls-zahl"], ersatz: true, titel: "Anzahl und Start", text: "Hier legst du fest, wie viele Geschäftsfälle kommen. Direkt darunter startest du die Übung für die Klasse." }];
       case "themen-lzk": return [
-        { ziele: [".ls-kb-wahl"], titel: "Zwei Arten Lernzielkontrolle", text: "Klassisch: eine fixe Anzahl Belege, jede und jeder sieht den eigenen Stand (z. B. 3/9). Klassen-Boss: die ganze Klasse zieht dem Monster vorne gemeinsam die Herzen ab." },
-        { ziele: ["#ls-live-code"], titel: "Klasse einsteigen lassen", text: "Hier stehen Klassencode und QR-Code zum Einsteigen. Daneben siehst du, wie viele Geräte schon dabei sind." },
+        { ziele: ["#ls-themen"], titel: "Zwei Arten Lernzielkontrolle", text: "Klassisch: eine fixe Anzahl Belege, jede und jeder sieht den eigenen Stand (z. B. 3/9). Klassen-Boss: die ganze Klasse zieht dem Monster vorne gemeinsam die Herzen ab." },
+        { ziele: ["#ls-live-code"], titel: "Klasse einsteigen lassen", text: "Oben stehen Klasse und Klassencode. Tippe auf den Code, dann geht der QR-Code groß auf. Daneben siehst du, wie viele Geräte schon dabei sind." },
         { ziele: ["#ls-themen"], titel: "Themen wählen", text: "Wähle die Themen für die Lernzielkontrolle. Die Schülerinnen und Schüler buchen ohne Musterlösung und sammeln Sterne." },
         { ziele: ["#ls-los"], titel: "Starten", text: "Mit „Starten“ beginnt die Lernzielkontrolle. Du siehst danach nur Summen der Klasse, keine Namen." },
         { ziele: [".ls-zahl"], ersatz: true, titel: "Anzahl und Start", text: "Hier legst du fest, wie viele Belege kommen. Direkt darunter startest du die Lernzielkontrolle." }];
@@ -19610,7 +20270,7 @@ const BVT = (() => {
 
     const tabsHtml = '<div class="hld-tabs" role="tablist" aria-label="Boss-Bereiche in der Lehreransicht">'
       + '<button type="button" class="hld-tab' + (state.tab === "hue" ? ' an' : '') + '" role="tab" aria-selected="' + (state.tab === "hue") + '" data-hld-tab="hue"><strong>1. Hausübung (HÜ)</strong><small>Solo-Boss für Schülerinnen &amp; Schüler</small></button>'
-      + '<button type="button" class="hld-tab' + (state.tab === "tempo" ? ' an' : '') + '" role="tab" aria-selected="' + (state.tab === "tempo") + '" data-hld-tab="tempo"><strong>2. Im eigenen Tempo</strong><small>Gemeinsamer Klassen-Boss am Beamer</small></button>'
+      + '<button type="button" class="hld-tab' + (state.tab === "tempo" ? ' an' : '') + '" role="tab" aria-selected="' + (state.tab === "tempo") + '" data-hld-tab="tempo"><strong>2. Übungsstunde</strong><small>Gemeinsamer Klassen-Boss am Beamer</small></button>'
       + '<button type="button" class="hld-tab' + (state.tab === "lzk" ? ' an' : '') + '" role="tab" aria-selected="' + (state.tab === "lzk") + '" data-hld-tab="lzk"><strong>3. Lernzielkontrolle (LZK)</strong><small>Gemeinsamer Klassen-Boss am Beamer</small></button>'
       + '</div>';
 
@@ -19643,10 +20303,10 @@ const BVT = (() => {
       const modus = state.tab === "lzk" ? "lzk" : "tempo";
       const st = kb.setupFuer(modus);
       st.aktiv = true;
-      const titel = modus === "lzk" ? "Lernzielkontrolle (LZK) · Gemeinsamer Klassen-Boss" : "Im eigenen Tempo · Gemeinsamer Klassen-Boss";
+      const titel = modus === "lzk" ? "Lernzielkontrolle (LZK) · Gemeinsamer Klassen-Boss" : "Übungsstunde · Gemeinsamer Klassen-Boss";
       const lead = modus === "lzk"
         ? "In der Lernzielkontrolle kämpft die ganze Klasse gemeinsam gegen den Boss vorne am Beamer. Jeder richtige Beleg zieht dem Monster 1 Herz ab – ohne Klarnamen."
-        : "Beim Üben im eigenen Tempo kämpft die Klasse als Team gegen den Boss vorne am Beamer. Jeder richtige Beleg zieht dem Monster 1 Herz ab – ohne Klarnamen.";
+        : "In der Übungsstunde kämpft die Klasse als Team gegen den Boss vorne am Beamer. Jeder richtige Beleg zieht dem Monster 1 Herz ab – ohne Klarnamen.";
       inhalt = '<section class="hld-karte" id="hld-panel-' + modus + '">'
         + '<h2>' + escH(titel) + '</h2>'
         + '<p class="hld-lead">' + escH(lead) + '</p>'
@@ -19658,7 +20318,7 @@ const BVT = (() => {
 
     root.innerHTML = '<div class="hld-wrap" id="hld-cockpit">'
       + '<header class="hld-kopf"><span class="hld-kicker">Lehrer-Vorschau · Direkt testbar ohne Anmeldung</span>'
-      + '<h1>Boss-Kämpfe für Hausübung, Eigenes Tempo &amp; LZK</h1>'
+      + '<h2 class="ls-h1">Boss-Kämpfe für Hausübung, Übungsstunde &amp; LZK</h2>'
       + '<p>Alle drei Bereiche nutzen dieselbe Boss-Auswahl (6 Bosse mit Themen-Überblick + „Eigener Boss“) und die neue Schwierigkeits-Steuerung.</p></header>'
       + tabsHtml + inhalt + '</div>';
 
