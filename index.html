@@ -979,6 +979,11 @@ body.boss-kampf [data-tipp-toggle],body[data-stufe="schwer"] [data-tipp-toggle]{
 .sd-weg-auf{stroke:var(--sd);stroke-width:6;opacity:.85}
 .sd-weg-aus{stroke:url(#sd-nebel-fade);stroke-width:4;stroke-dasharray:2 10}
 .sd-weg-box.sd-teil{padding-bottom:96px}
+.sd-wolke-fuss{display:flex;justify-content:center;margin:10px 0 4px}
+.sd-frei-btn{font:inherit;font-size:14px;font-weight:600;color:#2f5560;background:#f3f7f8;border:1.5px solid #c9d8de;border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer;max-width:100%}
+.sd-frei-btn:hover{background:#e7f1f4;border-color:#2f6f73}
+.sd-frei-btn.aktiv{background:#eef5f0;border-color:#2b7a57;color:#1e563c}
+.sd-frei-btn:focus-visible{outline:3px solid #1f6feb;outline-offset:2px}
 .sd-wolke{position:absolute;bottom:0;width:160px;height:70px;pointer-events:none}
 .sd-etappe{position:relative;z-index:1;display:flex;align-items:baseline;gap:8px;margin:26px 0 10px;padding:0 2px}
 .sd-etappe:first-child{margin-top:10px}
@@ -4048,7 +4053,7 @@ const SD = (() => {
   function knopf(k, z, innen) {
     const f = fg();
     if (z.art === "zu") return `<button type="button" class="qs-kachel-wahl" data-qs-zu="${esc(k.id)}">${mitHinweis(innen, `<span class="qs-zu">${SCHLOSS}<span>Gesperrt<span class="qs-zu-rest"> · Klassencode deiner Lehrkraft eingeben</span></span></span>`)}</button>`;
-    if (z.art === "kette") return `<button type="button" class="qs-kachel-wahl" data-qs-kette="${esc(k.id)}" aria-disabled="true" aria-describedby="kh-${esc(k.id)}">${mitHinweis(innen, `<span class="qs-zu" id="kh-${esc(k.id)}">${SCHLOSS}<span>Schaffe ${f.KETTE_STERNE} Sterne in „${esc(z.vor.titel)}“, dann geht dieses Thema auf.</span></span>`)}</button>`;
+    if (z.art === "kette") return `<button type="button" class="qs-kachel-wahl" data-qs-kette="${esc(k.id)}" aria-disabled="true" aria-describedby="kh-${esc(k.id)}">${mitHinweis(innen, `<span class="qs-zu" id="kh-${esc(k.id)}">${SCHLOSS}<span>Erst 1 Stern bei „${esc(z.vor.titel)}“ holen.</span></span>`)}</button>`;
     innen = innen.replace("<!--H-->", "");
     return `<button type="button" class="qs-kachel-wahl" data-qs="${esc(k.id)}" title="${esc(k.gedanke || k.titel)}" aria-label="${esc(k.titel)}: ${MOT.themaText(k)}. Starten">${innen}</button>`;
   }
@@ -4151,7 +4156,7 @@ const SDV = (() => {
       const btnLbl = gesp ? (SD.SCHLOSS + ' Mit Klassencode') : 'Profi-Fälle üben →';
       return '<div class="sd-profi" data-thema="qs-36"><div class="sd-profi-info"><span class="sd-profi-badge">Profi-Abzweigung</span><h3>' + esc(pk.titel) + '</h3><p>Mehrere Konten im Soll und im Haben gleichzeitig buchen (10 komplexe Belege).</p>' + (!gesp ? SD.sterneZeile(z) : "") + '</div><div class="sd-profi-act"><button type="button" class="sd-profi-btn' + (gesp ? " zu" : "") + '" ' + btnAttr + '>' + btnLbl + '</button></div></div>';
     })();
-    return `<section class="sd-karte" id="qs-themen" aria-label="Themen als Lernweg"><div class="sd-h2-zeile"><h2 class="sd-h2">Dein Lernweg</h2><button type="button" class="start-neu-hier" id="start-neu-hier" aria-label="Neu hier? Kurze Einführung starten">Neu hier?</button></div>${belegWahlHtml()}<div class="sd-weg-box${btDynEtappen() ? " sd-teil" : ""}"><svg class="sd-weg" aria-hidden="true" focusable="false"><defs><linearGradient id="sd-nebel-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c2cd"/><stop offset="1" stop-color="#b9c2cd" stop-opacity="0"/></linearGradient></defs><path class="sd-weg-zu"/><path class="sd-weg-auf"/><path class="sd-weg-aus"/></svg>${h}${btDynEtappen() ? '<svg class="sd-wolke" aria-hidden="true" focusable="false" viewBox="0 0 160 70"><g fill="#e9edf2"><ellipse cx="80" cy="48" rx="72" ry="18" opacity=".6"/><circle cx="58" cy="40" r="19"/><circle cx="84" cy="32" r="24"/><circle cx="108" cy="42" r="16"/><rect x="40" y="40" width="86" height="18" rx="9"/></g></svg>' : ""}</div>${profiHtml}</section>`;
+    return `<section class="sd-karte" id="qs-themen" aria-label="Themen als Lernweg"><div class="sd-h2-zeile"><h2 class="sd-h2">Dein Lernweg</h2><button type="button" class="start-neu-hier" id="start-neu-hier" aria-label="Neu hier? Kurze Einführung starten">Neu hier?</button></div>${belegWahlHtml()}<div class="sd-weg-box${btDynEtappen() ? " sd-teil" : ""}"><svg class="sd-weg" aria-hidden="true" focusable="false"><defs><linearGradient id="sd-nebel-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c2cd"/><stop offset="1" stop-color="#b9c2cd" stop-opacity="0"/></linearGradient></defs><path class="sd-weg-zu"/><path class="sd-weg-auf"/><path class="sd-weg-aus"/></svg>${h}${btDynEtappen() ? '<svg class="sd-wolke" aria-hidden="true" focusable="false" viewBox="0 0 160 70"><g fill="#e9edf2"><ellipse cx="80" cy="48" rx="72" ry="18" opacity=".6"/><circle cx="58" cy="40" r="19"/><circle cx="84" cy="32" r="24"/><circle cx="108" cy="42" r="16"/><rect x="40" y="40" width="86" height="18" rx="9"/></g></svg>' : ""}</div>${(!(typeof LZ === "object" && LZ.lehrkraft && LZ.lehrkraft())) ? '<div class="sd-wolke-fuss"><button type="button" class="sd-frei-btn' + (typeof FG === "object" && FG.freiUeben && FG.freiUeben() ? ' aktiv' : '') + '" id="sd-frei-btn">' + (typeof FG === "object" && FG.freiUeben && FG.freiUeben() ? 'Wieder der Reihe nach freispielen' : 'Ganzen Lernweg frei üben') + '</button></div>' : ""}${profiHtml}</section>`;
   }
   /* Weg zeichnen: geschwungene Linie durch die Mitte der Stationen; bis zur letzten offenen Station farbig, danach gestrichelt */
   function weg() {
@@ -4269,8 +4274,11 @@ const BOSS = (() => {
   }
   function etappeOffen(e) {
     e = btKlassenEtappe(e);
-    if (!e || !Array.isArray(e.themen)) return false;
-    return e.themen.every(id => { const k = qsKachel(id); return k && SD.zustand(k).art === "offen"; });
+    if (!e || !Array.isArray(e.themen) || !e.themen.length) return false;
+    if (e.themen.some(id => typeof FG === "object" && FG.gesperrt(id))) return false;
+    if (typeof FG === "object" && FG.freiUeben && FG.freiUeben()) return true;
+    if (typeof LZ === "object" && LZ.lehrkraft && LZ.lehrkraft()) return true;
+    return e.themen.every(id => { const k = qsKachel(id); return k && typeof MOT === "object" && MOT.thema && MOT.thema(k).sterne >= 1; });
   }
   function etappeNurDemoZu(e) {
     e = btKlassenEtappe(e);
@@ -4293,7 +4301,7 @@ const BOSS = (() => {
     const sub = done
       ? (rang === "gold" ? "Gold geschafft – alle Stufen gemeistert!" : FARB_TXT[rang] + " geschafft · " + (rang === "bronze" ? "Mittel bringt Silber" : "Schwer bringt Gold"))
       : (offen ? ""
-        : (demoZu ? "Mit Klassencode freischalten – dann kannst du den Boss herausfordern." : (e.superboss ? "Geht auf, sobald alle Themen davor frei sind." : "Geht auf, sobald alle Themen dieser Etappe frei sind.")));
+        : (demoZu ? "Mit Klassencode freischalten – dann kannst du den Boss herausfordern." : (e.superboss ? "Geht auf, sobald du bei allen Themen mindestens 1 Stern hast." : "Geht auf, sobald du bei allen Themen davor mindestens 1 Stern hast.")));
     const act = done
       ? '<button type="button" class="boss-btn' + (rang === "gold" ? " sek" : "") + '" data-boss-start="' + esc(e.id) + '">' + (rang === "gold" ? "Nochmal spielen" : "Aufsteigen") + '</button>'
       : (offen ? '<button type="button" class="boss-btn" data-boss-start="' + esc(e.id) + '">' + (e.superboss ? 'Superboss herausfordern' : 'Boss herausfordern') + '</button>'
@@ -4401,17 +4409,25 @@ const BOSS = (() => {
       const stufe = (stufeRaw === "leicht" || stufeRaw === "mittel" || stufeRaw === "schwer") ? stufeRaw : "selbst";
       const bnRaw = parseInt(p.get("bn") || "", 10);
       const belege = (isFinite(bnRaw) && bnRaw >= 2 && bnRaw <= 10) ? bnRaw : 0;
+      const gueltig = new Set((typeof QS_KACHELN !== "undefined" ? QS_KACHELN : []).map(k => k.id).filter(x => x !== "qs-00"));
+      const bt = (p.get("bt") || "").split(".").map(s => s.trim()).filter(s => s && (!gueltig.size || gueltig.has(s)));
+      const bm = (p.get("bm") || "").trim();
+      const bname = (p.get("bname") || "").trim().slice(0, 40);
+      const figObj = bm ? window.BT_BOSS.nachId(bm) : null;
       if (id === "eigen" || id === "eigen-chamaeleon") {
-        const gueltig = new Set((typeof QS_KACHELN !== "undefined" ? QS_KACHELN : []).map(k => k.id).filter(x => x !== "qs-00"));
-        const bt = (p.get("bt") || "").split(".").map(s => s.trim()).filter(s => s && (!gueltig.size || gueltig.has(s)));
         const themen = bt.length ? bt : ["qs-01", "qs-03", "qs-17", "qs-18"];
         const e = window.BT_BOSS.erstelleEigenenBoss(themen, belege || 4);
+        if (figObj && figObj.monster) e.monster = Object.assign({}, figObj.monster);
+        if (bname) e.monster = Object.assign({}, e.monster, { name: bname });
         return { id: "eigen", etappe: e, stufe, belege: e.belege, themen };
       }
       const basis = window.BT_BOSS.nachId(id);
       if (!basis) return null;
-      const e = belege ? Object.assign({}, basis, { belege }) : basis;
-      return { id: basis.id, etappe: e, stufe, belege: e.belege, themen: e.themen.slice() };
+      const themen = bt.length ? bt : basis.themen.slice();
+      let monster = (figObj && figObj.monster) ? Object.assign({}, figObj.monster) : Object.assign({}, basis.monster);
+      if (bname) monster = Object.assign({}, monster, { name: bname });
+      const e = Object.assign({}, basis, { belege: belege || basis.belege || 4, themen, monster, themenKurz: bt.length && window.BT_BOSS.themenKurzText ? window.BT_BOSS.themenKurzText({ themen }) : basis.themenKurz, eigen: bt.length > 0 });
+      return { id: basis.id, etappe: e, stufe, belege: e.belege, themen };
     } catch (x) { return null; }
   }
   function zeigeHueBoss(cfg) {
@@ -5145,7 +5161,11 @@ function renderStart(opt) {
   app().querySelectorAll("[data-qs-zu]").forEach((b, i) => { if (i > 0 && b.dataset.qsZu !== window.btZuOffen && b.querySelector(".qs-zu-rest")) b.classList.add("zu-kurz"); b.onclick = () => { window.btZuOffen = b.dataset.qsZu; FG.zuKlick(); }; });
   app().querySelectorAll("[data-boss-start]").forEach(b => { b.onclick = () => BOSS.starte(b.dataset.bossStart); });
   app().querySelectorAll("[data-boss-zu]").forEach(b => { b.onclick = () => FG.zuKlick(); });
-  app().querySelectorAll("[data-qs-kette]").forEach(b => { b.onclick = () => { const t = b.closest(".qs-kachel"); if (!t) return; t.classList.remove("hinweis"); void t.offsetWidth; t.classList.add("hinweis"); }; });
+  app().querySelectorAll("[data-qs-kette]").forEach(b => { b.onclick = () => { const t = b.closest(".qs-kachel"); if (!t) return; t.classList.remove("hinweis"); void t.offsetWidth; t.classList.add("hinweis"); const z = t.querySelector(".qs-zu"); if (z) z.setAttribute("role", "status"); }; });
+  const freiB = document.getElementById("sd-frei-btn");
+  if (freiB && typeof FG === "object" && FG.setzeFreiUeben) {
+    freiB.onclick = () => { FG.setzeFreiUeben(!FG.freiUeben()); renderStart(); };
+  }
   belegWahlBinden();
   stufenBinden();
   qsVideoKnoepfeBinden(app());
@@ -7834,24 +7854,34 @@ const FG = (() => {
   /* Themenfreigabe durch Sterne (Entwurf 9.12.2026): Beim freien Lernen ist Thema 1 offen; das nächste Thema geht auf, sobald das vorige mindestens 2 Sterne hat.
      Immer offen: Themen, die die Lehrkraft freigegeben hat (auch bei „Frei lernen“), alle Themen bei „Alle Themen freigegeben“, Themen mit eigenem Fortschritt, und alles auf dem Lehrkraft-Gerät.
      Schule und Jahrgang spielen keine Rolle. Gerechnet wird nur aus den Sternen auf diesem Gerät, nichts wird gesendet. */
-  const KETTE_STERNE = 2;
-  const reihe = () => QS_STUFEN.slice().sort((a, b) => a.reihenfolge - b.reihenfolge).reduce((r, s) => r.concat(QS_KACHELN.filter(k => k.stufe === s.id && k.typ !== "auswahl")), []);
+  const KETTE_STERNE = 1;
+  const FREI_KEY = "buchungstrainer:lernweg-frei";
+  const freiUeben = () => { try { return localStorage.getItem(FREI_KEY) === "1"; } catch (e) { return false; } };
+  const setzeFreiUeben = an => { try { an ? localStorage.setItem(FREI_KEY, "1") : localStorage.removeItem(FREI_KEY); } catch (e) { } };
+  const sichtbareReihe = () => {
+    const E = window.BT_BOSS && Array.isArray(window.BT_BOSS.ETAPPEN) ? window.BT_BOSS.ETAPPEN : null;
+    let basis = E
+      ? E.reduce((r, e) => r.concat(e.themen.map(id => qsKachel(id)).filter(Boolean)), [])
+      : QS_STUFEN.slice().sort((a, b) => a.reihenfolge - b.reihenfolge).reduce((r, stf) => r.concat(QS_KACHELN.filter(k => k.stufe === stf.id && k.typ !== "auswahl")), []);
+    if (hatFreigabe()) basis = basis.filter(k => st.themen.indexOf(k.id) >= 0);
+    return typeof qsSortiereKlassenReihe === "function" ? qsSortiereKlassenReihe(basis) : basis;
+  };
   const mt = id => (typeof MOT === "object" && MOT.thema) ? MOT.thema(qsKachel(id)) : { sterne: 0, geuebt: false };
-  /** Das Thema, dessen 2 Sterne noch fehlen (oder null, wenn das Thema offen ist) */
+  /** Das vorige Thema, dessen 1 Stern noch fehlt (oder null, wenn das Thema offen ist) */
   const kette = id => {
     if (id === "qs-36") return null;
-    if (gesperrt(id) || (demo() && DEMO.indexOf(id) >= 0)) return null;   // Demo ohne Zugang bleibt wie bisher: die ersten 4 Themen offen, der Rest mit Klassencode gesperrt
+    if (gesperrt(id)) return null;   // Demo-Sperre bleibt eigenständig („zu“), nicht „kette“
     if (typeof LZ === "object" && LZ.lehrkraft && LZ.lehrkraft()) return null;
-    if (C && st && (st.themen === null || (Array.isArray(st.themen) && st.themen.indexOf(id) >= 0))) return null;   // von der Lehrkraft freigegeben
-    if (mt(id).geuebt) return null;                                       // schon geübt: bleibt offen
-    const r = reihe(), i = r.findIndex(k => k.id === id);
+    if (freiUeben()) return null;    // „Ganzen Lernweg frei üben“ öffnet alle sichtbaren (nicht demo-gesperrten) Themen
+    if (mt(id).geuebt) return null;  // schon geübt: bleibt offen
+    const r = sichtbareReihe(), i = r.findIndex(k => k.id === id);
     if (i <= 0) return null;
     return mt(r[i - 1].id).sterne >= KETTE_STERNE ? null : r[i - 1];
   };
   /** Nach einem Durchlauf: Titel des Themas, das dadurch aufgegangen ist (sonst "") */
   const neuOffen = (id, vorher, beste) => {
     if (!(beste >= KETTE_STERNE && (vorher || 0) < KETTE_STERNE)) return "";
-    const r = reihe(), i = r.findIndex(k => k.id === id), n = i >= 0 ? r[i + 1] : null;
+    const r = sichtbareReihe(), i = r.findIndex(k => k.id === id), n = i >= 0 ? r[i + 1] : null;
     return n && !gesperrt(n.id) && !mt(n.id).geuebt && !kette(n.id) ? n.titel : "";
   };
   const zustand = () => JSON.stringify([st, status, msg, offen, typeof KL === "object" ? KL.angebot() : "", typeof HUE === "object" ? HUE.liste.map(a => a.id) : []]);
@@ -8031,7 +8061,7 @@ const FG = (() => {
       };
     }
   }
-  return { freiListe: () => (hatFreigabe() ? st.themen.slice() : null), reihenfolge: () => (st && Array.isArray(st.themen_reihenfolge) && st.themen_reihenfolge.length ? st.themen_reihenfolge.slice() : null), klassenName: () => (st && st.name ? String(st.name) : ""), aktiv: () => !!C, begrenzt, hatFreigabe, wahlHtml, nurBox, blockiert, erlaubt, kacheln, htmlOben, htmlUnten, wechselHtml, istWechselOffen, bind, start, nachfragen, nachfragenMs: NACHFRAGEN_MS, demo, gesperrt, zuKlick, DEMO, kette, neuOffen, KETTE_STERNE, get status() { return status; }, get stand() { return st; } };
+  return { freiListe: () => (hatFreigabe() ? st.themen.slice() : null), reihenfolge: () => (st && Array.isArray(st.themen_reihenfolge) && st.themen_reihenfolge.length ? st.themen_reihenfolge.slice() : null), klassenName: () => (st && st.name ? String(st.name) : ""), aktiv: () => !!C, begrenzt, hatFreigabe, wahlHtml, nurBox, blockiert, erlaubt, kacheln, htmlOben, htmlUnten, wechselHtml, istWechselOffen, bind, start, nachfragen, nachfragenMs: NACHFRAGEN_MS, demo, gesperrt, zuKlick, DEMO, kette, neuOffen, KETTE_STERNE, freiUeben, setzeFreiUeben, get status() { return status; }, get stand() { return st; } };
 })();
 
 /* ---------- KLASSE-LIVE: Live-Klasse über den Klassencode, ohne Namen und ohne Spitznamen ----------
