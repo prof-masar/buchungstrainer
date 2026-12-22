@@ -371,7 +371,7 @@
         return antwort(200, Object.assign(uebersicht(), { neu: { id, code: anz(s) } }));
       }
       const c = laden(j.id);
-      if (["code_neu", "themen", "plaetze_frei", "klasse_loeschen", "testgeraet", "live", "hausuebung", "hausuebung_abschliessen", "hausuebung_ergebnisse", "fortschritt", "einheiten"].includes(a) && !c) return fehler(404, "klasse_unbekannt");
+      if (["code_neu", "themen", "plaetze_frei", "klasse_loeschen", "klasse_umbenennen", "testgeraet", "live", "hausuebung", "hausuebung_abschliessen", "hausuebung_ergebnisse", "fortschritt", "einheiten"].includes(a) && !c) return fehler(404, "klasse_unbekannt");
       if (a === "hausuebung") {   // neue Hausübung (bestehende bleiben) oder null = zurückziehen (hue, sonst die einzige offene)
         const h = hueNorm(j.hausuebung === undefined ? false : j.hausuebung);
         if (h === false) return fehler(400, "hausuebung");
@@ -440,6 +440,7 @@
         return antwort(200, uebersicht());
       }
       if (a === "plaetze_frei") { const vor = Z.geraete.length; Z.geraete = Z.geraete.filter(x => x.klasse !== c.id); Z.hueSumme = (Z.hueSumme || []).filter(x => x.klasse !== c.id); if (Z.fortSumme) delete Z.fortSumme[c.id]; speichern(); return antwort(200, Object.assign(uebersicht(), { frei: vor - Z.geraete.length })); }
+      if (a === "klasse_umbenennen") { const n = String(j.name || "").replace(/[\x00-\x1F\x7F]/g, "").replace(/\s+/g, " ").trim(); if (!n || n.length > 40) return fehler(400, "name"); c.name = n; speichern(); return antwort(200, Object.assign(uebersicht(), { klasse: { id: c.id, name: n } })); }
       if (a === "klasse_loeschen") { Z.geraete = Z.geraete.filter(x => x.klasse !== c.id); Z.klassen = Z.klassen.filter(x => x !== c); speichern(); return antwort(200, uebersicht()); }
       if (a === "testgeraet") {   // nur Testumgebung: ein weiteres Schülergerät nachstellen (wie ein Handy in der Klasse)
         if (belegt(k.id) >= plaetzeVon(k)) return fehler(409, "voll", { plaetze: plaetzeVon(k) });

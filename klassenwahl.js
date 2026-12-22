@@ -133,5 +133,9 @@ window.LS_KW = (function () {
   const avatarAbrufen = async id => hueAntwort(await avatarPost("abrufen", { klasse_id: +id }));
   const avatarToggle = async (id, aktiv) => hueAntwort(await avatarPost("toggle", { klasse_id: +id, aktiv: !!aktiv }));
   const avatarLeeren = async id => hueAntwort(await avatarPost("leeren", { klasse_id: +id }));
-  return { angemeldet, klassen, anlegen, klassencode, codeNeu, binden, freigeben, themenReihenfolge, hausuebungSetzen, hausuebungAbschliessen, hausuebungErgebnisse, fortschritt, avatarAbrufen, avatarToggle, avatarLeeren };
+  /* Klasse umbenennen (lehrer.php, aktion „klasse_umbenennen“, seit 22.12.2026) und löschen (aktion „klasse_loeschen“). Code, Geräte und Fortschritt bleiben beim Umbenennen. */
+  const klAntwort = j => j && j.ok ? { ok: true, klassen: (j.klassen || []).map(klasseAus), lizenz: j.lizenz || {} } : { ok: false, fehler: j && j.fehler === "aktion" ? "nicht_unterstuetzt" : ((j && j.fehler) || "nicht_verfuegbar") };
+  const umbenennen = async (id, name) => klAntwort(await lehrer("klasse_umbenennen", { id: +id, name: String(name || "") }));
+  const loeschen = async id => klAntwort(await lehrer("klasse_loeschen", { id: +id }));
+  return { angemeldet, klassen, anlegen, umbenennen, loeschen, klassencode, codeNeu, binden, freigeben, themenReihenfolge, hausuebungSetzen, hausuebungAbschliessen, hausuebungErgebnisse, fortschritt, avatarAbrufen, avatarToggle, avatarLeeren };
 })();

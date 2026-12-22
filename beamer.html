@@ -1562,6 +1562,30 @@ body.ls-hub #bmstage{inset:0 !important;width:100% !important;height:100% !impor
 #lehrerstart .ls-kl-titel{font-size:15px;font-weight:700;color:#5d6778;margin-right:4px}
 #lehrerstart .ls-kl-chip{appearance:none;min-height:44px;min-width:44px;padding:6px 14px;border:2px solid #c9d1db;border-radius:999px;background:#fff;color:#1d2430;font:inherit;font-size:16px;font-weight:700;font-synthesis:none;cursor:pointer;line-height:1.1;display:inline-flex;align-items:center;gap:6px}
 #lehrerstart .ls-kl-chip:hover{border-color:var(--accent)}
+/* Klasse umbenennen / löschen (22.12.2026) */
+#lehrerstart .ls-kl-mehr{appearance:none;min-width:44px;min-height:44px;margin-left:-4px;padding:0 6px;border:0;border-radius:999px;background:transparent;color:#5b6675;font:inherit;font-size:22px;font-weight:700;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;letter-spacing:1px}
+#lehrerstart .ls-kl-mehr:hover,#lehrerstart .ls-kl-mehr[aria-expanded="true"]{background:#eef1f5;color:#1d2430}
+#lehrerstart .ls-kl-mehr:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ls-km-menue{position:fixed;z-index:9000;min-width:210px;max-width:calc(100vw - 16px);background:#fff;border:1px solid #d6dce4;border-radius:12px;box-shadow:0 10px 28px rgba(20,30,45,.18);padding:6px}
+.ls-km-menue button{display:block;width:100%;min-height:44px;padding:10px 14px;border:0;border-radius:8px;background:transparent;color:#1d2430;font:inherit;font-size:16px;text-align:left;cursor:pointer}
+.ls-km-menue button:hover,.ls-km-menue button:focus-visible{background:#eef1f5;outline:none}
+.ls-km-menue button.rot{color:#b42318}
+.ls-km-menue button.rot:hover,.ls-km-menue button.rot:focus-visible{background:#fdecea}
+.ls-km-menue hr{border:0;border-top:1px solid #e3e7ec;margin:4px 6px}
+.ls-km-hg{position:fixed;inset:0;z-index:9100;background:rgba(20,30,45,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.ls-km-box{background:#fff;border-radius:16px;box-shadow:0 18px 48px rgba(0,0,0,.25);width:min(440px,100%);padding:22px 22px 18px;color:#1d2430}
+.ls-km-box h2{margin:0 0 14px;font-size:20px;line-height:1.3;overflow-wrap:anywhere}
+.ls-km-box label{display:block;font-weight:700;margin-bottom:6px}
+.ls-km-box input{width:100%;box-sizing:border-box;min-height:44px;padding:8px 12px;border:2px solid #c9d1db;border-radius:10px;font:inherit;font-size:17px}
+.ls-km-box input:focus{outline:none;border-color:var(--accent)}
+.ls-km-hinweis{margin:8px 0 0;font-size:14px;color:#5b6675}
+.ls-km-warn{margin:0;line-height:1.45}
+.ls-km-msg{margin:8px 0 0;min-height:0;color:#b42318;font-size:15px}
+.ls-km-msg:empty{display:none}
+.ls-km-knoepfe{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+.ls-km-knoepfe .btn{min-height:44px}
+.ls-km-box .ls-km-rot{background:#b42318;border-color:#b42318;color:#fff}
+.ls-km-box .ls-km-rot:hover{background:#912018;border-color:#912018}
 #lehrerstart .ls-kl-chip:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #lehrerstart .ls-kl-chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 #lehrerstart .ls-kl-chip[aria-pressed="true"]::before{content:"";width:8px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-2px);flex:none}
@@ -3218,7 +3242,7 @@ body:has(#lehrerstart.ls-sa-schirm) #bt-neu-hier,body:has(#lehrerstart.ls-sa-sch
 <script src="tastatur.js?v=2026121521"></script>
 <script src="startlektion.js?v=2026121704"></script>
 <script src="lizenz-test.js?v=2026121521"></script>
-<script src="klassenwahl.js?v=2026122201"></script>
+<script src="klassenwahl.js?v=2026122220"></script>
 <script>
 /* =====================================================================
    CONFIG – hier anpassen (z. B. beim Kopieren für eine Parallelklasse)
@@ -8323,7 +8347,7 @@ function lsHubHtml() {
   if (h.status === "abgemeldet") return `<section class="ls-klassen" id="ls-klassen" aria-label="Deine Klassen"><p class="ls-kl-info" id="ls-kl-abgemeldet">Deine Klassen erscheinen hier, sobald du auf diesem Gerät mit deinem Lehrkraft-Zugang angemeldet bist. <a href="lehrkraft.html">Zur Lizenzseite</a></p></section>`;
   if (h.status !== "ok") return `<section class="ls-klassen" id="ls-klassen" aria-label="Deine Klassen"><div class="ls-kl-leiste"><p class="ls-kl-info" id="ls-kl-offline" role="alert">Die Klassen konnten nicht geladen werden. Vielleicht ist das Internet weg oder der Lizenzserver antwortet gerade nicht.</p><button type="button" class="btn primary" id="ls-kl-nochmal">Neu laden</button></div></section>`;
   const voll = lsHubVoll();
-  const chips = h.klassen.map(k => `<button type="button" class="ls-kl-chip" data-hub-klasse="${k.id}" aria-pressed="${k.id === h.wahl ? "true" : "false"}">${esc(k.name)}</button>`).join("");
+  const chips = h.klassen.map(k => `<button type="button" class="ls-kl-chip" data-hub-klasse="${k.id}" aria-pressed="${k.id === h.wahl ? "true" : "false"}">${esc(k.name)}</button>${k.id === h.wahl ? `<button type="button" class="ls-kl-mehr" id="ls-kl-mehr" aria-haspopup="menu" aria-expanded="false" aria-label="Klasse ${esc(k.name)}: umbenennen oder löschen" title="Klasse umbenennen oder löschen">⋯</button>` : ""}`).join("");
   const plus = voll ? "" : `<button type="button" class="ls-kl-chip ls-kl-plus" id="ls-kl-plus" aria-label="Neue Klasse anlegen" aria-expanded="${h.form ? "true" : "false"}" title="Neue Klasse anlegen">+</button>`;
   const vollTxt = voll ? `<span class="ls-kl-info" id="ls-kl-voll">Höchstzahl erreicht: ${voll} Klassen laut Lizenz</span>` : "";
   const leer = h.klassen.length ? "" : `<span class="ls-kl-info" id="ls-kl-leer">Noch keine Klasse</span>`;
@@ -8735,10 +8759,148 @@ function lsHubBinden() {
     lsHubNeu(h.form ? "#ls-kl-name" : null);
   };
   if ($h("ls-kl-freigeben")) $h("ls-kl-freigeben").onclick = () => lsFreigabeOeffnen(lsHubKlasse());
+  if ($h("ls-kl-mehr")) $h("ls-kl-mehr").onclick = ev => { ev.stopPropagation(); lsKmAuf(); };
   lsLaeuftBinden();
   lsEinheitenHubBinden();
   lsModiBinden();
   lsEinstiegBeobachten(!!lsHubKlasse());
+}
+/* ===== Klasse umbenennen / löschen über das kleine „⋯“-Menü neben der gewählten Klasse (22.12.2026) ===== */
+let lsKmAusloeser = null;
+function lsKmZu(fokus) {
+  const m = document.getElementById("ls-km-menue"); if (m) m.remove();
+  document.removeEventListener("pointerdown", lsKmAussen, true);
+  document.removeEventListener("keydown", lsKmTaste, true);
+  window.removeEventListener("resize", lsKmZuOhne);
+  const b = document.getElementById("ls-kl-mehr"); if (b) b.setAttribute("aria-expanded", "false");
+  if (fokus && b) b.focus();
+}
+function lsKmZuOhne() { lsKmZu(false); }
+function lsKmAussen(ev) {
+  const m = document.getElementById("ls-km-menue"), b = document.getElementById("ls-kl-mehr");
+  if (m && m.contains(ev.target)) return;
+  if (b && b.contains(ev.target)) return;   // der Knopf selbst schaltet um
+  lsKmZu(false);
+}
+function lsKmTaste(ev) {
+  if (ev.key === "Escape") { ev.preventDefault(); ev.stopImmediatePropagation(); lsKmZu(true); return; }
+  if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+    const it = [...document.querySelectorAll("#ls-km-menue [role=menuitem]")]; if (!it.length) return;
+    ev.preventDefault();
+    const i = it.indexOf(document.activeElement);
+    it[(i + (ev.key === "ArrowDown" ? 1 : it.length - 1) + (i < 0 && ev.key === "ArrowUp" ? 1 : 0)) % it.length].focus();
+  }
+}
+function lsKmAuf() {
+  const b = document.getElementById("ls-kl-mehr"), k = lsHubKlasse();
+  if (!b || !k) return;
+  if (document.getElementById("ls-km-menue")) return lsKmZu(true);
+  const m = document.createElement("div");
+  m.id = "ls-km-menue"; m.className = "ls-km-menue"; m.setAttribute("role", "menu"); m.setAttribute("aria-label", "Klasse " + k.name);
+  m.innerHTML = '<button type="button" role="menuitem" id="ls-km-umbenennen">Klasse umbenennen</button><hr aria-hidden="true"><button type="button" role="menuitem" class="rot" id="ls-km-loeschen">Klasse löschen</button>';
+  document.body.appendChild(m);
+  const r = b.getBoundingClientRect(), w = m.offsetWidth, hgt = m.offsetHeight, vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  let left = r.right - w; if (left < 8) left = Math.min(r.left, vw - w - 8); left = Math.max(8, Math.min(left, vw - w - 8));
+  let top = r.bottom + 6; if (top + hgt > vh - 8 && r.top - hgt - 6 > 8) top = r.top - hgt - 6;
+  m.style.left = left + "px"; m.style.top = top + "px";
+  b.setAttribute("aria-expanded", "true");
+  document.getElementById("ls-km-umbenennen").onclick = () => { lsKmZu(false); lsKmUmbenennen(); };
+  document.getElementById("ls-km-loeschen").onclick = () => { lsKmZu(false); lsKmLoeschen(); };
+  document.addEventListener("pointerdown", lsKmAussen, true); document.addEventListener("keydown", lsKmTaste, true); window.addEventListener("resize", lsKmZuOhne);
+  document.getElementById("ls-km-umbenennen").focus();
+}
+function lsKmDialog(html, beiTaste) {
+  lsKmAusloeser = document.getElementById("ls-kl-mehr");
+  const o = document.createElement("div");
+  o.id = "ls-km-dialog"; o.className = "ls-km-hg";
+  o.innerHTML = '<div class="ls-km-box" role="dialog" aria-modal="true" aria-labelledby="ls-km-titel">' + html + '</div>';
+  document.body.appendChild(o);
+  o.addEventListener("pointerdown", ev => { if (ev.target === o && !o.dataset.laeuft) lsKmDialogZu(); });
+  o.addEventListener("keydown", ev => {
+    if (ev.key === "Escape") { ev.preventDefault(); ev.stopImmediatePropagation(); if (!o.dataset.laeuft) lsKmDialogZu(); }
+    else if (ev.key === "Tab") { const f = [...o.querySelectorAll("button,input")].filter(x => !x.disabled); if (!f.length) return; const a = f[0], z = f[f.length - 1]; if (ev.shiftKey && document.activeElement === a) { ev.preventDefault(); z.focus(); } else if (!ev.shiftKey && document.activeElement === z) { ev.preventDefault(); a.focus(); } }
+    else if (beiTaste) beiTaste(ev);
+  });
+  return o;
+}
+function lsKmDialogZu(fokusSel) {
+  const o = document.getElementById("ls-km-dialog"); if (o) o.remove();
+  const f = (fokusSel && document.querySelector(fokusSel)) || document.getElementById("ls-kl-mehr") || lsKmAusloeser;
+  if (f && document.contains(f)) { try { f.focus({ preventScroll: true }); } catch (e) { } }
+}
+function lsKmFehlerText(f) {
+  return f === "name" ? "Dieser Name geht nicht (1 bis 40 Zeichen)."
+    : f === "nicht_verfuegbar" ? "Keine Verbindung zum Lizenzserver. Bitte versuche es gleich noch einmal."
+    : f === "nicht_unterstuetzt" ? "Das geht mit diesem Lizenzserver noch nicht."
+    : f === "klasse_unbekannt" ? "Diese Klasse gibt es nicht mehr. Bitte lade die Seite neu."
+    : "Das hat nicht geklappt. Bitte melde dich auf der Lizenzseite neu an.";
+}
+function lsKmUebernehmen(r) {
+  if (r.klassen) LS_HUB.klassen = r.klassen;
+  if (r.lizenz && Object.keys(r.lizenz).length) LS_HUB.lizenz = r.lizenz;
+  LS_HUB.t = Date.now();
+}
+function lsKmUmbenennen() {
+  const k = lsHubKlasse(); if (!k) return;
+  const o = lsKmDialog('<h2 id="ls-km-titel">Klasse umbenennen</h2><form id="ls-km-form" novalidate autocomplete="off"><label for="ls-km-name">Neuer Name</label>'
+    + '<input id="ls-km-name" maxlength="40" spellcheck="false" value="' + esc(k.name) + '" aria-describedby="ls-km-msg"><p class="ls-km-msg" id="ls-km-msg" role="alert"></p>'
+    + '<p class="ls-km-hinweis">Klassencode, Geräte und Fortschritt bleiben gleich. Bitte keine Namen von Schülerinnen und Schülern.</p>'
+    + '<div class="ls-km-knoepfe"><button type="button" class="btn" id="ls-km-abbrechen">Abbrechen</button><button type="submit" class="btn primary" id="ls-km-speichern">Speichern</button></div></form>');
+  const inp = o.querySelector("#ls-km-name"), msg = o.querySelector("#ls-km-msg");
+  inp.focus(); inp.select();
+  o.querySelector("#ls-km-abbrechen").onclick = () => lsKmDialogZu();
+  o.querySelector("#ls-km-form").onsubmit = async ev => {
+    ev.preventDefault();
+    if (o.dataset.laeuft) return;
+    const name = String(inp.value || "").replace(/\s+/g, " ").trim();
+    if (!name) { msg.textContent = "Bitte gib einen Namen ein."; inp.focus(); return; }
+    if (name.length > 40) { msg.textContent = "Der Name darf höchstens 40 Zeichen haben."; inp.focus(); return; }
+    if (name === k.name) return lsKmDialogZu();
+    o.dataset.laeuft = "1"; msg.textContent = ""; o.querySelectorAll("button,input").forEach(x => x.disabled = true);
+    o.querySelector("#ls-km-speichern").textContent = "Speichern …";
+    const r = window.LS_KW && LS_KW.umbenennen ? await LS_KW.umbenennen(k.id, name) : { ok: false, fehler: "nicht_verfuegbar" };
+    if (!document.contains(o)) return;
+    if (r.ok) {
+      lsKmUebernehmen(r);
+      const neu = LS_HUB.klassen.find(x => x.id === k.id);
+      if (neu) neu.name = neu.name || name;
+      LS_HUB.msg = "Die Klasse heißt jetzt " + ((neu && neu.name) || name) + "."; LS_HUB.bad = false;
+      o.remove(); lsHubNeu("#ls-kl-mehr"); return;
+    }
+    delete o.dataset.laeuft; o.querySelectorAll("button,input").forEach(x => x.disabled = false);
+    o.querySelector("#ls-km-speichern").textContent = "Speichern";
+    msg.textContent = lsKmFehlerText(r.fehler); inp.focus();
+  };
+}
+function lsKmLoeschen() {
+  const k = lsHubKlasse(); if (!k) return;
+  const o = lsKmDialog('<h2 id="ls-km-titel">Klasse „' + esc(k.name) + '“ löschen?</h2>'
+    + '<p class="ls-km-warn">Die Klasse, alle Schülergeräte darin und der Fortschritt dieser Klasse werden <b>dauerhaft gelöscht</b>. Das lässt sich nicht rückgängig machen.</p>'
+    + '<p class="ls-km-msg" id="ls-km-msg" role="alert"></p>'
+    + '<div class="ls-km-knoepfe"><button type="button" class="btn" id="ls-km-abbrechen">Abbrechen</button><button type="button" class="btn ls-km-rot" id="ls-km-endgueltig">Endgültig löschen</button></div>');
+  const msg = o.querySelector("#ls-km-msg");
+  o.querySelector("#ls-km-abbrechen").focus();
+  o.querySelector("#ls-km-abbrechen").onclick = () => lsKmDialogZu();
+  o.querySelector("#ls-km-endgueltig").onclick = async () => {
+    if (o.dataset.laeuft) return;
+    o.dataset.laeuft = "1"; msg.textContent = ""; o.querySelectorAll("button").forEach(x => x.disabled = true);
+    o.querySelector("#ls-km-endgueltig").textContent = "Wird gelöscht …";
+    const r = window.LS_KW && LS_KW.loeschen ? await LS_KW.loeschen(k.id) : { ok: false, fehler: "nicht_verfuegbar" };
+    if (!document.contains(o)) return;
+    if (r.ok) {
+      const alt = LS_HUB.klassen.findIndex(x => x.id === k.id);
+      lsKmUebernehmen(r);
+      LS_HUB.klassen = LS_HUB.klassen.filter(x => x.id !== k.id);
+      const naechste = LS_HUB.klassen[Math.min(Math.max(alt, 0), LS_HUB.klassen.length - 1)] || null;
+      lsHubWahlSetzen(naechste ? naechste.id : null);
+      if (window.LIVE && LIVE.sitzung && LIVE.sitzung.klasse && LIVE.sitzung.klasse.id === k.id && typeof LIVE.beenden === "function") { try { LIVE.beenden(); } catch (e) { } }
+      LS_HUB.msg = "Die Klasse " + k.name + " ist gelöscht."; LS_HUB.bad = false;
+      o.remove(); lsHubNeu(naechste ? '[data-hub-klasse="' + naechste.id + '"]' : "#ls-kl-plus"); return;
+    }
+    delete o.dataset.laeuft; o.querySelectorAll("button").forEach(x => x.disabled = false);
+    o.querySelector("#ls-km-endgueltig").textContent = "Endgültig löschen";
+    msg.textContent = lsKmFehlerText(r.fehler);
+  };
 }
 function lsFreigabeSchliessen() {
   S.lsFG = null;
