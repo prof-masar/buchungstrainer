@@ -3093,6 +3093,21 @@ body.ls-hub.bm-am-start {
     height: 72px;
   }
 }
+
+/* Lehreransicht volle Fensterbreite (Vorschau 22.12.2026): Hintergrund und Scrollbalken über die ganze Breite, Inhalt mittig bis 1360px */
+@media (min-width: 641px) and (min-height: 501px) {
+  html body.ls-hub #lehrerstart {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding-left: max(24px, calc((100% - 1360px) / 2)) !important;
+    padding-right: max(24px, calc((100% - 1360px) / 2)) !important;
+    scrollbar-gutter: stable;
+  }
+  html body.ls-hub #lehrerstart.ls-kw-schirm > * { max-width: 860px; margin-left: auto; margin-right: auto; width: 100%; }
+}
 </style>
 <link rel="stylesheet" href="bf.css?v=2026122103">
 <style>.top-logo{display:block;height:24px;width:auto;margin:0 0 6px}@media (max-width:480px){.top-logo{height:20px}}</style>

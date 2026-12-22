@@ -1397,6 +1397,20 @@ html.bf-ruhig .kl-ende.kl-ende-weg{transform:none}
 @media (prefers-reduced-motion:reduce){.sogehts-knopf.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(76,160,90,.45)}}
 html.bf-ruhig .sogehts-knopf.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(76,160,90,.45)}
 
+
+/* Hilfe-Knöpfe in der Mitte der Lernweg-Leiste (Vorschau 22.12.2026) */
+.lw-mitte{display:none}
+@media (min-width:1180px){
+  .lw-kopf .lw-mitte{display:flex;flex:1 1 auto;justify-content:center;align-items:center;min-width:0}
+  .lw-kopf .lw-herzen-wrap{margin-left:0}
+  .lw-mitte .hilfzeile{margin:0;flex-wrap:nowrap;gap:8px;width:auto}
+  .lw-mitte .hilfzeile .hilfknopf{min-height:38px;padding-top:4px;padding-bottom:4px;white-space:nowrap;flex:0 0 auto;width:auto}
+  .lw-mitte .sg-neu-wrap{width:auto;flex:0 0 auto;min-width:0;flex-direction:row;align-items:center;gap:6px}
+  .lw-mitte .sg-neu-wrap .sogehts-knopf{width:auto}
+  .lw-mitte .sg-neu-wrap .neu-hier{order:-1;margin:0;white-space:nowrap}
+  .lw-mitte .sg-neu-wrap .neu-hier::after,.lw-mitte .sg-neu-wrap .neu-hier::before{display:none}
+  body.hilfe-mitte #aufgabe .ul-angabe:not(:has(*)){display:none}
+}
 /* Schwierigkeitsgrade (Vorschau 17.12.2026) */
 .lw-kopf{margin:8px 0 10px}
 .lw-kopf .lw-bar{margin:0 0 8px}
@@ -5643,6 +5657,7 @@ const LW = (() => {
       + '<div class="lw-av-gruppe"><span class="lw-av-ico" aria-hidden="true">' + av.svg(38) + '</span>'
       + '<span class="lw-av-txt"><span class="lw-av-name" id="lw-av-name">' + esc(av.name) + '</span>'
       + (k ? '<span class="lw-av-sub">' + esc(k.titel) + '</span>' : '') + '</span></div>'
+      + '<div class="lw-mitte" id="lw-mitte"></div>'
       + '<div class="lw-herzen-wrap"><span class="lw-herzen" id="lw-herzen" role="img" aria-label="Herzen: ' + esc(herzenText(v)) + '">' + herzen + '</span>' + delta + '</div>'
       + '<div class="lw-sterne-wrap" id="lw-sterne" data-sterne="' + st + '" aria-label="' + st + ' von 3 Sternen in dieser Runde"><span class="lw-sterne">' + sterneHtml + '</span><span class="lw-sterne-txt">' + st + '/3</span></div>'
       + '</div>';
@@ -6295,6 +6310,7 @@ function bindAufgabe() {
   app().querySelectorAll("[data-qs-video]").forEach(b => { b.onclick = ev => { ev.preventDefault(); oeffneKachelVideo(b); }; });
   const lh = $("#lauf-hilfe-btn"); if (lh) lh.onclick = starteHilfeLektion;
   const bkp = $("#buchungkp"); if (bkp) bkp.onclick = () => { kpVonLink = bkp; oeffneKontenplan(); };
+  hilfeMitteVerschieben();
   soGehtsBinden();
   if (typeof KL === "object") KL.bindAufgabe();
 }
@@ -6467,6 +6483,19 @@ function hilfeObenHtml(c) {
   const tipps = tippListeHtml();
   return `${knoepfe ? `<div class="hilfzeile" id="hilfzeile">${knoepfe}</div>${hkH}` : ""}${sg}${tipps ? `<div id="tipps">${tipps}</div>` : ""}`;
 }
+
+/* Desktop ab 1180px: Video · So geht's · Tipp in die Mitte der Lernweg-Leiste (Vorschau 22.12.2026) */
+const HILFE_MITTE_MQ = "(min-width:1180px)";
+function hilfeMitteVerschieben() {
+  const m = document.getElementById("lw-mitte"), h = document.getElementById("hilfzeile");
+  const breit = !!(window.matchMedia && window.matchMedia(HILFE_MITTE_MQ).matches);
+  if (m && h) {
+    if (breit && h.parentElement !== m) m.appendChild(h);
+    else if (!breit && h.parentElement === m) { const a = document.querySelector("#aufgabe .ul-angabe"); if (a) a.prepend(h); }
+  }
+  document.body.classList.toggle("hilfe-mitte", !!(m && h && h.parentElement === m));
+}
+if (window.matchMedia) { try { window.matchMedia(HILFE_MITTE_MQ).addEventListener("change", hilfeMitteVerschieben); } catch (e) { } }
 function soGehtsBinden() {
   const k = $("#sogehts-knopf");
   /* Tipp auf „So geht’s“ startet die Aufgaben-Tour (tour.js). */
