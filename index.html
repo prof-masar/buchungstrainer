@@ -1398,6 +1398,22 @@ html.bf-ruhig .kl-ende.kl-ende-weg{transform:none}
 html.bf-ruhig .sogehts-knopf.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(76,160,90,.45)}
 
 /* Schwierigkeitsgrade (Vorschau 17.12.2026) */
+.lw-kopf{margin:8px 0 10px}
+.lw-kopf .lw-bar{margin:0 0 8px}
+.lw-kopf .stufen-wahl{margin:0}
+@media (min-width:900px){
+  .lw-kopf{display:flex;align-items:stretch;gap:10px}
+  .lw-kopf .lw-bar{flex:1 1 auto;min-width:0;margin:0;flex-wrap:nowrap;justify-content:flex-start;gap:14px}
+  .lw-kopf .lw-av-gruppe{min-width:0;flex:0 1 auto}
+  .lw-kopf .lw-av-txt{min-width:0}
+  .lw-kopf .lw-av-name,.lw-kopf .lw-av-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lw-kopf .lw-herzen-wrap{margin-left:auto}
+  .lw-kopf .lw-herzen-wrap,.lw-kopf .lw-sterne-wrap{flex:0 0 auto}
+  .lw-kopf .stufen-wahl{flex:0 0 auto;margin:0;padding:6px 10px;border-radius:16px;background:#fff;border:1.5px solid #d5e6e4;box-shadow:0 3px 10px rgba(20,30,50,.06)}
+  .lw-kopf .stufen-knoepfe{flex:0 0 auto}
+  .lw-kopf .stufen-btn{flex:0 0 auto;padding:4px 14px}
+}
+
 .stufen-wahl{display:flex;align-items:center;gap:8px;margin:8px 0;max-width:100%;box-sizing:border-box}
 .stufen-vorgabe .stufen-fest{display:inline-flex;align-items:center;padding:6px 12px;border:1px solid #c9d2dc;border-radius:10px;background:#F6F9FC;color:#1d2430;font-size:.95rem}
 .stufen-lab{font-size:.8rem;font-weight:700;color:var(--muted);white-space:nowrap}
@@ -6153,9 +6169,9 @@ function drawAufgabe() {
         : istLw ? `<span class="pill" id="belegpill">${lw(L).e} ${S.idx + 1}</span>`
         : L ? `<span class="pill" id="belegpill">${lw(L).e} ${S.idx + 1} von ${L.n}</span>${L.n === LAUF_BELEGE ? `<span class="pill laufpill" id="laufsterne" data-sterne="${L.richtig}" title="Sterne in diesem Durchlauf">${MOT.sterneKlein(L.richtig, L.n)}</span>` : `<span class="pill laufpill" id="laufsterne" data-richtig="${L.richtig}">${L.richtig} richtig</span>`}`
         : `<span class="pill">${typeof KL === "object" && KL.pillText && KL.pillText() ? KL.pillText() : `Aufgabe ${S.idx + 1} von ${S.queue.length}`}</span><span class="pill" id="punkte" title="Punkte">${typeof KL === "object" && KL.lzkPunkteText && KL.lzkPunkteText() ? KL.lzkPunkteText() : punkteTxt(punkte) + " P."}</span>${typeof KL === "object" && KL.pillText && KL.pillText() && typeof FG === "object" && FG.klassenName && FG.klassenName() ? `<span class="pill kl-klasse-pill" id="kl-klasse">Klasse ${esc(FG.klassenName())}</span>` : ""}`}${zielPillHtml()}</div>
-    <div class="progress"><i style="width:${istLw ? Math.min(100, (laufSterne(L) / 3) * 100) : ((istBoss ? (L.herzenMax - L.herzen) : S.idx) / S.queue.length) * 100}%"></i></div>${istBoss ? BOSS.barHtml(L) : (istLw ? LW.barHtml(L, c) : "")}${typeof KL === "object" && KL.lzkBanner ? KL.lzkBanner() : ""}${typeof KL === "object" ? KL.endeHtml(c) : ""}
+    <div class="progress"><i style="width:${istLw ? Math.min(100, (laufSterne(L) / 3) * 100) : ((istBoss ? (L.herzenMax - L.herzen) : S.idx) / S.queue.length) * 100}%"></i></div>${istBoss ? BOSS.barHtml(L) : (istLw ? (LW.barHtml(L, c) ? `<div class="lw-kopf">${LW.barHtml(L, c)}${stufenWahlHtml("aufgabe")}</div>` : "") : "")}${typeof KL === "object" && KL.lzkBanner ? KL.lzkBanner() : ""}${typeof KL === "object" ? KL.endeHtml(c) : ""}
     <div class="serie ${S.serie ? "" : "leer"}" id="serie" data-serie="${S.serie}">${S.serie ? `${FLAMME}<span>${S.serie} richtig in Folge</span>` : ""}</div>
-    ${stufenWahlHtml("aufgabe")}
+    ${istLw && LW.barHtml(L, c) ? "" : stufenWahlHtml("aufgabe")}
     <div class="ul-layout${(a.beleg || a.zusatzbeleg) ? " mit-beleg" : (c.rz ? "" : " ohne-beleg")}">
     <div class="card" id="aufgabe" data-id="${esc(a.id)}"><div class="ul-angabe">
       ${hilfeObenHtml(c)}
