@@ -687,7 +687,7 @@ body.qs-start-sicht > .sticky{position:-webkit-sticky;position:sticky;bottom:0;l
 .qs-hinweis:not([hidden]){color:#8a3b12;flex-basis:100%}
 
 @media (max-width:600px){
-  body.qs-start-sicht header.top .wrap{padding:4px 12px}
+  body.qs-start-sicht header.top .wrap{padding:18px 12px 4px}
   body.qs-start-sicht h1{font-size:1.15rem}
   body.qs-start-sicht header.top .sub{font-size:0.8rem}
   body.qs-start-sicht #app.qs-start{padding:2px 12px 16px}
@@ -1402,7 +1402,9 @@ html.bf-ruhig .sogehts-knopf.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(7
 .lw-mitte{display:none}
 @media (min-width:1180px){
   .lw-kopf .lw-mitte{display:flex;flex:1 1 auto;justify-content:center;align-items:center;min-width:0}
-  .lw-kopf .lw-herzen-wrap{margin-left:0}
+  .lw-kopf .lw-herzen-wrap{margin-left:0;order:1}
+  .lw-kopf .lw-sterne-wrap{order:2}
+  .lw-kopf .lw-mitte{order:3;justify-content:flex-end}
   .lw-mitte .hilfzeile{margin:0;flex-wrap:nowrap;gap:8px;width:auto}
   .lw-mitte .hilfzeile .hilfknopf{min-height:38px;padding-top:4px;padding-bottom:4px;white-space:nowrap;flex:0 0 auto;width:auto}
   .lw-mitte .sg-neu-wrap{width:auto;flex:0 0 auto;min-width:0;flex-direction:row;align-items:center;gap:6px}
@@ -1411,6 +1413,61 @@ html.bf-ruhig .sogehts-knopf.leuchtet{animation:none;box-shadow:0 0 0 4px rgba(7
   .lw-mitte .sg-neu-wrap .neu-hier::after,.lw-mitte .sg-neu-wrap .neu-hier::before{display:none}
   body.hilfe-mitte #aufgabe .ul-angabe:not(:has(*)){display:none}
 }
+
+/* Blaues i neben „So geht’s“ (Vorschau 22.12.2026) */
+.bi-knopf{flex:0 0 auto;align-self:center;width:30px;height:30px;min-width:30px;padding:0;border-radius:50%;border:0;background:#0B5ED7;color:#fff;font:700 16px/30px Georgia,"Times New Roman",serif;font-style:italic;text-align:center;cursor:pointer;box-shadow:0 1px 3px rgba(11,94,215,.35)}
+.bi-knopf:hover{background:#0a53be}
+.hilfzeile > .bi-knopf{align-self:flex-end;margin-bottom:calc((var(--bi-h,40px) - 30px) / 2)}
+.lw-mitte .hilfzeile > .bi-knopf{align-self:center;margin-bottom:0}
+.bi-knopf:focus-visible{outline:3px solid #f2b134;outline-offset:2px}
+.bi-knopf[aria-expanded="true"]{background:#08408f}
+.bi-pop{position:fixed;z-index:9000;max-width:min(280px,calc(100vw - 16px));box-sizing:border-box;padding:10px 12px;border-radius:12px;background:#fff;border:1.5px solid #0B5ED7;color:#1d2430;font-size:.92rem;line-height:1.35;box-shadow:0 8px 24px rgba(20,30,50,.18)}
+.bi-pop::before{content:"";position:absolute;top:-7px;left:calc(var(--pfeil,50%) - 6px);width:10px;height:10px;background:#fff;border-left:1.5px solid #0B5ED7;border-top:1.5px solid #0B5ED7;transform:rotate(45deg)}
+body.boss-kampf .bi-knopf,body[data-stufe="schwer"] .bi-knopf{display:none!important}
+/* Schwierigkeit im Lernweg neben der Belegwahl, in der Übung nur als Badge (Vorschau 22.12.2026) */
+.bw-zeile{display:flex;flex-direction:column;gap:6px;flex:1 1 100%;min-width:0}
+.bw-zeile .bw-wahl{margin:6px 0 0}
+.bw-zeile .stufen-wahl{margin:0;flex-wrap:wrap}
+.bw-zeile .stufen-knoepfe{flex:0 1 auto}
+.bw-zeile .stufen-btn{flex:0 0 auto;padding:4px 14px;min-height:36px}
+@media (min-width:720px){.bw-zeile{flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 22px}.bw-zeile .bw-wahl{flex:0 1 auto;margin:6px 0}}
+.lw-av-name:has(.lw-av-n){display:flex;align-items:center;min-width:0}
+.lw-av-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lw-stufe-badge{flex:0 0 auto;display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:.7rem;font-weight:700;vertical-align:1px;background:#eef2f7;color:#425166;border:1px solid #d5dde8;cursor:default;user-select:none}
+.lw-stufe-badge[data-stufe-badge="leicht"]{background:#e8f5ec;color:#256b3a;border-color:#c4e3cd}
+.lw-stufe-badge[data-stufe-badge="schwer"]{background:#fdecec;color:#9b2c2c;border-color:#f3c9c9}
+/* Normales Lernweg-Üben: kein Tagesziel und kein grauer Balken (Vorschau 22.12.2026) */
+body:has(#lw-avatar-bar) #zielpill,#app .progress:has(+ .lw-kopf){display:none!important}
+
+/* Wissens-Duell bei den Theoriefragen (Vorschau 22.12.2026) */
+.tf-duell{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;padding:8px 10px;border-radius:14px;background:#f6f9fc;border:1.5px solid #dbe5ef;min-width:0}
+.tf-d-seite{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 0}
+.tf-d-mon{justify-content:flex-end}
+.tf-d-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tf-d-tx b{font-size:.85rem;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tf-d-tx-r{align-items:flex-end;text-align:right}
+.tf-d-herzen{display:inline-flex;gap:2px}
+.tf-d-herz.weg svg{animation:tfHerzWeg .6s ease-out}
+.tf-d-hp{display:inline-flex;gap:3px}
+.tf-d-hp i{display:block;width:14px;height:8px;border-radius:4px;background:#e5e7eb}
+.tf-d-hp i.an{background:#f59e0b}
+.tf-d-hp i.weg{animation:tfPipWeg .6s ease-out}
+.tf-d-vs{flex:0 0 auto;font-weight:900;font-size:.8rem;color:#94a3b8;letter-spacing:.06em}
+.tf-mon{position:relative;flex:0 0 auto;display:inline-flex}
+.tf-mon svg,.tf-mon svg *{animation:none!important}
+.tf-mon.treffer > svg{animation:tfTreffer .55s ease-out!important}
+.tf-d-spruch{position:absolute;right:0;top:-30px;white-space:nowrap;padding:3px 9px;border-radius:999px;background:#fff7e0;border:1.5px solid #f2b134;color:#7a4a00;font-size:.78rem;font-weight:800;animation:tfSpruch 1.8s ease-out forwards;pointer-events:none}
+@keyframes tfTreffer{0%{transform:translateX(0)}20%{transform:translateX(-6px) rotate(-6deg)}45%{transform:translateX(5px) rotate(4deg)}70%{transform:translateX(-3px)}100%{transform:none}}
+@keyframes tfPipWeg{0%{background:#f59e0b;transform:scale(1.3)}100%{background:#e5e7eb;transform:none}}
+@keyframes tfHerzWeg{0%{transform:scale(1.35)}100%{transform:none}}
+@keyframes tfSpruch{0%{opacity:0;transform:translateY(6px)}15%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.tf-mon.treffer > svg,.tf-d-hp i.weg,.tf-d-herz.weg svg{animation:none!important}.tf-d-spruch{animation:none}}
+html.bf-ruhig .tf-mon.treffer > svg,html.bf-ruhig .tf-d-spruch{animation:none!important}
+.tf-mon-svg{display:block}.tf-mon-svg.besiegt{filter:grayscale(.75);opacity:.7}
+.tf-sterne{display:flex;justify-content:center;gap:6px;margin:6px 0 4px;font-size:1.9rem;line-height:1}
+.tf-sterne span{color:#e5e7eb}.tf-sterne span.an{color:#f5b82e}
+.tf-erg-mon{display:flex;justify-content:center;margin-bottom:4px}
+@media (max-width:420px){.tf-duell{padding:6px 8px;gap:4px}.tf-d-av svg{width:36px;height:36px}.tf-mon svg{width:44px;height:44px}.tf-d-tx b{font-size:.78rem}.tf-d-hp i{width:10px}}
 /* Schwierigkeitsgrade (Vorschau 17.12.2026) */
 .lw-kopf{margin:8px 0 10px}
 .lw-kopf .lw-bar{margin:0 0 8px}
@@ -3071,7 +3128,7 @@ const BELEG_TIPS = {
   bankverbindung: { titel: "Bankverbindung (IBAN)", erklaerung: "Kontodaten des Ausstellers für die Überweisung." }
 };
 function belegErklaerungAktiv() {
-  return typeof stufeLesen === "function" && stufeLesen() === "leicht";
+  return typeof stufeLesen === "function" && (stufeLesen() === "leicht" || stufeLesen() === "mittel");
 }
 function btTipAttr(id) {
   if (!belegErklaerungAktiv() || !id || !BELEG_TIPS[id]) return "";
@@ -3927,8 +3984,7 @@ function belegWahlRegel(w) {
 function belegWahlHtml() {
   const w = belegArtLesen();
   const opt = (v, t) => `<label class="bw-opt"><input type="radio" name="belegart" value="${v}"${w === v ? " checked" : ""}><span>${t}</span></label>`;
-  return `<div class="bw-wahl" id="bw-wahl" role="radiogroup" aria-labelledby="bw-label"><span class="bw-label" id="bw-label">So übst du:</span><div class="bw-opts">${opt("mit", "Mit Belegen")}${opt("ohne", "Ohne Belege")}${opt("gemischt", "Gemischt")}</div></div>
-      <p class="bw-info" id="bw-info" aria-live="polite">${belegWahlInfo(w)}</p>`;
+  return `<div class="bw-zeile"><div class="bw-wahl" id="bw-wahl" role="radiogroup" aria-labelledby="bw-label"><span class="bw-label" id="bw-label">So übst du:</span><div class="bw-opts">${opt("mit", "Mit Belegen")}${opt("ohne", "Ohne Belege")}${opt("gemischt", "Gemischt")}</div></div>${stufenWahlHtml("start")}</div>`;
 }
 function belegWahlBinden() {
   app().querySelectorAll('input[name="belegart"]').forEach(r => {
@@ -4951,12 +5007,49 @@ const TF = (() => {
     const b = document.getElementById("tf-auf");
     if (b) b.onclick = oeffnen;
   }
+
+  /* Wissens-Duell (Vorschau 22.12.2026): Avatar mit 3 Herzen gegen ein Theorie-Monster mit 5 Energiepunkten */
+  const TF_MONSTER = [
+    { name: "Paragrafen-Kobold", svg: "kobold" },
+    { name: "Begriffs-Rabe", svg: "rabe" },
+    { name: "Konten-Krake", svg: "krake" },
+    { name: "Fachwort-Drache", svg: "drache" },
+    { name: "Bilanz-Golem", svg: "golem" },
+    { name: "Theorie-Titan", svg: "titan" }
+  ];
+  const TF_MONSTER_SVG = {"kobold":"<circle cx=\"32\" cy=\"34\" r=\"27\" fill=\"#e8f7ee\"/>\n<path d=\"M14 30l-8-7 10 2z\" fill=\"#5fbf7f\" stroke=\"#2f7a4a\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><path d=\"M50 30l8-7-10 2z\" fill=\"#5fbf7f\" stroke=\"#2f7a4a\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/>\n<path d=\"M18 52c0-8 6-12 14-12s14 4 14 12z\" fill=\"#3f8f5c\"/>\n<circle cx=\"32\" cy=\"31\" r=\"14\" fill=\"#7fd39b\" stroke=\"#2f7a4a\" stroke-width=\"1.4\"/>\n<path d=\"M17 24c3-12 27-12 30 0z\" fill=\"#7c3aed\"/><path d=\"M22 20L32 4l10 16z\" fill=\"#8b5cf6\" stroke=\"#5b21b6\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"4.5\" r=\"2.2\" fill=\"#fbbf24\"/>\n<circle cx=\"26.5\" cy=\"31\" r=\"3.2\" fill=\"#fff\"/><circle cx=\"37.5\" cy=\"31\" r=\"3.2\" fill=\"#fff\"/><circle cx=\"27.1\" cy=\"31.4\" r=\"1.7600000000000002\" fill=\"#1f2937\"/><circle cx=\"38.1\" cy=\"31.4\" r=\"1.7600000000000002\" fill=\"#1f2937\"/><circle cx=\"27.7\" cy=\"30.4\" r=\"0.6400000000000001\" fill=\"#fff\"/><circle cx=\"38.7\" cy=\"30.4\" r=\"0.6400000000000001\" fill=\"#fff\"/><path d=\"M29 37q3 3.3000000000000003 6 0\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><circle cx=\"22.5\" cy=\"36\" r=\"1.8\" fill=\"#f9a8b8\" opacity=\".8\"/><circle cx=\"41.5\" cy=\"36\" r=\"1.8\" fill=\"#f9a8b8\" opacity=\".8\"/>\n<rect x=\"38\" y=\"42\" width=\"15\" height=\"17\" rx=\"2\" fill=\"#b45309\" stroke=\"#78350f\" stroke-width=\"1.2\"/><rect x=\"40\" y=\"44\" width=\"11\" height=\"13\" rx=\"1\" fill=\"#fde68a\"/><text x=\"45.5\" y=\"54.5\" text-anchor=\"middle\" font-family=\"Georgia,serif\" font-weight=\"700\" font-size=\"11\" fill=\"#b45309\">§</text>","rabe":"<circle cx=\"32\" cy=\"34\" r=\"27\" fill=\"#eaf0fb\"/>\n<path d=\"M14 44c-4-10 2-22 8-24l2 26z\" fill=\"#1e293b\"/><path d=\"M50 44c4-10-2-22-8-24l-2 26z\" fill=\"#1e293b\"/>\n<ellipse cx=\"32\" cy=\"38\" rx=\"15\" ry=\"17\" fill=\"#334155\"/><ellipse cx=\"32\" cy=\"43\" rx=\"9\" ry=\"10\" fill=\"#64748b\"/>\n<circle cx=\"32\" cy=\"24\" r=\"12\" fill=\"#334155\"/><path d=\"M28 7c2 3 6 3 8 0l-1 6h-6z\" fill=\"#1e293b\"/>\n<circle cx=\"27\" cy=\"23\" r=\"3.4\" fill=\"#fff\"/><circle cx=\"37\" cy=\"23\" r=\"3.4\" fill=\"#fff\"/><circle cx=\"27.6\" cy=\"23.4\" r=\"1.87\" fill=\"#1f2937\"/><circle cx=\"37.6\" cy=\"23.4\" r=\"1.87\" fill=\"#1f2937\"/><circle cx=\"28.2\" cy=\"22.4\" r=\"0.68\" fill=\"#fff\"/><circle cx=\"38.2\" cy=\"22.4\" r=\"0.68\" fill=\"#fff\"/><circle cx=\"27\" cy=\"23\" r=\"5\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"1.6\"/><circle cx=\"37\" cy=\"23\" r=\"5\" fill=\"none\" stroke=\"#f59e0b\" stroke-width=\"1.6\"/><path d=\"M32 22.5h0\" stroke=\"#f59e0b\" stroke-width=\"1.6\"/><line x1=\"31.6\" y1=\"22.5\" x2=\"32.4\" y2=\"22.5\" stroke=\"#f59e0b\" stroke-width=\"1.8\"/>\n<path d=\"M29 29l3 5 3-5z\" fill=\"#f59e0b\" stroke=\"#b45309\" stroke-width=\".8\" stroke-linejoin=\"round\"/>\n<path d=\"M17 50l15 3 15-3v8l-15 3-15-3z\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"1.3\" stroke-linejoin=\"round\"/><line x1=\"32\" y1=\"53\" x2=\"32\" y2=\"61\" stroke=\"#2563eb\" stroke-width=\"1.2\"/><path d=\"M20 53.5l9 1.6M20 56.5l9 1.6M35 55.1l9-1.6M35 58.1l9-1.6\" stroke=\"#93c5fd\" stroke-width=\"1\"/>\n<path d=\"M26 61l-2 2M38 61l2 2\" stroke=\"#f59e0b\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>","krake":"<circle cx=\"32\" cy=\"34\" r=\"27\" fill=\"#e6f8fb\"/>\n<g fill=\"#22b8cf\" stroke=\"#0e7490\" stroke-width=\"1.2\" stroke-linecap=\"round\"><path d=\"M18 40c-6 4-8 10-4 14 2-4 5-6 9-8z\"/><path d=\"M24 44c-2 6 0 12 4 13 0-4 1-8 3-10z\"/><path d=\"M40 44c2 6 0 12-4 13 0-4-1-8-3-10z\"/></g>\n<ellipse cx=\"32\" cy=\"28\" rx=\"16\" ry=\"17\" fill=\"#3cc8dc\" stroke=\"#0e7490\" stroke-width=\"1.4\"/><circle cx=\"25\" cy=\"19\" r=\"2\" fill=\"#a5f3fc\"/><circle cx=\"39\" cy=\"17\" r=\"1.5\" fill=\"#a5f3fc\"/>\n<circle cx=\"26.5\" cy=\"29\" r=\"3.4\" fill=\"#fff\"/><circle cx=\"37.5\" cy=\"29\" r=\"3.4\" fill=\"#fff\"/><circle cx=\"27.1\" cy=\"29.4\" r=\"1.87\" fill=\"#1f2937\"/><circle cx=\"38.1\" cy=\"29.4\" r=\"1.87\" fill=\"#1f2937\"/><circle cx=\"27.7\" cy=\"28.4\" r=\"0.68\" fill=\"#fff\"/><circle cx=\"38.7\" cy=\"28.4\" r=\"0.68\" fill=\"#fff\"/><path d=\"M29 36q3 3.3000000000000003 6 0\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><circle cx=\"21.5\" cy=\"34\" r=\"1.8\" fill=\"#f9a8b8\" opacity=\".8\"/><circle cx=\"42.5\" cy=\"34\" r=\"1.8\" fill=\"#f9a8b8\" opacity=\".8\"/>\n<path d=\"M46 40c6 0 8 4 8 8\" fill=\"none\" stroke=\"#22b8cf\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\n<rect x=\"40\" y=\"44\" width=\"20\" height=\"16\" rx=\"2\" fill=\"#fff\" stroke=\"#0e7490\" stroke-width=\"1.3\"/><line x1=\"42\" y1=\"49\" x2=\"58\" y2=\"49\" stroke=\"#1f2937\" stroke-width=\"1.4\"/><line x1=\"50\" y1=\"49\" x2=\"50\" y2=\"58\" stroke=\"#1f2937\" stroke-width=\"1.4\"/><text x=\"45.5\" y=\"48\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-weight=\"700\" font-size=\"4.6\" fill=\"#2563eb\">S</text><text x=\"54.5\" y=\"48\" text-anchor=\"middle\" font-family=\"Arial,sans-serif\" font-weight=\"700\" font-size=\"4.6\" fill=\"#c2410c\">H</text>","drache":"<circle cx=\"32\" cy=\"34\" r=\"27\" fill=\"#fdf0e8\"/>\n<path d=\"M12 30c-6-6-4-14 2-16 0 6 4 8 8 10z\" fill=\"#fb923c\" stroke=\"#9a3412\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><path d=\"M52 30c6-6 4-14-2-16 0 6-4 8-8 10z\" fill=\"#fb923c\" stroke=\"#9a3412\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/>\n<path d=\"M20 54c-2-10 4-16 12-16s14 6 12 16z\" fill=\"#ea6a38\" stroke=\"#9a3412\" stroke-width=\"1.2\"/><ellipse cx=\"32\" cy=\"49\" rx=\"6\" ry=\"6\" fill=\"#fde68a\"/>\n<path d=\"M24 14l2-6 3 6M35 14l3-6 2 6\" fill=\"#fbbf24\" stroke=\"#b45309\" stroke-width=\"1\" stroke-linejoin=\"round\"/>\n<ellipse cx=\"32\" cy=\"27\" rx=\"14\" ry=\"13\" fill=\"#f97316\" stroke=\"#9a3412\" stroke-width=\"1.4\"/><ellipse cx=\"32\" cy=\"33\" rx=\"8\" ry=\"5\" fill=\"#fdba74\"/><circle cx=\"29\" cy=\"32.5\" r=\".9\" fill=\"#9a3412\"/><circle cx=\"35\" cy=\"32.5\" r=\".9\" fill=\"#9a3412\"/>\n<circle cx=\"26.5\" cy=\"25\" r=\"3.3\" fill=\"#fff\"/><circle cx=\"37.5\" cy=\"25\" r=\"3.3\" fill=\"#fff\"/><circle cx=\"27.1\" cy=\"25.4\" r=\"1.815\" fill=\"#1f2937\"/><circle cx=\"38.1\" cy=\"25.4\" r=\"1.815\" fill=\"#1f2937\"/><circle cx=\"27.7\" cy=\"24.4\" r=\"0.66\" fill=\"#fff\"/><circle cx=\"38.7\" cy=\"24.4\" r=\"0.66\" fill=\"#fff\"/><path d=\"M28.5 36q3.5 2.2 7 0\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.5\" stroke-linecap=\"round\"/>\n<g transform=\"rotate(-10 15 50)\"><rect x=\"5\" y=\"42\" width=\"18\" height=\"13\" rx=\"1.6\" fill=\"#fff\" stroke=\"#1d4ed8\" stroke-width=\"1.3\"/><line x1=\"5\" y1=\"46\" x2=\"23\" y2=\"46\" stroke=\"#ef4444\" stroke-width=\"1\"/><path d=\"M8 49.5h12M8 52.5h8\" stroke=\"#93c5fd\" stroke-width=\"1.1\"/></g>","golem":"<circle cx=\"32\" cy=\"34\" r=\"27\" fill=\"#eef1f5\"/>\n<rect x=\"15\" y=\"34\" width=\"34\" height=\"22\" rx=\"7\" fill=\"#8b9aab\" stroke=\"#4b5563\" stroke-width=\"1.3\"/><path d=\"M22 42l4 3M40 40l-3 4\" stroke=\"#6b7a8b\" stroke-width=\"1.2\" stroke-linecap=\"round\"/>\n<rect x=\"8\" y=\"36\" width=\"9\" height=\"15\" rx=\"4\" fill=\"#7b8b9c\" stroke=\"#4b5563\" stroke-width=\"1.2\"/><rect x=\"47\" y=\"36\" width=\"9\" height=\"15\" rx=\"4\" fill=\"#7b8b9c\" stroke=\"#4b5563\" stroke-width=\"1.2\"/>\n<rect x=\"19\" y=\"12\" width=\"26\" height=\"23\" rx=\"8\" fill=\"#a3b1c0\" stroke=\"#4b5563\" stroke-width=\"1.4\"/><path d=\"M24 15l3 3M40 15l-2 4\" stroke=\"#7b8b9c\" stroke-width=\"1.2\" stroke-linecap=\"round\"/><circle cx=\"38\" cy=\"30\" r=\"1.4\" fill=\"#86efac\"/><circle cx=\"24\" cy=\"30\" r=\"1\" fill=\"#86efac\"/>\n<circle cx=\"26.5\" cy=\"23\" r=\"3.1\" fill=\"#fff\"/><circle cx=\"37.5\" cy=\"23\" r=\"3.1\" fill=\"#fff\"/><circle cx=\"27.1\" cy=\"23.4\" r=\"1.7050000000000003\" fill=\"#1f2937\"/><circle cx=\"38.1\" cy=\"23.4\" r=\"1.7050000000000003\" fill=\"#1f2937\"/><circle cx=\"27.7\" cy=\"22.4\" r=\"0.6200000000000001\" fill=\"#fff\"/><circle cx=\"38.7\" cy=\"22.4\" r=\"0.6200000000000001\" fill=\"#fff\"/><path d=\"M28.5 28.5q3.5 3.8500000000000005 7 0\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.6\" stroke-linecap=\"round\"/>\n<g stroke=\"#b45309\" stroke-width=\"1.4\" stroke-linecap=\"round\" fill=\"none\"><line x1=\"32\" y1=\"40\" x2=\"32\" y2=\"54\"/><line x1=\"21\" y1=\"43\" x2=\"43\" y2=\"43\"/><path d=\"M21 43l-3 6M21 43l3 6M43 43l-3 6M43 43l3 6\"/></g><path d=\"M17 49q4 3.5 8 0z\" fill=\"#fbbf24\" stroke=\"#b45309\" stroke-width=\"1\"/><path d=\"M39 49q4 3.5 8 0z\" fill=\"#fbbf24\" stroke=\"#b45309\" stroke-width=\"1\"/><rect x=\"27\" y=\"53\" width=\"10\" height=\"3\" rx=\"1.2\" fill=\"#fbbf24\" stroke=\"#b45309\" stroke-width=\"1\"/><circle cx=\"32\" cy=\"40\" r=\"1.8\" fill=\"#fbbf24\" stroke=\"#b45309\" stroke-width=\"1\"/>","titan":"<circle cx=\"32\" cy=\"34\" r=\"27\" fill=\"#f3efff\"/>\n<path d=\"M12 58c0-12 8-20 20-20s20 8 20 20z\" fill=\"#6d5bd0\" stroke=\"#3b2f80\" stroke-width=\"1.3\"/><path d=\"M26 40l6 8 6-8\" fill=\"#fff\" stroke=\"#3b2f80\" stroke-width=\"1\"/>\n<circle cx=\"32\" cy=\"27\" r=\"14\" fill=\"#f2c7a5\" stroke=\"#9a5b34\" stroke-width=\"1.3\"/><path d=\"M18 25c0-10 6-14 14-14s14 4 14 14c-3-4-7-6-14-6s-11 2-14 6z\" fill=\"#7c4a2d\"/>\n<g fill=\"#facc15\" stroke=\"#a16207\" stroke-width=\".8\"><ellipse cx=\"20\" cy=\"20\" rx=\"2.6\" ry=\"1.5\" transform=\"rotate(-50 20 20)\"/><ellipse cx=\"23\" cy=\"16\" rx=\"2.6\" ry=\"1.5\" transform=\"rotate(-30 23 16)\"/><ellipse cx=\"27.5\" cy=\"13.5\" rx=\"2.6\" ry=\"1.5\" transform=\"rotate(-12 27.5 13.5)\"/><ellipse cx=\"44\" cy=\"20\" rx=\"2.6\" ry=\"1.5\" transform=\"rotate(50 44 20)\"/><ellipse cx=\"41\" cy=\"16\" rx=\"2.6\" ry=\"1.5\" transform=\"rotate(30 41 16)\"/><ellipse cx=\"36.5\" cy=\"13.5\" rx=\"2.6\" ry=\"1.5\" transform=\"rotate(12 36.5 13.5)\"/></g><circle cx=\"32\" cy=\"12.6\" r=\"1.8\" fill=\"#f59e0b\"/>\n<circle cx=\"26.5\" cy=\"27\" r=\"3.1\" fill=\"#fff\"/><circle cx=\"37.5\" cy=\"27\" r=\"3.1\" fill=\"#fff\"/><circle cx=\"27.1\" cy=\"27.4\" r=\"1.7050000000000003\" fill=\"#1f2937\"/><circle cx=\"38.1\" cy=\"27.4\" r=\"1.7050000000000003\" fill=\"#1f2937\"/><circle cx=\"27.7\" cy=\"26.4\" r=\"0.6200000000000001\" fill=\"#fff\"/><circle cx=\"38.7\" cy=\"26.4\" r=\"0.6200000000000001\" fill=\"#fff\"/><path d=\"M28.5 33q3.5 3.8500000000000005 7 0\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><circle cx=\"22.5\" cy=\"32\" r=\"1.8\" fill=\"#f9a8b8\" opacity=\".8\"/><circle cx=\"41.5\" cy=\"32\" r=\"1.8\" fill=\"#f9a8b8\" opacity=\".8\"/>\n<rect x=\"23\" y=\"47\" width=\"18\" height=\"12\" rx=\"1.5\" fill=\"#b91c1c\" stroke=\"#7f1d1d\" stroke-width=\"1.2\"/><rect x=\"25\" y=\"49\" width=\"14\" height=\"8\" rx=\"1\" fill=\"#fee2e2\"/><path d=\"M27.5 51.5h9M27.5 54.5h6\" stroke=\"#fca5a5\" stroke-width=\"1\"/>"};
+  function tfMonsterSvg(key, gr, besiegt) { return '<svg class="tf-mon-svg' + (besiegt ? ' besiegt' : '') + '" viewBox="0 0 64 64" width="' + gr + '" height="' + gr + '" aria-hidden="true" focusable="false">' + (TF_MONSTER_SVG[key] || '') + '</svg>'; }
+  const TF_SPRUECHE = ["Volltreffer!", "Autsch, das sitzt!", "Wissen ist Macht!", "Das hat gesessen!", "Sauber erklärt – zack!", "Der Monster-Bauch grummelt!", "Kopf schlägt Monster!"];
+  let tfMonsterNr = 0;
+  const TF_HP = 5, TF_HERZEN = 3;
+  function duellListe(pool) {
+    const n = TF_HP + TF_HERZEN;   // so viele Fragen kann ein Duell höchstens brauchen
+    const out = [];
+    while (out.length < n && pool.length) out.push(...mischen(pool));
+    return out.slice(0, n);
+  }
+  function herzSvgTf(voll) {
+    return '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="' + (voll ? "#e11d48" : "#e5e7eb") + '" stroke="' + (voll ? "#be123c" : "#cbd5e1") + '" stroke-width="1.35"/></svg>';
+  }
+  function duellHtml() {
+    const r = runde, m = TF_MONSTER[r.monsterNr % TF_MONSTER.length];
+    let av = null; try { av = (typeof LW === "object" && LW.avatar) ? LW.avatar() : null; } catch (e) { av = null; }
+    let herzen = ""; for (let i = 0; i < TF_HERZEN; i++) herzen += '<span class="tf-d-herz' + (i >= r.herzen ? " leer" : "") + (r.herzWeg && i === r.herzen ? " weg" : "") + '">' + herzSvgTf(i < r.herzen) + '</span>';
+    let pips = ""; for (let i = 0; i < TF_HP; i++) pips += '<i class="' + (i < r.hp ? "an" : "") + (r.treffer && i === r.hp ? " weg" : "") + '"></i>';
+    const mSvg = tfMonsterSvg(m.svg, 54, r.hp <= 0);
+    return '<div class="tf-duell" id="tf-duell" data-hp="' + r.hp + '" data-herzen="' + r.herzen + '">'
+      + '<div class="tf-d-seite tf-d-ich"><span class="tf-d-av" aria-hidden="true">' + (av ? av.svg(44) : "") + '</span><span class="tf-d-tx"><b>' + esc(av ? av.name : "Du") + '</b><span class="tf-d-herzen" role="img" aria-label="' + r.herzen + ' von 3 Herzen">' + herzen + '</span></span></div>'
+      + '<span class="tf-d-vs" aria-hidden="true">VS</span>'
+      + '<div class="tf-d-seite tf-d-mon"><span class="tf-d-tx tf-d-tx-r"><b>' + esc(m.name) + '</b><span class="tf-d-hp" role="img" aria-label="Energie: ' + r.hp + ' von 5">' + pips + '</span></span><span class="tf-mon' + (r.treffer ? " treffer" : "") + '" aria-hidden="true">' + mSvg + (r.treffer ? '<span class="tf-d-spruch">' + esc(r.spruch) + '</span>' : '') + '</span></div>'
+      + '</div>';
+  }
+  function duellSterne() { return runde.fehler === 0 ? 3 : runde.fehler === 1 ? 2 : 1; }
   function rundeStarten() {
     const pool = mischen(gefilterteFragen());
     if (!pool.length) return;
-    const n = Math.min(5, pool.length);
     runde = {
-      liste: pool.slice(0, n),
+      liste: duellListe(pool),
+      monsterNr: tfMonsterNr, hp: TF_HP, herzen: TF_HERZEN, fehler: 0, treffer: false, herzWeg: false, spruch: "", ende: "",
       idx: 0,
       richtig: 0,
       xp: 0,
@@ -5000,6 +5093,9 @@ const TF = (() => {
     const q = runde.liste[runde.idx];
     runde.aktGeprueft = true;
     runde.aktOk = !!ok;
+    if (ok) { runde.hp = Math.max(0, runde.hp - 1); runde.treffer = true; runde.spruch = TF_SPRUECHE[Math.floor(Math.random() * TF_SPRUECHE.length)]; }
+    else { runde.herzen = Math.max(0, runde.herzen - 1); runde.fehler++; runde.herzWeg = true; }
+    if (runde.hp <= 0) runde.ende = "sieg"; else if (runde.herzen <= 0) runde.ende = "niederlage";
     if (ok && !runde.beantwortet.has(q.id)) {
       runde.beantwortet.add(q.id);
       runde.richtig++;
@@ -5018,7 +5114,7 @@ const TF = (() => {
     const klAktiv = Array.isArray(klassenFreiListe());
     if (klAktiv && !alleErlaubt.length) {
       return '<div class="tf-wrap" id="tf-view">'
-        + '<div class="tf-kopf"><button type="button" class="tf-zurueck" id="tf-zurueck">← Zurück zum Lernweg</button>'
+        + '<div class="tf-kopf">'
         + '<div class="tf-titel-box"><h2 id="tf-h" tabindex="-1">Theoriefragen</h2>'
         + '<p>Fragen passend zu den freigeschalteten Themen deiner Klasse.</p></div></div>'
         + '<section class="tf-karte"><div class="tf-leer-box" id="tf-leer-hinweis" role="status">Deine Lehrkraft hat noch keine Themen für Theoriefragen freigegeben. Sobald ein Thema freigeschaltet wird, erscheinen hier die passenden Fragen.</div></section></div>';
@@ -5027,14 +5123,14 @@ const TF = (() => {
     const etChips = '<button type="button" class="tf-chip' + (etappeFilter === "alle" ? " an" : "") + '" data-tf-et="alle">Alle Themen (' + alleErlaubt.length + ')</button>'
       + et.map(e => '<button type="button" class="tf-chip' + (String(etappeFilter) === String(e.nr) ? " an" : "") + '" data-tf-et="' + e.nr + '">Etappe ' + e.nr + ': ' + esc(e.titel) + ' (' + e.anzahl + ')</button>').join("");
     return '<div class="tf-wrap" id="tf-view">'
-      + '<div class="tf-kopf"><button type="button" class="tf-zurueck" id="tf-zurueck">← Zurück zum Lernweg</button>'
+      + '<div class="tf-kopf">'
       + '<div class="tf-titel-box"><h2 id="tf-h" tabindex="-1">Theoriefragen</h2>'
       + '<p>' + (klAktiv ? "Fragen passend zu den freigeschalteten Themen deiner Klasse." : "Teste dein Buchhaltungswissen mit kurzen, klaren Fragen.") + '</p></div></div>'
       + '<section class="tf-karte">'
       + '<div class="tf-filter-lbl">Themenbereich wählen</div>'
       + '<div class="tf-chips">' + etChips + '</div>'
-      + '<div class="tf-start-zeile"><span class="tf-meta-info" id="tf-pool-info">' + rundenN + (rundenN === 1 ? " Frage pro Runde" : " Fragen pro Runde") + ' (' + gef.length + ' im Pool) · +10 XP pro richtiger Antwort</span>'
-      + '<button type="button" class="tf-start-btn" id="tf-start"' + (gef.length ? "" : " disabled") + '>Runde starten</button></div>'
+      + '<div class="tf-start-zeile"><span class="tf-meta-info" id="tf-pool-info">Wissens-Duell: 5 richtige Antworten besiegen das Monster, jede falsche kostet 1 Herz (' + gef.length + ' Fragen im Pool)</span>'
+      + '<button type="button" class="tf-start-btn" id="tf-start"' + (gef.length ? "" : " disabled") + '>Duell starten</button></div>'
       + '</section></div>';
   }
   function renderFrage() {
@@ -5111,39 +5207,40 @@ const TF = (() => {
     }
     let fb = "";
     if (runde.aktGeprueft) {
-      const kopf = runde.aktOk ? "Richtig! +10 XP" : "Nicht ganz – schau kurz auf die Erklärung:";
+      const kopf = runde.aktOk ? (runde.spruch + " Das Monster verliert 1 Energie. +10 XP") : "Nicht ganz – das kostet 1 Herz. Darum stimmt die richtige Antwort:";
       const solZeile = (!runde.aktOk && (q.typ === "luecke" || q.typ === "rf"))
         ? '<p><b>Richtige Lösung:</b> ' + esc(loesungText(q)) + '</p>' : "";
       fb = '<div class="tf-fb ' + (runde.aktOk ? "ok" : "bad") + '" id="tf-fb" role="status">'
         + '<b>' + esc(kopf) + '</b>' + solZeile
         + '<p>' + esc(q.erklaerung || "") + '</p></div>'
         + '<div class="tf-aktionen"><button type="button" class="tf-start-btn" id="tf-weiter">'
-        + (nr < ges ? "Nächste Frage →" : "Ergebnis ansehen") + '</button></div>';
+        + (runde.ende === "sieg" ? "Monster besiegt – weiter →" : runde.ende === "niederlage" ? "Ergebnis ansehen" : "Nächste Frage →") + '</button></div>';
     }
     return '<div class="tf-wrap" id="tf-view">'
-      + '<div class="tf-kopf"><button type="button" class="tf-zurueck" id="tf-abbrechen">← Themenwahl</button>'
+      + '<div class="tf-kopf">'
       + '<div class="tf-titel-box"><h2 id="tf-h" tabindex="-1">Theoriefragen</h2></div></div>'
       + '<section class="tf-karte tf-fkarte">'
-      + '<div class="tf-fort"><span>Frage ' + nr + ' von ' + ges + '</span>' + (runde.xp > 0 ? '<span class="tf-xp-pille' + (runde.xpPop ? ' pop' : '') + '">⚡ +' + runde.xp + ' XP</span>' : '') + '</div>'
-      + '<div class="tf-fort-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div>'
+      + duellHtml()
       + '<div class="tf-tag">Etappe ' + esc(String(q.etappe)) + ' · ' + esc(q.thema || q.einheit) + '</div>'
       + (q.typ !== "luecke" ? '<p class="tf-frage" id="tf-frage-txt">' + esc(q.frage) + '</p>' : '<p class="tf-frage" id="tf-frage-txt">Tippe die passenden Begriffe in die Lücken:</p>')
       + body + fb
       + '</section></div>';
   }
   function renderErgebnis() {
-    const ges = runde.liste.length, ok = runde.richtig;
-    const satz = ok === ges ? "Alles richtig – stark gemacht!" : ok >= Math.ceil(ges * 0.7) ? "Sehr gut – das sitzt schon richtig fest." : "Gute Runde – mit jedem Durchgang wird es sicherer.";
-    const pille = ok + "/" + ges + " richtig" + (runde.xp > 0 ? " · +" + runde.xp + " XP" : "");
+    const sieg = runde.ende === "sieg", m = TF_MONSTER[runde.monsterNr % TF_MONSTER.length];
+    const st = sieg ? duellSterne() : 0;
+    const mSvg = tfMonsterSvg(m.svg, 84, sieg);
+    const satz = sieg ? (st === 3 ? "Ohne einen Kratzer – meisterhaft!" : st === 2 ? "Stark gekämpft – nur ein Herz verloren." : "Geschafft! Mit jedem Duell wird es sicherer.")
+      : "Diesmal war " + m.name + " stärker. Die Erklärungen helfen dir beim nächsten Versuch.";
+    const sterne = sieg ? '<div class="tf-sterne" role="img" aria-label="' + st + ' von 3 Sternen">' + [0, 1, 2].map(i => '<span class="' + (i < st ? "an" : "") + '">★</span>').join("") + '</div>' : "";
     return '<div class="tf-wrap" id="tf-view">'
-      + '<section class="tf-karte tf-ergebnis">'
-      + '<div class="tf-pokal' + (ok === ges ? " gold" : "") + '" aria-hidden="true">' + (ok === ges ? "🏆" : "⭐") + '</div>'
-      + '<h3 id="tf-h" tabindex="-1">Runde geschafft!</h3>'
-      + '<p>' + esc(satz) + '</p>'
-      + '<div class="tf-ergebnis-pille">' + esc(pille) + '</div>'
+      + '<section class="tf-karte tf-ergebnis" id="tf-ergebnis" data-ende="' + (sieg ? "sieg" : "niederlage") + '" data-sterne="' + st + '">'
+      + '<div class="tf-erg-mon" aria-hidden="true">' + mSvg + '</div>'
+      + '<h3 id="tf-h" tabindex="-1">' + (sieg ? esc(m.name) + " besiegt!" : "Keine Herzen mehr") + '</h3>'
+      + sterne + '<p>' + esc(satz) + '</p>'
+      + '<div class="tf-ergebnis-pille">' + runde.richtig + ' richtig' + (runde.xp > 0 ? " · +" + runde.xp + " XP" : "") + '</div>'
       + '<div class="tf-ergebnis-btns">'
-      + '<button type="button" class="tf-start-btn" id="tf-nochmal">Neue Runde</button>'
-      + '<button type="button" class="tf-link-btn" id="tf-zurueck">Zurück zum Lernweg</button>'
+      + (sieg ? '<button type="button" class="tf-start-btn" id="tf-naechstes">Nächstes Monster</button>' : '<button type="button" class="tf-start-btn" id="tf-nochmal">Nochmal versuchen</button>')
       + '</div></section></div>';
   }
   function fokus(sel) { try { const el = app().querySelector(sel); if (el) el.focus({ preventScroll: true }); } catch (e) { } }
@@ -5176,6 +5273,7 @@ const TF = (() => {
     const ab = document.getElementById("tf-abbrechen"); if (ab) ab.onclick = () => { runde = null; render(); };
     const tw = document.getElementById("tf-themenwahl"); if (tw) tw.onclick = () => { runde = null; render(); };
     const nm = document.getElementById("tf-nochmal"); if (nm) nm.onclick = rundeStarten;
+    const nx = document.getElementById("tf-naechstes"); if (nx) nx.onclick = () => { tfMonsterNr = (tfMonsterNr + 1) % TF_MONSTER.length; rundeStarten(); };
     const st = document.getElementById("tf-start"); if (st) st.onclick = rundeStarten;
     app().querySelectorAll("[data-tf-et]").forEach(b => {
       b.onclick = () => { etappeFilter = b.dataset.tfEt; render(); };
@@ -5254,8 +5352,11 @@ const TF = (() => {
     const w = document.getElementById("tf-weiter");
     if (w) w.onclick = () => {
       if (!runde) return;
+      runde.treffer = false; runde.herzWeg = false;
+      if (runde.ende) { runde.idx = runde.liste.length; render(); return; }
       runde.idx++;
-      if (runde.idx < runde.liste.length) initFrageState();
+      if (runde.idx >= runde.liste.length) runde.liste = runde.liste.concat(duellListe(gefilterteFragen()));
+      initFrageState();
       render();
     };
   }
@@ -5655,7 +5756,7 @@ const LW = (() => {
     }
     return '<div class="lw-bar" id="lw-avatar-bar" data-viertel="' + v + '" data-sterne="' + st + '" data-grund="' + esc(grund) + '">'
       + '<div class="lw-av-gruppe"><span class="lw-av-ico" aria-hidden="true">' + av.svg(38) + '</span>'
-      + '<span class="lw-av-txt"><span class="lw-av-name" id="lw-av-name">' + esc(av.name) + '</span>'
+      + '<span class="lw-av-txt"><span class="lw-av-name" id="lw-av-name"><span class="lw-av-n">' + esc(av.name) + '</span><span class="lw-stufe-badge" data-stufe-badge="' + stufeLesen() + '" title="Schwierigkeit">' + stufenName() + '</span></span>'
       + (k ? '<span class="lw-av-sub">' + esc(k.titel) + '</span>' : '') + '</span></div>'
       + '<div class="lw-mitte" id="lw-mitte"></div>'
       + '<div class="lw-herzen-wrap"><span class="lw-herzen" id="lw-herzen" role="img" aria-label="Herzen: ' + esc(herzenText(v)) + '">' + herzen + '</span>' + delta + '</div>'
@@ -5723,7 +5824,10 @@ const LW = (() => {
   }
   function tippAbzug() {
     const L = S.lauf, c = S.cur;
-    if (!aktiv(L) || !c || c.tippAbgezogen) return false;
+    if (!aktiv(L) || !c) return false;
+    const stufe = (c.tipps || 0) + 1;   // jede neu aufgedeckte Tipp-Stufe kostet ¼ Herz, Wiederaufklappen nicht
+    if ((c.tippBezahlt || 0) >= stufe) return false;
+    c.tippBezahlt = stufe;
     c.tippAbgezogen = true;
     L.ohneTipp = false;
     L.viertelHerzen = Math.max(0, L.viertelHerzen - 1);
@@ -6184,7 +6288,7 @@ function drawAufgabe() {
         : istLw ? `<span class="pill" id="belegpill">${lw(L).e} ${S.idx + 1}</span>`
         : L ? `<span class="pill" id="belegpill">${lw(L).e} ${S.idx + 1} von ${L.n}</span>${L.n === LAUF_BELEGE ? `<span class="pill laufpill" id="laufsterne" data-sterne="${L.richtig}" title="Sterne in diesem Durchlauf">${MOT.sterneKlein(L.richtig, L.n)}</span>` : `<span class="pill laufpill" id="laufsterne" data-richtig="${L.richtig}">${L.richtig} richtig</span>`}`
         : `<span class="pill">${typeof KL === "object" && KL.pillText && KL.pillText() ? KL.pillText() : `Aufgabe ${S.idx + 1} von ${S.queue.length}`}</span><span class="pill" id="punkte" title="Punkte">${typeof KL === "object" && KL.lzkPunkteText && KL.lzkPunkteText() ? KL.lzkPunkteText() : punkteTxt(punkte) + " P."}</span>${typeof KL === "object" && KL.pillText && KL.pillText() && typeof FG === "object" && FG.klassenName && FG.klassenName() ? `<span class="pill kl-klasse-pill" id="kl-klasse">Klasse ${esc(FG.klassenName())}</span>` : ""}`}${zielPillHtml()}</div>
-    <div class="progress"><i style="width:${istLw ? Math.min(100, (laufSterne(L) / 3) * 100) : ((istBoss ? (L.herzenMax - L.herzen) : S.idx) / S.queue.length) * 100}%"></i></div>${istBoss ? BOSS.barHtml(L) : (istLw ? (LW.barHtml(L, c) ? `<div class="lw-kopf">${LW.barHtml(L, c)}${stufenWahlHtml("aufgabe")}</div>` : "") : "")}${typeof KL === "object" && KL.lzkBanner ? KL.lzkBanner() : ""}${typeof KL === "object" ? KL.endeHtml(c) : ""}
+    <div class="progress"><i style="width:${istLw ? Math.min(100, (laufSterne(L) / 3) * 100) : ((istBoss ? (L.herzenMax - L.herzen) : S.idx) / S.queue.length) * 100}%"></i></div>${istBoss ? BOSS.barHtml(L) : (istLw ? (LW.barHtml(L, c) ? `<div class="lw-kopf">${LW.barHtml(L, c)}</div>` : "") : "")}${typeof KL === "object" && KL.lzkBanner ? KL.lzkBanner() : ""}${typeof KL === "object" ? KL.endeHtml(c) : ""}
     <div class="serie ${S.serie ? "" : "leer"}" id="serie" data-serie="${S.serie}">${S.serie ? `${FLAMME}<span>${S.serie} richtig in Folge</span>` : ""}</div>
     ${istLw && LW.barHtml(L, c) ? "" : stufenWahlHtml("aufgabe")}
     <div class="ul-layout${(a.beleg || a.zusatzbeleg) ? " mit-beleg" : (c.rz ? "" : " ohne-beleg")}">
@@ -6194,7 +6298,6 @@ function drawAufgabe() {
     </div>
       <div class="ul-belege">
       <div class="bz" id="belegzoom" role="group" aria-label="Beleg-Zoom"><button type="button" class="bz-btn" id="bz-minus" aria-label="Beleg verkleinern">−</button><button type="button" class="bz-btn bz-ganz" id="bz-ganz" aria-label="Ganzen Beleg zeigen">Ganz zeigen</button><button type="button" class="bz-btn" id="bz-plus" aria-label="Beleg vergrößern">+</button></div>
-      ${belegErklaerungAktiv() && (a.beleg || a.zusatzbeleg) ? '<div class="bt-tip-hinweis" id="bt-tip-hinweis" role="note"><i class="bt-tip-ico" aria-hidden="true">i</i><span>Tippe auf einen Belegteil für eine Erklärung</span></div>' : ""}
       ${a.zusatzbeleg ? (istLw ? `<div class="lw-beleg-wrap" id="lw-beleg-wrap">${LW.bossRandHtml(L, "kopf")}<div class="beleg-frame zusatz" id="zusatzframe"><div class="scaler">${belegHtml(a.zusatzbeleg, zusatzSymbol(a.zusatzbeleg, a.text))}</div></div>${LW.bossRandHtml(L, "haende")}</div>` : `<div class="beleg-frame zusatz" id="zusatzframe"><div class="scaler">${belegHtml(a.zusatzbeleg, zusatzSymbol(a.zusatzbeleg, a.text))}</div></div>`) : ""}
       ${a.beleg ? ((istLw && !a.zusatzbeleg) ? `<div class="lw-beleg-wrap" id="lw-beleg-wrap">${LW.bossRandHtml(L, "kopf")}<div class="beleg-frame" id="belegframe"><div class="scaler">${belegHtml(a.beleg, belegSymbol(a.text))}</div></div>${LW.bossRandHtml(L, "haende")}</div>` : `<div class="beleg-frame" id="belegframe"><div class="scaler">${belegHtml(a.beleg, belegSymbol(a.text))}</div></div>`) : ""}
       </div>
@@ -6242,6 +6345,7 @@ function seiteHtml(seite) {
 }
 /* „Beenden“ rechts oben (kopf.js): immer zum Schüler-Start. Eine laufende Live-Stunde und die Klasse bleiben; „Zurück zur Stunde“ steht dann am Start. */
 function btBeenden() {
+  if (typeof TF === "object" && TF.istOffen && TF.istOffen()) { TF.schliessen(); return; }
   try { closeSheet(); } catch (e) { }
   try { if (kpOffen) schliesseKontenplan(); } catch (e) { }
   try { schliesseVideo(); } catch (e) { }
@@ -6255,7 +6359,7 @@ function btBeenden() {
   window.scrollTo(0, 0);
 }
 /* Startansicht (Klassencode, Rang, Lernweg): kopf.js blendet dort „Beenden“ aus */
-function btAmStart() { return !!(app() && app().classList.contains("qs-start") && !$("#aufgabe") && !$("#auswertung")); }
+function btAmStart() { if (typeof TF === "object" && TF.istOffen && TF.istOffen()) return false; return !!(app() && app().classList.contains("qs-start") && !$("#aufgabe") && !$("#auswertung")); }
 /* Esc ohne offenes Fenster: einen Schritt zurück (am Start passiert nichts) */
 function btEscZurueck() {
   const amStart = app() && app().classList.contains("qs-start") && !$("#aufgabe") && !$("#auswertung");
@@ -6310,6 +6414,7 @@ function bindAufgabe() {
   app().querySelectorAll("[data-qs-video]").forEach(b => { b.onclick = ev => { ev.preventDefault(); oeffneKachelVideo(b); }; });
   const lh = $("#lauf-hilfe-btn"); if (lh) lh.onclick = starteHilfeLektion;
   const bkp = $("#buchungkp"); if (bkp) bkp.onclick = () => { kpVonLink = bkp; oeffneKontenplan(); };
+  belegInfoSchliessen();
   hilfeMitteVerschieben();
   soGehtsBinden();
   if (typeof KL === "object") KL.bindAufgabe();
@@ -6477,7 +6582,7 @@ function videoKnopfHtml(c) {
 }
 function hilfeObenHtml(c) {
   tippKnopfHtml.hinweis = "";
-  const knoepfe = videoKnopfHtml(c) + soGehtsKnopfHtml(c) + tippKnopfHtml();
+  const knoepfe = videoKnopfHtml(c) + soGehtsKnopfHtml(c) + belegInfoKnopfHtml(c) + tippKnopfHtml();
   const hkH = tippKnopfHtml.hinweis ? `<p class="hk-hinweis small muted">${tippKnopfHtml.hinweis}</p>` : "";
   const sg = "";   // kein Aufklappfeld mehr: „So geht’s“ startet die kurze Tour (tour.js)
   const tipps = tippListeHtml();
@@ -6496,6 +6601,41 @@ function hilfeMitteVerschieben() {
   document.body.classList.toggle("hilfe-mitte", !!(m && h && h.parentElement === m));
 }
 if (window.matchMedia) { try { window.matchMedia(HILFE_MITTE_MQ).addEventListener("change", hilfeMitteVerschieben); } catch (e) { } }
+
+/* Kleines blaues i neben „So geht’s“: Hinweis zu den antippbaren Belegteilen (Vorschau 22.12.2026) */
+function belegInfoKnopfHtml(c) {
+  try {
+    if (!c || !c.a || c.qs0 || c.geprueft) return "";
+    if (!(typeof belegErklaerungAktiv === "function" && belegErklaerungAktiv() && (c.a.beleg || c.a.zusatzbeleg))) return "";
+    return '<button type="button" class="bi-knopf" id="beleg-info" aria-label="Hinweis zu den Belegteilen" aria-expanded="false" aria-controls="beleg-info-pop">i</button>';
+  } catch (e) { return ""; }
+}
+function belegInfoSchliessen() {
+  const p = document.getElementById("beleg-info-pop"); if (p) p.remove();
+  const k = document.getElementById("beleg-info"); if (k) k.setAttribute("aria-expanded", "false");
+}
+function belegInfoOeffnen(k) {
+  belegInfoSchliessen();
+  const p = document.createElement("div");
+  p.id = "beleg-info-pop"; p.className = "bi-pop"; p.setAttribute("role", "note");
+  p.textContent = "Tippe direkt auf einen Teil des Belegs, um eine kurze Erklärung zu sehen.";
+  document.body.appendChild(p);
+  const r = k.getBoundingClientRect(), w = p.offsetWidth, vw = document.documentElement.clientWidth;
+  let left = r.left + r.width / 2 - w / 2;
+  left = Math.max(8, Math.min(left, vw - w - 8));
+  p.style.left = Math.round(left) + "px";
+  p.style.top = Math.round(r.bottom + 8) + "px";
+  p.style.setProperty("--pfeil", Math.round(r.left + r.width / 2 - left) + "px");
+  k.setAttribute("aria-expanded", "true");
+}
+document.addEventListener("click", ev => {
+  const k = ev.target.closest && ev.target.closest("#beleg-info");
+  if (k) { if (k.getAttribute("aria-expanded") === "true") belegInfoSchliessen(); else belegInfoOeffnen(k); return; }
+  if (!(ev.target.closest && ev.target.closest("#beleg-info-pop"))) belegInfoSchliessen();
+});
+document.addEventListener("keydown", ev => { if (ev.key === "Escape" && document.getElementById("beleg-info-pop")) { ev.stopImmediatePropagation(); ev.preventDefault(); const k = document.getElementById("beleg-info"); belegInfoSchliessen(); if (k) k.focus(); } }, true);
+window.addEventListener("resize", belegInfoSchliessen);
+window.addEventListener("scroll", belegInfoSchliessen, true);
 function soGehtsBinden() {
   const k = $("#sogehts-knopf");
   /* Tipp auf „So geht’s“ startet die Aufgaben-Tour (tour.js). */
