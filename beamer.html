@@ -2461,6 +2461,10 @@ body.bm-kompakt .bm-neben-satz .bm-wirzeile{display:flex;-webkit-line-clamp:unse
 }
 
 /* ---------- Avatar-Pseudonym-Fortschritt (Lehreransicht) ---------- */
+.lk-av-bereich{margin-top:14px;padding-top:12px;border-top:1px solid #e5e9ef}
+.lk-av-kopf{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.lk-av-kopf h4{margin:0;font-size:.94rem;font-weight:800;color:var(--ink,#1f2a37)}
+.lk-av-hinweis{margin:10px 0 0;color:#64748b}
 .lsf-av-karte{margin-bottom:16px}
 .lsf-av-kopf{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .lsf-av-titel{display:flex;flex-direction:column;gap:3px;min-width:0}
@@ -18887,6 +18891,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
         daten = j; if (fehlerMsg.startsWith("Keine Verbindung")) fehlerSetzen("");
         if (j.phase === "fall" && ansicht !== "tabelle" && ov().hidden) ansicht = "fall";
         if (neu && !einmal && !ov().hidden && (ansicht === "lobby" || ansicht === "tabelle" || ansicht === "tempo" || ansicht === "lzk")) render();
+        if (!einmal && !ov().hidden && ansicht === "tempo") avAbrufen(false);
         renderBar();
       }
     } catch (x) { fehlerSetzen("Keine Verbindung, versuche es weiter …"); const m = document.getElementById("lkmsg"); if (m) m.textContent = fehlerMsg; }
@@ -18973,6 +18978,63 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
   }
   let kachelResize = 0;
   window.addEventListener("resize", () => { clearTimeout(kachelResize); kachelResize = setTimeout(() => { if (!ov().hidden) passeKachelnAn(); }, 120); });
+  /* Avatar-Fortschritt in der laufenden Übungsstunde (folgt zentralem Schalter unter „Fortschritt“, kein zweiter Schalter) */
+  const avStand = { klId: 0, geladen: false, aktiv: false, tempo: [], laeuft: false };
+  function avKlId() {
+    return +((sitz && sitz.klasse && sitz.klasse.id) || (typeof S === "object" && S.lsKlasse && S.lsKlasse.id) || 0);
+  }
+  function avBoxHtml() {
+    const klId = avKlId();
+    if (!klId || !avStand.geladen) return "";
+    if (!avStand.aktiv) {
+      return '<p class="lk-klein lk-av-hinweis" id="lk-av-hinweis">Avatar-Fortschritt ist ausgeschaltet (Schalter unter „Fortschritt“).</p>';
+    }
+    const info = id => (window.BT_AVATARE && window.BT_AVATARE.nachId) ? window.BT_AVATARE.nachId(id) : { id, name: id };
+    const avSvg = (id, sz) => (window.BT_AVATARE && window.BT_AVATARE.svg) ? window.BT_AVATARE.svg(id, sz) : "";
+    const stufeTxt = s => (window.BT_AVATARE && window.BT_AVATARE.stufeText) ? window.BT_AVATARE.stufeText(s) : (s || "Mittel");
+    const liste = typeof lsAvSort === "function" ? lsAvSort(avStand.tempo) : (avStand.tempo || []);
+    let inhalt = "";
+    if (!liste.length) {
+      inhalt = '<p class="lk-klein" id="lk-av-leer">Noch keine Avatar-Meldungen in dieser Übungsstunde.</p>';
+    } else {
+      const zeilen = liste.map(x => {
+        const a = info(x.avatar), st = x.stufe === "leicht" || x.stufe === "schwer" ? x.stufe : "mittel", braucht = !!x.hilfebedarf, tipps = +x.hilfe || 0;
+        const badge = braucht ? '<span class="lsf-av-badge warn">Braucht Hilfe</span>' + (tipps ? '<span class="lsf-av-tipp">' + tipps + (tipps === 1 ? ' Tipp' : ' Tipps') + '</span>' : '') : '<span class="lsf-av-badge ok">Läuft</span>' + (tipps ? '<span class="lsf-av-tipp">' + tipps + (tipps === 1 ? ' Tipp' : ' Tipps') + '</span>' : '');
+        return '<tr class="' + (braucht ? 'hilfe' : '') + '"><td><span class="lsf-av-name"><span class="lsf-av-ico" aria-hidden="true">' + avSvg(a.id, 34) + '</span><span>' + e(a.name) + '</span></span></td><td><span class="lsf-av-stufe ' + st + '">' + e(stufeTxt(st)) + '</span></td><td><b>' + (+x.geloest || 0) + '</b></td><td>' + (+x.fehler || 0) + '</td><td>' + badge + '</td></tr>';
+      }).join("");
+      const karten = liste.map(x => {
+        const a = info(x.avatar), st = x.stufe === "leicht" || x.stufe === "schwer" ? x.stufe : "mittel", braucht = !!x.hilfebedarf, tipps = +x.hilfe || 0;
+        const badge = braucht ? '<span class="lsf-av-badge warn">Braucht Hilfe</span>' : '<span class="lsf-av-badge ok">Läuft</span>';
+        return '<div class="lsf-av-card' + (braucht ? ' hilfe' : '') + '"><div class="lsf-av-card-top"><span class="lsf-av-name"><span class="lsf-av-ico" aria-hidden="true">' + avSvg(a.id, 34) + '</span><span>' + e(a.name) + '</span></span>' + badge + '</div><div class="lsf-av-card-meta"><span>Stufe: <b>' + e(stufeTxt(st)) + '</b></span><span>Gelöst: <b>' + (+x.geloest || 0) + '</b></span><span>Fehler: <b>' + (+x.fehler || 0) + '</b></span>' + (tipps ? '<span>Tipps: <b>' + tipps + '</b></span>' : '') + '</div></div>';
+      }).join("");
+      inhalt = '<div class="lsf-av-tabwrap"><table class="lsf-av-tbl" id="lk-av-tbl"><thead><tr><th>Avatar</th><th>Stufe</th><th>Gelöst</th><th>Fehler</th><th>Stand</th></tr></thead><tbody>' + zeilen + '</tbody></table><div class="lsf-av-mobil">' + karten + '</div></div>';
+    }
+    return '<div class="lk-av-bereich" id="lk-av-bereich"><div class="lk-av-kopf"><h4>Fortschritt nach Avatar</h4><button type="button" class="lk-b" id="lk-av-refresh"' + (avStand.laeuft ? ' disabled' : '') + '>Aktualisieren</button></div>' + inhalt + '</div>';
+  }
+  function avBoxZeichnen() {
+    const host = document.getElementById("lk-av-host");
+    if (!host) return;
+    host.innerHTML = avBoxHtml();
+    const btn = document.getElementById("lk-av-refresh");
+    if (btn) btn.onclick = () => avAbrufen(true);
+  }
+  async function avAbrufen(manuell) {
+    const klId = avKlId();
+    if (!klId || !(window.LS_KW && typeof LS_KW.avatarAbrufen === "function")) return;
+    if (avStand.laeuft && !manuell) return;
+    if (avStand.klId !== klId) { avStand.klId = klId; avStand.geladen = false; avStand.aktiv = false; avStand.tempo = []; }
+    avStand.laeuft = true;
+    try {
+      const r = await LS_KW.avatarAbrufen(klId);
+      if (avKlId() !== klId) return;
+      if (r && r.ok) {
+        avStand.geladen = true;
+        avStand.aktiv = !!r.aktiv;
+        avStand.tempo = Array.isArray(r.tempo) ? r.tempo : [];
+      }
+    } catch (x) { }
+    finally { avStand.laeuft = false; avBoxZeichnen(); }
+  }
   function renderTempo(o, n) {
     const faelle = (daten && (daten.reihe || daten.faelle)) || plan();
     if (window.BT_KLASSENBOSS && BT_KLASSENBOSS.liveIstAktiv()) {
@@ -19000,7 +19062,7 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
           <div class="lk-karte" id="lkbelege"><div class="lk-belege-kopf"><h3>Beleg am Beamer</h3><p class="lk-klein">Tippe auf einen Beleg, um ihn groß zu zeigen.</p></div>
             ${faelle.length ? `<div class="lk-kacheln">${faelle.map(kachelHtml).join("")}</div>` : `<span class="lk-klein">Keine Belege.</span>`}</div>
           ${window.BT_KLASSENBOSS && BT_KLASSENBOSS.liveIstAktiv() ? `<div style="margin-bottom:10px;text-align:right"><button type="button" class="lk-b prim" id="lk-zur-boss-ansicht">Klassen-Boss am Beamer zeigen</button></div>` : ""}
-          <div class="lk-karte" id="lkfortschritt"><h3 class="lk-zahlen-kopf">Stand der Klasse</h3>${summenHtml(faelle)}</div>
+          <div class="lk-karte" id="lkfortschritt"><h3 class="lk-zahlen-kopf">Stand der Klasse</h3>${summenHtml(faelle)}<div id="lk-av-host">${avBoxHtml()}</div></div>
         </div>
       </div>`;
     binden(o);
@@ -19012,6 +19074,8 @@ if (typeof bmChromeAktualisieren === "function") bmChromeAktualisieren();
     const bossBtn = o.querySelector("#lk-zur-boss-ansicht");
     if (bossBtn && window.BT_KLASSENBOSS) bossBtn.onclick = () => { BT_KLASSENBOSS.liveAnsichtSetzen("boss"); render(); };
     passeKachelnAn(o);
+    avBoxZeichnen();
+    if (!avStand.geladen || avStand.klId !== avKlId()) avAbrufen(false);
   }
   function bossStufeFuer(modus, opts) {
     const o = opts && opts.stufe;

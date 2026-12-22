@@ -1143,6 +1143,103 @@ body.boss-kampf [data-tipp],body.boss-kampf .tippbtn,body.boss-kampf .tippmore,b
 @media (hover:hover){#app .sd-stn.offen .qs-kachel-wahl:hover .sd-dot{transform:scale(1.04)}}
 @media (prefers-reduced-motion:reduce){#app .sd-stn.sd-neu .sd-dot{animation:none}}
 html.bf-ruhig #app .sd-stn.sd-neu .sd-dot{animation:none}
+/* ---------- Normales Lernweg-Üben: Avatar-Leiste, 3 Viertel-Herzen, Boss-Luken, Abschluss-Karte & Lernweg-Animation ---------- */
+.lw-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0 10px;padding:8px 12px;border-radius:16px;background:#fff;border:1.5px solid #d5e6e4;box-shadow:0 3px 10px rgba(20,30,50,.06)}
+.lw-av-gruppe{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 130px}
+.lw-av-ico{flex:none;display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%}
+.lw-av-ico svg{display:block;width:38px;height:38px}
+.lw-av-txt{display:flex;flex-direction:column;min-width:0;line-height:1.15}
+.lw-av-name{font-weight:800;font-size:.9rem;color:var(--ink,#1f2a37);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lw-av-sub{font-size:.73rem;color:var(--muted,#5c6b7a);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lw-herzen-wrap{display:inline-flex;align-items:center;gap:6px;flex:none}
+.lw-herzen{display:inline-flex;align-items:center;gap:4px}
+.lw-herz{position:relative;display:inline-grid;place-items:center;width:24px;height:24px}
+.lw-herz svg{display:block;width:24px;height:24px}
+.lw-herz.lw-herz-schaden{animation:lwHerzWackel .55s ease 1}
+.lw-herz.lw-herz-tipp{animation:lwHerzTipp .45s ease 1}
+.lw-herz-delta{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;background:#fff1f2;border:1px solid #fecdd3;color:#be123c;font-size:.76rem;font-weight:800;white-space:nowrap;animation:lwDeltaPop .45s ease both}
+.lw-herz-delta.tipp{background:#fff7ed;border-color:#fed7aa;color:#b45309}
+.lw-sterne-wrap{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:#fffbeb;border:1px solid #fde68a;flex:none}
+.lw-sterne{display:inline-flex;align-items:center;gap:2px}
+.lw-stern{display:inline-grid;place-items:center;width:19px;height:19px;color:#d1d5db}
+.lw-stern.an{color:#f0b429}
+.lw-stern.neu{animation:lwSternPop .62s cubic-bezier(.2,1.5,.4,1) both}
+.lw-sterne-txt{font-size:.78rem;font-weight:800;color:#92400e;white-space:nowrap}
+.lw-beleg-wrap{position:relative;display:block;width:100%;margin-top:0;overflow:visible}
+.ul-layout.mit-beleg .ul-belege:has(.lw-beleg-wrap){padding-top:50px;margin-top:-18px}
+.ul-layout.mit-beleg .lw-beleg-wrap{display:inline-block;width:auto;max-width:100%;margin-top:0}
+.lw-beleg-wrap > .beleg-frame,.lw-beleg-wrap > .bs-auftrag-karte{position:relative;z-index:1;margin-top:0!important}
+.lw-ohne-beleg-wrap{margin-top:0}
+.lw-boss-kopf{position:absolute;right:24px;top:-40px;width:72px;height:48px;overflow:hidden;pointer-events:none;z-index:0;display:flex;align-items:flex-start;justify-content:center}
+.lw-boss-kopf svg{display:block;width:72px;height:72px;margin-top:-6px;flex:none;transform-origin:50% 82%}
+.lw-boss-haende{position:absolute;right:18px;top:-4px;width:84px;height:14px;pointer-events:none;z-index:3;overflow:visible}
+.lw-boss-haende svg{display:block;width:84px;height:14px}
+.lw-boss-kopf.lw-boss-ruhig,.lw-boss-haende.lw-boss-ruhig{opacity:0;visibility:hidden}
+.lw-boss-kopf.lw-boss-ruhig svg,.lw-boss-haende.lw-boss-ruhig svg{transform:translateY(44px);animation:none}
+.lw-boss-kopf.lw-boss-richtig{animation:lwBossSicht 1.4s ease 1 forwards}
+.lw-boss-kopf.lw-boss-richtig svg{animation:lwBossAufRichtig 1.4s cubic-bezier(.22,1.25,.36,1) 1 forwards}
+.lw-boss-kopf.lw-boss-stern{animation:lwBossSicht 1.8s ease 1 forwards}
+.lw-boss-kopf.lw-boss-stern svg{animation:lwBossAufStern 1.8s cubic-bezier(.22,1.2,.36,1) 1 forwards}
+.lw-boss-kopf.lw-boss-falsch{animation:lwBossSicht 1.45s ease 1 forwards}
+.lw-boss-kopf.lw-boss-falsch svg{animation:lwBossAufFalsch 1.45s ease-in-out 1 forwards}
+.lw-boss-haende.lw-boss-richtig{animation:lwHaendeAuf 1.4s ease 1 forwards}
+.lw-boss-haende.lw-boss-stern{animation:lwHaendeAuf 1.8s ease 1 forwards}
+.lw-boss-haende.lw-boss-falsch{animation:lwHaendeAuf 1.45s ease 1 forwards}
+.lw-boss-funke{position:absolute;right:14px;top:-54px;width:90px;height:28px;pointer-events:none;z-index:4;overflow:visible}
+.lw-boss-funke .bf-s{transform-origin:center;opacity:0;animation:lwFunkePop 1.4s ease-out .15s 1 forwards}
+.lw-boss-funke .bf-s2{animation-delay:.22s}.lw-boss-funke .bf-s3{animation-delay:.3s}
+.lw-ende{max-width:520px;margin:18px auto 24px;padding:26px 22px;text-align:center;border-radius:20px;background:linear-gradient(180deg,#ffffff 0%,#f6fbfa 100%);border:1.5px solid #cfe3e0;box-shadow:0 10px 28px rgba(20,40,55,.08)}
+.lw-ende-av{display:inline-grid;place-items:center;margin:0 auto 10px}
+.lw-ende-av svg{display:block}
+.lw-ende-kicker{font-size:.78rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#2f6f73;margin-bottom:4px}
+.lw-ende-titel{margin:4px 0 8px;font-size:1.35rem;font-weight:800;color:var(--ink,#1f2a37);line-height:1.2}
+.lw-ende-sterne{display:flex;justify-content:center;margin:10px 0 12px}
+.lw-ende-sterne .sterne{justify-content:center;gap:8px;margin:0;color:#f0b429}
+.lw-ende-sterne .sterne .stern:not(.an){color:#cbd5e1}
+.lw-ende-text{margin:0 auto 12px;max-width:38ch;font-size:.96rem;color:#3b4958;line-height:1.45}
+.lw-ende-frei{display:inline-block;margin:2px 0 14px;padding:6px 12px;border-radius:999px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-size:.86rem;font-weight:700}
+.lw-ende-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
+.sd-stn.lw-stn-highlight .sd-dot{box-shadow:0 0 0 5px rgba(240,180,41,.32),0 6px 18px rgba(240,180,41,.22)}
+.sd-stn.lw-stn-highlight .sd-st .stern.lw-stern-neu{animation:lwSternPop .65s cubic-bezier(.2,1.5,.4,1) var(--d,0ms) both}
+.sd-stn.lw-freigespielt .sd-dot{animation:lwAufpop .9s cubic-bezier(.2,1.4,.36,1) .18s both;box-shadow:0 0 0 5px rgba(47,111,115,.22)}
+.boss-karte.lw-freigespielt{animation:lwAufpop .9s cubic-bezier(.2,1.4,.36,1) .18s both}
+.lw-schloss-auf{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:5;animation:lwSchlossAuf 1.2s ease-out forwards}
+.lw-schloss-auf svg{width:28px;height:28px;padding:5px;border-radius:50%;background:#fff;color:#0f766e;box-shadow:0 4px 12px rgba(15,118,110,.26)}
+@keyframes lwHerzWackel{0%,100%{transform:translateX(0)}20%{transform:translateX(-4px) rotate(-8deg)}45%{transform:translateX(4px) rotate(8deg)}70%{transform:translateX(-3px) rotate(-4deg)}}
+@keyframes lwHerzTipp{0%{transform:scale(1)}40%{transform:scale(.86)}100%{transform:scale(1)}}
+@keyframes lwDeltaPop{0%{opacity:0;transform:translateY(4px) scale(.88)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes lwSternPop{0%{transform:scale(.35) rotate(-24deg);opacity:.3}60%{transform:scale(1.28) rotate(8deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes lwBossSicht{0%{opacity:0;visibility:visible}8%{opacity:1;visibility:visible}86%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes lwBossAufRichtig{0%{transform:translateY(44px) scale(.92)}18%{transform:translateY(-6px) rotate(-5deg) scale(1.05)}34%{transform:translateY(0) rotate(2deg) scale(1)}76%{transform:translateY(0) rotate(0) scale(1)}100%{transform:translateY(44px) scale(.92)}}
+@keyframes lwBossAufStern{0%{transform:translateY(44px) scale(.9)}16%{transform:translateY(-10px) rotate(-7deg) scale(1.08)}32%{transform:translateY(1px) rotate(4deg) scale(1)}50%{transform:translateY(-4px) rotate(-3deg) scale(1.03)}78%{transform:translateY(0) rotate(0) scale(1)}100%{transform:translateY(44px) scale(.9)}}
+@keyframes lwBossAufFalsch{0%{transform:translateY(44px)}18%{transform:translateY(-1px) rotate(-8deg)}36%{transform:translateY(-2px) rotate(8deg)}54%{transform:translateY(-1px) rotate(-6deg)}76%{transform:translateY(0) rotate(0)}100%{transform:translateY(44px)}}
+@keyframes lwHaendeAuf{0%{opacity:0;visibility:visible;transform:translateY(6px)}14%{opacity:1;visibility:visible;transform:translateY(0)}82%{opacity:1;visibility:visible;transform:translateY(0)}100%{opacity:0;visibility:hidden;transform:translateY(6px)}}
+@keyframes lwBossFade{0%{opacity:0;visibility:visible}15%{opacity:1;visibility:visible}80%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes lwFunkePop{0%{opacity:0;transform:translateY(8px) scale(.35) rotate(-20deg)}25%{opacity:1;transform:translateY(-4px) scale(1.18) rotate(10deg)}75%{opacity:.95;transform:translateY(-9px) scale(1) rotate(0deg)}100%{opacity:0;transform:translateY(-14px) scale(.75) rotate(12deg)}}
+@keyframes lwAufpop{0%{transform:scale(.92)}50%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes lwSchlossAuf{0%{opacity:0;transform:scale(.6) translateY(4px)}25%{opacity:1;transform:scale(1.08) translateY(-2px)}70%{opacity:1;transform:scale(1) translateY(-6px)}100%{opacity:0;transform:scale(1.15) translateY(-14px)}}
+@media (max-width:440px){
+  .lw-bar{padding:7px 10px;gap:6px}
+  .lw-av-gruppe{flex:1 1 110px;gap:6px}
+  .lw-av-ico,.lw-av-ico svg{width:34px;height:34px}
+  .lw-av-name{font-size:.82rem}
+  .lw-av-sub{font-size:.68rem}
+  .lw-herz,.lw-herz svg{width:21px;height:21px}
+  .lw-herzen{gap:3px}
+  .lw-sterne-wrap{padding:3px 7px;gap:4px}
+  .lw-stern{width:16px;height:16px}
+  .lw-sterne-txt{font-size:.73rem}
+  .lw-beleg-wrap{margin-top:0}
+  .lw-boss-kopf{right:16px;top:-34px;width:60px;height:40px}
+  .lw-boss-kopf svg{width:60px;height:60px;margin-top:-5px}
+  .lw-boss-haende{right:11px;top:-4px;width:70px;height:12px}
+  .lw-boss-haende svg{width:70px;height:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .lw-herz.lw-herz-schaden,.lw-herz.lw-herz-tipp,.lw-herz-delta,.lw-stern.neu,.lw-boss-kopf svg,.lw-boss-haende svg,.lw-boss-funke .bf-s,.sd-stn.lw-stn-highlight .sd-st .stern.lw-stern-neu,.sd-stn.lw-freigespielt .sd-dot,.boss-karte.lw-freigespielt,.lw-schloss-auf{animation:none!important}
+  .lw-boss-kopf.lw-boss-richtig,.lw-boss-kopf.lw-boss-stern,.lw-boss-kopf.lw-boss-falsch,.lw-boss-haende.lw-boss-richtig,.lw-boss-haende.lw-boss-stern,.lw-boss-haende.lw-boss-falsch{animation:lwBossFade 1.2s ease 1 forwards!important}
+}
+html.bf-ruhig .lw-herz.lw-herz-schaden,html.bf-ruhig .lw-herz.lw-herz-tipp,html.bf-ruhig .lw-herz-delta,html.bf-ruhig .lw-stern.neu,html.bf-ruhig .lw-boss-kopf svg,html.bf-ruhig .lw-boss-haende svg,html.bf-ruhig .lw-boss-funke .bf-s,html.bf-ruhig .sd-stn.lw-stn-highlight .sd-st .stern.lw-stern-neu,html.bf-ruhig .sd-stn.lw-freigespielt .sd-dot,html.bf-ruhig .boss-karte.lw-freigespielt,html.bf-ruhig .lw-schloss-auf{animation:none!important}
 .sd-reihe{display:contents}
 @media (min-width:860px){
   body.qs-start-sicht #app.qs-start{max-width:1120px}
@@ -4033,10 +4130,33 @@ const SD = (() => {
       .map(s => ({ id: s.id, titel: s.titel, kurz: KURZ[s.id] || "", themen: QS_KACHELN.filter(k => k.stufe === s.id && k.typ !== "auswahl") }))
       .filter(g => g.themen.length);
   }
-  /** Nächstes offenes Thema: zuerst eines mit weniger als 2 Sternen, dann eines mit weniger als 3 */
+  /** Einheitliche Reihenfolge für „Weiter mit“ und „Hier geht es weiter“:
+      1. Erste offene Station mit 0 Sternen
+      2. Falls alle offenen Stationen >= 1 Stern haben: erster offener, noch unbesiegter Boss
+      3. Erst danach: erste offene Station mit < 3 Sternen zum Verbessern */
   function naechstes(gr) {
     const alle = gr.reduce((r, g) => r.concat(g.themen), []).filter(k => zustand(k).art === "offen");
-    return alle.find(k => mt(k).sterne < 2) || alle.find(k => mt(k).sterne < 3) || alle[0] || null;
+    const nullStern = alle.find(k => mt(k).sterne === 0);
+    if (nullStern) return nullStern;
+    if (typeof BOSS === "object" && BOSS.etappeOffen && BOSS.besiegt) {
+      const bosse = [];
+      gr.forEach(g => {
+        const hatBoss = g.etappe && !g.etappe.ohneBoss && (!g.klasse || g.etappe.abschnitt || g.themen.length >= (g.etappe.belege || 4));
+        if (hatBoss) bosse.push(g.etappe);
+      });
+      const sb = gr.some(g => g.etappe) && typeof btSuperboss === "function" ? btSuperboss() : null;
+      if (sb) bosse.push(sb);
+      const offenerBoss = bosse.find(e => BOSS.etappeOffen(e) && !BOSS.besiegt(e.id));
+      if (offenerBoss) {
+        return {
+          istBoss: true,
+          id: offenerBoss.id,
+          titel: (offenerBoss.monster && offenerBoss.monster.name) || offenerBoss.titel || "Boss-Challenge",
+          etappe: offenerBoss
+        };
+      }
+    }
+    return alle.find(k => mt(k).sterne < 3) || alle[0] || null;
   }
   /** Nach einem Durchlauf: Thema, das gerade aufgegangen ist (bekommt die einzige Animation) */
   function neuOffenId() {
@@ -4059,17 +4179,25 @@ const SD = (() => {
   }
   /* Den vollen Hinweis zeigt nur das nächste Schloss (direkt nach einem offenen Thema); die anderen zeigen ihn beim Antippen. Für Screenreader steht er immer da. */
   const tor = z => z.art === "kette" && z.vor && zustand(z.vor).art === "offen";
-  const klassen = (z, k, akt, neu) => ["qs-kachel", z.art === "offen" ? "offen" : "zu", z.art === "kette" ? "kette" : "", tor(z) ? "sd-tor" : "", akt && akt.id === k.id ? "aktuell" : "", neu === k.id ? "sd-neu" : "", z.art === "offen" && z.sterne >= 3 ? "voll" : ""].filter(Boolean).join(" ");
+  const klassen = (z, k, akt, neu) => ["qs-kachel", z.art === "offen" ? "offen" : "zu", z.art === "kette" ? "kette" : "", tor(z) ? "sd-tor" : "", akt && !akt.istBoss && akt.id === k.id ? "aktuell" : "", neu === k.id ? "sd-neu" : "", z.art === "offen" && z.sterne >= 3 ? "voll" : ""].filter(Boolean).join(" ");
   const sterneZeile = z => z.geuebt ? `<span class="sd-st">${MOT.sterneKlein(z.sterne, 3)}</span>` : "";   /* 20.12.2026: ungeübt nur Icon + Titel */
   const videoLeiste = k => { const b = qsVideoBtnHtml(k, "sd-vidlink"); if (!b) return ""; const v = qsVideo(k) || {};
     return `<div class="sd-vidzeile">${b.replace(">Video</button>", `>${PLAY}<span>Erklärvideo ansehen${v.dauer ? ` <small>(${esc(v.dauer)})</small>` : ""}</span></button>`)}</div>`; };
   function weiterKnopf(akt, extra) {
-    const x = mt(akt), los = !(typeof MOT === "object" && MOT.hatFortschritt());
     const hue = typeof HUE === "object" && HUE.naechste ? HUE.naechste() : null;
-    if (hue) return `<div class="sd-aktion">${akt ? themaLeiste(akt) : ""}<div class="sd-weiter-zeile"><button type="button" class="sd-weiter-btn hb-hue" id="weiter-mit" data-hue-start="${esc(hue.id)}" aria-label="Hausübung: ${esc(HUE.gezeigt(hue))}, ${hue.n} ${hue.n === 1 ? "Beleg" : "Belege"}, noch offen">
+    if (hue) return `<div class="sd-aktion">${akt && !akt.istBoss ? themaLeiste(akt) : ""}<div class="sd-weiter-zeile"><button type="button" class="sd-weiter-btn hb-hue" id="weiter-mit" data-hue-start="${esc(hue.id)}" aria-label="Hausübung: ${esc(HUE.gezeigt(hue))}, ${hue.n} ${hue.n === 1 ? "Beleg" : "Belege"}, noch offen">
         <span class="sd-weiter-ic">${HEFT}</span>
         <span class="sd-weiter-tx"><small>Hausübung</small><b>${esc(HUE.gezeigt(hue))}</b><span class="sd-weiter-st"><span>0 von ${hue.n} Belegen</span></span></span>
         <span class="sd-weiter-pf">${PFEIL}</span></button></div></div>${extra || ""}`;
+    if (akt && akt.istBoss && akt.etappe) {
+      const e = akt.etappe, bSvg = (window.BT_BOSS && window.BT_BOSS.svg) ? window.BT_BOSS.svg(e, 44, false) : "";
+      const subTxt = e.superboss ? "Superboss · Alle Themen" : ((e.belege || 4) + " gemischte Belege");
+      return `<div class="sd-aktion"><div class="sd-weiter-zeile"><button type="button" class="sd-weiter-btn" id="weiter-mit" data-boss-start="${esc(akt.id)}" aria-label="Weiter mit Boss-Challenge: ${esc(akt.titel)}, ${esc(subTxt)}">
+        <span class="sd-weiter-ic">${bSvg}</span>
+        <span class="sd-weiter-tx"><small>Weiter mit · Boss-Challenge</small><b>${esc(akt.titel)}</b><span class="sd-weiter-st"><span>${esc(subTxt)}</span></span></span>
+        <span class="sd-weiter-pf">${PFEIL}</span></button></div></div>${extra || ""}`;
+    }
+    const x = mt(akt), los = !(typeof MOT === "object" && MOT.hatFortschritt());
     return `<div class="sd-aktion">${videoLeiste(akt)}<div class="sd-weiter-zeile"><button type="button" class="sd-weiter-btn" id="weiter-mit" data-qs="${esc(akt.id)}" aria-label="${los ? "Starte mit" : "Weiter mit"}: ${esc(akt.titel)}, ${MOT.themaText(akt)}">
         <span class="sd-weiter-ic">${symbol(akt.id)}</span>
         <span class="sd-weiter-tx"><small>${los ? "Starte mit" : "Weiter mit"}</small><b>${esc(akt.titel)}</b><span class="sd-weiter-st">${MOT.sterneKlein(x.sterne, 3)}<span>${x.geuebt ? `${x.sterne} von 3 Sternen` : `<span class="sd-weiter-n">${LAUF_BELEGE} ${belegArtLesen() === "mit" ? "Belege" : "Aufgaben"}</span>`}</span></span></span>
@@ -4133,7 +4261,7 @@ const SDV = (() => {
           const z = SD.zustand(k), x = ((1 - Math.cos(i * Math.PI / 2.6)) / 2).toFixed(3); i++;
           const vy = reihe.length === 1 ? 0 : (w[idx % w.length] || 0);
           const innen = `<span class="sd-dot">${SD.symbol(k.id)}${z.art !== "offen" ? `<span class="sd-dot-zu">${SD.SCHLOSS}</span>` : ""}</span>
-            <span class="sd-txt">${akt && akt.id === k.id ? `<span class="sd-hier">Hier geht es weiter</span>` : ""}<h3>${esc(k.titel)}</h3>${z.art === "offen" ? SD.sterneZeile(z) : "<!--H-->"}</span>`;
+            <span class="sd-txt">${akt && !akt.istBoss && akt.id === k.id ? `<span class="sd-hier">Hier geht es weiter</span>` : ""}<h3>${esc(k.titel)}</h3>${z.art === "offen" ? SD.sterneZeile(z) : "<!--H-->"}</span>`;
           h += `<div class="${SD.klassen(z, k, akt, neu)} sd-stn" style="--x:${x};--vy:${vy}px" data-thema="${esc(k.id)}">${SD.knopf(k, z, innen)}</div>`;
         });
         h += `</div>`;
@@ -4141,9 +4269,9 @@ const SDV = (() => {
       });
       /* 20.12.2026: im Klassen-Lernweg Boss nur, wenn mindestens so viele Themen freigegeben sind, wie der Boss Belege hat */
       const hatBoss = g.etappe && !g.etappe.ohneBoss && typeof BOSS === "object" && (!g.klasse || g.etappe.abschnitt || g.themen.length >= (g.etappe.belege || 4));
-      if (hatBoss) { h += BOSS.karteHtml(g.etappe); dirR = !dirR; }
+      if (hatBoss) { h += BOSS.karteHtml(g.etappe, !!(akt && akt.istBoss && akt.id === g.etappe.id)); dirR = !dirR; }
     });
-    { const sb = (typeof BOSS === "object" && gr.some(g => g.etappe)) ? btSuperboss() : null; if (sb) h += BOSS.karteHtml(sb); }
+    { const sb = (typeof BOSS === "object" && gr.some(g => g.etappe)) ? btSuperboss() : null; if (sb) h += BOSS.karteHtml(sb, !!(akt && akt.istBoss && akt.id === sb.id)); }
     const profiHtml = (() => {
       const pk = qsKachel("qs-36");
       if (!pk) return "";
@@ -4287,11 +4415,11 @@ const BOSS = (() => {
   }
   const HERZ_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
 
-  function karteHtml(e) {
+  function karteHtml(e, istAkt) {
     if (!window.BT_BOSS || !e) return "";
     const offen = etappeOffen(e), done = besiegt(e.id), demoZu = !offen && etappeNurDemoZu(e);
     const st = done ? (siegKey(e.id) || "mittel") : "", rang = RANG_FARBE[st] || "";
-    const cls = (done ? ("besiegt rang-" + rang) : (offen ? "offen" : "gesperrt")) + (e.superboss ? " boss-super" : "");
+    const cls = (done ? ("besiegt rang-" + rang) : (offen ? "offen" : "gesperrt")) + (e.superboss ? " boss-super" : "") + (istAkt ? " aktuell" : "");
     const svg = window.BT_BOSS.svg(e, e.superboss ? 92 : 64, done, rang);
     const neuDa = e.superboss && done && ((laden()[e.id] || {}).themenAnzahl || 0) < e.themen.length;
     const badge = done ? '<span class="boss-karte-badge boss-haken" aria-hidden="true">✓</span>'
@@ -4308,7 +4436,7 @@ const BOSS = (() => {
         : (demoZu ? '<button type="button" class="boss-btn zu-btn" data-boss-zu="1">Klassencode eingeben</button>' : ''));
     return '<div class="boss-karte ' + cls + '" data-boss-karte="' + esc(e.id) + '"' + (rang ? ' data-rang="' + rang + '"' : '') + '>'
       + '<div class="boss-karte-ico">' + svg + badge + '</div>'
-      + '<div class="boss-karte-tx">' + kicker
+      + '<div class="boss-karte-tx">' + (istAkt ? '<span class="sd-hier">Hier geht es weiter</span>' : '') + kicker
       + '<h4 class="boss-karte-name">' + esc(e.monster.name) + '</h4>'
       + (sub ? '<p class="boss-karte-sub">' + esc(sub) + '</p>' : '')
       + (neuDa ? '<p class="boss-super-neu">Neue Themen sind dazugekommen – fordere ihn erneut heraus!</p>' : '')
@@ -5193,6 +5321,7 @@ function renderStart(opt) {
   VT.einstiegsBinden();
   TF.einstiegsBinden();
   if (SDV.nachRender) SDV.nachRender();
+  if (typeof LW === "object" && LW.rueckkehrAnim) LW.rueckkehrAnim();
 }
 function renderVideothek() {
   const fuss = `<footer class="foot">${esc(CONFIG.titel)}${CONFIG.lehrer ? " · " + esc(CONFIG.lehrer) : ""}<br>Keine Anmeldung, keine Namen, keine Werbe- oder Analyse-Tracker.</footer>`;
@@ -5404,8 +5533,330 @@ function starteThema(id) {
   if (k.typ === "auswahl") { const plan = qsMischPlan([id], k.uebungen || 5); if (plan.length) starte(plan, true); return; }   // Startlektion: eigene Übungen, keine Sterne
   const art = belegArtLesen(), r = laufPlanArt(id, null, art), plan = r.ids;
   if (!plan.length) return;
-  starte(plan, true, { thema: id, n: plan.length, richtig: 0, ohneTipp: true, vor: MOT.thema(k).sterne, belegart: art, ersatz: r.ersatz, wort: (art === "mit" && !r.ersatz.length) ? "Beleg" : "Aufgabe" });
+  starte(plan, true, {
+    thema: id, lernweg: true, n: LAUF_BELEGE, richtig: 0, fehler: 0, ohneTipp: true,
+    vor: MOT.thema(k).sterne, belegart: art, ersatz: r.ersatz,
+    wort: (art === "mit" && !r.ersatz.length) ? "Beleg" : "Aufgabe",
+    viertelHerzen: 12, viertelMax: 12, letzterHerzVerlust: 0, letzterHerzGrund: "",
+    bossReaktion: "ruhig", gesehen: plan.slice(), abgeschlossen: false, abschlussGrund: ""
+  });
 }
+/* ---------- Normales Lernweg-Üben: Avatar, 3 Viertel-Herzen, Boss-Luken, Abschluss-Karte & Lernweg-Animation ---------- */
+const LW = (() => {
+  const AV_KEY = "bt_lw_avatar_v1";
+  const HERZ_PFAD = "M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z";
+  const STERN_SVG = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.4l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.2l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg>';
+  const SCHLOSS_AUF_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg>';
+  let clipSeq = 0;
+
+  function aktiv(L) {
+    return !!(L && L.lernweg && !L.hue && !L.boss && !vtLiveAktiv() && !(typeof KL === "object" && KL.imLzk && KL.imLzk()));
+  }
+  function reduziert() {
+    return !!((window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) || document.documentElement.classList.contains("bf-ruhig"));
+  }
+  function avatar() {
+    const klAv = (typeof AV === "object" && AV.karte) ? AV.karte() : null;
+    const bt = window.BT_AVATARE;
+    let id = klAv && klAv.id ? klAv.id : "";
+    if (!id) {
+      try { const saved = localStorage.getItem(AV_KEY) || ""; if (saved && bt && bt.gueltig && bt.gueltig(saved)) id = saved; } catch (e) { }
+    }
+    if (!id) {
+      id = (bt && Array.isArray(bt.LISTE) && bt.LISTE[0]) ? bt.LISTE[0].id : "flinker-fuchs";
+      try { localStorage.setItem(AV_KEY, id); } catch (e) { }
+    }
+    const info = (bt && bt.nachId) ? bt.nachId(id) : { id, name: "Flinker Fuchs" };
+    return {
+      id: info.id || id,
+      name: info.name || "Flinker Fuchs",
+      svg: sz => (bt && bt.svg) ? bt.svg(info.id || id, sz) : ""
+    };
+  }
+  function bossFuerThema(themaId) {
+    if (!window.BT_BOSS || !themaId) return null;
+    try {
+      const gr = (typeof SD === "object" && SD.gruppen) ? SD.gruppen() : [];
+      const g = gr.find(x => Array.isArray(x.themen) && x.themen.some(k => k && k.id === themaId));
+      if (g && g.etappe && g.etappe.monster) return g.etappe;
+    } catch (e) { }
+    const direct = (window.BT_BOSS.ETAPPEN || []).find(e => Array.isArray(e.themen) && e.themen.indexOf(themaId) >= 0);
+    if (direct) return direct;
+    if (typeof window.BT_BOSS.bossFuerAbschnitte === "function") {
+      const res = window.BT_BOSS.bossFuerAbschnitte([[themaId]]);
+      if (res && res[0]) return res[0];
+    }
+    return (window.BT_BOSS.ETAPPEN && window.BT_BOSS.ETAPPEN[0]) || null;
+  }
+  function herzenText(v) {
+    const ganz = Math.floor(v / 4), rest = v % 4;
+    const bruch = rest === 1 ? "¼" : rest === 2 ? "½" : rest === 3 ? "¾" : "";
+    if (!v) return "0 von 3 Herzen";
+    return (ganz ? (ganz + (bruch ? " " + bruch : "")) : bruch) + " von 3 Herzen";
+  }
+  function herzSvg(viertel, idx) {
+    const q = Math.max(0, Math.min(4, viertel));
+    const cid = "lw-hc-" + (++clipSeq) + "-" + idx;
+    const w = q * 6;
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+      + (q > 0 && q < 4 ? '<defs><clipPath id="' + cid + '"><rect x="0" y="0" width="' + w + '" height="24"/></clipPath></defs>' : '')
+      + '<path d="' + HERZ_PFAD + '" fill="#e5e7eb"/>'
+      + (q === 4 ? '<path d="' + HERZ_PFAD + '" fill="#e11d48"/>' : (q > 0 ? '<path d="' + HERZ_PFAD + '" fill="#e11d48" clip-path="url(#' + cid + ')"/>' : ''))
+      + '<path d="' + HERZ_PFAD + '" fill="none" stroke="' + (q > 0 ? '#be123c' : '#cbd5e1') + '" stroke-width="1.35" stroke-linejoin="round"/>'
+      + '</svg>';
+  }
+  function barHtml(L, c) {
+    if (!aktiv(L)) return "";
+    const av = avatar(), k = qsKachel(L.thema), v = Math.max(0, Math.min(12, L.viertelHerzen));
+    const st = laufSterne(L), verlust = L.letzterHerzVerlust || 0, grund = L.letzterHerzGrund || "";
+    const betroffenesHerz = verlust > 0 ? Math.min(2, Math.floor(Math.max(0, v) / 4)) : -1;
+    let herzen = "";
+    for (let i = 0; i < 3; i++) {
+      const q = Math.max(0, Math.min(4, v - i * 4));
+      const cls = "lw-herz" + (verlust === 4 && i === betroffenesHerz ? " lw-herz-schaden" : (verlust === 1 && i === betroffenesHerz ? " lw-herz-tipp" : ""));
+      herzen += '<span class="' + cls + '" data-herz-idx="' + i + '" data-herz-q="' + q + '">' + herzSvg(q, i) + '</span>';
+    }
+    const delta = verlust === 4 ? '<span class="lw-herz-delta" id="lw-herz-delta" aria-live="polite">−1 ❤️</span>'
+      : (verlust === 1 ? '<span class="lw-herz-delta tipp" id="lw-herz-delta" aria-live="polite">−¼ ❤️</span>' : '');
+    let sterneHtml = "";
+    for (let i = 0; i < 3; i++) {
+      const an = i < st, neu = an && i === st - 1 && c && c.geprueft && c.ok;
+      sterneHtml += '<span class="lw-stern' + (an ? ' an' : '') + (neu ? ' neu' : '') + '" aria-hidden="true">' + STERN_SVG + '</span>';
+    }
+    return '<div class="lw-bar" id="lw-avatar-bar" data-viertel="' + v + '" data-sterne="' + st + '" data-grund="' + esc(grund) + '">'
+      + '<div class="lw-av-gruppe"><span class="lw-av-ico" aria-hidden="true">' + av.svg(38) + '</span>'
+      + '<span class="lw-av-txt"><span class="lw-av-name" id="lw-av-name">' + esc(av.name) + '</span>'
+      + (k ? '<span class="lw-av-sub">' + esc(k.titel) + '</span>' : '') + '</span></div>'
+      + '<div class="lw-herzen-wrap"><span class="lw-herzen" id="lw-herzen" role="img" aria-label="Herzen: ' + esc(herzenText(v)) + '">' + herzen + '</span>' + delta + '</div>'
+      + '<div class="lw-sterne-wrap" id="lw-sterne" data-sterne="' + st + '" aria-label="' + st + ' von 3 Sternen in dieser Runde"><span class="lw-sterne">' + sterneHtml + '</span><span class="lw-sterne-txt">' + st + '/3</span></div>'
+      + '</div>';
+  }
+  const BOSS_PFOTEN = {
+    "beleg-kobold": { f: "#36b37e", s: "#1b6b4b", d: "#99ebc4", art: "pfote" },
+    "rabatt-rabe": { f: "#f5a623", s: "#b4690e", d: "#fde68a", art: "kralle" },
+    "karten-krake": { f: "#22b8cf", s: "#116778", d: "#a5f3fc", art: "tentakel" },
+    "skonto-drache": { f: "#ea6a38", s: "#9a3412", d: "#fbbf24", art: "kralle" },
+    "kassa-golem": { f: "#7b8b9c", s: "#45515e", d: "#cbd5e1", art: "golem" },
+    "bilanz-boss": { f: "#5b4d8a", s: "#342a57", d: "#f59e0b", art: "kralle" },
+    "eigen-chamaeleon": { f: "#3b82f6", s: "#1e40af", d: "#93c5fd", art: "pfote" }
+  };
+  function bossHaendeSvg(monsterId) {
+    const p = BOSS_PFOTEN[monsterId] || BOSS_PFOTEN["beleg-kobold"];
+    function eins(cx) {
+      if (p.art === "kralle") {
+        return '<g>'
+          + '<path d="M' + (cx - 8) + ' 3 Q' + (cx - 9) + ' 11 ' + (cx - 5) + ' 11.5 Q' + (cx - 3) + ' 11 ' + (cx - 3) + ' 4 Z" fill="' + p.f + '" stroke="' + p.s + '" stroke-width="1.3" stroke-linejoin="round"/>'
+          + '<path d="M' + (cx - 3) + ' 2.5 Q' + cx + ' 12.5 ' + (cx + 3) + ' 2.5 Z" fill="' + p.f + '" stroke="' + p.s + '" stroke-width="1.3" stroke-linejoin="round"/>'
+          + '<path d="M' + (cx + 3) + ' 4 Q' + (cx + 3) + ' 11 ' + (cx + 5) + ' 11.5 Q' + (cx + 9) + ' 11 ' + (cx + 8) + ' 3 Z" fill="' + p.f + '" stroke="' + p.s + '" stroke-width="1.3" stroke-linejoin="round"/>'
+          + '</g>';
+      }
+      if (p.art === "tentakel") {
+        return '<g>'
+          + '<path d="M' + (cx - 9) + ' 2.5 C' + (cx - 9) + ' 12 ' + (cx + 9) + ' 12 ' + (cx + 9) + ' 2.5 Q' + cx + ' 5.5 ' + (cx - 9) + ' 2.5 Z" fill="' + p.f + '" stroke="' + p.s + '" stroke-width="1.35" stroke-linejoin="round"/>'
+          + '<circle cx="' + (cx - 3.5) + '" cy="7.5" r="1.4" fill="' + p.d + '"/><circle cx="' + (cx + 3.5) + '" cy="7.5" r="1.4" fill="' + p.d + '"/>'
+          + '</g>';
+      }
+      if (p.art === "golem") {
+        return '<g>'
+          + '<rect x="' + (cx - 9) + '" y="2" width="18" height="9.5" rx="3.5" fill="' + p.f + '" stroke="' + p.s + '" stroke-width="1.4"/>'
+          + '<line x1="' + (cx - 3) + '" y1="2.5" x2="' + (cx - 3) + '" y2="11" stroke="' + p.s + '" stroke-width="1.1"/>'
+          + '<line x1="' + (cx + 3) + '" y1="2.5" x2="' + (cx + 3) + '" y2="11" stroke="' + p.s + '" stroke-width="1.1"/>'
+          + '</g>';
+      }
+      return '<g>'
+        + '<ellipse cx="' + (cx - 5.5) + '" cy="6.8" rx="3.3" ry="4.4" fill="' + p.f + '" stroke="' + p.s + '" stroke-width="1.3"/>'
+        + '<ellipse cx="' + cx + '" cy="7.4" rx="3.5" ry="4.8" fill="' + p.f + '" stroke="' + p.s + '" stroke-width="1.3"/>'
+        + '<ellipse cx="' + (cx + 5.5) + '" cy="6.8" rx="3.3" ry="4.4" fill="' + p.f + '" stroke="' + p.s + '" stroke-width="1.3"/>'
+        + '<ellipse cx="' + cx + '" cy="6.5" rx="5.5" ry="2.2" fill="' + p.d + '" opacity="0.55"/>'
+        + '</g>';
+    }
+    return '<svg viewBox="0 0 84 14" width="84" height="14" aria-hidden="true" focusable="false">' + eins(16) + eins(68) + '</svg>';
+  }
+  function bossOhneKreisSvg(boss) {
+    const raw = window.BT_BOSS.svg(boss, 72, false) || "";
+    return raw.replace(/<circle\s+cx="32"\s+cy="32"\s+r="30\.5"[^>]*\/>/i, "");
+  }
+  function bossRandHtml(L, teil) {
+    if (!aktiv(L) || !window.BT_BOSS) return "";
+    const boss = bossFuerThema(L.thema);
+    if (!boss || !boss.monster) return "";
+    const reaktion = L.bossReaktion || "ruhig";
+    if (teil === "haende") {
+      const funke = reaktion === "stern"
+        ? '<span class="lw-boss-funke" id="lw-boss-funke" aria-hidden="true"><svg viewBox="0 0 90 28" width="90" height="28"><path class="bf-s bf-s1" fill="#f5b82e" stroke="#b45309" stroke-width="1" d="M18 4l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L10.8 9.3l5-.7z"/><path class="bf-s bf-s2" fill="#fde047" stroke="#ca8a04" stroke-width="1" d="M46 1l2.7 5.6 6.2.9-4.5 4.3 1.1 6.1L46 15l-5.5 2.9 1.1-6.1-4.5-4.3 6.2-.9z"/><path class="bf-s bf-s3" fill="#f59e0b" stroke="#b45309" stroke-width="1" d="M74 6l1.9 4 4.4.6-3.2 3.1.8 4.4-3.9-2.1-3.9 2.1.8-4.4-3.2-3.1 4.4-.6z"/></svg></span>'
+        : '';
+      return funke + '<div class="lw-boss-haende lw-boss-' + esc(reaktion) + '" id="lw-boss-haende" aria-hidden="true">' + bossHaendeSvg(boss.monster.id) + '</div>';
+    }
+    return '<div class="lw-boss-kopf lw-boss-' + esc(reaktion) + '" id="lw-boss-luke" data-boss-id="' + esc(boss.id) + '" data-boss-name="' + esc(boss.monster.name) + '" data-reaktion="' + esc(reaktion) + '" aria-hidden="true" title="' + esc(boss.monster.name) + '">'
+      + bossOhneKreisSvg(boss) + '</div>';
+  }
+  function tippAbzug() {
+    const L = S.lauf, c = S.cur;
+    if (!aktiv(L) || !c || c.tippAbgezogen) return false;
+    c.tippAbgezogen = true;
+    L.ohneTipp = false;
+    L.viertelHerzen = Math.max(0, L.viertelHerzen - 1);
+    L.letzterHerzVerlust = 1;
+    L.letzterHerzGrund = "tipp";
+    if (L.viertelHerzen <= 0) {
+      L.abgeschlossen = true;
+      L.abschlussGrund = "herzen";
+      const st = laufSterne(L);
+      if (typeof MOT === "object") { try { L.ergebnis = MOT.themaFertig(L.thema, st, false); } catch (e) { } }
+      renderEnde(L);
+      return true;
+    }
+    return false;
+  }
+  function nachPruefen(L, alles) {
+    if (alles) {
+      const vorSt = laufSterne(L);
+      L.richtig++;
+      L.letzterHerzVerlust = 0;
+      L.letzterHerzGrund = "";
+      const st = laufSterne(L);
+      L.bossReaktion = st > vorSt ? "stern" : "richtig";
+      setTimeout(() => { if (S.lauf === L) L.bossReaktion = "ruhig"; }, 2000);
+      if (typeof MOT === "object") {
+        try { L.ergebnis = MOT.themaFertig(L.thema, st, L.ohneTipp && st >= 3 && (L.fehler || 0) === 0); } catch (e) { }
+      }
+      if (st >= 3) {
+        L.abgeschlossen = true;
+        L.abschlussGrund = "sterne";
+      }
+    } else {
+      L.fehler = (L.fehler || 0) + 1;
+      L.ohneTipp = false;
+      L.viertelHerzen = Math.max(0, L.viertelHerzen - 4);
+      L.letzterHerzVerlust = 4;
+      L.letzterHerzGrund = "fehler";
+      L.bossReaktion = "falsch";
+      setTimeout(() => { if (S.lauf === L) L.bossReaktion = "ruhig"; }, 1650);
+      if (L.viertelHerzen <= 0) {
+        L.abgeschlossen = true;
+        L.abschlussGrund = "herzen";
+        const st = laufSterne(L);
+        if (typeof MOT === "object") { try { L.ergebnis = MOT.themaFertig(L.thema, st, false); } catch (e) { } }
+      }
+    }
+  }
+  function naechsterBelegId(L) {
+    const gesehen = new Set(L.gesehen || []);
+    const r = laufPlanArt(L.thema, 8, L.belegart || belegArtLesen());
+    const ids = (r && Array.isArray(r.ids)) ? r.ids : [];
+    const neu = ids.find(id => !gesehen.has(id)) || ids[Math.floor(Math.random() * ids.length)] || S.queue[0];
+    if (neu) {
+      L.gesehen = L.gesehen || [];
+      L.gesehen.push(neu);
+      if (typeof lsVarianteAusId === "function") lsVarianteAusId(neu);
+    }
+    return neu;
+  }
+  function weiter() {
+    const L = S.lauf;
+    if (!aktiv(L)) return false;
+    if (L.abgeschlossen || L.viertelHerzen <= 0 || laufSterne(L) >= 3) {
+      renderEnde(L);
+      return true;
+    }
+    L.letzterHerzVerlust = 0;
+    L.letzterHerzGrund = "";
+    L.bossReaktion = "ruhig";
+    S.idx++;
+    if (S.idx >= S.queue.length) {
+      const id = naechsterBelegId(L);
+      if (id) S.queue.push(id);
+    }
+    renderAufgabe();
+    return true;
+  }
+  function renderEnde(L) {
+    const k = qsKachel(L.thema), av = avatar();
+    const st = laufSterne(L);
+    const r = (typeof MOT === "object") ? MOT.themaFertig(L.thema, st, L.ohneTipp && st >= 3 && (L.fehler || 0) === 0) : { beste: st };
+    const vor = L.vor || 0, beste = r.beste;
+    const neuThemaTitel = (typeof FG === "object" && FG.neuOffen) ? FG.neuOffen(L.thema, vor, beste) : "";
+    const neuThemaObj = neuThemaTitel ? QS_KACHELN.find(x => x.titel === neuThemaTitel) : null;
+    let neuBossId = "";
+    if (!neuThemaObj && vor < 1 && beste >= 1 && typeof BOSS === "object" && BOSS.etappeOffen) {
+      const boss = bossFuerThema(L.thema);
+      if (boss && BOSS.etappeOffen(boss)) neuBossId = boss.id;
+    }
+    const rueckkehr = { thema: L.thema, vor, sterne: st, beste, neuThemaId: neuThemaObj ? neuThemaObj.id : "", neuBossId };
+    const istVoll = st >= 3;
+    const titel = istVoll ? "Stark gemacht!" : (st > 0 ? "Gute Runde!" : "Kein Problem!");
+    const text = istVoll
+      ? "Du hast alle 3 Sterne für dieses Thema geholt."
+      : (st > 0
+        ? "Du hast " + st + " " + (st === 1 ? "Stern" : "Sterne") + " gesammelt – " + (st === 1 ? "er bleibt" : "sie bleiben") + " gespeichert. Du kannst sofort mit 3 frischen Herzen weitermachen."
+        : "Deine Herzen sind für diese Runde aufgebraucht. Starte gleich noch einmal mit 3 frischen Herzen!");
+    const btns = istVoll
+      ? '<button type="button" class="btn primary" id="lw-ende-weg">Zurück zum Lernweg</button><button type="button" class="btn" id="lw-ende-nochmal">Nochmal üben</button>'
+      : '<button type="button" class="btn primary" id="lw-ende-nochmal">Nochmal starten</button><button type="button" class="btn" id="lw-ende-weg">Zurück zum Lernweg</button>';
+    const themaId = L.thema;
+    S.lauf = null; S.cur = null; S.laufEnde = null;
+    document.body.classList.remove("boss-kampf");
+    qsStartLeisteWeg();
+    app().innerHTML = '<section class="card lw-ende" id="lw-ende" data-thema="' + esc(themaId) + '" data-sterne="' + st + '" data-grund="' + esc(L.abschlussGrund || (istVoll ? "sterne" : "herzen")) + '" aria-label="Runde abgeschlossen">'
+      + '<div class="lw-ende-av" aria-hidden="true">' + av.svg(72) + '</div>'
+      + '<div class="lw-ende-kicker">' + esc(k ? k.titel : "Lernweg") + '</div>'
+      + '<h1 class="lw-ende-titel">' + esc(titel) + '</h1>'
+      + '<div class="lw-ende-sterne" aria-label="' + st + ' von 3 Sternen">' + MOT.sterneGross(st) + '</div>'
+      + '<p class="lw-ende-text">' + esc(text) + '</p>'
+      + (neuThemaTitel ? '<div class="lw-ende-frei" id="lw-ende-frei">Neues Thema freigespielt: ' + esc(neuThemaTitel) + '</div>' : '')
+      + '<div class="lw-ende-btns">' + btns + '</div>'
+      + '</section>';
+    window.scrollTo(0, 0);
+    const wegBtn = $("#lw-ende-weg");
+    if (wegBtn) wegBtn.onclick = () => { S.lwRueckkehr = rueckkehr; renderStart({ oben: false }); };
+    const neuBtn = $("#lw-ende-nochmal");
+    if (neuBtn) neuBtn.onclick = () => starteThema(themaId);
+  }
+  function rueckkehrAnim() {
+    const rk = S.lwRueckkehr;
+    if (!rk) return;
+    S.lwRueckkehr = null;
+    const red = reduziert();
+    const stn = document.querySelector('#qs-themen .sd-stn[data-thema="' + rk.thema + '"]');
+    if (stn) {
+      stn.scrollIntoView({ behavior: red ? "auto" : "smooth", block: "center" });
+      if (rk.sterne > 0) {
+        stn.classList.add("lw-stn-highlight");
+        const sterne = stn.querySelectorAll(".sd-st .stern.an");
+        sterne.forEach((el, idx) => {
+          if (!red) {
+            el.style.setProperty("--d", (idx * 130) + "ms");
+            el.classList.add("lw-stern-neu");
+          }
+        });
+        setTimeout(() => { stn.classList.remove("lw-stn-highlight"); sterne.forEach(el => el.classList.remove("lw-stern-neu")); }, 2200);
+      }
+    }
+    const nextEl = rk.neuThemaId
+      ? document.querySelector('#qs-themen .sd-stn[data-thema="' + rk.neuThemaId + '"]')
+      : (rk.neuBossId ? document.querySelector('#qs-themen .boss-karte[data-boss-karte="' + rk.neuBossId + '"]') : null);
+    if (nextEl) {
+      nextEl.classList.add("lw-freigespielt", "sd-neu");
+      nextEl.dataset.lwFreigespielt = "1";
+      let badge = null;
+      if (!red) {
+        const host = nextEl.querySelector(".sd-dot") || nextEl.querySelector(".boss-karte-ico");
+        if (host) {
+          badge = document.createElement("span");
+          badge.className = "lw-schloss-auf";
+          badge.setAttribute("aria-hidden", "true");
+          badge.innerHTML = SCHLOSS_AUF_SVG;
+          host.appendChild(badge);
+        }
+      }
+      setTimeout(() => {
+        nextEl.classList.remove("lw-freigespielt", "sd-neu");
+        if (badge && badge.parentNode) badge.parentNode.removeChild(badge);
+      }, 2400);
+    }
+  }
+  return { aktiv, avatar, bossFuerThema, barHtml, bossRandHtml, tippAbzug, nachPruefen, weiter, renderEnde, rueckkehrAnim };
+})();
 let lastY = 0;
 function restoreScroll() { window.scrollTo(0, lastY); }
 window.addEventListener("scroll", () => { if ($("#start")) lastY = window.scrollY; }, { passive: true });
@@ -5443,7 +5894,7 @@ function renderAufgabe() {
     drawAufgabe();
     return;
   }
-  S.cur = { a, rows: { Soll: [neueZeile()], Haben: [neueZeile()] }, konten: stufenKonten(a), betraege: betraegeFuer(a), geprueft: false, res: null, tipps: 0, tippZu: {}, lzkFehl: 0, versuch: 1,
+  S.cur = { a, rows: { Soll: [neueZeile()], Haben: [neueZeile()] }, konten: stufenKonten(a), betraege: betraegeFuer(a), geprueft: false, res: null, tipps: 0, tippZu: {}, tippAbgezogen: false, lzkFehl: 0, versuch: 1,
     rz: a.rechenzeile ? { vz: null, wert: "", art: null, fertig: false, versuche: 0, hilfe: false, msg: null } : null, rh: ((!(a.beleg || a.zusatzbeleg) || (a.beleg && a.beleg.typ === "Abschreibungsbeleg") || a.einheit === 19) && !a.rechenzeile) ? { offen: (!(a.beleg || a.zusatzbeleg) || (a.beleg && a.beleg.typ === "Abschreibungsbeleg")), tokens: [], justEvaluated: false, savedResults: [], letzteSeite: "Soll", teile: null, helpers: null } : null };
   window.scrollTo(0, 0);
   if (typeof qsStartLeisteWeg === "function") qsStartLeisteWeg();
@@ -5692,15 +6143,17 @@ function drawAufgabe() {
   const punkte = S.ergebnisse.reduce((s, r) => s + r.punkte, 0);
   /* Aufgabenblock (Thema + Arbeitsauftrag) steht oben im weißen Buchungssatz-Kasten (Vorschau 18.12.2026); bei „Schritt 1: Zuerst rechnen“ in einer eigenen Karte darüber. */
   const istBoss = !!(L && L.boss);
+  const istLw = typeof LW === "object" && LW.aktiv(L);
   document.body.classList.toggle("boss-kampf", istBoss);
   const auftragHtml = `<div class="bs-auftrag" id="bs-auftrag"><div class="wir wir-aussen" id="wir-aussen">${wirSchildHtml(a.wir)}</div>
       <div class="fall">${rechenhilfeAktiv(c) ? rhFallHtml(c) : nbsp(esc(stufenText(a))).replace(/\(([A-Z]{1,2}) (\d+)\)/g, "($1\u00a0$2)")}</div>${rechenhilfeAktiv(c) ? rechenhilfeHtml(c) : ""}
       ${typeof LZ === "object" && LZ.lehrkraft() ? `<details class="lklsg" id="lklsg"><summary>Lösung anzeigen (Lehrkraft)</summary><div class="loesung">${loesungHtml(a)}</div>${a.erklaerung ? `<div class="erkl"><b>Erklärung:</b> ${esc(a.erklaerung)}</div>` : ""}</details>` : ""}</div>`;
   let h = `<div class="bar" style="margin-top:4px"><button class="linkbtn" id="ende"><span aria-hidden="true">✕</span> Beenden</button>
       ${istBoss ? `<span class="pill" id="belegpill">Boss-Kampf · ${lw(L).e} ${S.idx + 1} von ${L.n}</span>`
+        : istLw ? `<span class="pill" id="belegpill">${lw(L).e} ${S.idx + 1}</span>`
         : L ? `<span class="pill" id="belegpill">${lw(L).e} ${S.idx + 1} von ${L.n}</span>${L.n === LAUF_BELEGE ? `<span class="pill laufpill" id="laufsterne" data-sterne="${L.richtig}" title="Sterne in diesem Durchlauf">${MOT.sterneKlein(L.richtig, L.n)}</span>` : `<span class="pill laufpill" id="laufsterne" data-richtig="${L.richtig}">${L.richtig} richtig</span>`}`
         : `<span class="pill">${typeof KL === "object" && KL.pillText && KL.pillText() ? KL.pillText() : `Aufgabe ${S.idx + 1} von ${S.queue.length}`}</span><span class="pill" id="punkte" title="Punkte">${typeof KL === "object" && KL.lzkPunkteText && KL.lzkPunkteText() ? KL.lzkPunkteText() : punkteTxt(punkte) + " P."}</span>${typeof KL === "object" && KL.pillText && KL.pillText() && typeof FG === "object" && FG.klassenName && FG.klassenName() ? `<span class="pill kl-klasse-pill" id="kl-klasse">Klasse ${esc(FG.klassenName())}</span>` : ""}`}${zielPillHtml()}</div>
-    <div class="progress"><i style="width:${((istBoss ? (L.herzenMax - L.herzen) : S.idx) / S.queue.length) * 100}%"></i></div>${istBoss ? BOSS.barHtml(L) : ""}${typeof KL === "object" && KL.lzkBanner ? KL.lzkBanner() : ""}${typeof KL === "object" ? KL.endeHtml(c) : ""}
+    <div class="progress"><i style="width:${istLw ? Math.min(100, (laufSterne(L) / 3) * 100) : ((istBoss ? (L.herzenMax - L.herzen) : S.idx) / S.queue.length) * 100}%"></i></div>${istBoss ? BOSS.barHtml(L) : (istLw ? LW.barHtml(L, c) : "")}${typeof KL === "object" && KL.lzkBanner ? KL.lzkBanner() : ""}${typeof KL === "object" ? KL.endeHtml(c) : ""}
     <div class="serie ${S.serie ? "" : "leer"}" id="serie" data-serie="${S.serie}">${S.serie ? `${FLAMME}<span>${S.serie} richtig in Folge</span>` : ""}</div>
     ${stufenWahlHtml("aufgabe")}
     <div class="ul-layout${(a.beleg || a.zusatzbeleg) ? " mit-beleg" : (c.rz ? "" : " ohne-beleg")}">
@@ -5711,11 +6164,11 @@ function drawAufgabe() {
       <div class="ul-belege">
       <div class="bz" id="belegzoom" role="group" aria-label="Beleg-Zoom"><button type="button" class="bz-btn" id="bz-minus" aria-label="Beleg verkleinern">−</button><button type="button" class="bz-btn bz-ganz" id="bz-ganz" aria-label="Ganzen Beleg zeigen">Ganz zeigen</button><button type="button" class="bz-btn" id="bz-plus" aria-label="Beleg vergrößern">+</button></div>
       ${belegErklaerungAktiv() && (a.beleg || a.zusatzbeleg) ? '<div class="bt-tip-hinweis" id="bt-tip-hinweis" role="note"><i class="bt-tip-ico" aria-hidden="true">i</i><span>Tippe auf einen Belegteil für eine Erklärung</span></div>' : ""}
-      ${a.zusatzbeleg ? `<div class="beleg-frame zusatz" id="zusatzframe"><div class="scaler">${belegHtml(a.zusatzbeleg, zusatzSymbol(a.zusatzbeleg, a.text))}</div></div>` : ""}
-      ${a.beleg ? `<div class="beleg-frame" id="belegframe"><div class="scaler">${belegHtml(a.beleg, belegSymbol(a.text))}</div></div>` : ""}
+      ${a.zusatzbeleg ? (istLw ? `<div class="lw-beleg-wrap" id="lw-beleg-wrap">${LW.bossRandHtml(L, "kopf")}<div class="beleg-frame zusatz" id="zusatzframe"><div class="scaler">${belegHtml(a.zusatzbeleg, zusatzSymbol(a.zusatzbeleg, a.text))}</div></div>${LW.bossRandHtml(L, "haende")}</div>` : `<div class="beleg-frame zusatz" id="zusatzframe"><div class="scaler">${belegHtml(a.zusatzbeleg, zusatzSymbol(a.zusatzbeleg, a.text))}</div></div>`) : ""}
+      ${a.beleg ? ((istLw && !a.zusatzbeleg) ? `<div class="lw-beleg-wrap" id="lw-beleg-wrap">${LW.bossRandHtml(L, "kopf")}<div class="beleg-frame" id="belegframe"><div class="scaler">${belegHtml(a.beleg, belegSymbol(a.text))}</div></div>${LW.bossRandHtml(L, "haende")}</div>` : `<div class="beleg-frame" id="belegframe"><div class="scaler">${belegHtml(a.beleg, belegSymbol(a.text))}</div></div>`) : ""}
       </div>
     </div>
-    ${c.rz && !c.rz.fertig ? `<div class="card bs-auftrag-karte" id="bs-auftrag-karte">${auftragHtml}</div>` : ""}${!c.rz && !(a.beleg || a.zusatzbeleg) ? `<div class="card bs-auftrag-karte ob-links" id="bs-auftrag-karte">${auftragHtml}</div>` : ""}
+    ${c.rz && !c.rz.fertig ? `<div class="card bs-auftrag-karte" id="bs-auftrag-karte">${auftragHtml}</div>` : ""}${!c.rz && !(a.beleg || a.zusatzbeleg) ? (istLw ? `<div class="lw-beleg-wrap lw-ohne-beleg-wrap" id="lw-beleg-wrap">${LW.bossRandHtml(L, "kopf")}<div class="card bs-auftrag-karte ob-links" id="bs-auftrag-karte">${auftragHtml}</div>${LW.bossRandHtml(L, "haende")}</div>` : `<div class="card bs-auftrag-karte ob-links" id="bs-auftrag-karte">${auftragHtml}</div>`) : ""}
     ${c.rz ? rechenzeileHtml() : ""}
     ${c.rz && !c.rz.fertig ? "" : `<div class="card" id="buchung">${(!c.rz && !(a.beleg || a.zusatzbeleg)) ? "" : auftragHtml}<div class="buchung-kopf"><div style="font-weight:700">${c.rz ? "Schritt 2: Dein Buchungssatz" : "Dein Buchungssatz"}</div><button type="button" class="linkbtn kpnaben" id="buchungkp">Kontenplan</button></div>
       ${seiteHtml("Soll")}${seiteHtml("Haben")}
@@ -5727,7 +6180,7 @@ function drawAufgabe() {
       : c.geprueft && istBoss && !c.ok
       ? `<button class="btn primary" id="boss-neu">${L.spielerHerzen > 0 ? "Nächster Beleg →" : "Weiter"}</button>`
       : c.geprueft
-      ? `<button class="btn primary" id="weiter">${istBoss ? (L.herzen <= 0 ? "Sieg feiern!" : "Nächster Beleg") : (S.idx + 1 < S.queue.length ? (L ? "Nächster Beleg" : "Weiter") : (L ? "Zur Übersicht" : "Zur Auswertung"))}</button>`
+      ? `<button class="btn primary" id="weiter">${istBoss ? (L.herzen <= 0 ? "Sieg feiern!" : "Nächster Beleg") : istLw ? ((L.abgeschlossen || L.viertelHerzen <= 0 || laufSterne(L) >= 3) ? (laufSterne(L) >= 3 ? "Ergebnis ansehen" : "Weiter") : "Nächster Beleg") : (S.idx + 1 < S.queue.length ? (L ? "Nächster Beleg" : "Weiter") : (L ? "Zur Übersicht" : "Zur Auswertung"))}</button>`
       : `<button class="btn primary" id="pruefen" ${bereit() ? "" : "disabled"}>Prüfen</button>`}</div></div>`;
   app().innerHTML = h;
   if (c.geprueft) {
@@ -5817,6 +6270,7 @@ function bindAufgabe() {
       S.idx < S.queue.length ? renderAufgabe() : BOSS.renderSieg(S.lauf);
       return;
     }
+    if (typeof LW === "object" && LW.weiter()) return;
     S.idx++; S.idx < S.queue.length ? renderAufgabe() : (S.lauf ? laufAbschluss() : renderAuswertung());
   };
   const br = $("#boss-retry"); if (br) br.onclick = () => BOSS.nochmalVersuchen();
@@ -5922,6 +6376,7 @@ function bereit() {
 }
 function naechsterTipp() {
   const c = S.cur; if (c.geprueft || c.tipps >= 3) return;
+  if (typeof LW === "object" && LW.tippAbzug()) return;
   c.tipps++; c.tippBlockZu = false;
   if (typeof AV === "object" && AV.nachTipp) AV.nachTipp();
   if (typeof KL === "object" && KL.imLzk && KL.imLzk()) KL.versuch(c.a.id, "tipp", false, "");
@@ -7159,6 +7614,8 @@ function pruefen() {
       L.spielerHerzen = Math.max(0, L.spielerHerzen - 1);
       L.trefferText = "Autsch! Du verlierst 1 Herz.";
     }
+  } else if (L && typeof LW === "object" && LW.aktiv(L)) {
+    LW.nachPruefen(L, alles);
   } else if (L && belegFertig) {
     if (alles) L.richtig++;
     if (!alles || tp > 0) L.ohneTipp = false;
@@ -7811,7 +8268,7 @@ function init() {
    Live-Stunden laufen nur über die Klasse: Der Lizenzserver liefert die laufende Stunde beim Check-in (siehe KL). Ohne Code: kein einziger Request. */
 const FG = (() => {
   const C = (CONFIG.klassencode && CONFIG.klassencode.aktiv && typeof LZ === "object" && LZ.aktiv) ? CONFIG.klassencode : null;
-  const KEY = "buchungstrainer:klassencode", NACHFRAGEN_MS = 30000, NACHFRAGEN_WARTEN_MS = 10000;   // auf der Startseite ohne laufende Live-Stunde alle 10 s (die Stunde erscheint nach höchstens 10 s), sonst alle 30 s
+  const KEY = "buchungstrainer:klassencode", NACHFRAGEN_MS = 30000, NACHFRAGEN_WARTEN_MS = 4500;   // auf der Startseite ohne laufende Live-Stunde alle 10 s (die Stunde erscheint nach höchstens 10 s), sonst alle 30 s
   const ZEICHEN = /^[ABCDEFGHJKMNPQRSTUVWXYZ23456789]+$/;
   const norm = c => String(c || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
   const istKlasse = c => c.length === 8 && ZEICHEN.test(c);
@@ -7952,11 +8409,20 @@ const FG = (() => {
   }
   // true: Gerät ist in einer Klasse, sitzt auf der Startseite und hat noch keine Live-Stunde (wartet auf die Lehrkraft)
   const wartet = () => { try { return !!(typeof KL === "object" && KL.aktiv && !KL.aktiv()); } catch (e) { return false; } };
+  function inDigitalerPruefung() {
+    try {
+      if (typeof KL === "object" && KL.imLzk && KL.imLzk()) return true;
+      const dp = document.getElementById("bt-dp-root") || document.getElementById("bt-dp-overlay");
+      if (dp && !dp.hidden && dp.innerHTML.trim()) return true;
+      if (document.body.classList.contains("bt-dp-aktiv") || document.body.classList.contains("dp-aktiv")) return true;
+    } catch (e) { }
+    return false;
+  }
   function nachfragen() {
     if (klasseDemo) return;
-    if (!C || !st || document.hidden || holt || !document.getElementById("fg")) return;
+    if (!C || !st || document.hidden || holt || inDigitalerPruefung()) return;
     const vorher = zustand();
-    LZ.klasseAktualisieren(wartet() ? 8000 : 20000).then(ok => { if (ok === null || !st) return; status = ok ? "ok" : "offline"; neuZeichnen(vorher); });
+    LZ.klasseAktualisieren(wartet() ? 4000 : 20000).then(ok => { if (ok === null || !st) return; status = ok ? "ok" : "offline"; neuZeichnen(vorher); });
   }
   function start() {
     if (!C || klasseDemo) return;
@@ -8104,6 +8570,56 @@ const KL = (() => {
   const OPT = { mode: "cors", credentials: "omit", referrerPolicy: "no-referrer" };
   const aktiv = () => !!(C && st && !st.status);
   function stundeWeg() { st = null; clearTimeout(timer); timer = null; speichern(); }
+  function inDp() {
+    try {
+      if (imLzk()) return true;
+      const dp = document.getElementById("bt-dp-root") || document.getElementById("bt-dp-overlay");
+      if (dp && !dp.hidden && dp.innerHTML.trim()) return true;
+      if (document.body.classList.contains("bt-dp-aktiv") || document.body.classList.contains("dp-aktiv")) return true;
+    } catch (e) { }
+    return false;
+  }
+  function uebungPausieren() {
+    if (inDp()) return false;
+    if (!(S && S.cur && $("#aufgabe"))) return false;
+    if (aktiv() && S.cur.a && imFall(S.cur.a.id)) return false;
+    S.klPausiert = {
+      lauf: S.lauf,
+      queue: Array.isArray(S.queue) ? S.queue.slice() : [],
+      idx: S.idx || 0,
+      ergebnisse: Array.isArray(S.ergebnisse) ? S.ergebnisse.slice() : [],
+      serie: S.serie || 0,
+      besteSerie: S.besteSerie || 0,
+      vorher: S.vorher,
+      cur: S.cur
+    };
+    try { if (typeof closeSheet === "function") closeSheet(); } catch (e) { }
+    try { if (typeof kpOffen !== "undefined" && kpOffen && typeof schliesseKontenplan === "function") schliesseKontenplan(); } catch (e) { }
+    document.body.classList.remove("boss-kampf");
+    return true;
+  }
+  function uebungFortsetzen() {
+    const p = S && S.klPausiert;
+    if (!p) return false;
+    S.klPausiert = null;
+    endeMsg = ""; endeTimerWeg();
+    S.lauf = p.lauf;
+    S.queue = p.queue;
+    S.idx = p.idx;
+    S.ergebnisse = p.ergebnisse;
+    S.serie = p.serie;
+    S.besteSerie = p.besteSerie;
+    S.vorher = p.vorher;
+    S.cur = p.cur;
+    if (typeof stufeAnwenden === "function") stufeAnwenden();
+    if (S.cur) {
+      if (typeof qsStartLeisteWeg === "function") qsStartLeisteWeg();
+      drawAufgabe();
+    } else if (typeof renderStart === "function") {
+      renderStart({ oben: true });
+    }
+    return true;
+  }
   /* Stunde ist am Server zu Ende (beendet oder abgelaufen): klarer Hinweis und zurück zum Start, auch mitten in einer Aufgabe der Stunde */
   function stundeVorbei(meldung) {
     const alt = st;
@@ -8160,14 +8676,15 @@ const KL = (() => {
     if (endeMsg) {
       const kn = typeof FG === "object" && FG.klassenName ? FG.klassenName() : "";
       return `<div class="card kl kl-ende" id="kl-ende" tabindex="-1" role="alert"><div class="klkopf"><span>Live-Stunde</span>${kn ? `<span class="kl-klasse">Klasse ${esc(kn)}</span>` : ""}</div>
-        <div class="klhinweis" id="klende-text"><b>${esc(endeMsg)}</b> Du kannst normal weiterüben.</div></div>`;
+        <div class="klhinweis" id="klende-text"><b>${esc(endeMsg)}</b> ${S && S.klPausiert ? "Deine vorige Übung wartet genau dort, wo du aufgehört hast." : "Du kannst normal weiterüben."}</div>
+        ${S && S.klPausiert ? '<div class="row-btns" style="margin-top:8px"><button type="button" class="btn primary" id="kl-fortsetzen">Vorige Übung fortsetzen</button></div>' : ''}</div>`;
     }
     if (!msg) return "";
     return `<div class="card kl an" id="kl"><div class="klkopf">Live-Stunde</div><div class="klmsg ${msgBad ? "bad" : ""}" id="klmsg" role="status">${esc(msg)}</div></div>`;
   }
   /* Angebot der Live-Stunde: kommt nur über die Klasse (Check-in beim Lizenzserver). Einen Live-Code zum Eintippen gibt es nicht. */
   function setzeAngebot(code) {
-    if (!C) return;
+    if (!C || inDp()) return;
     angebot = ALPH.test(code || "") ? code : "";
     if (angebot && st && st.code !== angebot) { st = null; clearTimeout(timer); speichern(); }   // neue Stunde: automatisch beitreten (ohne Namen)
     if (!angebot) msg = "";
@@ -8184,9 +8701,16 @@ const KL = (() => {
         const stufeOk = w => (w === "leicht" || w === "mittel" || w === "schwer") ? w : "";
         st = { code, t: j.t, fall: j.fall || "", phase: j.phase || "", stand: -1, status: "", modus: j.modus || "live", stufe: stufeOk(j.stufe), boss: !!j.boss };
         if (st.modus === "tempo" || st.modus === "lzk") { st.versuche = j.versuche === 1 ? 1 : 0; st.reihe = Array.isArray(j.reihe) ? j.reihe.filter(f => typeof f === "string") : []; tempoRechnen(); }
+        const warPausiert = uebungPausieren();
         angebot = ""; msg = ""; endeMsg = ""; endeTimerWeg(); pause = false; speichern(); if (typeof stufeAnwenden === "function") stufeAnwenden(); busy = false;
-        if (st.fall && hatFall(st.fall) && (st.phase === "fall" || st.phase === "tempo" || st.modus === "tempo" || st.modus === "lzk")) { renderStart(); starte([st.fall]); poll(); return; }
-        renderStart(); poll(); return;
+        if (st.fall && hatFall(st.fall) && (st.phase === "fall" || st.phase === "tempo" || st.modus === "tempo" || st.modus === "lzk")) {
+          renderStart(); starte([st.fall]); poll();
+          if (warPausiert) endeToast("Übungsstunde gestartet – deine vorige Übung ist pausiert und geht danach weiter.");
+          return;
+        }
+        renderStart(); poll();
+        if (warPausiert) endeToast("Übungsstunde gestartet – deine vorige Übung ist pausiert und geht danach weiter.");
+        return;
       }
       msgBad = true;
       msg = r.status === 404 ? "Diese Live-Stunde gibt es nicht mehr." : r.status === 410 ? "Diese Stunde ist schon beendet." : r.status === 429 ? "Diese Live-Stunde ist voll." : "Das hat nicht geklappt. Du kannst trotzdem normal üben.";
@@ -8288,8 +8812,9 @@ const KL = (() => {
   function pausieren() { if (aktiv()) pause = true; }
   function bind() {
     if (!C) return;
-    const w = $("#klweg"); if (w) w.onclick = () => { verlassen = st ? st.code : ""; try { verlassen ? localStorage.setItem(AUS_KEY, verlassen) : localStorage.removeItem(AUS_KEY); } catch (e) { } st = null; clearTimeout(timer); speichern(); renderStart(); };
+    const w = $("#klweg"); if (w) w.onclick = () => { verlassen = st ? st.code : ""; try { verlassen ? localStorage.setItem(AUS_KEY, verlassen) : localStorage.removeItem(AUS_KEY); } catch (e) { } st = null; clearTimeout(timer); speichern(); if (!uebungFortsetzen()) renderStart(); };
     const zf = $("#klzumfall"); if (zf) zf.onclick = () => { pause = false; if (st && hatFall(st.fall)) starte([st.fall]); };
+    const fs = $("#kl-fortsetzen"); if (fs) fs.onclick = () => { uebungFortsetzen(); };
     if (aktiv() && !timer) poll();
   }
   /* Senden nach jedem Prüfen (nur im aktuellen Klassenfall): klein, ohne Preflight (text/plain), Fehler still */
@@ -8546,7 +9071,7 @@ const KL = (() => {
   function pillText() { return imLzk() && st.von ? (`Fall ${st.pos || 1} von ${st.von}`) : (imTempo() && st.von ? (`Beleg ${st.pos || 1} von ${st.von}`) : ""); }
   const stufe = () => (aktiv() && (st.stufe === "leicht" || st.stufe === "mittel" || st.stufe === "schwer")) ? st.stufe : "";
   const bossLive = id => !!(st && st.boss && imFall(id));
-  return { bossLive, wartet, pausieren, lzkPunkteText, htmlOben, htmlUnten, ruheHtml, lzkErgebnis, bind, versuch, fehlerart, fehlerDetail, tippZahl, zahlHtml, sticky, bindAufgabe, versteckeLoesung, feedbackHtmlLzk, lzkPunkteFall, lzkBanner, endeHtml, imFall, imTempo, imLzk, imTempoArt, pillText, aktiv, stufe, angebot: () => angebot, setzeAngebot, merkeName, nameWeg, name: () => "", get stand() { return st; } };
+  return { bossLive, wartet, pausieren, uebungFortsetzen, stundeVorbei, lzkPunkteText, htmlOben, htmlUnten, ruheHtml, lzkErgebnis, bind, versuch, fehlerart, fehlerDetail, tippZahl, zahlHtml, sticky, bindAufgabe, versteckeLoesung, feedbackHtmlLzk, lzkPunkteFall, lzkBanner, endeHtml, imFall, imTempo, imLzk, imTempoArt, pillText, aktiv, stufe, angebot: () => angebot, setzeAngebot, merkeName, nameWeg, name: () => "", get stand() { return st; } };
 })();
 
 /* ---------- Motivation: Sterne, Rang, Abzeichen, Tagesziel, Ergebnis-Karte (nur lokal auf diesem Gerät, keine Werbe- oder Analyse-Tracker) ---------- */
