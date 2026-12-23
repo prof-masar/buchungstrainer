@@ -1462,6 +1462,7 @@ body:has(#lw-avatar-bar) #zielpill,#app .progress:has(+ .lw-kopf){display:none!i
 .lw-stufe-dlg-st .sterne .stern:not(.an){color:#cbd5e1}
 .lw-stufe-dlg h2{margin:0 0 8px;font-size:1.12rem;line-height:1.25;color:var(--ink,#1f2a37)}
 .lw-stufe-dlg p{margin:0 auto 16px;max-width:34ch;font-size:.95rem;line-height:1.45;color:#3b4958}
+.lw-stufe-dlg p.lw-stufe-dlg-tipp{margin:-8px auto 14px;font-size:.85rem;color:#0b7a6f;font-weight:600}
 .lw-stufe-dlg-btns{display:flex;flex-direction:column;gap:8px}
 .lw-stufe-dlg-btns .btn{width:100%;justify-content:center}
 @keyframes lwOvFade{from{opacity:0}to{opacity:1}}
@@ -5814,17 +5815,49 @@ function lwStufeHinweisSchliessen() {
   const ov = document.getElementById("lw-stufe-ov");
   if (ov) ov.remove();
 }
-function lwStufeHinweisOeffnen(k, vor, aktStufe) {
+/* Modus-Wechsel-Vorschlag (mit ↔ ohne Beleg) im Mini-Pop-up (Vorschau 23.12.2026).
+   Gespeichert wird je Station nur der Modus der zuletzt geschafften Stufe (eigener Schlüssel, die Sterne bleiben unberührt). */
+const LW_MODUS_KEY = "bt_lw_modus_v1";
+function lwModusAlle() { try { const o = JSON.parse(localStorage.getItem(LW_MODUS_KEY) || "{}"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } }
+function lwModusLesen(id) { const x = lwModusAlle()[id]; return x && (x.m === "mit" || x.m === "ohne") ? x.m : ""; }
+function lwModusMerken(id, m, sterne) {
+  if (m !== "mit" && m !== "ohne") return;
+  const o = lwModusAlle(); o[id] = { m: m, s: sterne || 0 };
+  try { localStorage.setItem(LW_MODUS_KEY, JSON.stringify(o)); } catch (e) { }
+}
+const _lwBeideCache = {};
+function lwBeideModi(id) {   // beide Modi = für „mit“ und „ohne“ je eine volle Runde ohne Ersatz-Aufgaben der anderen Art
+  if (id in _lwBeideCache) return _lwBeideCache[id];
+  let ok = false;
+  try {
+    const m = laufPlanArt(id, null, "mit"), o = laufPlanArt(id, null, "ohne");
+    ok = m.ids.length >= LAUF_BELEGE && !m.ersatz.length && o.ids.length >= LAUF_BELEGE && !o.ersatz.length;
+  } catch (e) { ok = false; }
+  return (_lwBeideCache[id] = ok);
+}
+const lwModusName = m => m === "ohne" ? "ohne Beleg" : "mit Beleg";
+function lwStufeHinweisOeffnen(k, vor, aktStufe, opt) {
+  opt = opt || {};
   lwStufeHinweisSchliessen();
+  const wechsel = opt.wechsel || "";        // "mit" | "ohne" | ""
+  const hochgestellt = !!opt.hochgestellt;  // Stufe ist oben schon auf die nächste Stufe gestellt
   const naechste = vor === 1 ? "mittel" : "schwer";
   const naechsteName = naechste === "mittel" ? "Mittel" : "Schwer";
   const naechsteSterne = naechste === "mittel" ? "★★" : "★★★";
   const aktName = aktStufe === "leicht" ? "Leicht" : (aktStufe === "schwer" ? "Schwer" : "Mittel");
-  const text = (vor === 1 && aktStufe === "leicht")
-    ? "Stern 1 (Leicht) hast du hier schon! Für den 2. Stern geht's auf <b>Mittel</b> weiter."
-    : (vor === 2 && aktStufe === "mittel")
-      ? "Stern 2 (Mittel) hast du hier schon! Für den 3. Stern geht's auf <b>Schwer</b> weiter."
-      : "Du hast hier schon " + vor + " Sterne! Für den 3. Stern geht's auf <b>Schwer</b> weiter.";
+  const vorName = vor === 1 ? "Leicht" : "Mittel";
+  const text = hochgestellt
+    ? "Stern " + vor + " (" + vorName + ") hast du hier " + lwModusName(opt.alt) + " geholt. Probier für den " + (vor + 1) + ". Stern doch mal <b>" + lwModusName(wechsel) + "</b>!"
+    : (vor === 1 && aktStufe === "leicht")
+      ? "Stern 1 (Leicht) hast du hier schon! Für den 2. Stern geht's auf <b>Mittel</b> weiter."
+      : (vor === 2 && aktStufe === "mittel")
+        ? "Stern 2 (Mittel) hast du hier schon! Für den 3. Stern geht's auf <b>Schwer</b> weiter."
+        : "Du hast hier schon " + vor + " Sterne! Für den 3. Stern geht's auf <b>Schwer</b> weiter.";
+  const hinweis = wechsel ? (wechsel === "ohne" ? "Für Abwechslung &amp; kurzes Rechnen" : "Für Abwechslung mit echtem Beleg") : "";
+  const hochTxt = wechsel
+    ? (hochgestellt ? "" : "Auf ") + naechsteName + " (" + lwModusName(wechsel) + ") starten " + naechsteSterne
+    : "Auf " + naechsteName + " starten " + naechsteSterne;
+  const bleibTxt = hochgestellt ? "Trotzdem " + lwModusName(opt.alt) + " üben" : "Trotzdem " + aktName + " üben";
   const ov = document.createElement("div");
   ov.id = "lw-stufe-ov";
   ov.className = "lw-stufe-ov";
@@ -5835,9 +5868,10 @@ function lwStufeHinweisOeffnen(k, vor, aktStufe) {
     + '<div class="lw-stufe-dlg-st">' + MOT.sterneGross(vor) + '</div>'
     + '<h2 id="lw-stufe-dlg-t">' + esc(k.titel) + '</h2>'
     + '<p>' + text + '</p>'
+    + (hinweis ? '<p class="lw-stufe-dlg-tipp" id="lw-stufe-tipp">' + hinweis + '</p>' : '')
     + '<div class="lw-stufe-dlg-btns">'
-    + '<button type="button" class="btn primary" id="lw-stufe-hoch">Auf ' + naechsteName + ' starten ' + naechsteSterne + '</button>'
-    + '<button type="button" class="btn ghost" id="lw-stufe-bleib">Trotzdem ' + aktName + ' üben</button>'
+    + '<button type="button" class="btn primary" id="lw-stufe-hoch">' + hochTxt + '</button>'
+    + '<button type="button" class="btn ghost" id="lw-stufe-bleib">' + bleibTxt + '</button>'
     + '</div></div>';
   function schliessen() {
     document.removeEventListener("keydown", onKey);
@@ -5850,7 +5884,7 @@ function lwStufeHinweisOeffnen(k, vor, aktStufe) {
   const hoch = document.getElementById("lw-stufe-hoch");
   const bleib = document.getElementById("lw-stufe-bleib");
   if (hoch) {
-    hoch.onclick = () => { schliessen(); stufeSetzen(naechste); starteThema(k.id, true); };
+    hoch.onclick = () => { schliessen(); if (wechsel) belegArtSetzen(wechsel); stufeSetzen(naechste); starteThema(k.id, true); };
     try { hoch.focus({ preventScroll: true }); } catch (e) { }
   }
   if (bleib) bleib.onclick = () => { schliessen(); starteThema(k.id, true); };
@@ -5865,9 +5899,19 @@ function starteThema(id, erzwinge) {
   const vor = MOT.thema(k).sterne;
   const aktStufe = stufeLesen();
   const zielSterne = stufenZielSterne(aktStufe);
-  if (!erzwinge && !stufeVorgabe() && vor >= 1 && vor < 3 && zielSterne <= vor) {
-    lwStufeHinweisOeffnen(k, vor, aktStufe);
-    return;
+  if (!erzwinge && !stufeVorgabe() && vor >= 1 && vor < 3) {
+    const cur = belegArtLesen(), gespeichert = lwModusLesen(id);
+    const andere = m => m === "mit" ? "ohne" : (m === "ohne" ? "mit" : "");
+    if (zielSterne <= vor) {   // Stufe noch auf der schon geschafften Stufe: Fallback = aktuell gewählter Modus
+      const ausgang = gespeichert || (cur === "mit" || cur === "ohne" ? cur : "");
+      const wechsel = (cur !== "gemischt" && ausgang && lwBeideModi(id)) ? andere(ausgang) : "";
+      lwStufeHinweisOeffnen(k, vor, aktStufe, { wechsel: wechsel, alt: ausgang });
+      return;
+    }
+    if (zielSterne === vor + 1 && gespeichert && gespeichert === cur && lwBeideModi(id)) {   // schon hochgestellt, aber gleicher Modus
+      lwStufeHinweisOeffnen(k, vor, aktStufe, { wechsel: andere(cur), alt: cur, hochgestellt: true });
+      return;
+    }
   }
   const art = belegArtLesen(), r = laufPlanArt(id, null, art), plan = r.ids;
   if (!plan.length) return;
@@ -5971,7 +6015,7 @@ const LW = (() => {
     return '<div class="lw-bar" id="lw-avatar-bar" data-viertel="' + v + '" data-richtig="' + okN + '" data-sterne="' + st + '" data-stufe="' + esc(aktSt) + '" data-grund="' + esc(grund) + '">'
       + '<div class="lw-av-gruppe"><span class="lw-av-ico" aria-hidden="true">' + av.svg(38) + '</span>'
       + '<span class="lw-av-txt"><span class="lw-av-name" id="lw-av-name"><span class="lw-av-n">' + esc(av.name) + '</span><span class="lw-stufe-badge" data-stufe-badge="' + esc(aktSt) + '" title="Schwierigkeit">' + stufenName(aktSt) + '<span class="lw-sb-st" aria-hidden="true">' + stufenSterneTxt(aktSt) + '</span></span></span>'
-      + (k ? '<span class="lw-av-sub">' + esc(k.titel) + '</span>' : '') + '</span></div>'
+      + ((k && aktSt === "leicht") ? '<span class="lw-av-sub">' + esc(k.titel) + '</span>' : '') + '</span></div>'   /* Themenname nur auf Leicht (23.12.2026) */
       + '<div class="lw-mitte" id="lw-mitte"></div>'
       + '<div class="lw-herzen-wrap"><span class="lw-herzen" id="lw-herzen" role="img" aria-label="Herzen: ' + esc(herzenText(v)) + '">' + herzen + '</span>' + delta + '</div>'
       + '<div class="lw-sterne-wrap lw-runde-wrap" id="lw-sterne" data-richtig="' + okN + '" data-ziel-sterne="' + stufenZielSterne(aktSt) + '" aria-label="' + okN + ' von ' + nZiel + ' richtigen Belegen in dieser Runde"><span class="lw-sterne">' + pktHtml + '</span><span class="lw-sterne-txt">' + okN + '/' + nZiel + '</span></div>'
@@ -6158,6 +6202,7 @@ const LW = (() => {
       ? MOT.themaFertig(L.thema, st, L.ohneTipp && st >= 3 && (L.fehler || 0) === 0)
       : { beste: Math.max(vor, st) };
     const beste = r.beste;
+    if (gewonnen && st >= beste && !(L.ersatz && L.ersatz.length)) lwModusMerken(L.thema, L.belegart, st);
     const neuThemaTitel = (gewonnen && typeof FG === "object" && FG.neuOffen) ? FG.neuOffen(L.thema, vor, beste) : "";
     const neuThemaObj = neuThemaTitel ? QS_KACHELN.find(x => x.titel === neuThemaTitel) : null;
     let neuBossId = "";
