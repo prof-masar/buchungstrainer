@@ -3786,10 +3786,10 @@ function qsShuffle(arr) {
   }
   return a;
 }
-const QS_ZAHL_MIN = 1, QS_ZAHL_MAX = 40, LAUF_BELEGE = 3;
+const QS_ZAHL_MIN = 1, QS_ZAHL_MAX = 40, LAUF_BELEGE = 2;   // Lernweg: 2 Belege pro Stufe (23.12.2026)
 function qsClampZahl(n) {
   n = parseInt(n, 10);
-  if (!isFinite(n)) return LAUF_BELEGE;
+  if (!isFinite(n)) return 3;
   if (n < QS_ZAHL_MIN) n = QS_ZAHL_MIN;
   if (n > QS_ZAHL_MAX) n = QS_ZAHL_MAX;
   return n;
@@ -3944,12 +3944,17 @@ function qsAufgById(id) {
   if (typeof AUFG === "object" && AUFG[id]) return AUFG[id];
   return ((typeof DATA === "object" && DATA.aufgaben) || []).find(x => x.id === id) || null;
 }
+function qsAufgArtikel(a) {
+  const b = a && (a.beleg || a.zusatzbeleg);
+  if (!b || !Array.isArray(b.positionen)) return "";
+  return b.positionen.map(p => String(p.bezeichnung || "").replace(/^(Rücksendung|Rücknahme)\s+/i, "").split(",")[0].trim()).join("+");
+}
 function qsStapelOrdnen(ids, startPartner, startVariante) {
   const rest = qsShuffle((ids || []).slice());
   const out = [];
   let pZyklus = startPartner ? [startPartner] : [];
   let vZyklus = startVariante ? [startVariante] : [];
-  let letzterP = startPartner || "", letzteV = startVariante || "";
+  let letzterP = startPartner || "", letzteV = startVariante || "", letzterW = "";
   while (rest.length) {
     let idx = -1, bestScore = -1;
     for (let i = 0; i < rest.length; i++) {
@@ -3959,12 +3964,14 @@ function qsStapelOrdnen(ids, startPartner, startVariante) {
       const vNeu = !v || vZyklus.indexOf(v) < 0;
       const pNichtLetzt = !p || p !== letzterP;
       const vNichtLetzt = !v || v !== letzteV;
-      const score = (pNeu ? 8 : 0) + (vNeu ? 4 : 0) + (pNichtLetzt ? 2 : 0) + (vNichtLetzt ? 1 : 0);
-      if (score > bestScore) { bestScore = score; idx = i; if (score === 15) break; }
+      const w = qsAufgArtikel(a), wNichtLetzt = !w || w !== letzterW;
+      const score = (pNeu ? 16 : 0) + (wNichtLetzt ? 8 : 0) + (vNeu ? 4 : 0) + (pNichtLetzt ? 2 : 0) + (vNichtLetzt ? 1 : 0);
+      if (score > bestScore) { bestScore = score; idx = i; if (score === 31) break; }
     }
     const id = rest.splice(idx < 0 ? 0 : idx, 1)[0];
     out.push(id);
     const a = qsAufgById(id), p = qsAufgPartner(a), v = qsAufgVariante(a);
+    letzterW = qsAufgArtikel(a) || letzterW;
     if (p) {
       if (pZyklus.indexOf(p) >= 0) pZyklus = [p];
       else pZyklus.push(p);
