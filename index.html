@@ -349,12 +349,12 @@ span.fbfoot{color:var(--muted);font-weight:500}
 .bl.inv .invsum td{font-size:16.5px;padding:7px 6px}
 .bl.inv .invsum td:first-child{white-space:nowrap;font-size:15.5px}
 /* v10: Erklärvideo */
-.vidmodal{position:fixed;inset:0;z-index:60;background:rgba(20,24,30,.97);display:none;align-items:center;justify-content:center;padding:12px}
+.vidmodal{position:fixed;inset:0;z-index:10100;background:rgba(20,24,30,.97);display:none;align-items:center;justify-content:center;padding:calc(12px + env(safe-area-inset-top,0px)) calc(12px + env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) calc(12px + env(safe-area-inset-left,0px));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:manipulation}
 .vidmodal.open{display:flex}
-.vidbox{width:100%;max-width:960px}
+.vidbox{width:100%;max-width:960px;margin:auto 0}
 .vidkopf{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#fff;margin-bottom:8px}
 .vidkopf b{font-size:1rem}
-.vidzu{min-height:44px;min-width:44px;border-radius:99px;border:0;background:#fff;color:#111;font-weight:700;padding:0 16px;flex:0 0 auto}
+.vidzu{position:relative;z-index:2;touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer;min-height:44px;min-width:44px;border-radius:99px;border:0;background:#fff;color:#111;font-weight:700;padding:0 16px;flex:0 0 auto}
 .vidbox video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;border-radius:10px}
 body.vidoffen{overflow:hidden}
 
@@ -6873,8 +6873,15 @@ function rzPruefen() {
 let videoVon = null;
 function schliesseVideo() {
   const m = $("#vidmodal"); if (!m || !m.classList.contains("open")) return;
-  const v = $("#vid"); if (v) { try { v.pause(); } catch (e) { } v.removeAttribute("src"); try { v.load(); } catch (e) { } }
-  m.innerHTML = ""; m.classList.remove("open", "fertig"); document.body.classList.remove("vidoffen");
+  /* 23.12.2026 (iPhone): erst sofort ausblenden, dann das Video in Ruhe stoppen und entladen */
+  const v = $("#vid");
+  m.classList.remove("open", "fertig"); document.body.classList.remove("vidoffen");
+  if (v) {
+    try { v.pause(); } catch (e) { }
+    try { if (v.webkitDisplayingFullscreen && v.webkitExitFullscreen) v.webkitExitFullscreen(); else if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); } catch (e) { }
+  }
+  const alt = Array.from(m.childNodes); m.innerHTML = "";
+  if (v) setTimeout(() => { try { v.removeAttribute("src"); v.load(); } catch (e) { } alt.length = 0; }, 0);
   if (videoVon && document.contains(videoVon)) videoVon.focus(); videoVon = null;
 }
 
