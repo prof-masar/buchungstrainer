@@ -1449,6 +1449,7 @@ body:has(#lw-avatar-bar) #zielpill,#app .progress:has(+ .lw-kopf){display:none!i
 .lw-sterne-wrap.lw-runde-wrap .lw-sterne-txt{color:#166534}
 .lw-beleg-pkt{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:999px;background:#e5e7eb;color:transparent;transition:background .2s,color .2s}
 .lw-beleg-pkt.an{background:#16a34a;color:#fff}
+.lw-ok-haken{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:#16a34a;color:#fff;font-weight:800;font-size:18px;line-height:1}
 .lw-beleg-pkt.neu{animation:lwSternPop .62s cubic-bezier(.2,1.5,.4,1) both}
 .lw-ende-ov{position:fixed;inset:0;z-index:90;background:rgba(15,23,42,.46);backdrop-filter:blur(2px);display:grid;place-items:center;padding:16px;overflow-y:auto;animation:lwOvFade .2s ease-out both}
 .lw-ende-ov .lw-ende{position:relative;z-index:1;width:100%;max-width:460px;margin:auto;animation:lwOvPop .32s cubic-bezier(.2,1.18,.36,1) both;box-shadow:0 22px 54px rgba(15,23,42,.26)}
@@ -3947,11 +3948,52 @@ function qsAufgById(id) {
 }
 function qsAufgArtikel(a) {
   const b = a && (a.beleg || a.zusatzbeleg);
-  if (!b || !Array.isArray(b.positionen)) return "";
-  return b.positionen.map(p => String(p.bezeichnung || "").replace(/^(Rücksendung|Rücknahme)\s+/i, "").split(",")[0].trim()).join("+");
+  if (b && Array.isArray(b.positionen)) return b.positionen.map(p => String(p.bezeichnung || "").replace(/^(Rücksendung|Rücknahme)\s+/i, "").split(",")[0].trim()).join("+");
+  /* 23.12.2026: ohne Beleg Artikel aus dem Angabetext lesen („26 Stück Soundbar à 185,00 €“) */
+  const t = String((a && a.text) || ""), w = [];
+  t.replace(/\d+\s*Stück\s+(.+?)\s+à\s/g, (m, x) => { w.push(x.trim()); return m; });
+  return w.join("+");
 }
-function qsStapelOrdnen(ids, startPartner, startVariante) {
+/* Stückzahl × Einzelpreis bzw. Hauptbetrag (gegen gleiche Zahlen in einer Runde) */
+function qsAufgZahlen(a) {
+  if (!a) return [];
+  const z = [], b = a.beleg || a.zusatzbeleg;
+  if (b && Array.isArray(b.positionen)) b.positionen.forEach(p => { if (p.menge != null) z.push("mp:" + p.menge + "x" + (p.einzelpreis != null ? p.einzelpreis : p.preis)); });
+  String(a.text || "").replace(/(\d+)\s*Stück\s+.+?\s+à\s+([\d.]+,\d\d)/g, (m, n, pr) => { z.push("mp:" + n + "x" + pr.replace(/\./g, "").replace(",", ".") * 1); return m; });
+  const loes = Array.isArray(a.loesung) ? a.loesung : [];
+  const max = loes.reduce((m, l) => Math.max(m, Number(l.betrag) || 0), 0);
+  if (max > 0) z.push("b:" + max);
+  return z;
+}
+function qsAufgWir(a) {
+  if (!a) return "";
+  const w = (a.bema && a.bema.wir && a.bema.wir.name) || a.wir || "";
+  return String(w).split(",")[0].trim();
+}
+function qsRundeMerk(ids) {
+  const m = { art: new Set(), zahl: new Set(), wir: new Set(), partner: new Set() };
+  (ids || []).forEach(id => qsRundeMerkDazu(m, qsAufgById(id)));
+  return m;
+}
+function qsRundeMerkDazu(m, a) {
+  if (!m || !a) return;
+  const w = qsAufgArtikel(a); if (w) w.split("+").forEach(x => m.art.add(x.toLowerCase()));
+  qsAufgZahlen(a).forEach(x => m.zahl.add(x));
+  const f = qsAufgWir(a); if (f) m.wir.add(f);
+  const p = qsAufgPartner(a); if (p) m.partner.add(p);
+}
+function qsRundeNeu(m, a) {
+  const w = qsAufgArtikel(a), z = qsAufgZahlen(a), f = qsAufgWir(a), p = qsAufgPartner(a);
+  return {
+    art: !w || !w.split("+").some(x => m.art.has(x.toLowerCase())),
+    zahl: !z.some(x => m.zahl.has(x)),
+    wir: !f || !m.wir.has(f),
+    partner: !p || !m.partner.has(p)
+  };
+}
+function qsStapelOrdnen(ids, startPartner, startVariante, rundeIds) {
   const rest = qsShuffle((ids || []).slice());
+  const rm = qsRundeMerk(rundeIds || []);
   const out = [];
   let pZyklus = startPartner ? [startPartner] : [];
   let vZyklus = startVariante ? [startVariante] : [];
@@ -3966,12 +4008,14 @@ function qsStapelOrdnen(ids, startPartner, startVariante) {
       const pNichtLetzt = !p || p !== letzterP;
       const vNichtLetzt = !v || v !== letzteV;
       const w = qsAufgArtikel(a), wNichtLetzt = !w || w !== letzterW;
-      const score = (pNeu ? 16 : 0) + (wNichtLetzt ? 8 : 0) + (vNeu ? 4 : 0) + (pNichtLetzt ? 2 : 0) + (vNichtLetzt ? 1 : 0);
-      if (score > bestScore) { bestScore = score; idx = i; if (score === 31) break; }
+      const rn = qsRundeNeu(rm, a);
+      const score = (rn.partner ? 512 : 0) + (rn.art ? 256 : 0) + (rn.zahl ? 128 : 0) + (rn.wir ? 64 : 0) + (pNeu ? 16 : 0) + (wNichtLetzt ? 8 : 0) + (vNeu ? 4 : 0) + (pNichtLetzt ? 2 : 0) + (vNichtLetzt ? 1 : 0);
+      if (score > bestScore) { bestScore = score; idx = i; if (score === 991) break; }
     }
     const id = rest.splice(idx < 0 ? 0 : idx, 1)[0];
     out.push(id);
     const a = qsAufgById(id), p = qsAufgPartner(a), v = qsAufgVariante(a);
+    qsRundeMerkDazu(rm, a);
     letzterW = qsAufgArtikel(a) || letzterW;
     if (p) {
       if (pZyklus.indexOf(p) >= 0) pZyklus = [p];
@@ -4017,6 +4061,7 @@ function qsMischPlanKarten(ids, n, zufall, belegArt) {
   const beidePool = hatBeide ? qsShuffle(beideQ.slice()) : [];
   const typListe = qsTypenDerQuellen(quellenAlle);   // ähnliche Fälle richten sich nach allen Fällen des Themas
   const typZiehen = qsBeutel(typListe);
+  const genMerk = qsRundeMerk(idsOut);
   const artListe = qsMahnungArten(quellenAlle);
   const artOhneBeide = artListe.filter(a => a !== "beide");
   function erzeuge(arten, ziel) {
@@ -4040,6 +4085,8 @@ function qsMischPlanKarten(ids, n, zufall, belegArt) {
       if (!qsVariantePasstZumTyp(aufg, typListe, arten && arten.length ? arten : artListe) || used.has(vid)) continue;
       if (nurOhne) { const ot = qsOhneBelegText(aufg); if (!ot) continue; aufg.text = ot; aufg.beleg = null; aufg.zusatzbeleg = null; }
       else if (nurMit && !qsHatBeleg(aufg)) continue;
+      if (attempts < n * 25) { const rn = qsRundeNeu(genMerk, aufg); if (!rn.art || !rn.zahl || !rn.partner) continue; }
+      qsRundeMerkDazu(genMerk, aufg);
       if (!DATA.aufgaben.some(x => x.id === vid)) DATA.aufgaben.push(aufg);
       if (typeof AUFG === "object") AUFG[vid] = aufg;
       used.add(vid); idsOut.push(vid);
@@ -4109,7 +4156,7 @@ function laufPlanArt(id, n, art) {
   const want = n || LAUF_BELEGE;
   const pool = a => {
     const eigene = qsVorrat([id]).filter(x => qsHatBeleg(x) === (a === "mit")).length;
-    return qsMischPlanKarten([id], eigene >= 2 * want ? want : Math.max(6, 2 * want), true, a);
+    return qsMischPlanKarten([id], eigene >= (a === "ohne" ? 3 : 2) * want ? want : Math.max(6, 2 * want), true, a);   // ohne Beleg: mehr ähnliche Fälle, damit eine Runde abwechselt
   };
   if (art === "gemischt") {
     const m = pool("mit"), o = pool("ohne");
@@ -6135,10 +6182,17 @@ const LW = (() => {
   }
   function naechsterBelegId(L) {
     const gesehen = new Set(L.gesehen || []);
-    const r = laufPlanArt(L.thema, 8, L.belegart || belegArtLesen());
-    const ids = (r && Array.isArray(r.ids)) ? r.ids : [];
-    const offen = ids.filter(id => !gesehen.has(id));
-    const geordnet = qsStapelOrdnen(offen.length ? offen : ids, L.letzterPartner || "", L.letzteVariante || "");
+    const art = L.belegart || belegArtLesen();
+    let ids = [], offen = [];
+    const rm = qsRundeMerk(L.gesehen || []);
+    for (let v = 0; v < 3; v++) {   // 23.12.2026: bis zu 3 Ziehungen, bis ein ganz neuer Fall dabei ist (Artikel, Zahlen, Partner, eigene Firma)
+      const r = laufPlanArt(L.thema, 8, art);
+      const neuIds = (r && Array.isArray(r.ids)) ? r.ids : [];
+      neuIds.forEach(id => { if (ids.indexOf(id) < 0) ids.push(id); });
+      offen = ids.filter(id => !gesehen.has(id));
+      if (offen.some(id => { const x = qsRundeNeu(rm, qsAufgById(id)); return x.art && x.zahl && x.partner && x.wir; })) break;
+    }
+    const geordnet = qsStapelOrdnen(offen.length ? offen : ids, L.letzterPartner || "", L.letzteVariante || "", L.gesehen || []);
     const neu = geordnet[0] || S.queue[0];
     if (neu) {
       L.gesehen = L.gesehen || [];
@@ -8362,6 +8416,11 @@ function feedbackLaufHtml(c) {
   const k = qsKachel(laufThema(S.lauf, c.a.id)), v = k ? qsVideo(k) : null;
   const loesung = `<div class="loesung"><div style="font-weight:700;margin-bottom:6px">Lösung</div>${loesungHtml(c.a, c.res && c.res.order)}</div>${erklHtml(c.a.erklaerung)}`;
   const vorrat = ((c.res && c.res.hinweisVorrat) || []).map(tx => `<p class="hinweis-vorrat">${esc(tx)}</p>`).join("");
+  if (c.ok && typeof LW === "object" && LW.aktiv(S.lauf)) {
+    /* 23.12.2026: Lernweg mit Stufen-Sternen - kein Stern pro Beleg, sondern Fortschritt "x von 2" */
+    const lwN = Math.min(LAUF_BELEGE, S.lauf.richtig || 0);
+    return `<div class="msg ok" id="ergebnis" data-ok="true" data-versuch="${c.versuch}" data-lw-fort="${lwN}"><span class="lobzeile"><span class="lw-ok-haken" aria-hidden="true">✓</span><span><b>Gut gemacht!</b> ${lwN} von ${LAUF_BELEGE} geschafft.</span></span></div>`;
+  }
   if (c.ok) {
     return `<div class="msg ok" id="ergebnis" data-ok="true" data-versuch="${c.versuch}"><span class="lobzeile">${STERN_LOB}<span><b>${esc(c.lob || "Richtig gebucht!")}</b> Dafür bekommst du einen Stern.</span></span></div>
     ${c.meilenstein ? `<div class="meilenstein" id="meilenstein">${FLAMME}<span>${esc(meilensteinText(c.meilenstein))}</span></div>` : ""}`;
