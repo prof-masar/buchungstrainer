@@ -868,6 +868,12 @@ body.boss-kampf [data-tipp-toggle],body[data-stufe="schwer"] [data-tipp-toggle]{
   body.ul-an .ul-rechts-spalte > .lw-kopf .lw-bar{justify-content:center!important;gap:28px!important}
   body.ul-an .ul-rechts-spalte > .lw-kopf .lw-bar > *{flex:0 0 auto!important;margin-left:0!important;margin-right:0!important}
   body.ul-an .ul-rechts-spalte > .ul-angabe .hilfzeile{justify-content:center}
+  /* Pillen eng auf den Inhalt, mittig (Vorschau 23.12.2026) */
+  body.ul-an .ul-rechts-spalte > .lw-kopf{display:flex;justify-content:center}
+  body.ul-an .ul-rechts-spalte > .lw-kopf .lw-bar{flex:0 1 auto!important;width:fit-content!important;max-width:100%;margin-inline:auto!important;padding:6px 14px!important;box-sizing:border-box}
+  body.ul-an .ul-rechts-spalte > .ul-angabe .hilfzeile{width:fit-content;max-width:100%;margin-inline:auto}
+  body.ul-an .ul-rechts-spalte > .ul-angabe:not(:has(> .hilfzeile > *)),body.ul-an[data-stufe="schwer"] .ul-rechts-spalte > .ul-angabe:has(> .hilfzeile:only-child),body.ul-an.boss-kampf .ul-rechts-spalte > .ul-angabe:has(> .hilfzeile:only-child){display:none}
+  body.ul-an .ul-rechts-spalte > .ul-angabe:has(> .hilfzeile){width:fit-content;max-width:100%;align-self:center;margin-inline:auto!important;padding:6px 10px;box-sizing:border-box}
   body.ul-an .ul-rechts-spalte .wir{margin-top:2px!important;padding:0}
   body.ul-an .ul-rechts-spalte .fall{margin:6px 0 0}
   body.ul-an .ul-rechts-spalte > #buchung{padding:10px 14px;margin:0;width:100%;max-width:none;box-sizing:border-box;flex:0 0 auto}
