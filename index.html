@@ -15,6 +15,7 @@
 .bw-zeile .stufen-knoepfe{justify-content:center;flex-wrap:wrap}
 @media (min-width:720px){.bw-zeile{flex-direction:column!important}}
 .bw-zeile .bw-opt span,.bw-zeile .stufen-btn{text-transform:none}
+.tf-fb-liste{margin:4px 0 0;padding-left:1.2em}.tf-fb-liste li{margin:2px 0}
 </style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1529,7 +1530,7 @@ html.bf-ruhig .lw-ende-konfetti{display:none!important}
 .tf-d-seite{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 0}
 .tf-d-mon{justify-content:flex-end}
 .tf-d-tx{display:flex;flex-direction:column;gap:3px;min-width:0}
-.tf-d-tx b{font-size:.85rem;line-height:1.15;white-space:normal;overflow-wrap:anywhere;hyphens:auto}
+.tf-d-tx b{font-size:.85rem;line-height:1.15;white-space:normal;overflow-wrap:break-word;word-break:normal;hyphens:none;-webkit-hyphens:none}
 .tf-d-tx-r{align-items:flex-end;text-align:right}
 .tf-d-herzen{display:inline-flex;gap:2px}
 .tf-d-herz.weg svg{animation:tfHerzWeg .6s ease-out}
@@ -2083,6 +2084,7 @@ html.bf-kontrast .kz-karte,html.bf-kontrast .kz-news{border:2px solid #111;backg
 .tf-fb.ok{background:#eaf8f0;border:1.5px solid #8fd1b0;color:#124d31}
 .tf-fb.bad{background:#fdf3f2;border:1.5px solid #e8b4b0;color:#6e2222}
 .tf-fb b{display:block;font-size:1rem;margin-bottom:4px}
+.tf-fb .tf-fb-sol b{display:inline;font-size:inherit;margin:0}
 .tf-fb p{margin:4px 0 0;color:#27323f}
 .tf-ergebnis{text-align:center;padding:24px 18px}
 .tf-ergebnis-ico{font-size:2.2rem;line-height:1;margin-bottom:8px}
@@ -5705,10 +5707,16 @@ const TF = (() => {
           sol = (q.paare || []).filter((pp, i) => String(runde.zuordnung[i]) !== String(pp.loesung)).map(pp => pp.begriff + " → " + (kats[pp.loesung] || "")).join("; ");
         } else sol = loesungText(q);
       }
-      const solZeile = sol ? '<p class="tf-fb-sol"><b>Richtig ist:</b> ' + esc(sol) + '</p>' : "";
+      /* Rückmeldung ohne Doppelungen (Vorschau 23.12.2026): führendes „Richtig.“/„Falsch.“ aus der Erklärung weg; R/F: „Die Aussage ist richtig/falsch:“ */
+      let erkl = String(q.erklaerung || "").replace(/^\s*(?:Richtig|Falsch|Stimmt|Genau)\s*[.,!:]?\s*(?:[–-]\s*)?(?=\S)/, "");
+      erkl = erkl.charAt(0).toUpperCase() + erkl.slice(1);
+      let solZeile = "";
+      if (!runde.aktOk && q.typ === "rf") { solZeile = '<p class="tf-fb-sol"><b>Die Aussage ist ' + (q.loesung ? "richtig" : "falsch") + ':</b> ' + esc(erkl) + '</p>'; erkl = ""; }
+      else if (sol && q.typ === "zuordnung" && sol.indexOf("; ") >= 0) solZeile = '<div class="tf-fb-sol"><b>Richtig ist:</b><ul class="tf-fb-liste">' + sol.split("; ").map(z => '<li>' + esc(z) + '</li>').join("") + '</ul></div>';
+      else if (sol) solZeile = '<p class="tf-fb-sol"><b>Richtig ist:</b> ' + esc(sol) + '</p>';
       fb = '<div class="tf-fb ' + (runde.aktOk ? "ok" : "bad") + '" id="tf-fb" role="status">'
         + '<b>' + esc(kopf) + '</b>' + solZeile
-        + '<p>' + esc(q.erklaerung || "") + '</p></div>'
+        + (erkl ? '<p>' + esc(erkl) + '</p>' : '') + '</div>'
         + '<div class="tf-aktionen"><button type="button" class="tf-start-btn" id="tf-weiter">'
         + (runde.ende === "sieg" ? "Monster besiegt – weiter →" : runde.ende === "niederlage" ? "Ergebnis ansehen" : "Nächste Frage →") + '</button></div>';
     }
