@@ -826,45 +826,65 @@ body.boss-kampf [data-tipp-toggle],body[data-stufe="schwer"] [data-tipp-toggle]{
 .sogehts{margin:8px 0 0;padding:10px 12px;border-radius:10px;background:var(--accent-soft)}
 .sogehts p{margin:0;font-size:.95rem;line-height:1.45}
 #aufgabe > #tipps:not(:empty){margin-top:8px}
-/* Laptop-Übungsansicht mit Beleg (10.12.2026): links Beleg in voller Spaltenbreite, rechts So geht’s/Tipp, Angabe, Buchung */
-@media (min-width:1000px){
+/* Laptop-/Desktop-Übungsansicht mit Beleg (23.12.2026): links Beleg + isolierter Zoom, ziehbarer Trenner, rechts Avatar/Hilfe + Buchungsmaske + Prüfen */
+.bz,.ul-trenner{display:none}
+@media (min-width:1024px){
   body.ul-an{overflow:hidden}
   body.ul-an header.top .wrap{padding:6px 14px 6px}
   body.ul-an header.top h1{font-size:1.25rem;line-height:1.2}
   body.ul-an header.top .sub{font-size:.8rem;margin-top:0}
-  body.ul-an main.wrap.ul-breit{max-width:none;width:100%;padding:4px 16px 0}
+  body.ul-an main.wrap.ul-breit,body.ul-an #app.wrap.ul-breit{max-width:none!important;width:100%;padding:4px 16px 0!important;box-sizing:border-box}
   body.ul-an .bar{margin-top:0!important}
   body.ul-an .bar .linkbtn{min-height:32px;padding:4px}
   body.ul-an .progress{margin-top:4px;height:4px}
   body.ul-an .serie.leer{display:none}
   body.ul-an .sticky .inner{max-width:none}
-  .ul-layout.mit-beleg{display:grid;grid-template-columns:minmax(0,58%) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:16px;align-items:start}
-  .ul-layout.mit-beleg > #aufgabe{display:contents}
-  .ul-layout.mit-beleg .ul-belege{grid-column:1;grid-row:1 / span 3;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;height:var(--ul-h,auto);min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-bottom:8px;box-sizing:border-box}
-  .ul-layout.mit-beleg > :not(#aufgabe){grid-column:2}
-  .ul-layout.mit-beleg .beleg-frame{margin:0;display:block;flex:0 0 auto}
-  /* rechte Spalte kompakt */
-  .ul-layout.mit-beleg .ul-angabe{grid-column:2;grid-row:1;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px 14px;margin:6px 0}
-  .ul-layout.mit-beleg .hilfzeile{margin-top:4px}
-  .ul-layout.mit-beleg .hilfzeile .hilfknopf{min-height:38px;padding:5px 10px}
-  .ul-layout.mit-beleg .hilfzeile .tippmore .small{flex-basis:auto;margin-left:auto;font-size:.75rem;align-self:center}
-  .ul-layout.mit-beleg .wir{margin-top:6px!important;padding:0}
-  .ul-layout.mit-beleg .fall{margin:6px 0 0}
-  .ul-layout.mit-beleg #buchung{padding:10px 14px;margin:6px 0}
-  .ul-layout.mit-beleg #buchung .side{margin-top:8px}
-  .ul-layout.mit-beleg #buchung .brow{margin-top:4px;padding:4px}
-  .ul-layout.mit-beleg #buchung .slot{min-height:44px}
-  .ul-layout.mit-beleg #buchung .add{margin-top:4px;min-height:36px}
-  .ul-layout.mit-beleg{padding-bottom:calc(var(--ul-sticky-h,71px) + 6px)}
-  body.ul-an .sticky.ul-rechts{left:var(--ul-st-left,0);right:var(--ul-st-right,0);padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
-}
-/* Beleg-Zoom (Laptop-Zweispaltenansicht, 10.12.2026) */
-.bz{display:none}
-@media (min-width:1000px){
-  body.ul-an .ul-layout.mit-beleg .bz{display:flex;position:sticky;top:6px;align-self:flex-end;z-index:5;gap:4px;margin:0 2px 0 0;flex:0 0 auto;padding:4px;border-radius:12px;background:rgba(255,255,255,.94);border:1px solid var(--line);box-shadow:0 2px 8px rgba(15,20,30,.12)}
+  body.ul-an .ul-layout.mit-beleg{display:grid;grid-template-columns:var(--ul-left,50%) 12px minmax(0,1fr);grid-template-rows:1fr;column-gap:0;align-items:stretch;padding-bottom:0}
+  body.ul-an .ul-layout.mit-beleg > #aufgabe{display:contents}
+  body.ul-an .ul-layout.mit-beleg .ul-belege{grid-column:1;grid-row:1;position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;height:var(--ul-h,auto);min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;padding:4px 8px 14px;margin-top:0!important;box-sizing:border-box}
+  body.ul-an .ul-layout.mit-beleg .ul-belege:has(.lw-beleg-wrap){padding-top:4px;margin-top:0}
+  body.ul-an .ul-layout.mit-beleg .lw-beleg-wrap{max-width:none;margin:0 auto}
+  body.ul-an .ul-layout.mit-beleg .beleg-frame{margin:0 auto;display:block;flex:0 0 auto}
+  /* Ziehbarer Mittel-Trenner */
+  body.ul-an .ul-layout.mit-beleg .ul-trenner{grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:center;height:var(--ul-h,auto);cursor:col-resize;touch-action:none;user-select:none;-webkit-user-select:none;position:relative;z-index:6}
+  body.ul-an .ul-layout.mit-beleg .ul-trenner::before{content:"";width:4px;height:48px;border-radius:99px;background:#cbd5e1;transition:background .15s,height .15s}
+  body.ul-an .ul-layout.mit-beleg .ul-trenner:hover::before,body.ul-an .ul-layout.mit-beleg .ul-trenner.aktiv::before,body.ul-an .ul-layout.mit-beleg .ul-trenner:focus-visible::before{background:var(--accent);height:68px}
+  body.ul-an .ul-layout.mit-beleg .ul-trenner:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:6px}
+  /* Rechte Spalte: volle Breite, eigener Scrollbereich, Leiste + Hilfe + Buchungsmaske + Prüfen */
+  body.ul-an .ul-layout.mit-beleg .ul-rechts-spalte{grid-column:3;grid-row:1;display:flex;flex-direction:column;gap:6px;height:var(--ul-h,auto);min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:4px 2px 12px 6px;box-sizing:border-box}
+  body.ul-an .ul-rechts-spalte > .lw-kopf{margin:0;flex:0 0 auto}
+  body.ul-an .ul-rechts-spalte > .lw-kopf .lw-bar{padding:6px 10px;gap:10px;flex-wrap:nowrap}
+  body.ul-an .ul-rechts-spalte > .lw-kopf .lw-mitte{display:none}
+  body.ul-an .ul-rechts-spalte > .boss-bar,body.ul-an .ul-rechts-spalte > .stufen-aufgabe,body.ul-an .ul-rechts-spalte > .kl-lzk-banner,body.ul-an .ul-rechts-spalte > .kl-ende,body.ul-an .ul-rechts-spalte > #serie{margin:0;flex:0 0 auto}
+  body.ul-an .ul-rechts-spalte > .ul-angabe{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:7px 12px;margin:0;flex:0 0 auto}
+  body.ul-an .ul-rechts-spalte > .ul-angabe .hilfzeile{margin-top:0;flex-wrap:wrap;gap:6px}
+  body.ul-an .ul-rechts-spalte > .ul-angabe .hilfzeile .hilfknopf{min-height:36px;padding:4px 10px;font-size:.9rem;flex:0 0 auto;width:auto}
+  body.ul-an .ul-rechts-spalte > .ul-angabe .sg-neu-wrap{width:auto;flex:0 0 auto;flex-direction:row;align-items:center;gap:6px}
+  body.ul-an .ul-rechts-spalte > .ul-angabe .neu-hier{margin:0;align-self:center;white-space:nowrap}
+  body.ul-an .ul-rechts-spalte > .ul-angabe .neu-hier::before,body.ul-an .ul-rechts-spalte > .ul-angabe .neu-hier::after{display:none}
+  body.ul-an .ul-rechts-spalte > .ul-angabe .hilfzeile > .bi-knopf{align-self:center;margin-bottom:0}
+  body.ul-an .ul-rechts-spalte .tippmore .small{flex-basis:auto;margin-left:auto;font-size:.75rem;align-self:center}
+  /* Beide Leisten rechts oben kompakt und mittig (Vorschau 23.12.2026) */
+  body.ul-an .ul-rechts-spalte > .lw-kopf .lw-bar{justify-content:center!important;gap:28px!important}
+  body.ul-an .ul-rechts-spalte > .lw-kopf .lw-bar > *{flex:0 0 auto!important;margin-left:0!important;margin-right:0!important}
+  body.ul-an .ul-rechts-spalte > .ul-angabe .hilfzeile{justify-content:center}
+  body.ul-an .ul-rechts-spalte .wir{margin-top:2px!important;padding:0}
+  body.ul-an .ul-rechts-spalte .fall{margin:6px 0 0}
+  body.ul-an .ul-rechts-spalte > #buchung{padding:10px 14px;margin:0;width:100%;max-width:none;box-sizing:border-box;flex:0 0 auto}
+  body.ul-an .ul-rechts-spalte > #buchung .side{margin-top:8px}
+  body.ul-an .ul-rechts-spalte > #buchung .brow{margin-top:4px;padding:4px}
+  body.ul-an .ul-rechts-spalte > #buchung .slot{min-height:44px}
+  body.ul-an .ul-rechts-spalte > #buchung .add{margin-top:4px;min-height:36px}
+  body.ul-an .ul-rechts-spalte > #bs-auftrag-karte,body.ul-an .ul-rechts-spalte > #rechenzeile{margin:0;flex:0 0 auto}
+  body.ul-an .ul-rechts-spalte > .sticky{position:sticky;bottom:0;left:auto;right:auto;z-index:5;flex:0 0 auto;margin:2px 0 0;padding:8px 0 4px;background:linear-gradient(to bottom,rgba(244,247,251,0) 0%,var(--bg) 28%);backdrop-filter:none;border-top:0}
+  body.ul-an .ul-rechts-spalte > .sticky .inner{max-width:none;padding:0}
+  body.ul-an .ul-rechts-spalte > .fehler-melden{margin:4px 0 0;flex:0 0 auto}
+  /* Beleg-Zoom-Leiste oben im linken Beleg-Panel */
+  body.ul-an .ul-layout.mit-beleg .bz{display:flex;position:sticky;top:2px;left:0;right:4px;align-self:flex-start;margin:0 0 0 auto;z-index:8;gap:4px;flex:0 0 auto;padding:3px 4px;border-radius:10px;background:rgba(255,255,255,.95);border:1px solid var(--line);box-shadow:0 2px 8px rgba(15,20,30,.12)}
   body.ul-an .ul-layout.mit-beleg .bz[hidden]{display:none}
-  .bz-btn{min-width:40px;height:36px;padding:0 10px;border-radius:9px;border:1px solid #c9d0da;background:#fff;color:#1f2a37;font-weight:700;font-size:1.1rem;line-height:1}
-  .bz-btn.bz-ganz{font-size:.85rem}
+  .bz-btn{min-width:34px;height:30px;padding:0 9px;border-radius:7px;border:1px solid #c9d0da;background:#fff;color:#1f2a37;font-weight:700;font-size:1rem;line-height:1;cursor:pointer;touch-action:manipulation}
+  .bz-btn.bz-ganz{font-size:.82rem;padding:0 10px}
+  .bz-btn:disabled{opacity:.42;cursor:default}
   .bz-btn:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
   .bz-btn[hidden]{display:none}
   /* Kontenauswahl und Kontenplan in der rechten Spalte */
@@ -876,7 +896,7 @@ body.boss-kampf [data-tipp-toggle],body[data-stufe="schwer"] [data-tipp-toggle]{
 .sheet-kopf{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:-8px;z-index:5;background:#fff;margin:-8px -14px 8px;padding:10px 14px 8px;border-bottom:1px solid var(--line)}
 .sheet-kopf h3{margin:0;font-size:1rem;line-height:1.25;min-width:0}
 .sheet-zu-oben{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:0 0 auto;min-height:36px;padding:6px 12px;border:1.5px solid var(--line);border-radius:10px;font-weight:700;font-size:.9rem;white-space:nowrap}
-@media (min-width:1000px){
+@media (min-width:1024px){
   body.ul-an .sheet .sheet-kopf{top:0}
   body.ul-an .sheet .sheet-zu-oben{min-height:40px;padding:6px 14px;font-size:.95rem}
   body.ul-an .sheet > #sheetzu{display:none}
@@ -888,7 +908,7 @@ body.boss-kampf [data-tipp-toggle],body[data-stufe="schwer"] [data-tipp-toggle]{
 .wir{background:none;border-left:0;border-radius:0;padding:0;font-size:1.18rem;font-weight:700;line-height:1.3}
 .wir b{font-weight:800}
 /* Laptop-Übung mit Beleg: eine schmale Kopfzeile (Titel + Beenden/Beleg x von y + Zoom + Barrierefreiheit), 10.12.2026 */
-@media (min-width:1000px){
+@media (min-width:1024px){
   body.ul-an header.top .top-zeile{display:flex;align-items:center;gap:14px;min-height:40px}
   body.ul-an header.top .wrap{padding:3px 16px;max-width:none;width:100%;box-sizing:border-box}
   body.ul-an header.top .top-titel{display:flex;align-items:baseline;gap:8px;flex:0 0 auto}
@@ -906,7 +926,7 @@ body.boss-kampf [data-tipp-toggle],body[data-stufe="schwer"] [data-tipp-toggle]{
   body.ul-an header.top .top-zeile{flex-wrap:nowrap}
   body.ul-an header.top .top-titel{white-space:nowrap}
 }
-@media (min-width:1000px) and (max-width:1199px){
+@media (min-width:1024px) and (max-width:1199px){
   body.ul-an header.top .bf-knopf .bf-knopf-txt{display:none}
   body.ul-an header.top .sub{display:none}
   body.ul-an main.wrap.ul-breit{padding-top:0}
@@ -1592,7 +1612,7 @@ h1.kopf-marke .kopf-name{font-size:1.15rem;line-height:1.2;font-weight:700;white
 .bs-auftrag-karte{padding:12px 14px}
 .bs-auftrag-karte .bs-auftrag{margin:0;padding:0;border-bottom:0}
 .ul-angabe:not(:has(.hilfzeile, #tipps:not(:empty), .bw-ersatz, .sogehts)){display:none}
-@media (min-width:1000px){body.ul-an .ul-layout.mit-beleg #buchung > .bs-auftrag{margin-bottom:10px;padding-bottom:10px}}
+@media (min-width:1024px){body.ul-an .ul-layout.mit-beleg #buchung > .bs-auftrag{margin-bottom:10px;padding-bottom:10px}}
 
 /* ---------- Feste Avatar-Pseudonyme & Geschenkbox-Enthüllung ---------- */
 .av-svg{display:block;border-radius:50%;flex:none}
@@ -3499,29 +3519,81 @@ function kontoauszugHtml(b) {
   <div class="kfuss">${[f.fn ? esc(f.fn) : "", k.bic ? "BIC " + esc(k.bic) : ""].filter(Boolean).join(" · ")}</div>
 </div>`;
 }
-function ulLaptop() { return window.innerWidth >= 1000 && !!document.querySelector(".ul-layout.mit-beleg"); }
-/* Beleg-Zoom (nur Laptop-Zweispaltenansicht): Anteil zwischen „Ganz zeigen“ und Spaltenbreite, lokal in sessionStorage. */
-let bzStand = { z: 1, zMin: 1 };
-function bzLesen() { try { const v = parseFloat(sessionStorage.getItem("btBelegZoom")); return isFinite(v) && v > 0 ? v : 1; } catch (e) { return 1; } }
-function bzSchreiben(z) { try { sessionStorage.setItem("btBelegZoom", String(Math.round(z * 1000) / 1000)); } catch (e) { } }
-function bzSetzen(z) { bzSchreiben(Math.max(bzStand.zMin, Math.min(1, z))); fitBelege(); }
+function ulLaptop() { return window.innerWidth >= 1024 && !!document.querySelector(".ul-layout.mit-beleg"); }
+/* Isolierter Beleg-Zoom (Desktop >= 1024px, 23.12.2026): 1.0 = optimale Einpassung („Ganz zeigen“), 0.5–2.2 */
+const BZ_MIN = 0.5, BZ_MAX = 2.2;
+let bzStand = { z: 1, zMin: BZ_MIN, zMax: BZ_MAX, aufgId: "" };
+let ulTrennerManuell = null;
+let ulPlatzListe = [];
+function bzClamp(z) { return Math.max(BZ_MIN, Math.min(BZ_MAX, Math.round(z * 1000) / 1000)); }
+function bzAnwenden(nat, sFitListe) {
+  const z = bzStand.z;
+  nat.forEach((x, i) => {
+    const s = sFitListe[i] * z;
+    x.sc.style.transform = `scale(${s})`;
+    x.sc.style.margin = "0";
+    x.fr.style.width = Math.round(x.w * s) + "px";
+    x.fr.style.height = Math.ceil(x.h * s) + "px";
+  });
+  bzKnoepfe();
+}
+function bzZoomAuf(neuZ, cx, cy) {
+  const bl = document.querySelector(".ul-layout.mit-beleg .ul-belege");
+  const altZ = bzStand.z, zielZ = bzClamp(neuZ);
+  if (Math.abs(zielZ - altZ) < 0.002 && zielZ !== 1) return;
+  let rx = 0.5, ry = 0.5, ax = 0, ay = 0;
+  if (bl && cx != null && cy != null) {
+    const r = bl.getBoundingClientRect();
+    ax = cx - r.left; ay = cy - r.top;
+    rx = bl.scrollWidth > 0 ? (bl.scrollLeft + ax) / bl.scrollWidth : 0.5;
+    ry = bl.scrollHeight > 0 ? (bl.scrollTop + ay) / bl.scrollHeight : 0.5;
+  }
+  bzStand.z = zielZ;
+  fitBelege();
+  if (bl && cx != null && cy != null) {
+    bl.scrollLeft = Math.max(0, rx * bl.scrollWidth - ax);
+    bl.scrollTop = Math.max(0, ry * bl.scrollHeight - ay);
+  }
+}
+function bzSetzen(z) { bzZoomAuf(z); }
 function bzKnoepfe() {
   const box = $("#belegzoom"); if (!box) return;
-  const bzEl_warVersteckt = box.hidden || !box.offsetHeight;
-  const { z, zMin } = bzStand, eps = 0.005;
-  const kannRaus = z > zMin + eps, kannRein = z < 1 - eps;
-  $("#bz-minus").hidden = !kannRaus;
-  $("#bz-ganz").hidden = !kannRaus;
-  $("#bz-plus").hidden = !kannRein;
-  box.hidden = !(kannRaus || kannRein);
-  $("#bz-minus").onclick = () => bzSetzen(z - Math.max(0.1, (1 - zMin) / 4));
-  $("#bz-plus").onclick = () => bzSetzen(z + Math.max(0.1, (1 - zMin) / 4));
-  $("#bz-ganz").onclick = () => bzSetzen(zMin);
-  // Leiste war vorher ausgeblendet: Höhe neu berechnen, damit „Ganz zeigen“ wirklich ganz zeigt
-  if (bzEl_warVersteckt && !bzNeuRechnen) { bzNeuRechnen = true; try { fitBelege(); } finally { bzNeuRechnen = false; } }   // höchstens einmal neu rechnen (kein Hin und Her)
+  box.hidden = false;
+  const minus = $("#bz-minus"), plus = $("#bz-plus"), ganz = $("#bz-ganz");
+  if (minus) { minus.hidden = false; minus.disabled = bzStand.z <= BZ_MIN + 0.01; minus.onclick = () => bzZoomAuf(bzStand.z - 0.2); }
+  if (plus) { plus.hidden = false; plus.disabled = bzStand.z >= BZ_MAX - 0.01; plus.onclick = () => bzZoomAuf(bzStand.z + 0.2); }
+  if (ganz) { ganz.hidden = false; ganz.disabled = Math.abs(bzStand.z - 1) < 0.01; ganz.onclick = () => { bzStand.z = 1; fitBelege(); const bl = document.querySelector(".ul-layout.mit-beleg .ul-belege"); if (bl) { bl.scrollTop = 0; bl.scrollLeft = 0; } }; }
 }
-var bzNeuRechnen = false;
-/* Laptop-Übung mit Beleg: Zeile „Beenden / Beleg x von y …“ und Zoom-Leiste in die Titelzeile (eine schmale Kopfzeile). */
+function bzGestenBinden(bl) {
+  if (!bl || bl.dataset.bzGesten === "1") return;
+  bl.dataset.bzGesten = "1";
+  bl.addEventListener("wheel", ev => {
+    if (!ulLaptop() || !ev.ctrlKey) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    const faktor = Math.exp(-ev.deltaY * 0.008);
+    bzZoomAuf(bzStand.z * faktor, ev.clientX, ev.clientY);
+  }, { passive: false });
+  let pinch = null;
+  const dist = ts => Math.hypot(ts[0].clientX - ts[1].clientX, ts[0].clientY - ts[1].clientY);
+  bl.addEventListener("touchstart", ev => {
+    if (!ulLaptop() || ev.touches.length !== 2) { pinch = null; return; }
+    ev.preventDefault();
+    pinch = { d0: dist(ev.touches) || 1, z0: bzStand.z, cx: (ev.touches[0].clientX + ev.touches[1].clientX) / 2, cy: (ev.touches[0].clientY + ev.touches[1].clientY) / 2 };
+  }, { passive: false });
+  bl.addEventListener("touchmove", ev => {
+    if (!pinch || !ulLaptop() || ev.touches.length !== 2) return;
+    ev.preventDefault();
+    const d = dist(ev.touches);
+    const cx = (ev.touches[0].clientX + ev.touches[1].clientX) / 2;
+    const cy = (ev.touches[0].clientY + ev.touches[1].clientY) / 2;
+    bzZoomAuf(pinch.z0 * (d / pinch.d0), cx, cy);
+  }, { passive: false });
+  const ende = ev => { if (!ev.touches || ev.touches.length < 2) pinch = null; };
+  bl.addEventListener("touchend", ende, { passive: true });
+  bl.addEventListener("touchcancel", ende, { passive: true });
+}
+/* Laptop-Übung mit Beleg: Zeile „Beenden / Beleg x“ und Zoom-Leiste in die weiße Titelzeile (23.12.2026: Zoom oben, Beleg-Panel ohne eigene Leiste). */
 let kopfBarPlatz = null, kopfBzPlatz = null;
 function kopfZusammenlegen(an) {
   const zeile = document.querySelector("header.top .top-zeile"); if (!zeile) return;
@@ -3531,7 +3603,7 @@ function kopfZusammenlegen(an) {
   for (const [neuSel, kopfSel, getP, setP] of teile) {
     const neu = document.querySelector(neuSel);
     let imKopf = zeile.querySelector(kopfSel);
-    if (neu && imKopf) { imKopf.remove(); imKopf = null; setP(null); }   // neu gezeichnet: alten aus der Kopfzeile entfernen
+    if (neu && imKopf) { imKopf.remove(); imKopf = null; setP(null); }
     if (an) {
       if (neu) { const m = document.createComment("platz"); neu.parentNode.insertBefore(m, neu); setP(m); if (bf) zeile.insertBefore(neu, bf); else zeile.appendChild(neu); }
     } else if (imKopf) {
@@ -3541,63 +3613,165 @@ function kopfZusammenlegen(an) {
     }
   }
 }
+function ulGrenzen(lay) {
+  const total = (lay && lay.clientWidth) || Math.max(1024, window.innerWidth - 32);
+  const trennerW = 12, minLeft = 270, minRight = total >= 1200 ? 480 : 460;
+  const maxLeft = Math.max(minLeft, Math.min(total - minRight - trennerW, Math.round(total * 0.64)));
+  return { total, trennerW, minLeft, minRight, maxLeft };
+}
+function ulBreiteSetzen(lay, px) {
+  const g = ulGrenzen(lay);
+  const w = Math.max(g.minLeft, Math.min(g.maxLeft, Math.round(px)));
+  lay.style.setProperty("--ul-left", w + "px");
+  const rs = lay.querySelector(".ul-rechts-spalte");
+  if (rs) {
+    const r = rs.getBoundingClientRect();
+    document.body.style.setProperty("--ul-r-left", Math.round(r.left) + "px");
+    document.body.style.setProperty("--ul-r-right", "0px");
+  }
+  return w;
+}
+function ulSpaltenAufloesen() {
+  for (let i = ulPlatzListe.length - 1; i >= 0; i--) {
+    const [el, m] = ulPlatzListe[i];
+    if (m && m.parentNode && el) { m.parentNode.insertBefore(el, m); m.remove(); }
+  }
+  ulPlatzListe = [];
+  document.querySelectorAll(".ul-trenner,.ul-rechts-spalte").forEach(x => x.remove());
+}
+function ulTrennerBinden(tr, lay) {
+  if (!tr || tr.dataset.gebunden === "1") return;
+  tr.dataset.gebunden = "1";
+  let drag = null;
+  tr.addEventListener("pointerdown", ev => {
+    if (!ulLaptop()) return;
+    ev.preventDefault();
+    tr.setPointerCapture(ev.pointerId);
+    tr.classList.add("aktiv");
+    const r = lay.getBoundingClientRect();
+    drag = { id: ev.pointerId, left0: r.left };
+  });
+  tr.addEventListener("pointermove", ev => {
+    if (!drag || ev.pointerId !== drag.id) return;
+    const neu = ulBreiteSetzen(lay, ev.clientX - drag.left0 - 6);
+    ulTrennerManuell = neu;
+    fitBelege();
+  });
+  const stop = ev => {
+    if (!drag || ev.pointerId !== drag.id) return;
+    drag = null; tr.classList.remove("aktiv");
+    try { tr.releasePointerCapture(ev.pointerId); } catch (e) { }
+  };
+  tr.addEventListener("pointerup", stop);
+  tr.addEventListener("pointercancel", stop);
+  tr.addEventListener("keydown", ev => {
+    if (!ulLaptop() || (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight")) return;
+    ev.preventDefault();
+    const akt = parseFloat(lay.style.getPropertyValue("--ul-left")) || Math.round(lay.clientWidth * 0.48);
+    ulTrennerManuell = ulBreiteSetzen(lay, akt + (ev.key === "ArrowRight" ? 24 : -24));
+    fitBelege();
+  });
+}
+function ulSpaltenBauen(lay) {
+  let tr = lay.querySelector(":scope > .ul-trenner");
+  let rs = lay.querySelector(":scope > .ul-rechts-spalte");
+  if (!tr) {
+    tr = document.createElement("div");
+    tr.className = "ul-trenner"; tr.id = "ul-trenner";
+    tr.setAttribute("role", "separator"); tr.setAttribute("aria-orientation", "vertical");
+    tr.setAttribute("aria-label", "Breite zwischen Beleg und Buchungssatz anpassen");
+    tr.tabIndex = 0;
+    lay.appendChild(tr);
+  }
+  if (!rs) {
+    rs = document.createElement("div");
+    rs.className = "ul-rechts-spalte"; rs.id = "ul-rechts-spalte";
+    lay.appendChild(rs);
+  }
+  const bewegen = el => {
+    if (!el || el.parentElement === rs) return;
+    const m = document.createComment("ul-platz");
+    el.parentNode.insertBefore(m, el);
+    ulPlatzListe.push([el, m]);
+    rs.appendChild(el);
+  };
+  const aEl = app();
+  if (aEl) {
+    [".lw-kopf", ".boss-bar", ".kl-lzk-banner", ".kl-ende", "#serie", ".stufen-aufgabe"].forEach(sel => {
+      const x = aEl.querySelector(":scope > " + sel); if (x) bewegen(x);
+    });
+  }
+  const ang = lay.querySelector("#aufgabe > .ul-angabe"); if (ang) bewegen(ang);
+  ["#bs-auftrag-karte", "#rechenzeile", "#buchung", ".kl-ruhe"].forEach(sel => {
+    const x = lay.querySelector(":scope > " + sel); if (x) bewegen(x);
+  });
+  if (aEl) {
+    [".sticky", ".fehler-melden"].forEach(sel => {
+      const x = aEl.querySelector(":scope > " + sel); if (x) bewegen(x);
+    });
+  }
+  const h = document.getElementById("hilfzeile");
+  if (h && ang && h.parentElement !== ang) ang.prepend(h);
+  document.body.classList.remove("hilfe-mitte");
+  ulTrennerBinden(tr, lay);
+  return { tr, rs };
+}
 function ulLaptopAnpassen() {
   const lay = document.querySelector(".ul-layout.mit-beleg");
   const sichtbar = !!lay && lay.getClientRects().length > 0;
-  const an = sichtbar && window.innerWidth >= 1000;
+  const an = sichtbar && window.innerWidth >= 1024;
   document.body.classList.toggle("ul-an", an);
   kopfZusammenlegen(an);
   const appEl = app(); if (appEl) appEl.classList.toggle("ul-breit", an);
-  const st = document.querySelector(".sticky"); if (st) st.classList.remove("ul-rechts");
-  if (!an) { if (lay) { const bl = lay.querySelector(".ul-belege"); if (bl) bl.style.removeProperty("--ul-h"); } return null; }
+  if (!an) {
+    ulSpaltenAufloesen();
+    if (lay) {
+      lay.style.removeProperty("--ul-left");
+      const bl = lay.querySelector(".ul-belege"); if (bl) bl.style.removeProperty("--ul-h");
+    }
+    document.body.style.removeProperty("--ul-r-left");
+    document.body.style.removeProperty("--ul-r-right");
+    return null;
+  }
+  const { tr, rs } = ulSpaltenBauen(lay);
   const bl = lay.querySelector(".ul-belege");
   if (window.scrollY) window.scrollTo(0, 0);
-  // Linke Spalte: volle Höhe von ihrer Oberkante bis zur unteren Bildschirmkante (eigener Scrollbereich)
-  const oben = bl.getBoundingClientRect().top;
-  bl.style.setProperty("--ul-h", Math.max(240, Math.floor(window.innerHeight - oben - 4)) + "px");
-  // Fixe Leiste nur unter der rechten Spalte
-  if (st) {
-    const unten = st.getBoundingClientRect().height;
-    lay.style.setProperty("--ul-sticky-h", unten + "px");
-    const seite = lay.querySelector(".ul-angabe").getBoundingClientRect();
-    document.body.style.setProperty("--ul-r-left", Math.round(seite.left - 8) + "px");
-    document.body.style.setProperty("--ul-r-right", "0px");
-    st.classList.add("ul-rechts");
-    st.style.setProperty("--ul-st-left", Math.round(seite.left) + "px");
-    st.style.setProperty("--ul-st-right", Math.round(window.innerWidth - seite.right) + "px");
-  }
-  return { bl, h: 0 };
+  const oben = lay.getBoundingClientRect().top;
+  const hoehe = Math.max(280, Math.floor(window.innerHeight - oben - 4)) + "px";
+  bl.style.setProperty("--ul-h", hoehe);
+  tr.style.setProperty("--ul-h", hoehe);
+  rs.style.setProperty("--ul-h", hoehe);
+  bzGestenBinden(bl);
+  return { lay, bl, rs, h: 0 };
 }
 function fitBelege() {
   const lp = ulLaptopAnpassen();
   const frames = [...document.querySelectorAll(".beleg-frame")];
   if (lp) {
-    // Laptop mit Beleg: Beleg füllt die linke Spalte in der Breite (HTML-Belege bleiben scharf), Höhe darf scrollen.
-    // Zoom: 1 = Spaltenbreite, kleiner bis „Ganz zeigen“ (alles in der Höhe sichtbar).
     lp.bl.classList.remove("ul-reihe");
-    const nat = frames.map(fr => { const sc = fr.querySelector(".scaler"); sc.style.transform = "none"; fr.style.width = ""; return { fr, sc, w: sc.scrollWidth, h: sc.scrollHeight }; });
-    const breiteInnen = lp.bl.clientWidth;
-    const basis = nat.map(x => Math.min(breiteInnen / x.w, 1.5));
-    const n = nat.length, gap = 12 * Math.max(0, n - 1);
-    const hoeheBeiBreite = nat.reduce((t, x, i) => t + x.h * basis[i], 0) + gap;
+    const aufgId = (S && S.cur && S.cur.a && S.cur.a.id) || "";
+    if (aufgId && bzStand.aufgId !== aufgId) { bzStand.aufgId = aufgId; bzStand.z = 1; }
+    const nat = frames.map(fr => { const sc = fr.querySelector(".scaler"); sc.style.transform = "none"; fr.style.width = ""; fr.style.height = ""; return { fr, sc, w: sc.scrollWidth, h: sc.scrollHeight }; });
+    const maxNatW = nat.reduce((m, x) => Math.max(m, x.w || 0), 0);
+    const g = ulGrenzen(lp.lay);
+    let zielLeft;
+    if (ulTrennerManuell != null) zielLeft = ulTrennerManuell;
+    else if (maxNatW > 0 && maxNatW <= 420) zielLeft = Math.min(Math.round(maxNatW + 44), Math.round(g.total * 0.36));
+    else zielLeft = Math.min(Math.round((maxNatW || 560) + 28), Math.round(g.total * 0.50));
+    ulBreiteSetzen(lp.lay, zielLeft);
+    const breiteInnen = Math.max(180, lp.bl.clientWidth - 16);
     const bzEl = $("#belegzoom");
-    const bzH = bzEl && !bzEl.hidden && lp.bl.contains(bzEl) ? bzEl.offsetHeight + 12 : 0;
+    if (bzEl) bzEl.hidden = false;
+    const bzH = bzEl && lp.bl.contains(bzEl) ? bzEl.offsetHeight + 10 : 0;
     const tipEl = $("#bt-tip-hinweis");
     const tipH = tipEl && lp.bl.contains(tipEl) ? tipEl.offsetHeight + 10 : 0;
-    const sichtbarH = lp.bl.clientHeight - 8 - bzH - tipH;
-    const zMin = hoeheBeiBreite > 0 ? Math.min(1, sichtbarH / hoeheBeiBreite) : 1;
-    let z = bzLesen();
-    if (!(z >= zMin)) z = Math.max(zMin, Math.min(1, z || 1));
-    if (z > 1) z = 1;
-    bzStand = { z, zMin };
-    nat.forEach((x, i) => {
-      const s = basis[i] * z;
-      x.sc.style.transform = `scale(${s})`;
-      x.sc.style.margin = "0";
-      x.fr.style.width = Math.floor(x.w * s) + "px";
-      x.fr.style.height = Math.ceil(x.h * s) + "px";
-    });
-    bzKnoepfe();
+    const sichtbarH = Math.max(180, lp.bl.clientHeight - 18 - bzH - tipH);
+    const n = nat.length, gap = 10 * Math.max(0, n - 1);
+    const basisW = nat.map(x => Math.min(breiteInnen / (x.w || 1), 1.35));
+    const hoeheBeiW = nat.reduce((t, x, i) => t + x.h * basisW[i], 0) + gap;
+    const hFaktor = hoeheBeiW > sichtbarH && hoeheBeiW > 0 ? sichtbarH / hoeheBeiW : 1;
+    const sFit = basisW.map(b => b * hFaktor);
+    bzAnwenden(nat, sFit);
     return;
   }
   frames.forEach(fr => {
@@ -6799,7 +6973,7 @@ function fallThemaTitel(a) {
   const k = QS_KACHELN.find(x => x.typ !== "auswahl" && (x.faelle || []).indexOf(a.id) >= 0);
   return k ? k.titel : "Geschäftsfall";
 }
-function drawKeepScroll() { const y = window.scrollY; drawAufgabe(); window.scrollTo(0, y); }
+function drawKeepScroll() { const y = window.scrollY, bl = document.querySelector(".ul-layout.mit-beleg .ul-belege"), rs = document.querySelector(".ul-layout.mit-beleg .ul-rechts-spalte"), bx = bl ? bl.scrollLeft : 0, by = bl ? bl.scrollTop : 0, ry = rs ? rs.scrollTop : 0; drawAufgabe(); window.scrollTo(0, y); const bl2 = document.querySelector(".ul-layout.mit-beleg .ul-belege"), rs2 = document.querySelector(".ul-layout.mit-beleg .ul-rechts-spalte"); if (bl2) { bl2.scrollLeft = bx; bl2.scrollTop = by; } if (rs2) rs2.scrollTop = ry; }
 
 /* ---------- v10: Rechenzeile (E17): Differenz → Vermehrung/Verminderung → Buchungssatz ---------- */
 function rzZahl(t) {   // "400", "400,00", "1.200", "1.200,50", "-250", "−250" → Zahl oder null
@@ -6975,7 +7149,7 @@ function hilfeObenHtml(c) {
 const HILFE_MITTE_MQ = "(min-width:1180px)";
 function hilfeMitteVerschieben() {
   const m = document.getElementById("lw-mitte"), h = document.getElementById("hilfzeile");
-  const breit = !!(window.matchMedia && window.matchMedia(HILFE_MITTE_MQ).matches);
+  const breit = !(typeof ulLaptop === "function" && ulLaptop()) && !!(window.matchMedia && window.matchMedia(HILFE_MITTE_MQ).matches);
   if (m && h) {
     if (breit && h.parentElement !== m) m.appendChild(h);
     else if (!breit && h.parentElement === m) { const a = document.querySelector("#aufgabe .ul-angabe"); if (a) a.prepend(h); }
@@ -10417,7 +10591,7 @@ init();
 try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplashWeg(); }); } catch (e) { if (window.btSplashWeg) window.btSplashWeg(); }
 
 </script>
-<script src="tour.js?v=2026122002"></script>
+<script src="tour.js?v=2026122301"></script>
 <style id="bt-andock-stil">
 /* Tour-Karte als Sprechblase: Zeiger-Dreieck bzw. Verbindungspfeil (Vorschau 17.12.2026) */
 .bt-andock-zeiger{position:fixed;inset:0;z-index:9300;pointer-events:none}
@@ -10527,8 +10701,26 @@ try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplas
       const ganz = ganzUnten - ganzOben;
       // Ganzen sichtbaren Bereich nutzen (Überdeckung des Ziels möglich), damit Text und Knöpfe vollständig sichtbar bleiben.
       // Nur wenn die Karte höher als der sichtbare Bereich ist, wird sie begrenzt und nur der Textbereich scrollt.
+      const seitlich = Math.max(freiLinks, freiRechts);
+      if (breit && seitlich >= 300) {
+        karte.style.setProperty("width", Math.floor(Math.min(440, seitlich)) + "px", "important");
+        ch = karte.offsetHeight;
+        if (ch > ganz) begrenzen(ganz);
+        seite = freiRechts >= freiLinks ? "rechts" : "links";
+        y = adKlemme(zmy - ch / 2, oben, untenMax - ch);
+        x = seite === "rechts" ? t.right + AD_GAP : t.left - AD_GAP - karte.offsetWidth;
+        fertig(x, y);
+        adZeigerWeg(box, zeigerId);
+        return seite;
+      }
       seite = "mitte-ueber";
       if (ch > ganz) begrenzen(ganz);
+      if (!breit) {
+        /* Handy: Karte an den unteren Rand, damit der Anfang des Ziels (z. B. Belegkopf) sichtbar bleibt */
+        fertig(xMitte(), untenMax - ch);
+        adZeigerWeg(box, zeigerId);
+        return seite;
+      }
       x = xMitte();
       y = ganzOben + Math.max(0, (ganz - ch) / 2);
     }

@@ -47,16 +47,36 @@
     return s;
   }
   function aufgabenSchritte() {
-    const beleg = erstes([".ul-belege .beleg-frame", "#aufgabe .beleg-frame"]);
-    return [
-      { ziel: () => erstes([".wir-aussen", "#aufgabe .wir"]), titel: "Wir sind", text: "Dieses Schild zeigt, aus wessen Sicht du buchst. Das ist dein eigener Betrieb." },
-      beleg
-        ? { ziel: () => erstes([".ul-belege .beleg-frame", "#aufgabe .beleg-frame"]), titel: "Beleg lesen", text: "Lies zuerst die Angabe und den Beleg. Tippe auf den Beleg, um ihn größer zu sehen." }
-        : { ziel: () => erstes(["#bs-auftrag .fall", "#aufgabe .fall"]), titel: "Angabe lesen", text: "Lies zuerst die Angabe genau durch." },
-      { ziel: () => erstes(["#hilfzeile .tippmore", ".sticky .tippbtn"]), titel: "Tipp anzeigen", text: "Wenn du nicht weiterweißt, tippe auf „Tipp anzeigen“.", },
+    const BELEG = [".ul-belege .beleg-frame", "#aufgabe .beleg-frame"];
+    const beleg = erstes(BELEG);
+    const desk = () => window.matchMedia("(min-width:1024px)").matches;
+    const zoomLeiste = () => desk() ? erstes(["header.top #belegzoom"]) : null;
+    const erklAn = () => { try { return typeof belegErklaerungAktiv === "function" && belegErklaerungAktiv(); } catch (e) { return false; } };
+    /* Beispiel-Belegteil: sichtbares, erklärtes Feld möglichst weit oben im Beleg */
+    const belegteil = () => {
+      if (!erklAn()) return null;
+      const f = erstes(BELEG); if (!f) return null;
+      const fr = f.getBoundingClientRect();
+      const l = [...f.querySelectorAll("[data-beleg-tip]")].filter(e => { if (!sichtbar(e)) return false; const r = e.getBoundingClientRect(); return r.width >= 16 && r.height >= 10 && r.width < fr.width * 0.95 && r.height < 160; });
+      l.sort((x, y) => x.getBoundingClientRect().top - y.getBoundingClientRect().top);
+      return l[0] || null;
+    };
+    const s = [{ ziel: () => erstes([".wir-aussen", "#aufgabe .wir"]), titel: "Wir sind", text: "Dieses Schild zeigt, aus wessen Sicht du buchst. Das ist dein eigener Betrieb." }];
+    if (beleg) {
+      s.push({ ziel: () => erstes(BELEG), titel: "Beleg lesen", text: "Lies zuerst die Angabe und den Beleg." });
+      if (desk() && zoomLeiste()) s.push({ ziel: zoomLeiste, titel: "Beleg vergrößern", text: "Mit + und − oben kannst du den Beleg größer oder kleiner machen." });
+      else if (!desk()) s.push({ ziel: () => erstes(BELEG), titel: "Beleg vergrößern", text: "Zieh den Beleg mit zwei Fingern größer, wenn du etwas genauer lesen willst." });
+      if (belegteil()) s.push({ ziel: belegteil, titel: "Belegteile erklären lassen", text: "Tippe auf so einen Teil des Belegs (oder auf das blaue i), dann siehst du eine kurze Erklärung." });
+    } else {
+      s.push({ ziel: () => erstes(["#bs-auftrag .fall", "#aufgabe .fall"]), titel: "Angabe lesen", text: "Lies zuerst die Angabe genau durch." });
+    }
+    const tippName = () => { const k = erstes(["#hilfzeile .tippmore", ".sticky .tippbtn"]); const x = k && (k.innerText || "").split("\n")[0].trim(); return x || "Tipp anzeigen"; };
+    s.push(
+      { ziel: () => erstes(["#hilfzeile .tippmore", ".sticky .tippbtn"]), titel: "Tipp anzeigen", text: () => "Wenn du nicht weiterweißt, tippe auf „" + tippName() + "“." },
       { ziel: () => erstes(["#buchung"]), titel: "Soll und Haben", text: "Tippe bei Soll und bei Haben auf „Konto wählen“ und dann auf „Betrag“. Wähle jeweils das Konto und den Betrag." },
-      { ziel: () => erstes(["#pruefen", "#rzpruefen", ".sticky"]), titel: "Prüfen", text: "Wenn beide Seiten fertig sind, tippe unten auf „Prüfen“. Du siehst sofort, ob es stimmt, und danach die Lösung." }
-    ];
+      { ziel: () => erstes(["#pruefen", "#rzpruefen", ".sticky"]), titel: "Prüfen", text: "Wenn beide Seiten fertig sind, tippe auf „Prüfen“. Du siehst sofort, ob es stimmt, und danach die Lösung." }
+    );
+    return s;
   }
 
 
