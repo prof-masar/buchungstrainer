@@ -7012,11 +7012,11 @@ function drawAufgabe() {
       <div class="fall">${rechenhilfeAktiv(c) ? rhFallHtml(c) : nbsp(esc(stufenText(a))).replace(/\(([A-Z]{1,2}) (\d+)\)/g, "($1\u00a0$2)")}</div>${rechenhilfeAktiv(c) ? rechenhilfeHtml(c) : ""}
       ${typeof LZ === "object" && LZ.lehrkraft() ? `<details class="lklsg" id="lklsg"><summary>Lösung anzeigen (Lehrkraft)</summary><div class="loesung">${loesungHtml(a)}</div>${a.erklaerung ? `<div class="erkl"><b>Erklärung:</b> ${esc(a.erklaerung)}</div>` : ""}</details>` : ""}</div>`;
   let h = `<div class="bar" style="margin-top:4px"><button class="linkbtn" id="ende"><span aria-hidden="true">✕</span> Beenden</button>
-      ${istBoss ? `<span class="pill" id="belegpill">Boss-Kampf · ${lw(L).e} ${S.idx + 1} von ${L.n}</span>`
+      ${istBoss ? ""
         : istLw ? `<span class="pill" id="belegpill">${lw(L).e} ${S.idx + 1}</span>`
         : L ? `<span class="pill" id="belegpill">${lw(L).e} ${S.idx + 1} von ${L.n}</span>${L.n === LAUF_BELEGE ? `<span class="pill laufpill" id="laufsterne" data-sterne="${L.richtig}" title="Sterne in diesem Durchlauf">${MOT.sterneKlein(L.richtig, L.n)}</span>` : `<span class="pill laufpill" id="laufsterne" data-richtig="${L.richtig}">${L.richtig} richtig</span>`}`
-        : `<span class="pill">${typeof KL === "object" && KL.pillText && KL.pillText() ? KL.pillText() : `Aufgabe ${S.idx + 1} von ${S.queue.length}`}</span><span class="pill" id="punkte" title="Punkte">${typeof KL === "object" && KL.lzkPunkteText && KL.lzkPunkteText() ? KL.lzkPunkteText() : punkteTxt(punkte) + " P."}</span>${typeof KL === "object" && KL.pillText && KL.pillText() && typeof FG === "object" && FG.klassenName && FG.klassenName() ? `<span class="pill kl-klasse-pill" id="kl-klasse">Klasse ${esc(FG.klassenName())}</span>` : ""}`}${zielPillHtml()}</div>
-    <div class="progress"><i style="width:${istLw ? Math.min(100, (laufSterne(L) / 3) * 100) : ((istBoss ? (L.herzenMax - L.herzen) : S.idx) / S.queue.length) * 100}%"></i></div>${istBoss ? BOSS.barHtml(L) : (istLw ? (LW.barHtml(L, c) ? `<div class="lw-kopf">${LW.barHtml(L, c)}</div>` : "") : "")}${typeof KL === "object" && KL.lzkBanner ? KL.lzkBanner() : ""}${typeof KL === "object" ? KL.endeHtml(c) : ""}
+        : `<span class="pill">${typeof KL === "object" && KL.pillText && KL.pillText() ? KL.pillText() : `Aufgabe ${S.idx + 1} von ${S.queue.length}`}</span><span class="pill" id="punkte" title="Punkte">${typeof KL === "object" && KL.lzkPunkteText && KL.lzkPunkteText() ? KL.lzkPunkteText() : punkteTxt(punkte) + " P."}</span>${typeof KL === "object" && KL.pillText && KL.pillText() && typeof FG === "object" && FG.klassenName && FG.klassenName() ? `<span class="pill kl-klasse-pill" id="kl-klasse">Klasse ${esc(FG.klassenName())}</span>` : ""}`}</div>
+    ${istBoss ? "" : `<div class="progress"><i style="width:${istLw ? Math.min(100, (laufSterne(L) / 3) * 100) : ((istBoss ? (L.herzenMax - L.herzen) : S.idx) / S.queue.length) * 100}%"></i></div>`}${istBoss ? BOSS.barHtml(L) : (istLw ? (LW.barHtml(L, c) ? `<div class="lw-kopf">${LW.barHtml(L, c)}</div>` : "") : "")}${typeof KL === "object" && KL.lzkBanner ? KL.lzkBanner() : ""}${typeof KL === "object" ? KL.endeHtml(c) : ""}
     <div class="serie ${S.serie ? "" : "leer"}" id="serie" data-serie="${S.serie}">${S.serie ? `${FLAMME}<span>${S.serie} richtig in Folge</span>` : ""}</div>
     ${istLw && LW.barHtml(L, c) ? "" : stufenWahlHtml("aufgabe")}
     <div class="ul-layout${(a.beleg || a.zusatzbeleg) ? " mit-beleg" : (c.rz ? "" : " ohne-beleg")}">
@@ -8572,8 +8572,7 @@ function pruefen() {
   drawAufgabe();
   const fb = $("#fb"); if (fb) fb.scrollIntoView({ behavior: "smooth", block: "start" });
   const lwSiegGleich = !!(L && typeof LW === "object" && LW.aktiv(L) && L.abgeschlossen && L.abschlussGrund === "sterne");
-  if (c.zielNeu && typeof MOT.zielFeiern === "function") MOT.zielFeiern();
-  if ((c.meilenstein || c.zielNeu) && !lwSiegGleich) konfetti();
+  if (c.meilenstein && !lwSiegGleich) konfetti();
 }
 const LOB = ["Super!", "Richtig gebucht!", "Stark, weiter so!", "Sehr gut!", "Genau so!", "Sauber gebucht!", "Perfekt!", "Gut gemacht!"];
 const FLAMME = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2c1 3.5 5 5.5 5 10.5A5 5 0 0 1 7 12.5c0-2 1-3.5 2-4.5.2 1.6 1 2.6 2 3 0-3.5-.5-6 1-9z" fill="currentColor"/></svg>`;
@@ -10181,7 +10180,6 @@ const MOT = (() => {
     UEBUNG.forEach((k, i) => { if (nach.sterne[i] > vorher.sterne[i]) z.push(`<li data-neu="sterne" data-thema="${esc(k.id)}"><span class="sterne">${STERNE(nach.sterne[i], 3, 18)}</span> ${esc(k.titel)}: jetzt ${nach.sterne[i]} ${nach.sterne[i] === 1 ? "Stern" : "Sterne"}</li>`); });
     if (nach.rang > vorher.rang) z.push(`<li data-neu="rang"><b>Neuer Rang: ${esc(RAENGE[nach.rang].name)}</b></li>`);
     nach.abz.filter(b => !vorher.abz.includes(b)).forEach(b => z.push(`<li data-neu="abz" data-abz="${b}">${ICON[b]} Neues Abzeichen: <b>${esc(ABZ.find(x => x.id === b).name)}</b></li>`));
-    if (nach.ziel && !vorher.ziel) z.push(`<li data-neu="ziel">Tagesziel geschafft: ${ZIEL} richtige Buchungen heute</li>`);
     return z.length || teilbar() ? `<div class="card neu" id="neu">${z.length ? `<div style="font-weight:700">Neu erreicht</div><ul>${z.join("")}</ul>` : ""}${teilbar() ? `<button class="btn teilbtn" id="teilen" type="button">Ergebnis-Karte zeigen</button>` : ""}</div>` : "";
   }
   /** Eine Zeile für die Hausübungs-Fertig-Karte: neuer Rang und neue Abzeichen, ohne eigene Box. */
@@ -11148,6 +11146,14 @@ html.bf-ruhig .tf-niederlage .tf-nl-mon,html.bf-ruhig .tf-niederlage .tf-nl-ich,
 @keyframes tfKarteGlow{0%{box-shadow:0 2px 12px rgba(24,42,58,.05)}25%{box-shadow:0 0 0 3px rgba(239,68,68,.55),0 0 26px rgba(239,68,68,.45);background:#fff5f5}100%{box-shadow:0 2px 12px rgba(24,42,58,.05)}}
 @media (prefers-reduced-motion:reduce){.tf-niederlage.tf-karte,.tf-niederlage .tf-nl-mon .tf-mon-svg,.tf-niederlage .tf-dizzy,.tf-niederlage .tf-dizzy i,.tf-niederlage .tf-nl-halb,.tf-niederlage .tf-nl-splitter,.tf-niederlage .tf-nl-splitter i{animation:none!important}}
 html.bf-ruhig .tf-niederlage.tf-karte,html.bf-ruhig .tf-niederlage .tf-nl-mon .tf-mon-svg,html.bf-ruhig .tf-niederlage .tf-dizzy,html.bf-ruhig .tf-niederlage .tf-dizzy i,html.bf-ruhig .tf-niederlage .tf-nl-halb,html.bf-ruhig .tf-niederlage .tf-nl-splitter,html.bf-ruhig .tf-niederlage .tf-nl-splitter i{animation:none!important}
+
+/* Boss-Kampf: Kopfzeile nur mit Beenden (Vorschau 23.12.2026) */
+body.boss-kampf #app .bar:has(> #ende){justify-content:flex-start;margin-bottom:6px}
+
+/* Boss-Kampf: Abstand über der Duell-Karte so schlank wie darunter (Vorschau 23.12.2026) */
+body.boss-kampf #app > .bar:has(> #ende){display:none!important}
+@media (max-width:1023px){body.boss-kampf #app.wrap{padding-top:12px}body.boss-kampf #boss-bar.duell{margin-top:0}}
+@media (min-width:1024px){body.boss-kampf #ul-rechts-spalte{padding-top:2px}}
 </style>
 <script id="bt-dp-schueler">
 (function(){
