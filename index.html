@@ -4773,7 +4773,7 @@ const SDV = (() => {
     const xpText = naechster === null ? `⚡ ${xp} XP · Höchster Rang` : `⚡ ${xp} / ${bis} XP`;
     return `<section class="sd-spieler" aria-label="Dein Rang und Weiterlernen">
       ${(() => { const av = (typeof AV === "object" && AV.karte) ? AV.karte() : null;
-        return av ? `<div class="sd-rang sd-rang-av" id="sd-rang" data-rang="${i}"><div class="sd-av" aria-hidden="true"><span class="sd-av-bild">${AV.karteSvg(av.id, 64)}</span><span class="sd-av-med">${medaille(i)}</span></div><div class="sd-rang-tx"><p class="sd-av-name"><b>${esc(av.name)}</b> <span>· ${esc(av.hinweis)}</span></p><small>Dein Rang</small><b id="sd-rang-name">${esc(R[i].name)}</b>`
+        return av ? `<div class="sd-rang sd-rang-av" id="sd-rang" data-rang="${i}"><div class="sd-av" aria-hidden="true"><span class="sd-av-bild">${AV.karteSvg(av.id, 64)}</span><span class="sd-av-med">${medaille(i)}</span></div><div class="sd-rang-tx"><p class="sd-av-name"><b>${esc(av.name)}</b>${av.hinweis && av.hinweis !== "Dein Avatar" ? ` <span>· ${esc(av.hinweis)}</span>` : ""}</p><small>Dein Rang</small><b id="sd-rang-name">${esc(R[i].name)}</b>`
           : `<div class="sd-rang" id="sd-rang" data-rang="${i}">${medaille(i)}<div class="sd-rang-tx"><small>Dein Rang</small><b id="sd-rang-name">${esc(R[i].name)}</b>`; })()}
         <div class="sd-balken" id="sd-rang-balken" role="progressbar" aria-label="Fortschritt zum nächsten Rang" aria-valuemin="${von}" aria-valuemax="${bis}" aria-valuenow="${xp}"><i style="width:${(anteil * 100).toFixed(1)}%"></i></div>
         <p class="sd-rang-noch" id="sd-rang-noch"><span class="sd-rang-sum" id="sd-rang-xp">${xpText}</span><span class="sd-rang-sterne" id="sd-rang-sterne" title="Gesammelte Themen-Sterne" aria-label="${sterne} gesammelte Themen-Sterne">★ ${sterne}</span></p></div></div>
@@ -10738,7 +10738,7 @@ init();
 try { requestAnimationFrame(function () { if (window.btSplashWeg) window.btSplashWeg(); }); } catch (e) { if (window.btSplashWeg) window.btSplashWeg(); }
 
 </script>
-<script src="tour.js?v=2026122305"></script>
+<script src="tour.js?v=2026122306"></script>
 <style id="bt-andock-stil">
 /* Tour-Karte als Sprechblase: Zeiger-Dreieck bzw. Verbindungspfeil (Vorschau 17.12.2026) */
 .bt-andock-zeiger{position:fixed;inset:0;z-index:9300;pointer-events:none}

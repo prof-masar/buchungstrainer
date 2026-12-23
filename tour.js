@@ -39,7 +39,7 @@
     const add = (sels, titel, text) => { if (erstes(sels)) s.push({ ziel: () => erstes(sels), titel, text }); };
     if (eingeloggt()) add(["#kl-klasse", ".kl-klassenzeile"], "Deine Klasse", "Du bist in deiner Klasse angemeldet. So sieht deine Lehrkraft deinen Fortschritt.");
     else add(["#fg", "#fgcode"], "Klassencode", "Hier gibst du den Klassencode deiner Lehrkraft ein. Ohne Code übst du in der Demo mit den ersten Themen.");
-    add(["#sd-rang", ".sd-spieler"], "Sterne und Rang", "Hier siehst du deinen Lernstand: Sterne und XP sammeln, im Rang aufsteigen.");
+    if (erstes(["#sd-rang", ".sd-spieler"])) { const mitAv = !!document.querySelector("#sd-rang .sd-av"); s.push({ ziel: () => erstes(["#sd-rang", ".sd-spieler"]), titel: mitAv ? "Avatar, Sterne und Rang" : "Sterne und Rang", text: mitAv ? "Hier siehst du deinen Avatar, deinen Rang und deine Sterne. Mit Sternen und XP steigst du im Rang auf." : "Hier siehst du deinen Rang und deine Sterne. Mit Sternen und XP steigst du im Rang auf." }); }
     const hueAktiv = () => { const w = document.querySelector("#weiter-mit"); return !!w && (w.classList.contains("hb-hue") || /hausübung/i.test(w.innerText || "")); };
     if (erstes(["#weiter-mit"])) s.push({ ziel: () => erstes(["#weiter-mit"]), titel: () => hueAktiv() ? "Deine Hausübung" : "Gleich loslegen",
       text: () => hueAktiv() ? "Hier startest du direkt die Hausübung, die dir deine Lehrkraft gegeben hat." : "Tippe auf „Starte mit …“ – dann geht es mit dem nächsten Thema los." });
