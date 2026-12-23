@@ -34,16 +34,22 @@
   const aufgabeDa = () => sichtbar(document.querySelector("#aufgabe"));
 
   function startSchritte() {
+    /* Startseiten-Tour (Vorschau 23.12.2026): ein Gedanke pro Schritt, nur für sichtbare Bereiche */
     const s = [];
-    if (eingeloggt()) {
-      s.push({ ziel: () => erstes(["#kl-klasse", ".kl-klassenzeile", "#sd-mehr > summary"]), titel: "Deine Klasse", text: "Du bist in deiner Klasse angemeldet. Unten unter „Klasse, Schlüssel und Kontenplan“ kannst du jederzeit wechseln." });
-    } else if (erstes(["#fg", "#fgcode"])) {
-      s.push({ ziel: () => erstes(["#fg", "#fgcode"]), titel: "Klassencode", text: "Hier gibst du den Klassencode deiner Lehrkraft ein. Ohne Code kannst du die Demo mit den ersten Themen üben." });
-    }
+    const add = (sels, titel, text) => { if (erstes(sels)) s.push({ ziel: () => erstes(sels), titel, text }); };
+    if (eingeloggt()) add(["#kl-klasse", ".kl-klassenzeile"], "Deine Klasse", "Du bist in deiner Klasse angemeldet. So sieht deine Lehrkraft deinen Fortschritt.");
+    else add(["#fg", "#fgcode"], "Klassencode", "Hier gibst du den Klassencode deiner Lehrkraft ein. Ohne Code übst du in der Demo mit den ersten Themen.");
+    add(["#sd-rang", ".sd-spieler"], "Sterne und Rang", "Hier siehst du deinen Lernstand: Sterne und XP sammeln, im Rang aufsteigen.");
     const hueAktiv = () => { const w = document.querySelector("#weiter-mit"); return !!w && (w.classList.contains("hb-hue") || /hausübung/i.test(w.innerText || "")); };
-    s.push({ ziel: () => erstes(["#weiter-mit", "#qs-themen"]), titel: "Themen wählen",
-      text: () => hueAktiv() ? "Hier startest du direkt deine aktuelle Hausübung – oder wähle unten im Lernweg ein Thema frei aus." : "Tippe auf „Starte mit …“ oder wähle unten im Lernweg ein Thema frei aus." });
-    if (erstes(["#sd-rang", ".sd-spieler"])) s.push({ ziel: () => erstes(["#sd-rang", ".sd-spieler"]), titel: "Sterne und Rang", text: "Für jeden richtig gebuchten Beleg bekommst du Sterne. Mit mehr Sternen steigst du im Rang auf." });
+    if (erstes(["#weiter-mit"])) s.push({ ziel: () => erstes(["#weiter-mit"]), titel: () => hueAktiv() ? "Deine Hausübung" : "Gleich loslegen",
+      text: () => hueAktiv() ? "Hier startest du direkt die Hausübung, die dir deine Lehrkraft gegeben hat." : "Tippe auf „Starte mit …“ – dann geht es mit dem nächsten Thema los." });
+    add(["#tf-auf"], "Theoriefragen", "Im Wissens-Duell trittst du gegen Monster an. So festigst du Begriffe und Regeln.");
+    add(["#bw-wahl"], "So übst du", "Wähle: mit Belegen, ohne Belege (nur der Text) oder gemischt.");
+    add(["#bw-zeile .stufen-wahl"], "Schwierigkeit", "Wähle leicht, mittel oder schwer. Pro Thema holst du so 1, 2 oder 3 Sterne.");
+    add(["#qs-themen .qs-kachel.offen", "#qs-themen .sd-etappe", "#qs-themen"], "Dein Lernweg", "Übe die Themen der Reihe nach. Am Ende jeder Etappe wartet ein Boss auf dich.");
+    add(["#sd-frei-btn"], "Frei üben", "Hier übst du Themen aus dem ganzen Lernweg durcheinander.");
+    add(["#sd-mehr"], eingeloggt() ? "Klasse und Kontenplan" : "Kontenplan", eingeloggt() ? "Hier findest du deine Klasse, den Schlüssel und den Kontenplan zum Nachschauen." : "Hier kannst du jederzeit den Kontenplan nachschauen.");
+    add([".vt-leiste"], "Erklärvideos", "Kurze Erklärvideos zum Nachschauen – zuerst anschauen, dann üben.");
     return s;
   }
   function aufgabenSchritte() {
@@ -79,6 +85,32 @@
     return s;
   }
 
+
+  /* Theoriefragen (Wissens-Duell, Vorschau 23.12.2026): 3 Schritte, Text je nach Fragetyp */
+  function theorieSchritte() {
+    const desk = () => window.matchMedia("(min-width:1024px)").matches;
+    const typ = () => document.querySelector("#tf-view .tf-m-begriffe") ? "zuordnung" : document.querySelector("#tf-view .tf-luecke-satz") ? "luecke" : document.querySelector("#tf-view .tf-opt-list") ? "sc" : document.querySelector("#tf-view .tf-rf-grid") ? "rf" : "";
+    const bereich = () => erstes(["#tf-view .tf-m-raster", "#tf-view .tf-m-begriffe", "#tf-view .tf-luecke-satz", "#tf-view .tf-opt-list", "#tf-view .tf-rf-grid"]);
+    const auftext = () => {
+      const t = typ();
+      if (t === "zuordnung") return desk() ? "Tippe links einen Fall an und dann rechts die passende Bedeutung." : "Tippe oben einen Fall an und dann unten die passende Bedeutung.";
+      if (t === "luecke") return "Lies den Satz. Tippe auf ein Wort – es kommt in die nächste freie Lücke. Tippst du auf eine gefüllte Lücke, wird sie wieder frei.";
+      if (t === "sc") return "Lies die Frage und tippe auf die passende Antwort.";
+      if (t === "rf") return "Lies die Aussage und tippe auf „Richtig“ oder „Falsch“.";
+      return "Lies die Frage genau durch.";
+    };
+    const pruefZiel = () => erstes(["#tf-weiter", "#tf-pruefen"]) || erstes(["#tf-view .tf-d-mon", "#tf-duell"]);
+    const pruefText = () => {
+      if (erstes(["#tf-weiter"])) return "Tippe auf den Knopf, um weiterzumachen. Nimmst du dem Monster alle 5 Energiepunkte weg, gewinnst du die Runde!";
+      if (erstes(["#tf-pruefen"])) return "Wenn alles ausgefüllt ist, tippe auf „Antwort prüfen“. Nimmst du dem Monster alle 5 Energiepunkte weg, gewinnst du die Runde!";
+      return "Deine Antwort wird gleich beim Antippen ausgewertet. Nimmst du dem Monster alle 5 Energiepunkte weg, gewinnst du die Runde!";
+    };
+    return [
+      { ziel: () => erstes(["#tf-duell"]), titel: "Das Duell", text: "Du trittst mit 3 Herzen gegen das Monster an. Jede richtige Antwort nimmt ihm 1 Energiepunkt weg – bei einer falschen verlierst du 1 Herz." },
+      { ziel: bereich, titel: "Aufgabe lösen", text: auftext },
+      { ziel: pruefZiel, titel: erstes(["#tf-weiter"]) ? "Weiter" : erstes(["#tf-pruefen"]) ? "Prüfen" : "Auswertung", text: pruefText }
+    ];
+  }
 
   /* „Neu hier?“: solange 0 Sterne und die Aufgaben-Tour in dieser Sitzung noch nicht gestartet/geschlossen wurde (nur sessionStorage). */
   const SKEY_SITZUNG = "btAufgabenTourSitzung";
@@ -227,10 +259,10 @@
     T.ziel = ziel;
     T.ohneZiel = !s.ziel;
     const karte = box.querySelector(".tourin");
-    if (ziel) { ziel.scrollIntoView({ block: "center", inline: "nearest" }); zielInsBild(ziel, karte); ziel.classList.add("bt-tour-hl"); }
+    if (ziel) { ziel.scrollIntoView({ block: T.art === "theorie" ? "nearest" : "center", inline: "nearest" }); zielInsBild(ziel, karte); ziel.classList.add("bt-tour-hl"); }
     const n = T.schritte.length;
-    box.querySelector(".bt-tour-nr").textContent = (T.art === "start" ? "Einführung" : "So geht’s") + " · Schritt " + (i + 1) + " von " + n;
-    box.querySelector("#bt-tour-h").textContent = s.titel;
+    box.querySelector("#bt-tour-h").textContent = typeof s.titel === "function" ? s.titel() : s.titel;
+    box.querySelector(".bt-tour-nr").textContent = "So geht’s · Schritt " + (i + 1) + " von " + n;
     box.querySelector("#bt-tour-t").textContent = typeof s.text === "function" ? s.text() : s.text;
     box.querySelector(".tdots").innerHTML = T.schritte.map((_, k) => `<i class="${k === i ? "on" : ""}"></i>`).join("");
     box.querySelector("#bt-tour-zurueck").disabled = i === 0;
@@ -252,7 +284,7 @@
 
   function start(art) {
     if (T) ende(true);
-    const schritte = (art === "start" ? startSchritte() : aufgabenSchritte()).filter(s => !s.ziel || s.ziel());
+    const schritte = (art === "start" ? startSchritte() : art === "theorie" ? theorieSchritte() : aufgabenSchritte()).filter(s => !s.ziel || s.ziel());
     if (!schritte.length) return;
     if (art === "aufgabe") sitzungMerken();
     if (art === "aufgabe") neuHierWeg();
@@ -288,6 +320,8 @@
 
   // „So geht’s“ in der Aufgabe startet die Aufgaben-Tour (Knopf wird bei jedem Zeichnen neu erzeugt).
   document.addEventListener("click", ev => {
+    const tk = ev.target && ev.target.closest && ev.target.closest("#tf-sogehts");
+    if (tk) { ev.preventDefault(); start("theorie"); return; }
     const k = ev.target && ev.target.closest && ev.target.closest("#sogehts-knopf, .neu-hier");
     if (!k) return;
     ev.preventDefault();
@@ -311,6 +345,7 @@
       if (T) {
         if (T.art === "start" && !startseiteDa()) return ende();
         if (T.art === "aufgabe" && !aufgabeDa()) return ende();
+        if (T.art === "theorie" && !document.getElementById("tf-view")) return ende();
         { const s = T.schritte[T.i]; if (s && (!T.ziel || !document.contains(T.ziel))) T.ziel = s.ziel ? s.ziel() : null; }
         platzieren();
         return;
