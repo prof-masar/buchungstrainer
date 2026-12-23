@@ -4932,11 +4932,7 @@ const BOSS = (() => {
       + '<span class="boss-fb-tx"><b>' + (rest <= 0 ? 'Autsch! Dein letztes Herz ist weg.' : 'Autsch! Du verlierst 1 Herz') + '</b>'
       + '<span class="boss-herzen">' + reihe(rest, L.spielerMax, true) + '</span></span></div>'
       + '<div class="msg bad" id="ergebnis" data-ok="false" data-art="' + esc(c.res && c.res.art || '') + '">'
-      + (c.res && c.res.art === 'seiten_vertauscht'
-        ? '<b>Du hast Soll und Haben vertauscht.</b><p class="mut">Konten und Beträge haben genau gestimmt. Dieser Beleg zählt nicht – schau dir die Lösung kurz an.</p>'
-        : (c.res && c.res.art === 'seiten_vertauscht_betrag'
-          ? '<b>Du hast Soll und Haben vertauscht – und mindestens ein Betrag stimmt noch nicht.</b><p class="mut">Alle Konten passen seitenverkehrt. Schau dir die Lösung kurz an.</p>'
-          : '<b>Noch nicht ganz richtig.</b>' + hinweise + vorrat + '<p class="mut">' + (rest > 0 ? 'Schau dir die Lösung kurz an. Danach kommt ein neuer Beleg aus dieser Etappe.' : 'Schau dir die Lösung kurz an – dann geht es gleich weiter.') + '</p>'))
+      + fbDiagHtml(c) + vorrat + '<p class="mut">' + (rest > 0 ? 'Schau dir die Lösung kurz an. Danach kommt ein neuer Beleg aus dieser Etappe.' : 'Schau dir die Lösung kurz an – dann geht es gleich weiter.') + '</p>'
       + '</div>' + loesung;
   }
   function nochmalVersuchen() {
@@ -8366,6 +8362,27 @@ function konkreterHinweis(c, mitLoesung, erledigt) {
   if (!teile.length && res.gesamt) teile.push(res.gesamt);
   return teile;
 }
+/* 23.12.2026: genau ein Diagnose-Satz für die rote Box (Einzelhinweise stehen nur an den Zeilen) */
+function fbDiagnose(c) {
+  const res = (c && c.res) || {}, a = (c && c.a) || {};
+  const art = res.art || "";
+  if (art === "seiten_vertauscht" || art === "seiten_vertauscht_betrag") return { art: "spiegel", satz: "Die Konten stimmen schon — nur Soll und Haben sind genau vertauscht." };
+  if (art === "betraege" || art === "vertauscht") return { art: "betrag", satz: "Die Konten und Seiten stimmen schon — schau dir nur nochmal die Beträge (Netto, Brutto oder USt) an." };
+  const loes = (a.loesung || []).map(l => String(l.konto || ""));
+  const sch = ["Soll", "Haben"].flatMap(sd => ((c && c.rows && c.rows[sd]) || []).map(r => String(r.konto || ""))).filter(Boolean);
+  const ek = k => /^(5\d{3}|2500|330\d\d)$/.test(k), vk = k => /^(4\d{3}|3500|200\d\d)$/.test(k);
+  const lEk = loes.filter(ek).length, lVk = loes.filter(vk).length;
+  const gegen = (lEk > 0 && lVk === 0) ? sch.filter(k => vk(k) && loes.indexOf(k) < 0).length : (lVk > 0 && lEk === 0) ? sch.filter(k => ek(k) && loes.indexOf(k) < 0).length : 0;
+  if (gegen >= 2) {
+    const typ = String((a.bema && a.bema.geschaeftstyp_id) || ((typeof BEMA === "object" && BEMA.typIdFuerAufgabe) ? ((BEMA.typIdFuerAufgabe(a) || {}).typId || "") : ""));
+    const rueck = /ruecksendung/i.test(typ) || /Rücksendung|zurück/i.test(String(a.text || ""))
+      || (a.loesung || []).some(l => (l.seite === "Soll" && /^4\d{3}$/.test(String(l.konto))) || (l.seite === "Haben" && /^(5\d{3}|2500)$/.test(String(l.konto))));
+    return { art: "ekvk", satz: rueck ? "Hier wurden Einkauf und Verkauf verwechselt — prüfe kurz, ob wir Ware zurückschicken oder ein Kunde an uns zurückschickt." : "Hier wurden Einkauf und Verkauf verwechselt — prüfe kurz, ob wir einkaufen oder verkaufen." };
+  }
+  if ((loes.indexOf("3500") >= 0 && loes.indexOf("2500") < 0 && sch.indexOf("2500") >= 0) || (loes.indexOf("2500") >= 0 && loes.indexOf("3500") < 0 && sch.indexOf("3500") >= 0)) return { art: "steuer", satz: "Achtung bei der Steuer: Vorsteuer (2500) gehört zum Einkauf, Umsatzsteuer (3500) zum Verkauf." };
+  return { art: "sonst", satz: "Noch nicht ganz richtig." };
+}
+function fbDiagHtml(c) { const d = fbDiagnose(c); return '<b class="fb-diag" data-diag="' + d.art + '">' + esc(d.satz) + '</b>'; }
 function feedbackHtml() {
   const c = S.cur;
   if (S.lauf && S.lauf.boss) return BOSS.feedbackHtml(c);
@@ -8386,28 +8403,14 @@ function feedbackHtml() {
     const mut = ohneLoesung
       ? "Das Aufwandskonto kannst du beim nächsten Versuch gleich richtig setzen. Die Lösung zeigt die Lehrkraft."
       : "Schau dir in der Lösung das Aufwandskonto an. Beim nächsten Einkauf buchst du es direkt.";
-    return `<div class="msg teil" id="ergebnis" data-ok="false" data-art="vorrat" data-teil="vorrat"><b>Guter Ansatz – ½ Punkt.</b>${vorratHtml}${hinweisHtmlFertig}${andere ? `<p class="andere" id="lkandere">${esc(andere)}</p>` : `<p class="andere" id="lkandere" hidden></p>`}<p class="mut">${esc(mut)}</p></div>
+    return `<div class="msg teil" id="ergebnis" data-ok="false" data-art="vorrat" data-teil="vorrat"><b>Guter Ansatz – ½ Punkt.</b>${vorratHtml}${andere ? `<p class="andere" id="lkandere">${esc(andere)}</p>` : `<p class="andere" id="lkandere" hidden></p>`}<p class="mut">${esc(mut)}</p></div>
     ${loesungTeil}`;
   }
   const art = c.res && c.res.art || "";
-  if (art === "seiten_vertauscht") {
-    const titel = ohneLoesung ? "Fast – du hast Soll und Haben vertauscht!" : "Du hast Soll und Haben vertauscht.";
-    const satz = ohneLoesung
-      ? "Konten und Beträge stimmen schon. Dreh den Buchungssatz einfach um."
-      : "Konten und Beträge haben genau gestimmt. Dieser Beleg zählt nicht – schau dir die Lösung kurz an.";
-    return '<div class="msg bad" id="ergebnis" data-ok="false" data-art="seiten_vertauscht"><b>' + esc(titel) + '</b><p class="mut">' + esc(satz) + '</p></div>' + loesungTeil;
-  }
-  if (art === "seiten_vertauscht_betrag") {
-    const titel = ohneLoesung ? "Soll und Haben sind vertauscht – und mindestens ein Betrag stimmt noch nicht." : "Du hast Soll und Haben vertauscht – und mindestens ein Betrag stimmt noch nicht.";
-    const satz = ohneLoesung
-      ? "Alle Konten passen seitenverkehrt. Dreh den Buchungssatz um und prüfe die Beträge noch einmal."
-      : "Alle Konten passen seitenverkehrt, aber mindestens ein Betrag weicht ab. Schau dir die Lösung kurz an.";
-    return '<div class="msg bad" id="ergebnis" data-ok="false" data-art="seiten_vertauscht_betrag"><b>' + esc(titel) + '</b><p class="mut">' + esc(satz) + '</p></div>' + loesungTeil;
-  }
   const mut = ohneLoesung
-    ? "Schau noch einmal auf den Beleg und versuche es erneut. Die Lösung zeigt die Lehrkraft."
-    : "Kein Problem. Schau dir die Lösung an und versuche es beim nächsten Beleg gleich so.";
-  return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(art)}"><b>Noch nicht ganz richtig.</b>${hinweisHtmlFertig}${vorratHtml}${andere ? `<p class="andere" id="lkandere">${esc(andere)}</p>` : `<p class="andere" id="lkandere" hidden></p>`}<p class="mut">${esc(mut)}</p></div>
+    ? "Schau noch einmal auf den Beleg und versuch es gleich nochmal."
+    : "Schau dir die Lösung kurz an, dann weiter!";
+  return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(art)}">${fbDiagHtml(c)}${vorratHtml}${andere ? `<p class="andere" id="lkandere">${esc(andere)}</p>` : `<p class="andere" id="lkandere" hidden></p>`}<p class="mut">${esc(mut)}</p></div>
     ${loesungTeil}`;
 }
 
@@ -8433,13 +8436,7 @@ function feedbackLaufHtml(c) {
   const mehr = links.length ? '<p class="fb-mehr">' + links.join('<span aria-hidden="true"> · </span>') + '</p>' : "";
   const art = c.res && c.res.art || "";
   const bez = S.lauf && S.lauf.wort === "Aufgabe" ? "Diese Aufgabe" : "Dieser Beleg";
-  if (art === "seiten_vertauscht") {
-    return '<div class="msg bad" id="ergebnis" data-ok="false" data-art="seiten_vertauscht" data-versuch="' + c.versuch + '" data-fertig="true"><b>Du hast Soll und Haben vertauscht.</b><p class="mut">Konten und Beträge haben genau gestimmt. ' + bez + ' zählt nicht – schau dir die Lösung kurz an.</p></div>' + loesung + mehr;
-  }
-  if (art === "seiten_vertauscht_betrag") {
-    return '<div class="msg bad" id="ergebnis" data-ok="false" data-art="seiten_vertauscht_betrag" data-versuch="' + c.versuch + '" data-fertig="true"><b>Du hast Soll und Haben vertauscht – und mindestens ein Betrag stimmt noch nicht.</b><p class="mut">Alle Konten passen seitenverkehrt. ' + bez + ' zählt nicht – schau dir die Lösung kurz an.</p></div>' + loesung + mehr;
-  }
-  return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(art)}" data-versuch="${c.versuch}" data-fertig="true"><b>Leider nicht richtig.</b>${hinweise}${vorrat}<p class="mut">${bez} zählt nicht. Schau dir die Lösung genau an.</p></div>
+  return `<div class="msg bad" id="ergebnis" data-ok="false" data-art="${esc(art)}" data-versuch="${c.versuch}" data-fertig="true">${fbDiagHtml(c)}${vorrat}<p class="mut">Schau dir die Lösung kurz an, dann weiter!</p></div>
     ${loesung}${mehr}`;
 }
 /* Erstes Thema der Liste (ohne die Startlektion qs-00): nur dort wird nach einem Fehler „So funktioniert Buchen“ angeboten */
