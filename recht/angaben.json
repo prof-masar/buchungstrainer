@@ -1,7 +1,7 @@
 {
-  "entwurf": true,
+  "entwurf": false,
   "lehrer_login_aktiv": false,
-  "stand": null,
+  "stand": "25. Dezember 2026",
   "name": "Stefan Masar",
   "email": "kontakt@profmasar.at",
   "strasse": null,
@@ -36,23 +36,19 @@
   "barrierefreiheit_url": "barrierefreiheit.html",
   "lizenzbedingungen_url": null,
   "loeschfristen": {
-    "serverprotokolle": null,
+    "serverprotokolle": "14 Tage (tägliche Rotation; Zero-Logging für Avatar-Fortschritt, Klassensummen und Klassenziel)",
     "support_lizenz": null
   },
   "hoster_a": {
-    "name": "World4You Internet Services GmbH",
-    "sitz": "Wolfgang-Pauli-Straße 2, BT3, 4020 Linz",
-    "land": "Österreich",
-    "rechenzentrum": null,
-    "unterauftragsverarbeiter": null
+    "name": "Hetzner Online GmbH",
+    "sitz": "Industriestr. 25, 91710 Gunzenhausen",
+    "land": "Deutschland (EU)",
+    "rechenzentrum": "Nürnberg (Deutschland, EU)",
+    "unterauftragsverarbeiter": "keine für Serverstandorte in Deutschland (AVV Anlage 3)"
   },
-  "hoster_b": {
-    "name": "GitHub Pages (GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Niederlande, und GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA)",
-    "sitz": "Amsterdam, Niederlande, und San Francisco, USA",
-    "land": "Niederlande / USA"
-  },
+  "hoster_b": null,
   "steuerberatung": null,
   "sprachdienst": null,
-  "drittland_absatz_zeigen": true,
+  "drittland_absatz_zeigen": false,
   "zahlungsweg": null
 }

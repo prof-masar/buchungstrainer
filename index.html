@@ -3881,7 +3881,6 @@ function qsKachel(id) { return QS_KACHELN.find(k => k.id === id); }
 /* Medien (Videos, Vorschaubilder, Untertitel): Pfade relativ (./videos/...). */
 function btMedienPfad(pfad) {
   if (!pfad || /^(https?:|\/|data:|blob:)/.test(pfad)) return pfad;
-  if (/^videos\//.test(pfad)) return "https://prof-masar.github.io/buchungstrainer/" + pfad;   // Vorschau: Videos aus dem Live-Ordner
   return pfad;
 }
 function qsVideo(k) {
@@ -6897,7 +6896,7 @@ function kfBinden() {
     var fehler = function(zusatz){ fertig(); zeige("Das Senden hat leider nicht geklappt" + (zusatz || "") + ". Du kannst mir direkt an " + MAIL + " schreiben. Deine Nachricht bleibt hier stehen.", "fehler", true); };
     var ctrl = ("AbortController" in window) ? new AbortController() : null;
     var uhr = ctrl ? setTimeout(function(){ ctrl.abort(); }, 15000) : null;
-    fetch("https://profmasar.at/live/kontakt.php", { method: "POST", mode: "cors", credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store",
+    fetch("https://api.profmasar.at/live/kontakt.php", { method: "POST", mode: "cors", credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store",
         headers: { "Content-Type": "text/plain;charset=UTF-8" }, signal: ctrl ? ctrl.signal : undefined,
         body: JSON.stringify({ nachricht: nachricht, name: nm.value.trim(), email: email, website: document.getElementById("kf-website").value }) })
       .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return { r: r, j: j }; }); })
